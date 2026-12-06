@@ -1,0 +1,292 @@
+TAP version 13
+# Subtest: support: tenant isolation, validation, replies and admin-only status
+ok 1 - support: tenant isolation, validation, replies and admin-only status # SKIP
+  ---
+  duration_ms: 0.587788
+  type: 'test'
+  ...
+# Subtest: segunda 23:59 de Belém pertence à semana anterior
+ok 2 - segunda 23:59 de Belém pertence à semana anterior
+  ---
+  duration_ms: 1.274155
+  type: 'test'
+  ...
+# Subtest: terça 00:00 inicia nova semana
+ok 3 - terça 00:00 inicia nova semana
+  ---
+  duration_ms: 0.116827
+  type: 'test'
+  ...
+# Subtest: status do repasse segue fechamento e vencimento
+ok 4 - status do repasse segue fechamento e vencimento
+  ---
+  duration_ms: 0.411291
+  type: 'test'
+  ...
+# Subtest: valida IDs, quantidades e adicionais obrigatórios
+ok 5 - valida IDs, quantidades e adicionais obrigatórios
+  ---
+  duration_ms: 1.533806
+  type: 'test'
+  ...
+# Subtest: rejeita produto de outra loja, ID inválido, quantidade excessiva e preço inventado não é usado
+ok 6 - rejeita produto de outra loja, ID inválido, quantidade excessiva e preço inventado não é usado
+  ---
+  duration_ms: 0.239071
+  type: 'test'
+  ...
+# Subtest: rejeita adicional estranho, duplicado ou obrigatório ausente
+ok 7 - rejeita adicional estranho, duplicado ou obrigatório ausente
+  ---
+  duration_ms: 0.157588
+  type: 'test'
+  ...
+# Subtest: limita termos de pesquisa e omite identificadores comuns
+ok 8 - limita termos de pesquisa e omite identificadores comuns
+  ---
+  duration_ms: 0.577182
+  type: 'test'
+  ...
+# Subtest: calcula custos só com tarifas configuradas e valida limites
+ok 9 - calcula custos só com tarifas configuradas e valida limites
+  ---
+  duration_ms: 0.192741
+  type: 'test'
+  ...
+# Subtest: legacy configuration opts in the sender once, for all valid test recipients
+ok 10 - legacy configuration opts in the sender once, for all valid test recipients
+  ---
+  duration_ms: 1.375377
+  type: 'test'
+  ...
+# Subtest: new setting supports multiple test senders and overrides the legacy setting
+ok 11 - new setting supports multiple test senders and overrides the legacy setting
+  ---
+  duration_ms: 0.268285
+  type: 'test'
+  ...
+# Subtest: empty new setting disables fallback; malformed legacy entries do not opt in senders
+ok 12 - empty new setting disables fallback; malformed legacy entries do not opt in senders
+  ---
+  duration_ms: 0.177828
+  type: 'test'
+  ...
+# Subtest: no fallback for already normalized, landline, foreign or malformed identifiers
+ok 13 - no fallback for already normalized, landline, foreign or malformed identifiers
+  ---
+  duration_ms: 0.120142
+  type: 'test'
+  ...
+# Subtest: only explicit Meta 131030 with a 4xx response qualifies
+ok 14 - only explicit Meta 131030 with a 4xx response qualifies
+  ---
+  duration_ms: 1.076496
+  type: 'test'
+  ...
+# Subtest: original recipient is always tried first and success is not retried
+ok 15 - original recipient is always tried first and success is not retried
+  ---
+  duration_ms: 0.254134
+  type: 'test'
+  ...
+# Subtest: explicit 131030 retries once using authorized alternative and returns its response
+ok 16 - explicit 131030 retries once using authorized alternative and returns its response
+  ---
+  duration_ms: 0.395307
+  type: 'test'
+  ...
+# Subtest: no retry for unconfigured test sender or production sender
+ok 17 - no retry for unconfigured test sender or production sender
+  ---
+  duration_ms: 0.448928
+  type: 'test'
+  ...
+# Subtest: timeout or unrelated failure never triggers alternative
+ok 18 - timeout or unrelated failure never triggers alternative
+  ---
+  duration_ms: 0.369608
+  type: 'test'
+  ...
+# Subtest: a second rejection or ambiguous send is propagated without a third attempt
+ok 19 - a second rejection or ambiguous send is propagated without a third attempt
+  ---
+  duration_ms: 0.534668
+  type: 'test'
+  ...
+# Subtest: second recipient works without modifying the legacy configuration
+ok 20 - second recipient works without modifying the legacy configuration
+  ---
+  duration_ms: 0.29795
+  type: 'test'
+  ...
+# Subtest: non-mobile and already normalized recipients propagate rejection without alternate
+ok 21 - non-mobile and already normalized recipients propagate rejection without alternate
+  ---
+  duration_ms: 0.367395
+  type: 'test'
+  ...
+# Subtest: login de cliente não substitui a sessão do lojista no mesmo aparelho
+ok 22 - login de cliente não substitui a sessão do lojista no mesmo aparelho
+  ---
+  duration_ms: 1.028833
+  type: 'test'
+  ...
+# Subtest: logout do cliente preserva a sessão do lojista
+ok 23 - logout do cliente preserva a sessão do lojista
+  ---
+  duration_ms: 0.203888
+  type: 'test'
+  ...
+# Subtest: logout do lojista preserva a sessão do cliente
+ok 24 - logout do lojista preserva a sessão do cliente
+  ---
+  duration_ms: 0.247424
+  type: 'test'
+  ...
+# Subtest: migra a sessão única antiga sem misturar cliente e lojista
+ok 25 - migra a sessão única antiga sem misturar cliente e lojista
+  ---
+  duration_ms: 0.229877
+  type: 'test'
+  ...
+# Subtest: login unificado redireciona os quatro perfis e impede retorno a outro painel
+ok 26 - login unificado redireciona os quatro perfis e impede retorno a outro painel
+  ---
+  duration_ms: 1.622561
+  type: 'test'
+  ...
+# Subtest: aceita o resumo do checkout em centavos inteiros seguros
+ok 27 - aceita o resumo do checkout em centavos inteiros seguros
+  ---
+  duration_ms: 0.689692
+  type: 'test'
+  ...
+# Subtest: oferece reconfirmação somente para um conflito de preço com resumo válido
+ok 28 - oferece reconfirmação somente para um conflito de preço com resumo válido
+  ---
+  duration_ms: 0.2977
+  type: 'test'
+  ...
+# Subtest: interpreta dinheiro para troco sem perder centavos no limite de precisão
+ok 29 - interpreta dinheiro para troco sem perder centavos no limite de precisão
+  ---
+  duration_ms: 0.280493
+  type: 'test'
+  ...
+# Subtest: login envia exclusivamente e-mail normalizado e senha
+ok 30 - login envia exclusivamente e-mail normalizado e senha
+  ---
+  duration_ms: 18.728446
+  type: 'test'
+  ...
+# Subtest: cadastro envia os quatro campos previstos, sem confirmação
+ok 31 - cadastro envia os quatro campos previstos, sem confirmação
+  ---
+  duration_ms: 0.230488
+  type: 'test'
+  ...
+# Subtest: converte reais com vírgula ou ponto em centavos inteiros
+ok 32 - converte reais com vírgula ou ponto em centavos inteiros
+  ---
+  duration_ms: 1.378763
+  type: 'test'
+  ...
+# Subtest: rejeita taxas negativas, imprecisas ou acima do intervalo seguro
+ok 33 - rejeita taxas negativas, imprecisas ou acima do intervalo seguro
+  ---
+  duration_ms: 0.194724
+  type: 'test'
+  ...
+# Subtest: formata o valor padrão e preserva centavos no limite de precisão
+ok 34 - formata o valor padrão e preserva centavos no limite de precisão
+  ---
+  duration_ms: 1.455869
+  type: 'test'
+  ...
+# Subtest: checkout offers delivery only when enabled and an active zone is returned
+ok 35 - checkout offers delivery only when enabled and an active zone is returned
+  ---
+  duration_ms: 0.611964
+  type: 'test'
+  ...
+# Subtest: datas e horários do painel usam o fuso do estabelecimento
+ok 36 - datas e horários do painel usam o fuso do estabelecimento
+  ---
+  duration_ms: 5.083528
+  type: 'test'
+  ...
+# Subtest: semana comercial começa na terça e compara o mesmo número de dias
+ok 37 - semana comercial começa na terça e compara o mesmo número de dias
+  ---
+  duration_ms: 0.747428
+  type: 'test'
+  ...
+# Subtest: agrega os valores observados em dias, semanas e meses e mantém período sem vendas vazio
+ok 38 - agrega os valores observados em dias, semanas e meses e mantém período sem vendas vazio
+  ---
+  duration_ms: 0.921302
+  type: 'test'
+  ...
+# Subtest: traduz todos os métodos de pagamento padronizados para PT-BR
+ok 39 - traduz todos os métodos de pagamento padronizados para PT-BR
+  ---
+  duration_ms: 0.632025
+  type: 'test'
+  ...
+# Subtest: mantém fallback seguro para método externo desconhecido
+ok 40 - mantém fallback seguro para método externo desconhecido
+  ---
+  duration_ms: 0.12595
+  type: 'test'
+  ...
+# Subtest: a slow initial GET cannot overwrite a category confirmed by POST and refetch
+ok 41 - a slow initial GET cannot overwrite a category confirmed by POST and refetch
+  ---
+  duration_ms: 1.617743
+  type: 'test'
+  ...
+# Subtest: v5 launches official code flow with coexistence enabled by default
+ok 42 - v5 launches official code flow with coexistence enabled by default
+  ---
+  duration_ms: 1.061493
+  type: 'test'
+  ...
+# Subtest: parse v5 coexistence and legacy v4 completion
+ok 43 - parse v5 coexistence and legacy v4 completion
+  ---
+  duration_ms: 0.320574
+  type: 'test'
+  ...
+# Subtest: ignore malicious origins and unrelated or malformed events
+ok 44 - ignore malicious origins and unrelated or malformed events
+  ---
+  duration_ms: 0.231249
+  type: 'test'
+  ...
+# Subtest: cancel and error events do not produce credentials
+ok 45 - cancel and error events do not produce credentials
+  ---
+  duration_ms: 0.118348
+  type: 'test'
+  ...
+# Subtest: missing or ambiguous account and phone IDs fail closed
+ok 46 - missing or ambiguous account and phone IDs fail closed
+  ---
+  duration_ms: 0.288826
+  type: 'test'
+  ...
+# Subtest: mensagem do WhatsApp mantém UTF-8 pt-BR e remove espaços Unicode problemáticos
+ok 47 - mensagem do WhatsApp mantém UTF-8 pt-BR e remove espaços Unicode problemáticos
+  ---
+  duration_ms: 0.837395
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 251.525323
