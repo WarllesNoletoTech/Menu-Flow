@@ -51,6 +51,11 @@
   --mf-warning-rgb: 249 193 111;
   --mf-danger-rgb: 254 153 144;
   --mf-info-rgb: 153 196 255;
+  --mf-background: rgb(var(--mf-background-rgb));
+  --mf-surface: rgb(var(--mf-surface-rgb));
+  --mf-text-primary: rgb(var(--mf-text-primary-rgb));
+  --mf-text-secondary: rgb(var(--mf-text-secondary-rgb));
+  --mf-border: rgb(var(--mf-border-rgb));
   --mf-mint: #173f36;
   --mf-emphasis: #6de4bf;
   --mf-focus: rgb(109 228 191 / .28);

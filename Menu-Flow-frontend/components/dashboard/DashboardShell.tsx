@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { dashboardForRole, roleLabel, type Role } from '../../lib/auth';
+import { roleLabel, type Role } from '../../lib/auth';
 import { useAuth } from '../AuthProvider';
 import { BrandLogo } from '../BrandLogo';
 import { DashboardNotifications } from '../notifications/DashboardNotifications';
@@ -18,6 +18,10 @@ import { dashboardMenus, panelNames, type DashboardItem } from './config';
 
 type Establishment = { name: string; slug?: string; open?: boolean; acceptingOrders?: boolean };
 type Theme = 'light' | 'dark';
+
+const PANEL_ROOT: Record<Role, string> = {
+  SUPER_ADMIN: '/admin', RESTAURANT_ADMIN: '/empresa', EMPLOYEE: '/funcionario', CUSTOMER: '/cliente',
+};
 
 const NAV_GROUPS: Record<Role, Array<{ title: string; routes: string[] }>> = {
   SUPER_ADMIN: [
@@ -39,7 +43,7 @@ const NAV_GROUPS: Record<Role, Array<{ title: string; routes: string[] }>> = {
 };
 
 function iconFor(href: string, role: Role) {
-  if (href === dashboardForRole[role]) return LayoutDashboard;
+  if (href === PANEL_ROOT[role]) return LayoutDashboard;
   if (href.endsWith('/pedidos')) return ReceiptText;
   if (href.endsWith('/mesas')) return UtensilsCrossed;
   if (href.endsWith('/cardapio')) return BookOpen;
@@ -66,7 +70,7 @@ function canViewOperation(permissions?: string[], position?: string) {
 
 function isCurrent(pathname: string, href: string, role: Role) {
   if (href === '/') return false;
-  if (href === dashboardForRole[role]) return pathname === href;
+  if (href === PANEL_ROOT[role]) return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -155,7 +159,7 @@ export function DashboardShell({ role, children, establishment, extraItems = [],
   }));
   if (extraItems.length) groups.push({ title: 'Acesso rápido', entries: extraItems });
   const current = groups.flatMap((group) => group.entries).find((item) => !item.external && isCurrent(pathname, item.href, role));
-  const root = dashboardForRole[role];
+  const root = PANEL_ROOT[role];
   const outlet = establishment?.slug ? `/${establishment.slug}` : '/';
   const notifications = role === 'SUPER_ADMIN' || role === 'RESTAURANT_ADMIN' ? `${root}/notificacoes` : undefined;
   const initial = user?.name.trim().charAt(0).toUpperCase() || 'U';
