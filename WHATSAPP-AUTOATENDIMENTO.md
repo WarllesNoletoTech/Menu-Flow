@@ -49,9 +49,13 @@ Guarde a chave fora do código e mantenha uma cópia segura. Trocá-la sem recri
 
 ### Erro 131030 no número de teste brasileiro
 
-Se o WhatsApp retornar um identificador brasileiro sem o nono dígito, mas o destinatário autorizado na Meta tiver o dígito, configure opcionalmente no Heroku `WHATSAPP_TEST_BR_RECIPIENTS` no formato `PHONE_NUMBER_ID:NUMERO_AUTORIZADO_COM_9` (somente dígitos em ambos os lados; se houver mais de uma entrada, separe por vírgula). Inclua apenas os destinatários que você confirmou na lista de testes da Meta, associados ao respectivo Phone Number ID de teste. Deixe vazio/remova ao migrar para números reais de produção.
+O tratamento do nono dígito é automático para os remetentes de teste configurados. Não é necessário cadastrar cada destinatário no Heroku. A lista de destinatários autorizados continua sendo controlada pela Meta; esta correção não contorna essa exigência.
 
-O backend mantém o identificador original do webhook e tenta enviar normalmente. Apenas se a Meta rejeitar explicitamente o destinatário com HTTP 4xx e código 131030, poderá tentar uma única vez o número alternativo cadastrado na variável. O fluxo de mensagens automáticas e manuais usa a mesma regra. Não há reenvio de mensagens antigas, alteração de conversas, migração de banco ou tentativa alternativa em caso de timeout, erro de autenticação ou outro erro. Após o deploy, envie uma nova mensagem para testar.
+- **Instalação existente:** mantenha `WHATSAPP_TEST_BR_RECIPIENTS` como está. Se `WHATSAPP_TEST_PHONE_NUMBER_IDS` não existir, o backend extrai os IDs dos remetentes de teste das entradas válidas da configuração antiga (`PHONE_NUMBER_ID:NUMERO_COM_9`). O número do cliente nessa variável deixa de limitar o fallback.
+- **Configuração nova ou troca de remetente de teste:** defina `WHATSAPP_TEST_PHONE_NUMBER_IDS` com os Phone Number IDs de teste, separados por vírgula, somente dígitos. A configuração nova tem precedência sobre a antiga. Nunca inclua números remetentes de produção.
+- **Desativar:** configure `WHATSAPP_TEST_PHONE_NUMBER_IDS` com valor vazio (se o ambiente não mantiver variáveis vazias, remova ambas as configurações).
+
+O backend mantém o identificador original do webhook e tenta enviar normalmente. Apenas se a Meta rejeitar explicitamente com HTTP 4xx e código 131030, o remetente estiver habilitado para testes e o destinatário brasileiro tiver formato compatível com celular sem o nono dígito, tenta uma única vez a forma alternativa. Se a Meta recusar novamente, a falha é exibida normalmente. Não há alteração do histórico, migração de banco, reenvio de mensagens antigas, mudança de destinatário em números de produção ou tentativa alternativa em caso de timeout, erro de autenticação ou outro erro. A regra vale para mensagens manuais e automáticas. Após o deploy, envie MENU de dois ou mais celulares autorizados na Meta e confirme as respostas no celular e o status no painel.
 
 ### 3. Configurar recebimento de mensagens
 
