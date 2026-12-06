@@ -19,7 +19,7 @@ O código está implementado, mas as contas/números da Meta não foram conectad
 
 Crie/configure um aplicativo com WhatsApp Business Platform, uma conta WhatsApp Business (WABA) e um número registrado para Cloud API. Comece com o número de teste da Meta e seus destinatários autorizados. Para operar números de empresas clientes, conclua as verificações, acesso às contas e revisão de permissões exigidos pela Meta para seu cenário. Não presuma que o modo de desenvolvimento atende empresas externas.
 
-Esta versão usa **conexão manual pelo administrador**. Não contém o login guiado Embedded Signup, QR Code de conexão nem migração automática de números. Para manter um número que já usa o aplicativo WhatsApp Business, confirme a elegibilidade e configure o fluxo oficial de coexistência antes de cadastrá-lo aqui. A integração de um número novo, já registrado na Cloud API, pode ser feita diretamente pelo painel administrativo.
+Esta versão usa **somente conexão manual pelo administrador**. O login guiado Embedded Signup e as rotas de conexão/desconexão do lojista foram removidos. O lojista mantém o controle de respostas automáticas e das conversas, sem acesso a credenciais. As conexões já salvas são preservadas; não há migração ou limpeza do banco. Para manter um número que já usa o aplicativo WhatsApp Business, confirme a elegibilidade e configure o fluxo oficial de coexistência antes de cadastrá-lo aqui. A integração de um número novo, já registrado na Cloud API, pode ser feita diretamente pelo painel administrativo.
 
 Referências oficiais:
 - https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started
@@ -59,7 +59,7 @@ O backend mantém o identificador original do webhook e tenta enviar normalmente
 
 ### 3. Configurar recebimento de mensagens
 
-Na Meta, use `https://SUA-API/whatsapp/webhook` como URL de callback e o mesmo valor de `WHATSAPP_VERIFY_TOKEN`. Assine o campo `messages`. Cada WABA precisa estar inscrita no aplicativo que entrega esse webhook. A assinatura da WABA e o registro do número são feitos na Meta; o botão “Validar e conectar” somente confirma acesso ao Phone Number ID e salva o vínculo no Menu Flow.
+Na Meta, use `https://SUA-API/whatsapp/webhook` como URL de callback e o mesmo valor de `WHATSAPP_VERIFY_TOKEN`. Assine o campo `messages`. Para números já habilitados oficialmente em coexistência, mantenha também `smb_message_echoes`: mensagens enviadas pelo aplicativo comercial são registradas e pausam o robô na conversa. Esta versão não habilita coexistência nem importa histórico; a Meta precisa fornecer os eventos ao webhook. Cada WABA precisa estar inscrita no aplicativo que entrega esse webhook. A assinatura da WABA e o registro do número são feitos na Meta; o botão “Validar e conectar” somente confirma acesso ao Phone Number ID e salva o vínculo no Menu Flow.
 
 Todos os números cadastrados nesta instalação devem usar o aplicativo correspondente a `WHATSAPP_APP_SECRET`. O servidor rejeita POSTs sem assinatura válida. GET de verificação retorna o desafio como texto.
 
@@ -113,3 +113,11 @@ node --test Menu-Flow-backend/test/whatsapp.test.js
 ```
 
 Para integração, configure `WHATSAPP_TEST_MONGODB_URI` apontando para um MongoDB local de testes e execute `node --test Menu-Flow-backend/test/whatsapp.integration.test.js`. Sem essa variável, apenas essa suíte de integração é pulada. Consulte `VERIFICACAO-WHATSAPP.md` para os resultados desta entrega.
+
+## Atualização da versão Embedded Signup para cadastro manual
+
+- Atualize backend e frontend. Remova os arquivos obsoletos do repositório, não apenas sobreponha os arquivos novos.
+- `WHATSAPP_APP_ID` e `WHATSAPP_EMBEDDED_SIGNUP_CONFIG_ID` não são mais utilizados. Podem ser removidos depois do deploy; não é necessário excluir a configuração criada na Meta.
+- Mantenha o segredo do app, token de verificação, chave de criptografia e as demais configurações existentes. Não desconecte números já funcionando e não resete o banco.
+- A conexão manual continua exigindo Phone Number ID, token autorizado, registro do número e inscrição da WABA na Meta. O acesso a contas de terceiros depende das aprovações e autorizações aplicáveis.
+- Teste com um lojista sem conexão: só deve aparecer a orientação de solicitar conexão ao administrador. Conecte pelo painel administrativo, teste MENU, resposta manual e isolamento entre lojas.
