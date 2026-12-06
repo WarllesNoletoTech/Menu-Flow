@@ -54,7 +54,7 @@ export default function WhatsappPage() {
     } />
     {error && <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-danger/20 bg-danger/10 p-3 text-sm text-danger">{error}<button type="button" onClick={() => setError('')} className="mf-button">Fechar</button></div>}
     {notice && <p role="status" className="rounded-xl border border-success/20 bg-success/10 p-3 text-sm text-success">{notice}</p>}
-    {settings && !settings.connected && <p className="rounded-xl border border-warning/20 bg-warning/10 p-3 text-sm">Solicite à administração a conexão do número. Depois, ative as respostas automáticas nesta tela.</p>}
+    {settings && !settings.connected && <p className="rounded-xl border border-warning/20 bg-warning/10 p-3 text-sm">Solicite ao administrador a conexão do número. Depois, ative as respostas automáticas nesta tela.</p>}
     {settings && !settings.serverReady && <p className="rounded-xl border border-warning/20 bg-warning/10 p-3 text-sm">A administração precisa concluir a configuração do WhatsApp no servidor.</p>}
 
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
