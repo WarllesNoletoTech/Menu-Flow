@@ -47,6 +47,12 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 Guarde a chave fora do código e mantenha uma cópia segura. Trocá-la sem recriptografar os tokens exige recadastrar os tokens de todas as lojas. Nunca use variáveis `NEXT_PUBLIC_*` para segredos. Os tokens são inseridos apenas no formulário administrativo e armazenados com AES-256-GCM em coleção separada dos dados públicos da loja.
 
+### Erro 131030 no número de teste brasileiro
+
+Se o WhatsApp retornar um identificador brasileiro sem o nono dígito, mas o destinatário autorizado na Meta tiver o dígito, configure opcionalmente no Heroku `WHATSAPP_TEST_BR_RECIPIENTS` no formato `PHONE_NUMBER_ID:NUMERO_AUTORIZADO_COM_9` (somente dígitos em ambos os lados; se houver mais de uma entrada, separe por vírgula). Inclua apenas os destinatários que você confirmou na lista de testes da Meta, associados ao respectivo Phone Number ID de teste. Deixe vazio/remova ao migrar para números reais de produção.
+
+O backend mantém o identificador original do webhook e tenta enviar normalmente. Apenas se a Meta rejeitar explicitamente o destinatário com HTTP 4xx e código 131030, poderá tentar uma única vez o número alternativo cadastrado na variável. O fluxo de mensagens automáticas e manuais usa a mesma regra. Não há reenvio de mensagens antigas, alteração de conversas, migração de banco ou tentativa alternativa em caso de timeout, erro de autenticação ou outro erro. Após o deploy, envie uma nova mensagem para testar.
+
 ### 3. Configurar recebimento de mensagens
 
 Na Meta, use `https://SUA-API/whatsapp/webhook` como URL de callback e o mesmo valor de `WHATSAPP_VERIFY_TOKEN`. Assine o campo `messages`. Cada WABA precisa estar inscrita no aplicativo que entrega esse webhook. A assinatura da WABA e o registro do número são feitos na Meta; o botão “Validar e conectar” somente confirma acesso ao Phone Number ID e salva o vínculo no Menu Flow.
