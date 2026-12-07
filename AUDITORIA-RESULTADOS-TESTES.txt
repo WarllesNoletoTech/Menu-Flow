@@ -1,0 +1,548 @@
+==== Frontend ====
+
+> test
+> rm -rf .test-dist && tsc lib/request-sequencer.ts lib/payment-methods.ts lib/fulfillment.ts lib/whatsapp.ts lib/whatsapp-signup.ts lib/customer-auth.ts lib/auth.ts lib/development-fee.ts lib/checkout-pricing.ts lib/merchant-insights.ts lib/billing-plan-form.ts --module commonjs --target es2020 --outDir .test-dist --skipLibCheck && node --test test/*.test.js
+
+TAP version 13
+# Subtest: login de cliente não substitui a sessão do lojista no mesmo aparelho
+ok 1 - login de cliente não substitui a sessão do lojista no mesmo aparelho
+  ---
+  duration_ms: 0.965478
+  type: 'test'
+  ...
+# Subtest: logout do cliente preserva a sessão do lojista
+ok 2 - logout do cliente preserva a sessão do lojista
+  ---
+  duration_ms: 0.283448
+  type: 'test'
+  ...
+# Subtest: logout do lojista preserva a sessão do cliente
+ok 3 - logout do lojista preserva a sessão do cliente
+  ---
+  duration_ms: 0.261795
+  type: 'test'
+  ...
+# Subtest: migra a sessão única antiga sem misturar cliente e lojista
+ok 4 - migra a sessão única antiga sem misturar cliente e lojista
+  ---
+  duration_ms: 0.201784
+  type: 'test'
+  ...
+# Subtest: login unificado redireciona os quatro perfis e impede retorno a outro painel
+ok 5 - login unificado redireciona os quatro perfis e impede retorno a outro painel
+  ---
+  duration_ms: 1.679436
+  type: 'test'
+  ...
+# Subtest: valores em reais: formatação brasileira e decimal simples
+ok 6 - valores em reais: formatação brasileira e decimal simples
+  ---
+  duration_ms: 2.18468
+  type: 'test'
+  ...
+# Subtest: não transforma entradas inválidas em zero
+ok 7 - não transforma entradas inválidas em zero
+  ---
+  duration_ms: 0.458182
+  type: 'test'
+  ...
+# Subtest: faixa gratuita e limite aberto são preservados
+ok 8 - faixa gratuita e limite aberto são preservados
+  ---
+  duration_ms: 0.975754
+  type: 'test'
+  ...
+# Subtest: rejeita lacunas, sobreposição e última faixa fechada
+ok 9 - rejeita lacunas, sobreposição e última faixa fechada
+  ---
+  duration_ms: 0.309277
+  type: 'test'
+  ...
+# Subtest: aceita o resumo do checkout em centavos inteiros seguros
+ok 10 - aceita o resumo do checkout em centavos inteiros seguros
+  ---
+  duration_ms: 3.629922
+  type: 'test'
+  ...
+# Subtest: oferece reconfirmação somente para um conflito de preço com resumo válido
+ok 11 - oferece reconfirmação somente para um conflito de preço com resumo válido
+  ---
+  duration_ms: 0.558473
+  type: 'test'
+  ...
+# Subtest: interpreta dinheiro para troco sem perder centavos no limite de precisão
+ok 12 - interpreta dinheiro para troco sem perder centavos no limite de precisão
+  ---
+  duration_ms: 0.408858
+  type: 'test'
+  ...
+# Subtest: login envia exclusivamente e-mail normalizado e senha
+ok 13 - login envia exclusivamente e-mail normalizado e senha
+  ---
+  duration_ms: 25.218678
+  type: 'test'
+  ...
+# Subtest: cadastro envia os quatro campos previstos, sem confirmação
+ok 14 - cadastro envia os quatro campos previstos, sem confirmação
+  ---
+  duration_ms: 0.231309
+  type: 'test'
+  ...
+# Subtest: converte reais com vírgula ou ponto em centavos inteiros
+ok 15 - converte reais com vírgula ou ponto em centavos inteiros
+  ---
+  duration_ms: 0.837044
+  type: 'test'
+  ...
+# Subtest: rejeita taxas negativas, imprecisas ou acima do intervalo seguro
+ok 16 - rejeita taxas negativas, imprecisas ou acima do intervalo seguro
+  ---
+  duration_ms: 0.147854
+  type: 'test'
+  ...
+# Subtest: formata o valor padrão e preserva centavos no limite de precisão
+ok 17 - formata o valor padrão e preserva centavos no limite de precisão
+  ---
+  duration_ms: 1.593327
+  type: 'test'
+  ...
+# Subtest: checkout offers delivery only when enabled and an active zone is returned
+ok 18 - checkout offers delivery only when enabled and an active zone is returned
+  ---
+  duration_ms: 0.904677
+  type: 'test'
+  ...
+# Subtest: datas e horários do painel usam o fuso do estabelecimento
+ok 19 - datas e horários do painel usam o fuso do estabelecimento
+  ---
+  duration_ms: 4.938608
+  type: 'test'
+  ...
+# Subtest: semana comercial começa na terça e compara o mesmo número de dias
+ok 20 - semana comercial começa na terça e compara o mesmo número de dias
+  ---
+  duration_ms: 0.720919
+  type: 'test'
+  ...
+# Subtest: agrega os valores observados em dias, semanas e meses e mantém período sem vendas vazio
+ok 21 - agrega os valores observados em dias, semanas e meses e mantém período sem vendas vazio
+  ---
+  duration_ms: 1.094683
+  type: 'test'
+  ...
+# Subtest: traduz todos os métodos de pagamento padronizados para PT-BR
+ok 22 - traduz todos os métodos de pagamento padronizados para PT-BR
+  ---
+  duration_ms: 0.751205
+  type: 'test'
+  ...
+# Subtest: mantém fallback seguro para método externo desconhecido
+ok 23 - mantém fallback seguro para método externo desconhecido
+  ---
+  duration_ms: 0.129045
+  type: 'test'
+  ...
+# Subtest: a slow initial GET cannot overwrite a category confirmed by POST and refetch
+ok 24 - a slow initial GET cannot overwrite a category confirmed by POST and refetch
+  ---
+  duration_ms: 1.206232
+  type: 'test'
+  ...
+# Subtest: v5 launches official code flow with coexistence enabled by default
+ok 25 - v5 launches official code flow with coexistence enabled by default
+  ---
+  duration_ms: 1.107172
+  type: 'test'
+  ...
+# Subtest: parse v5 coexistence and legacy v4 completion
+ok 26 - parse v5 coexistence and legacy v4 completion
+  ---
+  duration_ms: 0.576661
+  type: 'test'
+  ...
+# Subtest: ignore malicious origins and unrelated or malformed events
+ok 27 - ignore malicious origins and unrelated or malformed events
+  ---
+  duration_ms: 0.226802
+  type: 'test'
+  ...
+# Subtest: cancel and error events do not produce credentials
+ok 28 - cancel and error events do not produce credentials
+  ---
+  duration_ms: 0.121033
+  type: 'test'
+  ...
+# Subtest: missing or ambiguous account and phone IDs fail closed
+ok 29 - missing or ambiguous account and phone IDs fail closed
+  ---
+  duration_ms: 0.282016
+  type: 'test'
+  ...
+# Subtest: mensagem do WhatsApp mantém UTF-8 pt-BR e remove espaços Unicode problemáticos
+ok 30 - mensagem do WhatsApp mantém UTF-8 pt-BR e remove espaços Unicode problemáticos
+  ---
+  duration_ms: 0.96621
+  type: 'test'
+  ...
+# Subtest: CTA de demonstração usa contato comercial e mensagem predefinida
+ok 31 - CTA de demonstração usa contato comercial e mensagem predefinida
+  ---
+  duration_ms: 0.312001
+  type: 'test'
+  ...
+# Subtest: CTA de contato tem mensagem própria e não inventa telefone
+ok 32 - CTA de contato tem mensagem própria e não inventa telefone
+  ---
+  duration_ms: 0.221505
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 226.638132
+
+
+==== Backend selecionado ====
+TAP version 13
+# Subtest: grupo MAX cobra somente a opção selecionada mais cara
+ok 1 - grupo MAX cobra somente a opção selecionada mais cara
+  ---
+  duration_ms: 1.13919
+  type: 'test'
+  ...
+# Subtest: grupo SUM continua somando normalmente
+ok 2 - grupo SUM continua somando normalmente
+  ---
+  duration_ms: 0.229757
+  type: 'test'
+  ...
+# Subtest: loja com vínculo automático antigo acompanha o padrão vigente
+ok 3 - loja com vínculo automático antigo acompanha o padrão vigente
+  ---
+  duration_ms: 0.751245
+  type: 'test'
+  ...
+# Subtest: loja sem vínculo usa o padrão
+ok 4 - loja sem vínculo usa o padrão
+  ---
+  duration_ms: 0.161324
+  type: 'test'
+  ...
+# Subtest: modelo padrão explícito acompanha mudanças
+ok 5 - modelo padrão explícito acompanha mudanças
+  ---
+  duration_ms: 0.12548
+  type: 'test'
+  ...
+# Subtest: acordo específico explícito permanece
+ok 6 - acordo específico explícito permanece
+  ---
+  duration_ms: 0.215886
+  type: 'test'
+  ...
+# Subtest: modelo específico desativado usa padrão ativo
+ok 7 - modelo específico desativado usa padrão ativo
+  ---
+  duration_ms: 0.106932
+  type: 'test'
+  ...
+# Subtest: modelo específico ausente ou legado usa padrão
+ok 8 - modelo específico ausente ou legado usa padrão
+  ---
+  duration_ms: 0.100261
+  type: 'test'
+  ...
+# Subtest: mensalidade gratuita é válida e valores inválidos são rejeitados
+ok 9 - mensalidade gratuita é válida e valores inválidos são rejeitados
+  ---
+  duration_ms: 0.094302
+  type: 'test'
+  ...
+# Subtest: rejeita faixas antigas com lacuna, sobreposição ou limite final finito
+ok 10 - rejeita faixas antigas com lacuna, sobreposição ou limite final finito
+  ---
+  duration_ms: 0.260323
+  type: 'test'
+  ...
+# Subtest: taxa por pedido está desativada e primeira terça é calculada no timezone
+ok 11 - taxa por pedido está desativada e primeira terça é calculada no timezone
+  ---
+  duration_ms: 19.283604
+  type: 'test'
+  ...
+# Subtest: PDF real pagina 200 pedidos, contém marca oficial, resumo e páginas
+ok 12 - PDF real pagina 200 pedidos, contém marca oficial, resumo e páginas
+  ---
+  duration_ms: 204.091273
+  type: 'test'
+  ...
+# Subtest: WinAnsi preserva todos os textos PT-BR e normaliza espaços monetários
+ok 13 - WinAnsi preserva todos os textos PT-BR e normaliza espaços monetários
+  ---
+  duration_ms: 0.300995
+  type: 'test'
+  ...
+# Subtest: PDF semanal não solicita Pix de créditos, repasses pagos ou períodos ainda abertos
+ok 14 - PDF semanal não solicita Pix de créditos, repasses pagos ou períodos ainda abertos
+  ---
+  duration_ms: 3.167614
+  type: 'test'
+  ...
+# Subtest: encryptWebPushPayload matches RFC 8291 Appendix A
+ok 15 - encryptWebPushPayload matches RFC 8291 Appendix A
+  ---
+  duration_ms: 1.92661
+  type: 'test'
+  ...
+# Subtest: segunda 23:59 de Belém pertence à semana anterior
+ok 16 - segunda 23:59 de Belém pertence à semana anterior
+  ---
+  duration_ms: 1.206622
+  type: 'test'
+  ...
+# Subtest: terça 00:00 inicia nova semana
+ok 17 - terça 00:00 inicia nova semana
+  ---
+  duration_ms: 0.141203
+  type: 'test'
+  ...
+# Subtest: status do repasse segue fechamento e vencimento
+ok 18 - status do repasse segue fechamento e vencimento
+  ---
+  duration_ms: 0.315857
+  type: 'test'
+  ...
+# Subtest: valida IDs, quantidades e adicionais obrigatórios
+ok 19 - valida IDs, quantidades e adicionais obrigatórios
+  ---
+  duration_ms: 4.426505
+  type: 'test'
+  ...
+# Subtest: rejeita produto de outra loja, ID inválido, quantidade excessiva e preço inventado não é usado
+ok 20 - rejeita produto de outra loja, ID inválido, quantidade excessiva e preço inventado não é usado
+  ---
+  duration_ms: 0.263467
+  type: 'test'
+  ...
+# Subtest: rejeita adicional estranho, duplicado ou obrigatório ausente
+ok 21 - rejeita adicional estranho, duplicado ou obrigatório ausente
+  ---
+  duration_ms: 0.151489
+  type: 'test'
+  ...
+# Subtest: limita termos de pesquisa e omite identificadores comuns
+ok 22 - limita termos de pesquisa e omite identificadores comuns
+  ---
+  duration_ms: 0.782602
+  type: 'test'
+  ...
+# Subtest: calcula custos só com tarifas configuradas e valida limites
+ok 23 - calcula custos só com tarifas configuradas e valida limites
+  ---
+  duration_ms: 0.275356
+  type: 'test'
+  ...
+# Subtest: manual-only route contract removes self-service endpoints and restricts connection changes to SUPER_ADMIN
+ok 24 - manual-only route contract removes self-service endpoints and restricts connection changes to SUPER_ADMIN
+  ---
+  duration_ms: 0.810344
+  type: 'test'
+  ...
+# Subtest: old signup environment variables cannot enable self-service in the service
+ok 25 - old signup environment variables cannot enable self-service in the service
+  ---
+  duration_ms: 0.285851
+  type: 'test'
+  ...
+# Subtest: merchant view requests admin connection and keeps automatic replies and conversation management
+ok 26 - merchant view requests admin connection and keeps automatic replies and conversation management
+  ---
+  duration_ms: 0.284049
+  type: 'test'
+  ...
+# Subtest: legacy configuration opts in the sender once, for all valid test recipients
+ok 27 - legacy configuration opts in the sender once, for all valid test recipients
+  ---
+  duration_ms: 1.308596
+  type: 'test'
+  ...
+# Subtest: new setting supports multiple test senders and overrides the legacy setting
+ok 28 - new setting supports multiple test senders and overrides the legacy setting
+  ---
+  duration_ms: 0.224889
+  type: 'test'
+  ...
+# Subtest: empty new setting disables fallback; malformed legacy entries do not opt in senders
+ok 29 - empty new setting disables fallback; malformed legacy entries do not opt in senders
+  ---
+  duration_ms: 0.171939
+  type: 'test'
+  ...
+# Subtest: no fallback for already normalized, landline, foreign or malformed identifiers
+ok 30 - no fallback for already normalized, landline, foreign or malformed identifiers
+  ---
+  duration_ms: 0.131529
+  type: 'test'
+  ...
+# Subtest: only explicit Meta 131030 with a 4xx response qualifies
+ok 31 - only explicit Meta 131030 with a 4xx response qualifies
+  ---
+  duration_ms: 1.074713
+  type: 'test'
+  ...
+# Subtest: original recipient is always tried first and success is not retried
+ok 32 - original recipient is always tried first and success is not retried
+  ---
+  duration_ms: 0.287564
+  type: 'test'
+  ...
+# Subtest: explicit 131030 retries once using authorized alternative and returns its response
+ok 33 - explicit 131030 retries once using authorized alternative and returns its response
+  ---
+  duration_ms: 0.341486
+  type: 'test'
+  ...
+# Subtest: no retry for unconfigured test sender or production sender
+ok 34 - no retry for unconfigured test sender or production sender
+  ---
+  duration_ms: 0.489449
+  type: 'test'
+  ...
+# Subtest: timeout or unrelated failure never triggers alternative
+ok 35 - timeout or unrelated failure never triggers alternative
+  ---
+  duration_ms: 0.336338
+  type: 'test'
+  ...
+# Subtest: a second rejection or ambiguous send is propagated without a third attempt
+ok 36 - a second rejection or ambiguous send is propagated without a third attempt
+  ---
+  duration_ms: 0.499965
+  type: 'test'
+  ...
+# Subtest: second recipient works without modifying the legacy configuration
+ok 37 - second recipient works without modifying the legacy configuration
+  ---
+  duration_ms: 0.233814
+  type: 'test'
+  ...
+# Subtest: non-mobile and already normalized recipients propagate rejection without alternate
+ok 38 - non-mobile and already normalized recipients propagate rejection without alternate
+  ---
+  duration_ms: 0.279953
+  type: 'test'
+  ...
+# Subtest: token must belong to this app, be valid and grant both WhatsApp scopes
+ok 39 - token must belong to this app, be valid and grant both WhatsApp scopes
+  ---
+  duration_ms: 1.065309
+  type: 'test'
+  ...
+# Subtest: verify exact membership and coexistence from Graph, not browser flags
+ok 40 - verify exact membership and coexistence from Graph, not browser flags
+  ---
+  duration_ms: 1.073942
+  type: 'test'
+  ...
+# Subtest: reject phone from another account before fetching phone details
+ok 41 - reject phone from another account before fetching phone details
+  ---
+  duration_ms: 0.204098
+  type: 'test'
+  ...
+# Subtest: pagination uses only the cursor, never a remote URL
+ok 42 - pagination uses only the cursor, never a remote URL
+  ---
+  duration_ms: 0.318371
+  type: 'test'
+  ...
+# Subtest: reject unconfirmed coexistence, missing flags and mismatched phone IDs
+ok 43 - reject unconfirmed coexistence, missing flags and mismatched phone IDs
+  ---
+  duration_ms: 1.050747
+  type: 'test'
+  ...
+# Subtest: standard onboarding registers exactly once and subscribes WABA
+ok 44 - standard onboarding registers exactly once and subscribes WABA
+  ---
+  duration_ms: 0.237719
+  type: 'test'
+  ...
+# Subtest: coexistence never calls register and does not need a PIN
+ok 45 - coexistence never calls register and does not need a PIN
+  ---
+  duration_ms: 0.219582
+  type: 'test'
+  ...
+# Subtest: existing verified connection renews subscription without resetting PIN
+ok 46 - existing verified connection renews subscription without resetting PIN
+  ---
+  duration_ms: 0.166992
+  type: 'test'
+  ...
+# Subtest: missing PIN and failed registration do not subscribe
+ok 47 - missing PIN and failed registration do not subscribe
+  ---
+  duration_ms: 0.412984
+  type: 'test'
+  ...
+# Subtest: failed subscription cannot mark onboarding as successful
+ok 48 - failed subscription cannot mark onboarding as successful
+  ---
+  duration_ms: 0.328436
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 309.677004
+
+
+==== Transpilação ====
+Transpilação sintática: 232 arquivos, 0 erros.
+
+
+==== Instalação offline ====
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/@nestjs/cli/-/cli-11.0.24.tgz failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /home/oai/.npm/_logs/2026-12-06T23_43_50_622Z-debug-0.log
+
+
+==== Build backend ====
+
+> build
+> nest build
+
+sh: 1: nest: not found
+npm error Lifecycle script `build` failed with error:
+npm error code 127
+npm error path /tmp/mf-audit/Menu-Flow-main/Menu-Flow-backend
+npm error workspace @menu-flow/backend
+npm error location /tmp/mf-audit/Menu-Flow-main/Menu-Flow-backend
+npm error command failed
+npm error command sh -c nest build
+
+
+==== Build frontend ====
+
+> build
+> next build
+
+sh: 1: next: not found
+npm error Lifecycle script `build` failed with error:
+npm error code 127
+npm error path /tmp/mf-audit/Menu-Flow-main/Menu-Flow-frontend
+npm error workspace @menu-flow/frontend
+npm error location /tmp/mf-audit/Menu-Flow-main/Menu-Flow-frontend
+npm error command failed
+npm error command sh -c next build
