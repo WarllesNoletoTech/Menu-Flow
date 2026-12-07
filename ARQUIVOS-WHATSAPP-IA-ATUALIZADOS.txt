@@ -1,0 +1,17 @@
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.logic.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.provider.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.controller.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.logic.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.schemas.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.service.ts
+Menu-Flow-backend/test/whatsapp-ai-checkout.test.js
+Menu-Flow-backend/test/whatsapp-ai-provider.test.js
+Menu-Flow-backend/test/whatsapp-ai-service.test.js
+Menu-Flow-backend/test/whatsapp-human.test.js
+Menu-Flow-backend/test/whatsapp.integration.test.js
+Menu-Flow-frontend/app/admin/whatsapp/page.tsx
+Menu-Flow-frontend/app/empresa/whatsapp/page.tsx
+Menu-Flow-frontend/components/empresa/EmpresaShell.tsx
+Menu-Flow-frontend/components/empresa/WhatsappHandoffAlert.tsx
+WHATSAPP-IA-HUMANIZADA-ATUALIZACAO.md
