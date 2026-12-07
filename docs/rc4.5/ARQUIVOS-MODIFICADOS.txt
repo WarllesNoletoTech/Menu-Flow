@@ -1,0 +1,21 @@
+MODIFICADOS
+Menu-Flow-backend/src/orders/order-whatsapp.ts
+Menu-Flow-backend/src/orders/orders.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.logic.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/test/delivery-address.test.js
+Menu-Flow-backend/test/whatsapp-ai-checkout.test.js
+Menu-Flow-frontend/app/acompanhar/[orderNumber]/page.tsx
+Menu-Flow-frontend/components/dashboard/OrdersList.tsx
+Menu-Flow-backend/src/whatsapp/whatsapp-address.ts
+Menu-Flow-backend/test/whatsapp-address.test.js
+
+ADICIONADOS
+ATUALIZACAO-FASE10.0-RC4.5-CHECKOUT-NATURAL.md
+docs/rc4.5/testes-backend-isolados.log
+docs/rc4.5/testes-checkout-bloqueados.log
+docs/rc4.5/testes-frontend.log
+docs/rc4.5/transpilacao.log
+docs/rc4.5/ARQUIVOS-MODIFICADOS.txt
+
+REMOVIDOS: 0
