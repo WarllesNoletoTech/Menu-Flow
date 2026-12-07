@@ -1,0 +1,20 @@
+Arquivos modificados:
+Menu-Flow-backend/src/common/schemas.ts
+Menu-Flow-backend/src/orders/orders.service.ts
+Menu-Flow-backend/src/restaurants/restaurant-development-settings.schema.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.logic.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-audio.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.controller.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.schemas.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.service.ts
+Menu-Flow-backend/test/whatsapp-audio-session.test.js
+Menu-Flow-frontend/app/admin/whatsapp/page.tsx
+Menu-Flow-frontend/app/empresa/whatsapp/page.tsx
+
+Arquivos novos:
+Menu-Flow-frontend/components/empresa/WhatsappAiPreferences.tsx
+Menu-Flow-backend/test/whatsapp-personalization.test.js
+Menu-Flow-backend/src/whatsapp/whatsapp-personalization.ts
+EVOLUCAO-IA-PILOTO.md
+ARQUIVOS-EVOLUCAO-IA.txt

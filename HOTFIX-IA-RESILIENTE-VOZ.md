@@ -1,0 +1,20 @@
+# Menu Flow — IA resiliente, áudio e escolhas contextuais
+
+Base: Menu-Flow-whatsapp-audio-build-corrigido.zip. Atualização restrita ao módulo WhatsApp e seu diagnóstico administrativo; sem modificar a implementação financeira, autenticação, impressão ou integrações de entrega.
+
+## Melhorias
+- Áudio: validação Ogg/Opus, até 120 segundos e 4 MiB; download com uma nova tentativa para falhas transitórias ou URL expirada, sem encaminhar token para domínios externos. Transcrição multipart no modelo gpt-transcribe, usando o JSON padrão. Uma única requisição faturável por tentativa. Erros identificados por código, parâmetro e ID de requisição, sem imprimir chaves, transcrições ou corpo bruto de erros no log.
+- Falha de áudio: mantém a sessão automática e o carrinho; pede novo áudio ou texto. Encaminhamento humano continua disponível por solicitação explícita ou situações em que a segurança de um pedido em confirmação exige intervenção. Se a sessão já está em modo humano, retome-a com MENU.
+- Limites: a contagem por conversa passa a usar o início da sessão atual; os limites diário e mensal permanecem. Sessões antigas sem data são inicializadas ao receber nova mensagem. A transcrição e a interpretação consomem chamadas, quando realizadas.
+- Novo diagnóstico no ADM > WhatsApp > Diagnóstico de áudio: áudio sintético português "Quero uma pizza grande", sem dados de clientes. Testa a API de transcrição, não o download da Meta. Pode consumir créditos. Endpoint autenticado e limitado.
+- Escolhas numeradas por contexto: produtos e adicionais vinculados ao ID original exibido, com nova checagem de disponibilidade. Até quatro produtos e cinco adicionais por lista; cliente também pode escrever a opção. Números e números por extenso não acionam comandos de atendimento humano quando são escolhas ativas. Pagamento, entrega/retirada, sabores e adicionais usam as opções cadastradas.
+- Interpretação: aliases e abreviações, contexto, categorias, busca aproximada limitada ao catálogo da loja, esclarecimento antes de selecionar opção ambígua. Consulta de preço não deve adicionar ao carrinho automaticamente. Ações do modelo são verificadas pelo backend. Conserva itens anteriores salvo pedido de alteração. Confirmação simples após resumo; idempotência e recálculo de valores permanecem.
+- Preservados encerramento por inatividade, acompanhamento de pedido ativo, encerramento após conclusão, rolagem da conversa, mensagens curtas e alertas humanos da versão base.
+
+## Instalação
+Atualizar backend no Heroku e frontend no Vercel. Não exige nova dependência, variável de ambiente, chave, ou reset do banco. Manter Audio = Request, Responses = Write e List models = Read na chave existente, e testar primeiro em estabelecimento de homologação. Não ampliar limites de consumo sem necessidade.
+
+## Validação
+67 testes selecionados do backend aprovados com dependências externas simuladas (inclui 15 novos testes de regressão, um deles usa vários segmentos). 34 testes do frontend aprovados. 237 arquivos TS/TSX transpilaram sem erro de sintaxe. Cinco módulos auxiliares aprovados em `tsc --strict --noEmit` com a definição real de CheckoutItem. O build integral NestJS/Next.js não foi possível neste ambiente, sem as dependências e com falha de resolução do registro npm. Esses testes não substituem homologação com Meta, OpenAI e MongoDB reais.
+
+Após deploy: executar teste de áudio no ADM, retomar conversa antiga com MENU, enviar mensagem de voz curta, testar opção numerada, montar e confirmar um pedido, conferir valores e status no painel. Testar também consulta de preço, áudio inválido, pedido de vários itens, correção de tamanho, entrega e retirada. Caso o teste de áudio passe mas a mensagem do WhatsApp falhe, consultar `Áudio WhatsApp:` no Heroku para localizar falha no caminho da mídia, sem compartilhar credenciais. A causa específica da falha anterior não foi confirmada porque o log original não foi fornecido. Não há garantia de compreensão perfeita de toda linguagem ou catálogo; itens não reconhecidos devem ser esclarecidos com o cliente.
