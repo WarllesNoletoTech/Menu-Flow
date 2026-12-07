@@ -1,0 +1,13 @@
+MODIFICADOS
+Menu-Flow-backend/src/restaurants/restaurant-development-settings.schema.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.provider.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-frontend/components/empresa/WhatsappAiCommercial.tsx
+
+ADICIONADOS
+Menu-Flow-backend/src/whatsapp/whatsapp-ai-routing.ts
+Menu-Flow-backend/test/whatsapp-ai-routing.test.js
+ATUALIZACAO-FASE10.0-RC4.3-IA-HIBRIDA.md
+docs/rc4.3/ARQUIVOS-MODIFICADOS.txt
+docs/rc4.3/TESTES-BACKEND.txt
+docs/rc4.3/TESTES-FRONTEND-JS.txt

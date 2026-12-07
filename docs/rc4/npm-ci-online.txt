@@ -1,0 +1,1 @@
+npm ci online: timeout 22s; exit 124; sem saída no log.

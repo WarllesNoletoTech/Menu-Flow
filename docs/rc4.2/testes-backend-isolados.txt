@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: street name without prefix, single number, neighborhood, spoken CEP advance one field at a time
+ok 1 - street name without prefix, single number, neighborhood, spoken CEP advance one field at a time
+  ---
+  duration_ms: 6.702943
+  type: 'test'
+  ...
+# Subtest: complete address with comma, labels, number after street and abbreviations
+ok 2 - complete address with comma, labels, number after street and abbreviations
+  ---
+  duration_ms: 1.349568
+  type: 'test'
+  ...
+# Subtest: numberless address and a numbered street do not invent a house number
+ok 3 - numberless address and a numbered street do not invent a house number
+  ---
+  duration_ms: 0.211373
+  type: 'test'
+  ...
+# Subtest: complement and reference are preserved
+ok 4 - complement and reference are preserved
+  ---
+  duration_ms: 0.343799
+  type: 'test'
+  ...
+# Subtest: unprovided CEP is never fabricated; other explicit municipality rejected
+ok 5 - unprovided CEP is never fabricated; other explicit municipality rejected
+  ---
+  duration_ms: 0.22351
+  type: 'test'
+  ...
+# Subtest: native WhatsApp coordinates produce correct maps URL and reject invalid coordinates
+ok 6 - native WhatsApp coordinates produce correct maps URL and reject invalid coordinates
+  ---
+  duration_ms: 0.186827
+  type: 'test'
+  ...
+# Subtest: accept Google Maps links only, never unsafe protocols or spoofed hostnames
+ok 7 - accept Google Maps links only, never unsafe protocols or spoofed hostnames
+  ---
+  duration_ms: 0.420973
+  type: 'test'
+  ...
+# Subtest: map sent early is retained; changing a known street or number drops stale map
+ok 8 - map sent early is retained; changing a known street or number drops stale map
+  ---
+  duration_ms: 0.420933
+  type: 'test'
+  ...
+# Subtest: location remains optional and explicit skip is recognized
+ok 9 - location remains optional and explicit skip is recognized
+  ---
+  duration_ms: 0.489976
+  type: 'test'
+  ...
+# Subtest: valida IDs, quantidades e adicionais obrigatórios
+ok 10 - valida IDs, quantidades e adicionais obrigatórios
+  ---
+  duration_ms: 2.011568
+  type: 'test'
+  ...
+# Subtest: rejeita produto de outra loja, ID inválido, quantidade excessiva e preço inventado não é usado
+ok 11 - rejeita produto de outra loja, ID inválido, quantidade excessiva e preço inventado não é usado
+  ---
+  duration_ms: 0.386032
+  type: 'test'
+  ...
+# Subtest: rejeita adicional estranho, duplicado ou obrigatório ausente
+ok 12 - rejeita adicional estranho, duplicado ou obrigatório ausente
+  ---
+  duration_ms: 0.264001
+  type: 'test'
+  ...
+# Subtest: limita termos de pesquisa e omite identificadores comuns
+ok 13 - limita termos de pesquisa e omite identificadores comuns
+  ---
+  duration_ms: 2.837771
+  type: 'test'
+  ...
+# Subtest: calcula custos só com tarifas configuradas e valida limites
+ok 14 - calcula custos só com tarifas configuradas e valida limites
+  ---
+  duration_ms: 0.247276
+  type: 'test'
+  ...
+# Subtest: Portuguese sizes use exact aliases: G is Grande, GG is Gigante, not interchangeable
+ok 15 - Portuguese sizes use exact aliases: G is Grande, GG is Gigante, not interchangeable
+  ---
+  duration_ms: 2.800706
+  type: 'test'
+  ...
+# Subtest: volumes and weights normalized without confusing G with a size
+ok 16 - volumes and weights normalized without confusing G with a size
+  ---
+  duration_ms: 0.426071
+  type: 'test'
+  ...
+# Subtest: sorts real variants by size and keeps G visible
+ok 17 - sorts real variants by size and keeps G visible
+  ---
+  duration_ms: 0.659386
+  type: 'test'
+  ...
+# Subtest: catalog aliases and category plurals work beyond pizza
+ok 18 - catalog aliases and category plurals work beyond pizza
+  ---
+  duration_ms: 1.415075
+  type: 'test'
+  ...
+# Subtest: six pizza products are displayed and numbers 5 and 6 resolve to the exact large pizzas
+ok 19 - six pizza products are displayed and numbers 5 and 6 resolve to the exact large pizzas
+  ---
+  duration_ms: 20.146042
+  type: 'test'
+  ...
+# Subtest: after choosing Grande, asks which pizza instead of repeating the size question
+ok 20 - after choosing Grande, asks which pizza instead of repeating the size question
+  ---
+  duration_ms: 0.288898
+  type: 'test'
+  ...
+# Subtest: variant display stays bounded to 20; ordinary suggestions remain concise
+ok 21 - variant display stays bounded to 20; ordinary suggestions remain concise
+  ---
+  duration_ms: 2.17514
+  type: 'test'
+  ...
+# Subtest: Meta network errors retry once, then carry a safe stage-specific code
+ok 22 - Meta network errors retry once, then carry a safe stage-specific code
+  ---
+  duration_ms: 1.449796
+  type: 'test'
+  ...
+# Subtest: download failures identify the stage separately from metadata
+ok 23 - download failures identify the stage separately from metadata
+  ---
+  duration_ms: 24.337607
+  type: 'test'
+  ...
+# Subtest: paid transcription network failure is classified without retrying the paid request
+ok 24 - paid transcription network failure is classified without retrying the paid request
+  ---
+  duration_ms: 1.049824
+  type: 'test'
+  ...
+# Subtest: invalid OpenAI response is distinguishable from a silent recording
+ok 25 - invalid OpenAI response is distinguishable from a silent recording
+  ---
+  duration_ms: 1.059819
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 143.976752

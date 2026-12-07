@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: street name without prefix, single number, neighborhood, spoken CEP advance one field at a time
+ok 1 - street name without prefix, single number, neighborhood, spoken CEP advance one field at a time
+  ---
+  duration_ms: 8.433961
+  type: 'test'
+  ...
+# Subtest: complete address with comma, labels, number after street and abbreviations
+ok 2 - complete address with comma, labels, number after street and abbreviations
+  ---
+  duration_ms: 1.54107
+  type: 'test'
+  ...
+# Subtest: numberless address and a numbered street do not invent a house number
+ok 3 - numberless address and a numbered street do not invent a house number
+  ---
+  duration_ms: 0.284481
+  type: 'test'
+  ...
+# Subtest: complement and reference are preserved
+ok 4 - complement and reference are preserved
+  ---
+  duration_ms: 0.336799
+  type: 'test'
+  ...
+# Subtest: unprovided CEP is never fabricated; other explicit municipality rejected
+ok 5 - unprovided CEP is never fabricated; other explicit municipality rejected
+  ---
+  duration_ms: 0.250341
+  type: 'test'
+  ...
+# Subtest: native WhatsApp coordinates produce correct maps URL and reject invalid coordinates
+ok 6 - native WhatsApp coordinates produce correct maps URL and reject invalid coordinates
+  ---
+  duration_ms: 0.235909
+  type: 'test'
+  ...
+# Subtest: accept Google Maps links only, never unsafe protocols or spoofed hostnames
+ok 7 - accept Google Maps links only, never unsafe protocols or spoofed hostnames
+  ---
+  duration_ms: 0.716841
+  type: 'test'
+  ...
+# Subtest: map sent early is retained; changing a known street or number drops stale map
+ok 8 - map sent early is retained; changing a known street or number drops stale map
+  ---
+  duration_ms: 0.442946
+  type: 'test'
+  ...
+# Subtest: location remains optional and explicit skip is recognized
+ok 9 - location remains optional and explicit skip is recognized
+  ---
+  duration_ms: 0.721367
+  type: 'test'
+  ...
+# Subtest: generic catalog query no longer matches literal word produtos
+ok 10 - generic catalog query no longer matches literal word produtos
+  ---
+  duration_ms: 2.693276
+  type: 'test'
+  ...
+# Subtest: catalog search handles accents and plural terms
+ok 11 - catalog search handles accents and plural terms
+  ---
+  duration_ms: 0.720546
+  type: 'test'
+  ...
+# Subtest: Luna uses strict structured format and bounded output without reasoning
+ok 12 - Luna uses strict structured format and bounded output without reasoning
+  ---
+  duration_ms: 0.35133
+  type: 'test'
+  ...
+# Subtest: parses real REST response shape including reasoning item
+ok 13 - parses real REST response shape including reasoning item
+  ---
+  duration_ms: 0.438449
+  type: 'test'
+  ...
+# Subtest: refusals and incomplete responses never become valid intents
+ok 14 - refusals and incomplete responses never become valid intents
+  ---
+  duration_ms: 0.754887
+  type: 'test'
+  ...
+# Subtest: invalid or missing outputs rejected
+ok 15 - invalid or missing outputs rejected
+  ---
+  duration_ms: 0.305702
+  type: 'test'
+  ...
+# Subtest: request uses configured model and reports usage
+ok 16 - request uses configured model and reports usage
+  ---
+  duration_ms: 25.134304
+  type: 'test'
+  ...
+# Subtest: HTTP error contains code/param/request ID but never raw provider message
+ok 17 - HTTP error contains code/param/request ID but never raw provider message
+  ---
+  duration_ms: 1.928374
+  type: 'test'
+  ...
+# Subtest: timeout is distinguished from generic network errors without raw messages
+ok 18 - timeout is distinguished from generic network errors without raw messages
+  ---
+  duration_ms: 0.487031
+  type: 'test'
+  ...
+# Subtest: legacy mode is preserved; invalid values rejected, no arbitrary model from admin
+ok 19 - legacy mode is preserved; invalid values rejected, no arbitrary model from admin
+  ---
+  duration_ms: 1.497456
+  type: 'test'
+  ...
+# Subtest: explicit modes map only to approved model identifiers
+ok 20 - explicit modes map only to approved model identifiers
+  ---
+  duration_ms: 0.207257
+  type: 'test'
+  ...
+# Subtest: simple requests stay cheap regardless of remaining advanced quota
+ok 21 - simple requests stay cheap regardless of remaining advanced quota
+  ---
+  duration_ms: 3.378709
+  type: 'test'
+  ...
+# Subtest: multi-intent and edits increase complexity; exceptional corrections use Astra when permitted
+ok 22 - multi-intent and edits increase complexity; exceptional corrections use Astra when permitted
+  ---
+  duration_ms: 0.274846
+  type: 'test'
+  ...
+# Subtest: advanced models do not exceed monthly shares; first Astra eligible at 50 reservations
+ok 23 - advanced models do not exceed monthly shares; first Astra eligible at 50 reservations
+  ---
+  duration_ms: 0.2298
+  type: 'test'
+  ...
+# Subtest: 500 mixed reservations preserve both quota invariants, including failed calls
+ok 24 - 500 mixed reservations preserve both quota invariants, including failed calls
+  ---
+  duration_ms: 2.637363
+  type: 'test'
+  ...
+# Subtest: actual selected model determines estimate; existing unknown models use configured rates
+ok 25 - actual selected model determines estimate; existing unknown models use configured rates
+  ---
+  duration_ms: 0.820604
+  type: 'test'
+  ...
+# Subtest: all models use bounded structured requests; Sol/Astra never get unsupported none effort
+ok 26 - all models use bounded structured requests; Sol/Astra never get unsupported none effort
+  ---
+  duration_ms: 0.281646
+  type: 'test'
+  ...
+# Subtest: one selected model request only, no paid fallback after provider failure
+ok 27 - one selected model request only, no paid fallback after provider failure
+  ---
+  duration_ms: 23.377905
+  type: 'test'
+  ...
+# Subtest: legacy stores inherit existing defaults; overrides cannot increase server ceiling
+ok 28 - legacy stores inherit existing defaults; overrides cannot increase server ceiling
+  ---
+  duration_ms: 1.457557
+  type: 'test'
+  ...
+# Subtest: zero suspends all paid calls; exact day, month and conversation thresholds block
+ok 29 - zero suspends all paid calls; exact day, month and conversation thresholds block
+  ---
+  duration_ms: 0.185024
+  type: 'test'
+  ...
+# Subtest: budget validation rejects partial, unknown, string, negative, fractional and oversized inputs
+ok 30 - budget validation rejects partial, unknown, string, negative, fractional and oversized inputs
+  ---
+  duration_ms: 0.375186
+  type: 'test'
+  ...
+# Subtest: unknown or unconfirmed costs stay unknown rather than zero
+ok 31 - unknown or unconfirmed costs stay unknown rather than zero
+  ---
+  duration_ms: 1.123973
+  type: 'test'
+  ...
+# Subtest: cart-aware recommendations skip drinks already selected, preserve exclusion and suggest missing complement
+ok 32 - cart-aware recommendations skip drinks already selected, preserve exclusion and suggest missing complement
+  ---
+  duration_ms: 1.977537
+  type: 'test'
+  ...
+# Subtest: six pizza products are displayed and numbers 5 and 6 resolve to the exact large pizzas
+ok 33 - six pizza products are displayed and numbers 5 and 6 resolve to the exact large pizzas
+  ---
+  duration_ms: 16.549651
+  type: 'test'
+  ...
+# Subtest: after choosing Grande, asks which pizza instead of repeating the size question
+ok 34 - after choosing Grande, asks which pizza instead of repeating the size question
+  ---
+  duration_ms: 0.370328
+  type: 'test'
+  ...
+# Subtest: variant display stays bounded to 20; ordinary suggestions remain concise
+ok 35 - variant display stays bounded to 20; ordinary suggestions remain concise
+  ---
+  duration_ms: 1.688779
+  type: 'test'
+  ...
+# Subtest: Meta network errors retry once, then carry a safe stage-specific code
+ok 36 - Meta network errors retry once, then carry a safe stage-specific code
+  ---
+  duration_ms: 1.295728
+  type: 'test'
+  ...
+# Subtest: download failures identify the stage separately from metadata
+ok 37 - download failures identify the stage separately from metadata
+  ---
+  duration_ms: 25.936482
+  type: 'test'
+  ...
+# Subtest: paid transcription network failure is classified without retrying the paid request
+ok 38 - paid transcription network failure is classified without retrying the paid request
+  ---
+  duration_ms: 1.057445
+  type: 'test'
+  ...
+# Subtest: invalid OpenAI response is distinguishable from a silent recording
+ok 39 - invalid OpenAI response is distinguishable from a silent recording
+  ---
+  duration_ms: 0.971477
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 205.687743

@@ -1,0 +1,2928 @@
+
+=== addon-pricing.test.js EXECUTADO {'pass': 2, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: grupo MAX cobra somente a opção selecionada mais cara
+ok 1 - grupo MAX cobra somente a opção selecionada mais cara
+  ---
+  duration_ms: 0.909788
+  type: 'test'
+  ...
+# Subtest: grupo SUM continua somando normalmente
+ok 2 - grupo SUM continua somando normalmente
+  ---
+  duration_ms: 0.137874
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 156.690488
+
+
+=== admin-analytics.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/admin-analytics.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/admin-analytics.test.js:4:36)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [ '/tmp/mfrc4/Menu-Flow-backend/test/admin-analytics.test.js' ]
+# }
+# Node.js v22.16.0
+# Subtest: test/admin-analytics.test.js
+not ok 1 - test/admin-analytics.test.js
+  ---
+  duration_ms: 90.399878
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/admin-analytics.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 99.11106
+
+
+=== audit-guards.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/auth/jwt.guard.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/audit-guards.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/auth/jwt.guard.js:17:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/auth/jwt.guard.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/audit-guards.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/audit-guards.test.js
+not ok 1 - test/audit-guards.test.js
+  ---
+  duration_ms: 92.216753
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/audit-guards.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 118.167147
+
+
+=== billing-estimate.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module 'mongoose'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/billing-estimate.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/billing-estimate.test.js:3:19)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [ '/tmp/mfrc4/Menu-Flow-backend/test/billing-estimate.test.js' ]
+# }
+# Node.js v22.16.0
+# Subtest: test/billing-estimate.test.js
+not ok 1 - test/billing-estimate.test.js
+  ---
+  duration_ms: 84.508191
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/billing-estimate.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.957677
+
+
+=== billing-plan-selection.test.js EXECUTADO {'pass': 8, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: loja com vínculo automático antigo acompanha o padrão vigente
+ok 1 - loja com vínculo automático antigo acompanha o padrão vigente
+  ---
+  duration_ms: 1.472952
+  type: 'test'
+  ...
+# Subtest: loja sem vínculo usa o padrão
+ok 2 - loja sem vínculo usa o padrão
+  ---
+  duration_ms: 0.246585
+  type: 'test'
+  ...
+# Subtest: modelo padrão explícito acompanha mudanças
+ok 3 - modelo padrão explícito acompanha mudanças
+  ---
+  duration_ms: 0.265383
+  type: 'test'
+  ...
+# Subtest: acordo específico explícito permanece
+ok 4 - acordo específico explícito permanece
+  ---
+  duration_ms: 0.326123
+  type: 'test'
+  ...
+# Subtest: modelo específico desativado usa padrão ativo
+ok 5 - modelo específico desativado usa padrão ativo
+  ---
+  duration_ms: 0.227106
+  type: 'test'
+  ...
+# Subtest: modelo específico ausente ou legado usa padrão
+ok 6 - modelo específico ausente ou legado usa padrão
+  ---
+  duration_ms: 0.231143
+  type: 'test'
+  ...
+# Subtest: mensalidade gratuita é válida e valores inválidos são rejeitados
+ok 7 - mensalidade gratuita é válida e valores inválidos são rejeitados
+  ---
+  duration_ms: 0.218284
+  type: 'test'
+  ...
+# Subtest: rejeita faixas antigas com lacuna, sobreposição ou limite final finito
+ok 8 - rejeita faixas antigas com lacuna, sobreposição ou limite final finito
+  ---
+  duration_ms: 3.827088
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 175.015348
+
+
+=== billing-reports.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module 'mongoose'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/billing-reports.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/billing-reports.test.js:3:19)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [ '/tmp/mfrc4/Menu-Flow-backend/test/billing-reports.test.js' ]
+# }
+# Node.js v22.16.0
+# Subtest: test/billing-reports.test.js
+not ok 1 - test/billing-reports.test.js
+  ---
+  duration_ms: 163.494695
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/billing-reports.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 174.918595
+
+
+=== billing-rules.test.js EXECUTADO {'pass': 4, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: taxa por pedido está desativada e primeira terça é calculada no timezone
+ok 1 - taxa por pedido está desativada e primeira terça é calculada no timezone
+  ---
+  duration_ms: 14.56424
+  type: 'test'
+  ...
+# Subtest: PDF real pagina 200 pedidos, contém marca oficial, resumo e páginas
+ok 2 - PDF real pagina 200 pedidos, contém marca oficial, resumo e páginas
+  ---
+  duration_ms: 438.324735
+  type: 'test'
+  ...
+# Subtest: WinAnsi preserva todos os textos PT-BR e normaliza espaços monetários
+ok 3 - WinAnsi preserva todos os textos PT-BR e normaliza espaços monetários
+  ---
+  duration_ms: 0.282178
+  type: 'test'
+  ...
+# Subtest: PDF semanal não solicita Pix de créditos, repasses pagos ou períodos ainda abertos
+ok 4 - PDF semanal não solicita Pix de créditos, repasses pagos ou períodos ainda abertos
+  ---
+  duration_ms: 7.182388
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 569.135002
+
+
+=== business-hours-persistence.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/business-hours-persistence.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/business-hours-persistence.test.js:3:33)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/test/business-hours-persistence.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/business-hours-persistence.test.js
+not ok 1 - test/business-hours-persistence.test.js
+  ---
+  duration_ms: 62.827761
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/business-hours-persistence.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70.47676
+
+
+=== business-hours.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/restaurants/business-hours.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/business-hours.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/restaurants/business-hours.js:7:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/restaurants/business-hours.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/business-hours.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/business-hours.test.js
+not ok 1 - test/business-hours.test.js
+  ---
+  duration_ms: 154.104453
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/business-hours.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 188.59811
+
+
+=== cash-change.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/cash-change.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/cash-change.test.js:3:33)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [ '/tmp/mfrc4/Menu-Flow-backend/test/cash-change.test.js' ]
+# }
+# Node.js v22.16.0
+# Subtest: test/cash-change.test.js
+not ok 1 - test/cash-change.test.js
+  ---
+  duration_ms: 58.811288
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/cash-change.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.728143
+
+
+=== checkout-development-fee.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module 'mongoose'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/checkout-development-fee.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/checkout-development-fee.test.js:3:19)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/test/checkout-development-fee.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/checkout-development-fee.test.js
+not ok 1 - test/checkout-development-fee.test.js
+  ---
+  duration_ms: 105.521924
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/checkout-development-fee.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 114.940243
+
+
+=== delivery-address.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/delivery-address.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.service.js:23:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/delivery-address.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/delivery-address.test.js
+not ok 1 - test/delivery-address.test.js
+  ---
+  duration_ms: 112.153856
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/delivery-address.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 120.96774
+
+
+=== delivery-contract.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/restaurants/restaurants.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/delivery-contract.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/restaurants/restaurants.service.js:52:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/restaurants/restaurants.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/delivery-contract.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/delivery-contract.test.js
+not ok 1 - test/delivery-contract.test.js
+  ---
+  duration_ms: 77.591558
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/delivery-contract.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.619486
+
+
+=== development-fee-financial-reports.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/development-fee-financial-reports.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/development-fee-financial-reports.test.js:6:20)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/test/development-fee-financial-reports.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/development-fee-financial-reports.test.js
+not ok 1 - test/development-fee-financial-reports.test.js
+  ---
+  duration_ms: 62.192656
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/development-fee-financial-reports.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 69.437186
+
+
+=== development-fee.integration.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/development-fee.integration.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/development-fee.integration.test.js:5:36)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/test/development-fee.integration.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/development-fee.integration.test.js
+not ok 1 - test/development-fee.integration.test.js
+  ---
+  duration_ms: 110.178251
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/development-fee.integration.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117.948709
+
+
+=== development-fee.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module 'mongoose'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/development-fee.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/development-fee.test.js:3:19)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [ '/tmp/mfrc4/Menu-Flow-backend/test/development-fee.test.js' ]
+# }
+# Node.js v22.16.0
+# Subtest: test/development-fee.test.js
+not ok 1 - test/development-fee.test.js
+  ---
+  duration_ms: 76.363338
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/development-fee.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 85.309598
+
+
+=== digital-order-receipt.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/digital-order-receipt.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/digital-order-receipt.test.js:3:31)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [ '/tmp/mfrc4/Menu-Flow-backend/test/digital-order-receipt.test.js' ]
+# }
+# Node.js v22.16.0
+# Subtest: test/digital-order-receipt.test.js
+not ok 1 - test/digital-order-receipt.test.js
+  ---
+  duration_ms: 98.224596
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/digital-order-receipt.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 106.477119
+
+
+=== establishment-types.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/establishment-types/establishment-types.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/establishment-types.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/establishment-types/establishment-types.service.js:17:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/establishment-types/establishment-types.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/establishment-types.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/establishment-types.test.js
+not ok 1 - test/establishment-types.test.js
+  ---
+  duration_ms: 52.924975
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/establishment-types.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 61.018582
+
+
+=== home-banner-image.test.js EXECUTADO {'pass': 3, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: upload PNG persiste os bytes e gera rota versionada
+ok 1 - upload PNG persiste os bytes e gera rota versionada
+  ---
+  duration_ms: 1.561353
+  type: 'test'
+  ...
+# Subtest: rejeita SVG, MIME falso e imagens acima de 3MB
+ok 2 - rejeita SVG, MIME falso e imagens acima de 3MB
+  ---
+  duration_ms: 0.173738
+  type: 'test'
+  ...
+# Subtest: preserva links legados sem converter o endereço
+ok 3 - preserva links legados sem converter o endereço
+  ---
+  duration_ms: 0.151775
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 123.124054
+
+
+=== home-banners.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/home-banners/home-banners.controller.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/home-banners.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/home-banners/home-banners.controller.js:19:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/home-banners/home-banners.controller.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/home-banners.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/home-banners.test.js
+not ok 1 - test/home-banners.test.js
+  ---
+  duration_ms: 93.35189
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/home-banners.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 102.315085
+
+
+=== keyed-serial.test.js EXECUTADO {'pass': 3, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: competing admissions for one tenant never exceed its cap in one process
+ok 1 - competing admissions for one tenant never exceed its cap in one process
+  ---
+  duration_ms: 40.077256
+  type: 'test'
+  ...
+# Subtest: separate tenants proceed independently
+ok 2 - separate tenants proceed independently
+  ---
+  duration_ms: 0.271482
+  type: 'test'
+  ...
+# Subtest: an exception releases the admission queue
+ok 3 - an exception releases the admission queue
+  ---
+  duration_ms: 0.563003
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 167.950775
+
+
+=== merchant-crm-query.test.js EXECUTADO {'pass': 5, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: CRM scopes every aggregate to completed orders from the authenticated tenant before grouping
+ok 1 - CRM scopes every aggregate to completed orders from the authenticated tenant before grouping
+  ---
+  duration_ms: 1.772305
+  type: 'test'
+  ...
+# Subtest: CRM phone format excludes placeholders and incomplete numbers; country prefix is stripped before validation
+ok 2 - CRM phone format excludes placeholders and incomplete numbers; country prefix is stripped before validation
+  ---
+  duration_ms: 0.319383
+  type: 'test'
+  ...
+# Subtest: CRM escapes search regex, filters list without modifying global metrics and caps each page
+ok 3 - CRM escapes search regex, filters list without modifying global metrics and caps each page
+  ---
+  duration_ms: 0.351821
+  type: 'test'
+  ...
+# Subtest: CRM detail matches normalized phone within tenant; returns bounded history and favorites without address or token
+ok 4 - CRM detail matches normalized phone within tenant; returns bounded history and favorites without address or token
+  ---
+  duration_ms: 0.173738
+  type: 'test'
+  ...
+# Subtest: CRM inactivity means more than 30 days; segments are exclusive
+ok 5 - CRM inactivity means more than 30 days; segments are exclusive
+  ---
+  duration_ms: 0.471218
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 87.194951
+
+
+=== merchant-crm.integration.test.js EXECUTADO {'pass': 0, 'fail': 0, 'skipped': 1} ===
+TAP version 13
+# Subtest: CRM real MongoDB: normalization, segmentation, monetary metrics, favorites, tenant isolation and canceled orders
+ok 1 - CRM real MongoDB: normalization, segmentation, monetary metrics, favorites, tenant isolation and canceled orders # SKIP
+  ---
+  duration_ms: 8.287043
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 101.567688
+
+
+=== merchant-operations-logic.test.js EXECUTADO {'pass': 9, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: automatic stock sums shared ingredients and persists cents
+ok 1 - automatic stock sums shared ingredients and persists cents
+  ---
+  duration_ms: 1.362167
+  type: 'test'
+  ...
+# Subtest: stock blocks whole sale on missing recipes or insufficient stock
+ok 2 - stock blocks whole sale on missing recipes or insufficient stock
+  ---
+  duration_ms: 0.525248
+  type: 'test'
+  ...
+# Subtest: add-ons are flagged rather than silently treated as cost-complete
+ok 3 - add-ons are flagged rather than silently treated as cost-complete
+  ---
+  duration_ms: 0.125216
+  type: 'test'
+  ...
+# Subtest: weighted acquisition preserves previous carrying value and new cost
+ok 4 - weighted acquisition preserves previous carrying value and new cost
+  ---
+  duration_ms: 0.179176
+  type: 'test'
+  ...
+# Subtest: historical reversal uses original carrying cost, not current average
+ok 5 - historical reversal uses original carrying cost, not current average
+  ---
+  duration_ms: 0.153948
+  type: 'test'
+  ...
+# Subtest: projection distinguishes overdue from future obligations
+ok 6 - projection distinguishes overdue from future obligations
+  ---
+  duration_ms: 0.312092
+  type: 'test'
+  ...
+# Subtest: loyalty points and cashback round down per completed order
+ok 7 - loyalty points and cashback round down per completed order
+  ---
+  duration_ms: 0.205965
+  type: 'test'
+  ...
+# Subtest: loyalty exposes deficits after cancellation and prevents hidden negative spent
+ok 8 - loyalty exposes deficits after cancellation and prevents hidden negative spent
+  ---
+  duration_ms: 0.156291
+  type: 'test'
+  ...
+# Subtest: purchase converts kilograms and liters to base units and rejects incompatible or sub-unit amounts
+ok 9 - purchase converts kilograms and liters to base units and rejects incompatible or sub-unit amounts
+  ---
+  duration_ms: 0.37124
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 80.542839
+
+
+=== merchant-operations.integration.test.js EXECUTADO {'pass': 0, 'fail': 0, 'skipped': 1} ===
+TAP version 13
+# Subtest: stock transaction, repeat, cancellation, tenant isolation and loyalty concurrent redemption
+ok 1 - stock transaction, repeat, cancellation, tenant isolation and loyalty concurrent redemption # SKIP
+  ---
+  duration_ms: 1.247638
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 109.318557
+
+
+=== merchant-overview.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/merchant-overview.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/merchant-overview.test.js:4:20)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [ '/tmp/mfrc4/Menu-Flow-backend/test/merchant-overview.test.js' ]
+# }
+# Node.js v22.16.0
+# Subtest: test/merchant-overview.test.js
+not ok 1 - test/merchant-overview.test.js
+  ---
+  duration_ms: 67.754553
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/merchant-overview.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 74.110005
+
+
+=== merchant-tools-logic.test.js EXECUTADO {'pass': 5, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: coupons normalize and enforce integer fixed-cent or percentage limits
+ok 1 - coupons normalize and enforce integer fixed-cent or percentage limits
+  ---
+  duration_ms: 0.724823
+  type: 'test'
+  ...
+# Subtest: recipe estimates package cost proportionally and rounds only final sum
+ok 2 - recipe estimates package cost proportionally and rounds only final sum
+  ---
+  duration_ms: 0.268878
+  type: 'test'
+  ...
+# Subtest: stock filter binds tenant and movement id and prevents negative balance
+ok 3 - stock filter binds tenant and movement id and prevents negative balance
+  ---
+  duration_ms: 0.577996
+  type: 'test'
+  ...
+# Subtest: Belém day boundary and date-only validation
+ok 4 - Belém day boundary and date-only validation
+  ---
+  duration_ms: 18.504466
+  type: 'test'
+  ...
+# Subtest: alert counts are distinct without any side effects
+ok 5 - alert counts are distinct without any side effects
+  ---
+  duration_ms: 0.646999
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 138.136473
+
+
+=== merchant-tools.integration.test.js EXECUTADO {'pass': 0, 'fail': 0, 'skipped': 1} ===
+TAP version 13
+# Subtest: merchant tools: tenant isolation, concurrent stock movements and repeat payment
+ok 1 - merchant tools: tenant isolation, concurrent stock movements and repeat payment # SKIP
+  ---
+  duration_ms: 1.032339
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 105.062544
+
+
+=== onesignal-registration.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/notifications/notifications.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/onesignal-registration.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/notifications/notifications.service.js:18:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/notifications/notifications.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/onesignal-registration.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/onesignal-registration.test.js
+not ok 1 - test/onesignal-registration.test.js
+  ---
+  duration_ms: 74.960817
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/onesignal-registration.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90.366684
+
+
+=== order-groups.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/order-groups.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.service.js:23:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/order-groups.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/order-groups.test.js
+not ok 1 - test/order-groups.test.js
+  ---
+  duration_ms: 46.279132
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/order-groups.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 61.129076
+
+
+=== order-identity.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module 'mongoose'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/order-identity.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/order-identity.test.js:3:19)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [ '/tmp/mfrc4/Menu-Flow-backend/test/order-identity.test.js' ]
+# }
+# Node.js v22.16.0
+# Subtest: test/order-identity.test.js
+not ok 1 - test/order-identity.test.js
+  ---
+  duration_ms: 89.279829
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/order-identity.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.228522
+
+
+=== order-status-update.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/order-status-update.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/order-status-update.test.js:3:91)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [ '/tmp/mfrc4/Menu-Flow-backend/test/order-status-update.test.js' ]
+# }
+# Node.js v22.16.0
+# Subtest: test/order-status-update.test.js
+not ok 1 - test/order-status-update.test.js
+  ---
+  duration_ms: 65.046327
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/order-status-update.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.569527
+
+
+=== order-transitions.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/order-transitions.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.service.js:23:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/order-transitions.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/order-transitions.test.js
+not ok 1 - test/order-transitions.test.js
+  ---
+  duration_ms: 72.51609
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/order-transitions.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 81.217027
+
+
+=== order-whatsapp.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/orders/order-whatsapp.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/order-whatsapp.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/orders/order-whatsapp.js:7:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/orders/order-whatsapp.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/order-whatsapp.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/order-whatsapp.test.js
+not ok 1 - test/order-whatsapp.test.js
+  ---
+  duration_ms: 62.194063
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/order-whatsapp.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72.673574
+
+
+=== orders-gateway-security.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/jwt'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.gateway.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/orders-gateway-security.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.gateway.js:14:15)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.gateway.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/orders-gateway-security.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/orders-gateway-security.test.js
+not ok 1 - test/orders-gateway-security.test.js
+  ---
+  duration_ms: 105.107089
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/orders-gateway-security.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 129.924025
+
+
+=== payment-contract.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module 'mongoose'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/payment-contract.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/payment-contract.test.js:3:19)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [ '/tmp/mfrc4/Menu-Flow-backend/test/payment-contract.test.js' ]
+# }
+# Node.js v22.16.0
+# Subtest: test/payment-contract.test.js
+not ok 1 - test/payment-contract.test.js
+  ---
+  duration_ms: 69.416269
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/payment-contract.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.201352
+
+
+=== public-billing-plan.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/billing/billing.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/public-billing-plan.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/billing/billing.service.js:19:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/billing/billing.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/public-billing-plan.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/public-billing-plan.test.js
+not ok 1 - test/public-billing-plan.test.js
+  ---
+  duration_ms: 75.484578
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/public-billing-plan.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.25042
+
+
+=== public-opening-status.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module 'mongoose'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/public-opening-status.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/public-opening-status.test.js:3:19)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [ '/tmp/mfrc4/Menu-Flow-backend/test/public-opening-status.test.js' ]
+# }
+# Node.js v22.16.0
+# Subtest: test/public-opening-status.test.js
+not ok 1 - test/public-opening-status.test.js
+  ---
+  duration_ms: 62.4552
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/public-opening-status.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 71.432676
+
+
+=== rc4-integrations.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/rc4-integrations.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js:18:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/rc4-integrations.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/rc4-integrations.test.js
+not ok 1 - test/rc4-integrations.test.js
+  ---
+  duration_ms: 77.317621
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/rc4-integrations.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 86.0061
+
+
+=== report-whatsapp.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/users/report-whatsapp.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/report-whatsapp.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/users/report-whatsapp.js:4:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/users/report-whatsapp.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/report-whatsapp.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/report-whatsapp.test.js
+not ok 1 - test/report-whatsapp.test.js
+  ---
+  duration_ms: 87.513443
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/report-whatsapp.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104.704704
+
+
+=== restaurant-development-settings.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module 'mongoose'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/restaurant-development-settings.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/restaurant-development-settings.test.js:3:26)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/test/restaurant-development-settings.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/restaurant-development-settings.test.js
+not ok 1 - test/restaurant-development-settings.test.js
+  ---
+  duration_ms: 67.225815
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/restaurant-development-settings.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73.571243
+
+
+=== service-fee-rule.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/service-fee-rule.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.service.js:23:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/orders/orders.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/service-fee-rule.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/service-fee-rule.test.js
+not ok 1 - test/service-fee-rule.test.js
+  ---
+  duration_ms: 82.340236
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/service-fee-rule.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 88.748737
+
+
+=== socket-session.test.js EXECUTADO {'pass': 5, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: conexão expirada é recusada imediatamente
+ok 1 - conexão expirada é recusada imediatamente
+  ---
+  duration_ms: 0.930969
+  type: 'test'
+  ...
+# Subtest: expiração encerra conexão mesmo com validação de banco pendente
+ok 2 - expiração encerra conexão mesmo com validação de banco pendente
+  ---
+  duration_ms: 81.556471
+  type: 'test'
+  ...
+# Subtest: falha ao revalidar vínculo encerra conexão
+ok 3 - falha ao revalidar vínculo encerra conexão
+  ---
+  duration_ms: 41.599081
+  type: 'test'
+  ...
+# Subtest: cleanup impede validação posterior
+ok 4 - cleanup impede validação posterior
+  ---
+  duration_ms: 40.21757
+  type: 'test'
+  ...
+# Subtest: não sobrepõe revalidações
+ok 5 - não sobrepõe revalidações
+  ---
+  duration_ms: 48.479907
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 295.010638
+
+
+=== support.integration.test.js EXECUTADO {'pass': 0, 'fail': 0, 'skipped': 1} ===
+TAP version 13
+# Subtest: support: tenant isolation, validation, replies and admin-only status
+ok 1 - support: tenant isolation, validation, replies and admin-only status # SKIP
+  ---
+  duration_ms: 6.060366
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 65.486219
+
+
+=== web-push-native.test.js EXECUTADO {'pass': 1, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: encryptWebPushPayload matches RFC 8291 Appendix A
+ok 1 - encryptWebPushPayload matches RFC 8291 Appendix A
+  ---
+  duration_ms: 3.373427
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 91.449613
+
+
+=== weekly-fee-logic.test.js EXECUTADO {'pass': 5, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: segunda 23:59 de Belém pertence à semana anterior
+ok 1 - segunda 23:59 de Belém pertence à semana anterior
+  ---
+  duration_ms: 1.75508
+  type: 'test'
+  ...
+# Subtest: terça 00:00 inicia nova semana
+ok 2 - terça 00:00 inicia nova semana
+  ---
+  duration_ms: 0.199265
+  type: 'test'
+  ...
+# Subtest: status do repasse segue fechamento e vencimento
+ok 3 - status do repasse segue fechamento e vencimento
+  ---
+  duration_ms: 0.259625
+  type: 'test'
+  ...
+# Subtest: terça 8/12 fecha a competência de 1 a 7/12
+ok 4 - terça 8/12 fecha a competência de 1 a 7/12
+  ---
+  duration_ms: 0.235769
+  type: 'test'
+  ...
+# Subtest: apuração atrasada conserva semana original e não reabre repasse pago
+ok 5 - apuração atrasada conserva semana original e não reabre repasse pago
+  ---
+  duration_ms: 0.184313
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.545727
+
+
+=== weekly-fee-snapshot.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/development-fee/weekly-fee.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/weekly-fee-snapshot.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/development-fee/weekly-fee.service.js:18:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/development-fee/weekly-fee.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/weekly-fee-snapshot.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/weekly-fee-snapshot.test.js
+not ok 1 - test/weekly-fee-snapshot.test.js
+  ---
+  duration_ms: 54.791385
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/weekly-fee-snapshot.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 61.449465
+
+
+=== whatsapp-ai-checkout.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/whatsapp-ai-checkout.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js:18:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp-ai-checkout.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/whatsapp-ai-checkout.test.js
+not ok 1 - test/whatsapp-ai-checkout.test.js
+  ---
+  duration_ms: 48.203592
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp-ai-checkout.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58.599329
+
+
+=== whatsapp-ai-logic.test.js EXECUTADO {'pass': 9, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: valida IDs, quantidades e adicionais obrigatórios
+ok 1 - valida IDs, quantidades e adicionais obrigatórios
+  ---
+  duration_ms: 1.651796
+  type: 'test'
+  ...
+# Subtest: rejeita produto de outra loja, ID inválido, quantidade excessiva e preço inventado não é usado
+ok 2 - rejeita produto de outra loja, ID inválido, quantidade excessiva e preço inventado não é usado
+  ---
+  duration_ms: 0.460893
+  type: 'test'
+  ...
+# Subtest: rejeita adicional estranho, duplicado ou obrigatório ausente
+ok 3 - rejeita adicional estranho, duplicado ou obrigatório ausente
+  ---
+  duration_ms: 0.164184
+  type: 'test'
+  ...
+# Subtest: limita termos de pesquisa e omite identificadores comuns
+ok 4 - limita termos de pesquisa e omite identificadores comuns
+  ---
+  duration_ms: 2.395678
+  type: 'test'
+  ...
+# Subtest: calcula custos só com tarifas configuradas e valida limites
+ok 5 - calcula custos só com tarifas configuradas e valida limites
+  ---
+  duration_ms: 0.252013
+  type: 'test'
+  ...
+# Subtest: Portuguese sizes use exact aliases: G is Grande, GG is Gigante, not interchangeable
+ok 6 - Portuguese sizes use exact aliases: G is Grande, GG is Gigante, not interchangeable
+  ---
+  duration_ms: 3.689655
+  type: 'test'
+  ...
+# Subtest: volumes and weights normalized without confusing G with a size
+ok 7 - volumes and weights normalized without confusing G with a size
+  ---
+  duration_ms: 0.458189
+  type: 'test'
+  ...
+# Subtest: sorts real variants by size and keeps G visible
+ok 8 - sorts real variants by size and keeps G visible
+  ---
+  duration_ms: 0.605066
+  type: 'test'
+  ...
+# Subtest: catalog aliases and category plurals work beyond pizza
+ok 9 - catalog aliases and category plurals work beyond pizza
+  ---
+  duration_ms: 1.337821
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 99.630048
+
+
+=== whatsapp-ai-provider.test.js EXECUTADO {'pass': 9, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: generic catalog query no longer matches literal word produtos
+ok 1 - generic catalog query no longer matches literal word produtos
+  ---
+  duration_ms: 1.86329
+  type: 'test'
+  ...
+# Subtest: catalog search handles accents and plural terms
+ok 2 - catalog search handles accents and plural terms
+  ---
+  duration_ms: 0.436727
+  type: 'test'
+  ...
+# Subtest: Luna uses strict structured format and bounded output without reasoning
+ok 3 - Luna uses strict structured format and bounded output without reasoning
+  ---
+  duration_ms: 0.894435
+  type: 'test'
+  ...
+# Subtest: parses real REST response shape including reasoning item
+ok 4 - parses real REST response shape including reasoning item
+  ---
+  duration_ms: 0.279294
+  type: 'test'
+  ...
+# Subtest: refusals and incomplete responses never become valid intents
+ok 5 - refusals and incomplete responses never become valid intents
+  ---
+  duration_ms: 0.512189
+  type: 'test'
+  ...
+# Subtest: invalid or missing outputs rejected
+ok 6 - invalid or missing outputs rejected
+  ---
+  duration_ms: 0.287426
+  type: 'test'
+  ...
+# Subtest: request uses configured model and reports usage
+ok 7 - request uses configured model and reports usage
+  ---
+  duration_ms: 28.246134
+  type: 'test'
+  ...
+# Subtest: HTTP error contains code/param/request ID but never raw provider message
+ok 8 - HTTP error contains code/param/request ID but never raw provider message
+  ---
+  duration_ms: 1.172126
+  type: 'test'
+  ...
+# Subtest: timeout is distinguished from generic network errors without raw messages
+ok 9 - timeout is distinguished from generic network errors without raw messages
+  ---
+  duration_ms: 0.45927
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 132.557175
+
+
+=== whatsapp-ai-service.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/whatsapp-ai-service.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js:18:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp-ai-service.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/whatsapp-ai-service.test.js
+not ok 1 - test/whatsapp-ai-service.test.js
+  ---
+  duration_ms: 85.021282
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp-ai-service.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95.200232
+
+
+=== whatsapp-audio-session.test.js EXECUTADO {'pass': 6, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: Ogg/Opus duration uses the 48 kHz granule and rejects over two minutes and truncated files
+ok 1 - Ogg/Opus duration uses the 48 kHz granule and rejects over two minutes and truncated files
+  ---
+  duration_ms: 3.704807
+  type: 'test'
+  ...
+# Subtest: Meta download cannot leak the token through an arbitrary host or redirect
+ok 2 - Meta download cannot leak the token through an arbitrary host or redirect
+  ---
+  duration_ms: 26.003964
+  type: 'test'
+  ...
+# Subtest: oversize metadata aborts before downloading or billing
+ok 3 - oversize metadata aborts before downloading or billing
+  ---
+  duration_ms: 0.682871
+  type: 'test'
+  ...
+# Subtest: transcription uses multipart, not the Meta token; returns faithful plain text
+ok 4 - transcription uses multipart, not the Meta token; returns faithful plain text
+  ---
+  duration_ms: 2.783713
+  type: 'test'
+  ...
+# Subtest: idle boundary is one hour, active orders and uncertain confirmation remain protected
+ok 5 - idle boundary is one hour, active orders and uncertain confirmation remain protected
+  ---
+  duration_ms: 0.22975
+  type: 'test'
+  ...
+# Subtest: only terminal order status closes an order session, without discarding a new active cart
+ok 6 - only terminal order status closes an order session, without discarding a new active cart
+  ---
+  duration_ms: 0.115942
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117.395109
+
+
+=== whatsapp-human.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/restaurants/business-hours.js
+# - /tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp.logic.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/whatsapp-human.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/restaurants/business-hours.js:7:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/restaurants/business-hours.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp.logic.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp-human.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/whatsapp-human.test.js
+not ok 1 - test/whatsapp-human.test.js
+  ---
+  duration_ms: 95.161479
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp-human.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 102.160246
+
+
+=== whatsapp-personalization.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/whatsapp-personalization.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js:18:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp-personalization.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/whatsapp-personalization.test.js
+not ok 1 - test/whatsapp-personalization.test.js
+  ---
+  duration_ms: 48.755911
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp-personalization.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57.495854
+
+
+=== whatsapp-phase8.test.js BLOQUEADO_DEPENDENCIA {'pass': 8, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# Subtest: civil date follows shop timezone, including the UTC day boundary
+ok 1 - civil date follows shop timezone, including the UTC day boundary
+  ---
+  duration_ms: 16.275495
+  type: 'test'
+  ...
+# Subtest: relative references use previous calendar week/month and last named weekday
+ok 2 - relative references use previous calendar week/month and last named weekday
+  ---
+  duration_ms: 10.507423
+  type: 'test'
+  ...
+# Subtest: tracking and modification are not treated as repeat permission
+ok 3 - tracking and modification are not treated as repeat permission
+  ---
+  duration_ms: 0.178454
+  type: 'test'
+  ...
+# Subtest: history date filters and previous order do not substitute the latest
+ok 4 - history date filters and previous order do not substitute the latest
+  ---
+  duration_ms: 0.798943
+  type: 'test'
+  ...
+# Subtest: favorites use frequency and recency; duplicate lines count as one order
+ok 5 - favorites use frequency and recency; duplicate lines count as one order
+  ---
+  duration_ms: 0.449826
+  type: 'test'
+  ...
+# Subtest: FAQ understands clear synonyms but abstains on competing or dynamic topics
+ok 6 - FAQ understands clear synonyms but abstains on competing or dynamic topics
+  ---
+  duration_ms: 2.033031
+  type: 'test'
+  ...
+# Subtest: personalized suggestions favor history only among available safe products
+ok 7 - personalized suggestions favor history only among available safe products
+  ---
+  duration_ms: 1.113288
+  type: 'test'
+  ...
+# Subtest: explicit day uses shop year and rejects invalid dates and compound historical orders
+ok 8 - explicit day uses shop year and rejects invalid dates and compound historical orders
+  ---
+  duration_ms: 0.967543
+  type: 'test'
+  ...
+# Subtest: funnel and simulation stats are separately scoped to the merchant and never infer profit
+not ok 9 - funnel and simulation stats are separately scoped to the merchant and never infer profit
+  ---
+  duration_ms: 2.674882
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp-phase8.test.js:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module '@nestjs/common'
+    Require stack:
+    - /tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js
+    - /tmp/mfrc4/Menu-Flow-backend/test/whatsapp-phase8.test.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    Function._load (node:internal/modules/cjs/loader:1211:37)
+    TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    Module.require (node:internal/modules/cjs/loader:1487:12)
+    require (node:internal/modules/helpers:135:16)
+    Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js:18:18)
+    Module._compile (node:internal/modules/cjs/loader:1730:14)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 123.091767
+
+
+=== whatsapp-phase9-budget.test.js EXECUTADO {'pass': 5, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: legacy stores inherit existing defaults; overrides cannot increase server ceiling
+ok 1 - legacy stores inherit existing defaults; overrides cannot increase server ceiling
+  ---
+  duration_ms: 2.027053
+  type: 'test'
+  ...
+# Subtest: zero suspends all paid calls; exact day, month and conversation thresholds block
+ok 2 - zero suspends all paid calls; exact day, month and conversation thresholds block
+  ---
+  duration_ms: 0.219585
+  type: 'test'
+  ...
+# Subtest: budget validation rejects partial, unknown, string, negative, fractional and oversized inputs
+ok 3 - budget validation rejects partial, unknown, string, negative, fractional and oversized inputs
+  ---
+  duration_ms: 0.470487
+  type: 'test'
+  ...
+# Subtest: unknown or unconfirmed costs stay unknown rather than zero
+ok 4 - unknown or unconfirmed costs stay unknown rather than zero
+  ---
+  duration_ms: 1.317982
+  type: 'test'
+  ...
+# Subtest: cart-aware recommendations skip drinks already selected, preserve exclusion and suggest missing complement
+ok 5 - cart-aware recommendations skip drinks already selected, preserve exclusion and suggest missing complement
+  ---
+  duration_ms: 2.790443
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95.605021
+
+
+=== whatsapp-phase9-service.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/whatsapp-phase9-service.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js:18:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp-phase9-service.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/whatsapp-phase9-service.test.js
+not ok 1 - test/whatsapp-phase9-service.test.js
+  ---
+  duration_ms: 102.049556
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp-phase9-service.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 113.570679
+
+
+=== whatsapp-resilience.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/whatsapp-resilience.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js:18:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp-resilience.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/whatsapp-resilience.test.js
+not ok 1 - test/whatsapp-resilience.test.js
+  ---
+  duration_ms: 69.420857
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp-resilience.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.032883
+
+
+=== whatsapp.integration.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/test/whatsapp.integration.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/test/whatsapp.integration.test.js:3:31)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [ '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp.integration.test.js' ]
+# }
+# Node.js v22.16.0
+# Subtest: test/whatsapp.integration.test.js
+not ok 1 - test/whatsapp.integration.test.js
+  ---
+  duration_ms: 72.501268
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp.integration.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.190886
+
+
+=== whatsapp.manual-only.test.js EXECUTADO {'pass': 3, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: manual-only route contract removes self-service endpoints and restricts connection changes to SUPER_ADMIN
+ok 1 - manual-only route contract removes self-service endpoints and restricts connection changes to SUPER_ADMIN
+  ---
+  duration_ms: 0.944558
+  type: 'test'
+  ...
+# Subtest: old signup environment variables cannot enable self-service in the service
+ok 2 - old signup environment variables cannot enable self-service in the service
+  ---
+  duration_ms: 0.342216
+  type: 'test'
+  ...
+# Subtest: merchant view requests admin connection and keeps automatic replies and conversation management
+ok 3 - merchant view requests admin connection and keeps automatic replies and conversation management
+  ---
+  duration_ms: 0.273075
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.399289
+
+
+=== whatsapp.recipient.test.js EXECUTADO {'pass': 12, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: legacy configuration opts in the sender once, for all valid test recipients
+ok 1 - legacy configuration opts in the sender once, for all valid test recipients
+  ---
+  duration_ms: 1.333295
+  type: 'test'
+  ...
+# Subtest: new setting supports multiple test senders and overrides the legacy setting
+ok 2 - new setting supports multiple test senders and overrides the legacy setting
+  ---
+  duration_ms: 0.268718
+  type: 'test'
+  ...
+# Subtest: empty new setting disables fallback; malformed legacy entries do not opt in senders
+ok 3 - empty new setting disables fallback; malformed legacy entries do not opt in senders
+  ---
+  duration_ms: 0.174638
+  type: 'test'
+  ...
+# Subtest: no fallback for already normalized, landline, foreign or malformed identifiers
+ok 4 - no fallback for already normalized, landline, foreign or malformed identifiers
+  ---
+  duration_ms: 0.12108
+  type: 'test'
+  ...
+# Subtest: only explicit Meta 131030 with a 4xx response qualifies
+ok 5 - only explicit Meta 131030 with a 4xx response qualifies
+  ---
+  duration_ms: 3.707371
+  type: 'test'
+  ...
+# Subtest: original recipient is always tried first and success is not retried
+ok 6 - original recipient is always tried first and success is not retried
+  ---
+  duration_ms: 0.270971
+  type: 'test'
+  ...
+# Subtest: explicit 131030 retries once using authorized alternative and returns its response
+ok 7 - explicit 131030 retries once using authorized alternative and returns its response
+  ---
+  duration_ms: 0.380423
+  type: 'test'
+  ...
+# Subtest: no retry for unconfigured test sender or production sender
+ok 8 - no retry for unconfigured test sender or production sender
+  ---
+  duration_ms: 0.598287
+  type: 'test'
+  ...
+# Subtest: timeout or unrelated failure never triggers alternative
+ok 9 - timeout or unrelated failure never triggers alternative
+  ---
+  duration_ms: 0.455515
+  type: 'test'
+  ...
+# Subtest: a second rejection or ambiguous send is propagated without a third attempt
+ok 10 - a second rejection or ambiguous send is propagated without a third attempt
+  ---
+  duration_ms: 0.524357
+  type: 'test'
+  ...
+# Subtest: second recipient works without modifying the legacy configuration
+ok 11 - second recipient works without modifying the legacy configuration
+  ---
+  duration_ms: 0.228017
+  type: 'test'
+  ...
+# Subtest: non-mobile and already normalized recipients propagate rejection without alternate
+ok 12 - non-mobile and already normalized recipients propagate rejection without alternate
+  ---
+  duration_ms: 0.22942
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70.47607
+
+
+=== whatsapp.signup.test.js EXECUTADO {'pass': 10, 'fail': 0, 'skipped': 0} ===
+TAP version 13
+# Subtest: token must belong to this app, be valid and grant both WhatsApp scopes
+ok 1 - token must belong to this app, be valid and grant both WhatsApp scopes
+  ---
+  duration_ms: 1.048132
+  type: 'test'
+  ...
+# Subtest: verify exact membership and coexistence from Graph, not browser flags
+ok 2 - verify exact membership and coexistence from Graph, not browser flags
+  ---
+  duration_ms: 0.953693
+  type: 'test'
+  ...
+# Subtest: reject phone from another account before fetching phone details
+ok 3 - reject phone from another account before fetching phone details
+  ---
+  duration_ms: 0.214318
+  type: 'test'
+  ...
+# Subtest: pagination uses only the cursor, never a remote URL
+ok 4 - pagination uses only the cursor, never a remote URL
+  ---
+  duration_ms: 0.306674
+  type: 'test'
+  ...
+# Subtest: reject unconfirmed coexistence, missing flags and mismatched phone IDs
+ok 5 - reject unconfirmed coexistence, missing flags and mismatched phone IDs
+  ---
+  duration_ms: 1.175791
+  type: 'test'
+  ...
+# Subtest: standard onboarding registers exactly once and subscribes WABA
+ok 6 - standard onboarding registers exactly once and subscribes WABA
+  ---
+  duration_ms: 0.415045
+  type: 'test'
+  ...
+# Subtest: coexistence never calls register and does not need a PIN
+ok 7 - coexistence never calls register and does not need a PIN
+  ---
+  duration_ms: 0.229861
+  type: 'test'
+  ...
+# Subtest: existing verified connection renews subscription without resetting PIN
+ok 8 - existing verified connection renews subscription without resetting PIN
+  ---
+  duration_ms: 0.132897
+  type: 'test'
+  ...
+# Subtest: missing PIN and failed registration do not subscribe
+ok 9 - missing PIN and failed registration do not subscribe
+  ---
+  duration_ms: 0.538127
+  type: 'test'
+  ...
+# Subtest: failed subscription cannot mark onboarding as successful
+ok 10 - failed subscription cannot mark onboarding as successful
+  ---
+  duration_ms: 0.343819
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63.931266
+
+
+=== whatsapp.test.js BLOQUEADO_DEPENDENCIA {'pass': 0, 'fail': 1, 'skipped': 0} ===
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mfrc4/Menu-Flow-backend/dist/restaurants/business-hours.js
+# - /tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp.logic.js
+# - /tmp/mfrc4/Menu-Flow-backend/test/whatsapp.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mfrc4/Menu-Flow-backend/dist/restaurants/business-hours.js:7:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/restaurants/business-hours.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/dist/whatsapp/whatsapp.logic.js',
+#     '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/whatsapp.test.js
+not ok 1 - test/whatsapp.test.js
+  ---
+  duration_ms: 44.968265
+  type: 'test'
+  location: '/tmp/mfrc4/Menu-Flow-backend/test/whatsapp.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59.299481
+

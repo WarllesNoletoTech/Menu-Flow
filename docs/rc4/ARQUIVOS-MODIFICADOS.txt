@@ -1,0 +1,22 @@
+Base SHA256: 421e888899c163360c516b434dcb4b5667ffe0269540776a0f6c5871ead88c63
+MODIFICADOS
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.service.ts
+Menu-Flow-backend/src/notifications/notifications.service.ts
+Menu-Flow-frontend/lib/authenticated-request.ts
+Menu-Flow-frontend/test/authenticated-request.test.js
+NOVOS
+Menu-Flow-backend/src/common/keyed-serial.ts
+Menu-Flow-backend/test/keyed-serial.test.js
+Menu-Flow-backend/test/rc4-integrations.test.js
+ATUALIZACAO-FASE10.0-RC4-SEGURANCA-DESEMPENHO.md
+docs/rc4/build-backend.txt
+docs/rc4/build-frontend.txt
+docs/rc4/npm-ci-offline.txt
+docs/rc4/npm-ci-online.txt
+docs/rc4/release.txt
+docs/rc4/testes-backend.txt
+docs/rc4/testes-frontend.txt
+docs/rc4/transpilacao.txt
+docs/rc4/ARQUIVOS-MODIFICADOS.txt
+REMOVIDOS: nenhum

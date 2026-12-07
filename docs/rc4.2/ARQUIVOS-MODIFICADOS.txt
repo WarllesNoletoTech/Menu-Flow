@@ -1,0 +1,21 @@
+Modificados:
+Menu-Flow-backend/src/orders/order-whatsapp.ts
+Menu-Flow-backend/src/orders/orders.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.service.ts
+Menu-Flow-backend/test/delivery-address.test.js
+Menu-Flow-backend/test/whatsapp-ai-checkout.test.js
+Menu-Flow-frontend/components/dashboard/OrdersList.tsx
+
+Adicionados:
+ATUALIZACAO-FASE10.0-RC4.2-ENDERECO-LOCALIZACAO.md
+Menu-Flow-backend/src/common/delivery-map.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-address.ts
+Menu-Flow-backend/test/whatsapp-address.test.js
+docs/rc4.2/ARQUIVOS-MODIFICADOS.txt
+docs/rc4.2/npm-test-frontend-bloqueado.txt
+docs/rc4.2/testes-backend-isolados.txt
+docs/rc4.2/testes-checkout-bloqueados.txt
+docs/rc4.2/testes-frontend-js.txt
+
+Removidos: nenhum

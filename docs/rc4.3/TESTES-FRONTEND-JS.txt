@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: login de cliente não substitui a sessão do lojista no mesmo aparelho
+ok 1 - login de cliente não substitui a sessão do lojista no mesmo aparelho
+  ---
+  duration_ms: 1.576003
+  type: 'test'
+  ...
+# Subtest: logout do cliente preserva a sessão do lojista
+ok 2 - logout do cliente preserva a sessão do lojista
+  ---
+  duration_ms: 0.360163
+  type: 'test'
+  ...
+# Subtest: logout do lojista preserva a sessão do cliente
+ok 3 - logout do lojista preserva a sessão do cliente
+  ---
+  duration_ms: 0.54054
+  type: 'test'
+  ...
+# Subtest: migra a sessão única antiga sem misturar cliente e lojista
+ok 4 - migra a sessão única antiga sem misturar cliente e lojista
+  ---
+  duration_ms: 0.700737
+  type: 'test'
+  ...
+# Subtest: login unificado redireciona os quatro perfis e impede retorno a outro painel
+ok 5 - login unificado redireciona os quatro perfis e impede retorno a outro painel
+  ---
+  duration_ms: 3.976025
+  type: 'test'
+  ...
+# Subtest: 401 atrasado não encerra uma nova sessão operacional
+ok 6 - 401 atrasado não encerra uma nova sessão operacional
+  ---
+  duration_ms: 31.414905
+  type: 'test'
+  ...
+# Subtest: resposta bem-sucedida da sessão anterior é descartada depois do logout
+ok 7 - resposta bem-sucedida da sessão anterior é descartada depois do logout
+  ---
+  duration_ms: 0.879581
+  type: 'test'
+  ...
+# Subtest: 401 da sessão atual encerra somente o escopo autenticado
+ok 8 - 401 da sessão atual encerra somente o escopo autenticado
+  ---
+  duration_ms: 1.07429
+  type: 'test'
+  ...
+# Subtest: troca de conta de cliente não afeta a requisição operacional
+ok 9 - troca de conta de cliente não afeta a requisição operacional
+  ---
+  duration_ms: 1.075201
+  type: 'test'
+  ...
+# Subtest: 503 não encerra sessão
+ok 10 - 503 não encerra sessão
+  ---
+  duration_ms: 1.055572
+  type: 'test'
+  ...
+# Subtest: cancelled fetch preserves AbortError rather than reporting a network failure
+ok 11 - cancelled fetch preserves AbortError rather than reporting a network failure
+  ---
+  duration_ms: 0.617675
+  type: 'test'
+  ...
+# Subtest: cancelled response cannot clear the current session even if HTTP status is 401
+ok 12 - cancelled response cannot clear the current session even if HTTP status is 401
+  ---
+  duration_ms: 0.74358
+  type: 'test'
+  ...
+# Subtest: valores em reais: formatação brasileira e decimal simples
+ok 13 - valores em reais: formatação brasileira e decimal simples
+  ---
+  duration_ms: 1.262999
+  type: 'test'
+  ...
+# Subtest: não transforma entradas inválidas em zero
+ok 14 - não transforma entradas inválidas em zero
+  ---
+  duration_ms: 0.49323
+  type: 'test'
+  ...
+# Subtest: faixa gratuita e limite aberto são preservados
+ok 15 - faixa gratuita e limite aberto são preservados
+  ---
+  duration_ms: 1.048522
+  type: 'test'
+  ...
+# Subtest: rejeita lacunas, sobreposição e última faixa fechada
+ok 16 - rejeita lacunas, sobreposição e última faixa fechada
+  ---
+  duration_ms: 0.393442
+  type: 'test'
+  ...
+# Subtest: follows latest messages near bottom including a short conversation
+ok 17 - follows latest messages near bottom including a short conversation
+  ---
+  duration_ms: 1.370949
+  type: 'test'
+  ...
+# Subtest: does not force scroll while reading older messages
+ok 18 - does not force scroll while reading older messages
+  ---
+  duration_ms: 0.246004
+  type: 'test'
+  ...
+# Subtest: aceita o resumo do checkout em centavos inteiros seguros
+ok 19 - aceita o resumo do checkout em centavos inteiros seguros
+  ---
+  duration_ms: 1.004657
+  type: 'test'
+  ...
+# Subtest: oferece reconfirmação somente para um conflito de preço com resumo válido
+ok 20 - oferece reconfirmação somente para um conflito de preço com resumo válido
+  ---
+  duration_ms: 0.536774
+  type: 'test'
+  ...
+# Subtest: interpreta dinheiro para troco sem perder centavos no limite de precisão
+ok 21 - interpreta dinheiro para troco sem perder centavos no limite de precisão
+  ---
+  duration_ms: 0.426622
+  type: 'test'
+  ...
+# Subtest: login envia exclusivamente e-mail normalizado e senha
+ok 22 - login envia exclusivamente e-mail normalizado e senha
+  ---
+  duration_ms: 37.154519
+  type: 'test'
+  ...
+# Subtest: cadastro envia os quatro campos previstos, sem confirmação
+ok 23 - cadastro envia os quatro campos previstos, sem confirmação
+  ---
+  duration_ms: 0.39234
+  type: 'test'
+  ...
+# Subtest: converte reais com vírgula ou ponto em centavos inteiros
+ok 24 - converte reais com vírgula ou ponto em centavos inteiros
+  ---
+  duration_ms: 2.626468
+  type: 'test'
+  ...
+# Subtest: rejeita taxas negativas, imprecisas ou acima do intervalo seguro
+ok 25 - rejeita taxas negativas, imprecisas ou acima do intervalo seguro
+  ---
+  duration_ms: 0.227356
+  type: 'test'
+  ...
+# Subtest: formata o valor padrão e preserva centavos no limite de precisão
+ok 26 - formata o valor padrão e preserva centavos no limite de precisão
+  ---
+  duration_ms: 3.429902
+  type: 'test'
+  ...
+# Subtest: checkout offers delivery only when enabled and an active zone is returned
+ok 27 - checkout offers delivery only when enabled and an active zone is returned
+  ---
+  duration_ms: 1.059408
+  type: 'test'
+  ...
+# Subtest: datas e horários do painel usam o fuso do estabelecimento
+ok 28 - datas e horários do painel usam o fuso do estabelecimento
+  ---
+  duration_ms: 8.135781
+  type: 'test'
+  ...
+# Subtest: semana comercial começa na terça e compara o mesmo número de dias
+ok 29 - semana comercial começa na terça e compara o mesmo número de dias
+  ---
+  duration_ms: 0.793734
+  type: 'test'
+  ...
+# Subtest: agrega os valores observados em dias, semanas e meses e mantém período sem vendas vazio
+ok 30 - agrega os valores observados em dias, semanas e meses e mantém período sem vendas vazio
+  ---
+  duration_ms: 1.493501
+  type: 'test'
+  ...
+# Subtest: concurrent callers and separate module copies share one SDK script and initialization
+ok 31 - concurrent callers and separate module copies share one SDK script and initialization
+  ---
+  duration_ms: 5.467612
+  type: 'test'
+  ...
+# Subtest: failed initialization preserves original error and never retries init in the same document
+ok 32 - failed initialization preserves original error and never retries init in the same document
+  ---
+  duration_ms: 1.818571
+  type: 'test'
+  ...
+# Subtest: script download failure can be retried without repeating SDK init
+ok 33 - script download failure can be retried without repeating SDK init
+  ---
+  duration_ms: 1.354394
+  type: 'test'
+  ...
+# Subtest: operation error after successful initialization does not trigger reinitialization
+ok 34 - operation error after successful initialization does not trigger reinitialization
+  ---
+  duration_ms: 0.961854
+  type: 'test'
+  ...
+# Subtest: SDK initialization error is not treated as a successful subscription
+ok 35 - SDK initialization error is not treated as a successful subscription
+  ---
+  duration_ms: 1.030616
+  type: 'test'
+  ...
+# Subtest: traduz todos os métodos de pagamento padronizados para PT-BR
+ok 36 - traduz todos os métodos de pagamento padronizados para PT-BR
+  ---
+  duration_ms: 0.990516
+  type: 'test'
+  ...
+# Subtest: mantém fallback seguro para método externo desconhecido
+ok 37 - mantém fallback seguro para método externo desconhecido
+  ---
+  duration_ms: 0.206506
+  type: 'test'
+  ...
+# Subtest: a slow initial GET cannot overwrite a category confirmed by POST and refetch
+ok 38 - a slow initial GET cannot overwrite a category confirmed by POST and refetch
+  ---
+  duration_ms: 1.700076
+  type: 'test'
+  ...
+# Subtest: v5 launches official code flow with coexistence enabled by default
+ok 39 - v5 launches official code flow with coexistence enabled by default
+  ---
+  duration_ms: 1.544496
+  type: 'test'
+  ...
+# Subtest: parse v5 coexistence and legacy v4 completion
+ok 40 - parse v5 coexistence and legacy v4 completion
+  ---
+  duration_ms: 0.44539
+  type: 'test'
+  ...
+# Subtest: ignore malicious origins and unrelated or malformed events
+ok 41 - ignore malicious origins and unrelated or malformed events
+  ---
+  duration_ms: 0.279924
+  type: 'test'
+  ...
+# Subtest: cancel and error events do not produce credentials
+ok 42 - cancel and error events do not produce credentials
+  ---
+  duration_ms: 0.214408
+  type: 'test'
+  ...
+# Subtest: missing or ambiguous account and phone IDs fail closed
+ok 43 - missing or ambiguous account and phone IDs fail closed
+  ---
+  duration_ms: 0.282148
+  type: 'test'
+  ...
+# Subtest: mensagem do WhatsApp mantém UTF-8 pt-BR e remove espaços Unicode problemáticos
+ok 44 - mensagem do WhatsApp mantém UTF-8 pt-BR e remove espaços Unicode problemáticos
+  ---
+  duration_ms: 1.321897
+  type: 'test'
+  ...
+# Subtest: CTA de demonstração usa contato comercial e mensagem predefinida
+ok 45 - CTA de demonstração usa contato comercial e mensagem predefinida
+  ---
+  duration_ms: 0.354605
+  type: 'test'
+  ...
+# Subtest: CTA de contato tem mensagem própria e não inventa telefone
+ok 46 - CTA de contato tem mensagem própria e não inventa telefone
+  ---
+  duration_ms: 0.18179
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 474.04253

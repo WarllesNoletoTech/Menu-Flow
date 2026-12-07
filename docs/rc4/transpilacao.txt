@@ -1,0 +1,1 @@
+Transpilação: 269 arquivos, 0 diagnósticos de erro.

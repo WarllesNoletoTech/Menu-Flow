@@ -1,0 +1,15 @@
+
+> test
+> rm -rf .test-dist && tsc lib/chat-scroll.ts lib/request-sequencer.ts lib/payment-methods.ts lib/fulfillment.ts lib/whatsapp.ts lib/whatsapp-signup.ts lib/customer-auth.ts lib/auth.ts lib/development-fee.ts lib/checkout-pricing.ts lib/merchant-insights.ts lib/billing-plan-form.ts lib/onesignal.ts lib/authenticated-request.ts --module commonjs --target es2020 --outDir .test-dist --skipLibCheck && node --test test/*.test.js
+
+lib/api.ts(1,26): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+lib/api.ts(6,52): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+lib/onesignal.ts(48,10): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+lib/onesignal.ts(54,10): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+npm error Lifecycle script `test` failed with error:
+npm error code 2
+npm error path /tmp/mf42/Menu-Flow-frontend
+npm error workspace @menu-flow/frontend
+npm error location /tmp/mf42/Menu-Flow-frontend
+npm error command failed
+npm error command sh -c rm -rf .test-dist && tsc lib/chat-scroll.ts lib/request-sequencer.ts lib/payment-methods.ts lib/fulfillment.ts lib/whatsapp.ts lib/whatsapp-signup.ts lib/customer-auth.ts lib/auth.ts lib/development-fee.ts lib/checkout-pricing.ts lib/merchant-insights.ts lib/billing-plan-form.ts lib/onesignal.ts lib/authenticated-request.ts --module commonjs --target es2020 --outDir .test-dist --skipLibCheck && node --test test/*.test.js
