@@ -1,0 +1,4 @@
+Original untyped variant: TS7034: Variable 'mode' implicitly has type 'any' in some locations where its type cannot be determined.
+TS7005: Variable 'mode' implicitly has an 'any' type.
+Fixed method: 0 diagnostics
+PASS: strict isolated regression; not the application build.

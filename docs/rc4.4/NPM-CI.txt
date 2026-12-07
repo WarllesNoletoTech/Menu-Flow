@@ -1,0 +1,2 @@
+Comando: timeout 20s npm ci --fetch-retries=0 --fetch-timeout=6000 --no-audit --no-fund
+Código de saída 124: timeout. Dependências não instaladas completamente.

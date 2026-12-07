@@ -1,0 +1,22 @@
+MODIFICADOS
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.logic.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.provider.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-choice.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.logic.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai-routing.ts
+ADICIONADOS
+Menu-Flow-backend/src/whatsapp/whatsapp-language.ts
+Menu-Flow-backend/test/whatsapp-language.test.js
+scripts/check-whatsapp-budget-types.cjs
+ATUALIZACAO-FASE10.0-RC4.4-IA-NATURAL.md
+docs/rc4.4/BUILD-BACKEND.txt
+docs/rc4.4/NPM-CI.txt
+docs/rc4.4/TESTES-BACKEND-SELECIONADOS.txt
+docs/rc4.4/TESTES-FRONTEND.txt
+docs/rc4.4/TIPAGEM-SETBUDGET.txt
+docs/rc4.4/TRANSPILACAO.txt
+docs/rc4.4/TYPECHECK-INCOMPLETO.txt
+docs/rc4.4/VALIDACAO.md
+docs/rc4.4/ARQUIVOS.txt
+REMOVIDOS: 0

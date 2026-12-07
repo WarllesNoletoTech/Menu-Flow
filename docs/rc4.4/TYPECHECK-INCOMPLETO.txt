@@ -1,0 +1,461 @@
+src/admin-analytics/admin-analytics.controller.ts(1,59): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/admin-analytics/admin-analytics.controller.ts(2,69): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/admin-analytics/admin-analytics.module.ts(1,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/admin-analytics/admin-analytics.module.ts(2,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/admin-analytics/admin-analytics.service.ts(1,49): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/admin-analytics/admin-analytics.service.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/admin-analytics/admin-analytics.service.ts(3,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/admin-analytics/admin-analytics.service.ts(154,72): error TS7006: Parameter 'store' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(191,40): error TS7006: Parameter 'store' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(192,44): error TS7006: Parameter 'type' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(201,31): error TS7006: Parameter 'store' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(202,31): error TS7006: Parameter 'store' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(203,32): error TS7006: Parameter 'store' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(205,47): error TS2322: Type '{}' is not assignable to type 'string'.
+src/admin-analytics/admin-analytics.service.ts(211,53): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(212,36): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(216,56): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(222,37): error TS7006: Parameter 'store' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(222,67): error TS7006: Parameter 'state' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(223,33): error TS7006: Parameter 'store' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(231,38): error TS7006: Parameter 'store' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(255,51): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(259,59): error TS18046: 'sum' is of type 'unknown'.
+src/admin-analytics/admin-analytics.service.ts(259,65): error TS18046: 'value' is of type 'unknown'.
+src/admin-analytics/admin-analytics.service.ts(261,54): error TS2365: Operator '+' cannot be applied to types 'number' and '{}'.
+src/admin-analytics/admin-analytics.service.ts(265,42): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(295,41): error TS7006: Parameter 'point' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(299,34): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(299,39): error TS7006: Parameter 'point' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(300,34): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(300,39): error TS7006: Parameter 'point' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(301,32): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(301,37): error TS7006: Parameter 'point' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(302,35): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(302,40): error TS7006: Parameter 'point' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(304,43): error TS2339: Property 'incoming' does not exist on type '{}'.
+src/admin-analytics/admin-analytics.service.ts(304,86): error TS2339: Property 'outgoing' does not exist on type '{}'.
+src/admin-analytics/admin-analytics.service.ts(312,31): error TS7006: Parameter 'store' implicitly has an 'any' type.
+src/admin-analytics/admin-analytics.service.ts(317,34): error TS7006: Parameter 'store' implicitly has an 'any' type.
+src/app.module.ts(4,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/app.module.ts(5,45): error TS2307: Cannot find module '@nestjs/config' or its corresponding type declarations.
+src/app.module.ts(6,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/app.module.ts(7,33): error TS2307: Cannot find module '@nestjs/throttler' or its corresponding type declarations.
+src/app.module.ts(8,32): error TS2307: Cannot find module '@nestjs/throttler' or its corresponding type declarations.
+src/app.module.ts(9,27): error TS2307: Cannot find module '@nestjs/core' or its corresponding type declarations.
+src/auth/auth.controller.ts(1,68): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/auth/auth.controller.ts(2,26): error TS2307: Cannot find module '@nestjs/throttler' or its corresponding type declarations.
+src/auth/auth.controller.ts(3,58): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/auth/auth.module.ts(1,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/auth/auth.module.ts(2,45): error TS2307: Cannot find module '@nestjs/config' or its corresponding type declarations.
+src/auth/auth.module.ts(3,27): error TS2307: Cannot find module '@nestjs/jwt' or its corresponding type declarations.
+src/auth/auth.module.ts(4,34): error TS2307: Cannot find module 'jsonwebtoken' or its corresponding type declarations.
+src/auth/auth.module.ts(5,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/auth/auth.service.ts(1,133): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/auth/auth.service.ts(2,31): error TS2307: Cannot find module '@nestjs/config' or its corresponding type declarations.
+src/auth/auth.service.ts(3,28): error TS2307: Cannot find module '@nestjs/jwt' or its corresponding type declarations.
+src/auth/auth.service.ts(4,34): error TS2307: Cannot find module 'jsonwebtoken' or its corresponding type declarations.
+src/auth/auth.service.ts(5,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/auth/auth.service.ts(6,25): error TS2307: Cannot find module 'bcrypt' or its corresponding type declarations.
+src/auth/auth.service.ts(7,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/auth/jwt.guard.ts(1,111): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/auth/jwt.guard.ts(2,28): error TS2307: Cannot find module '@nestjs/jwt' or its corresponding type declarations.
+src/auth/jwt.guard.ts(3,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/auth/jwt.guard.ts(4,23): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/auth/optional-jwt.guard.ts(1,111): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/auth/optional-jwt.guard.ts(2,28): error TS2307: Cannot find module '@nestjs/jwt' or its corresponding type declarations.
+src/auth/optional-jwt.guard.ts(3,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/auth/optional-jwt.guard.ts(4,23): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/billing/billing.controller.ts(15,8): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/billing/billing.controller.ts(28,8): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/billing/billing.controller.ts(29,22): error TS2307: Cannot find module 'class-transformer' or its corresponding type declarations.
+src/billing/billing.controller.ts(30,29): error TS2307: Cannot find module '@nestjs/swagger' or its corresponding type declarations.
+src/billing/billing.module.ts(1,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/billing/billing.module.ts(2,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/billing/billing.service.ts(9,8): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/billing/billing.service.ts(10,31): error TS2307: Cannot find module '@nestjs/config' or its corresponding type declarations.
+src/billing/billing.service.ts(13,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/billing/billing.service.ts(14,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/billing/billing.service.ts(154,44): error TS7006: Parameter 'o' implicitly has an 'any' type.
+src/billing/billing.service.ts(160,43): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/billing/billing.service.ts(162,8): error TS7006: Parameter 'order' implicitly has an 'any' type.
+src/billing/billing.service.ts(248,44): error TS7006: Parameter 'o' implicitly has an 'any' type.
+src/billing/billing.service.ts(254,43): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/billing/billing.service.ts(350,13): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/billing/billing.service.ts(366,24): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/billing/billing.service.ts(824,8): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/billing/billing.service.ts(824,13): error TS7006: Parameter 'order' implicitly has an 'any' type.
+src/billing/billing.service.ts(829,8): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/billing/billing.service.ts(829,13): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/billing/billing.service.ts(1014,48): error TS7031: Binding element '_id' implicitly has an 'any' type.
+src/billing/public-billing.controller.ts(1,41): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/cash-register/cash-register.controller.ts(1,68): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/cash-register/cash-register.controller.ts(2,61): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/cash-register/cash-register.module.ts(2,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/cash-register/cash-register.module.ts(3,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/cash-register/cash-register.service.ts(1,115): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/cash-register/cash-register.service.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/cash-register/cash-register.service.ts(3,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/cash-register/cash-register.service.ts(242,59): error TS7006: Parameter 'permission' implicitly has an 'any' type.
+src/catalog/catalog.controller.ts(1,91): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/catalog/catalog.controller.ts(2,29): error TS2307: Cannot find module '@nestjs/swagger' or its corresponding type declarations.
+src/catalog/catalog.controller.ts(3,22): error TS2307: Cannot find module 'class-transformer' or its corresponding type declarations.
+src/catalog/catalog.controller.ts(19,8): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/catalog/catalog.controller.ts(56,16): error TS7006: Parameter '_' implicitly has an 'any' type.
+src/catalog/catalog.controller.ts(56,19): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/catalog/catalog.controller.ts(59,30): error TS7006: Parameter '_' implicitly has an 'any' type.
+src/catalog/catalog.controller.ts(59,33): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/catalog/catalog.module.ts(1,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/catalog/catalog.module.ts(1,73): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/catalog/catalog.service.ts(1,87): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/catalog/catalog.service.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/catalog/catalog.service.ts(3,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/catalog/catalog.service.ts(76,55): error TS7006: Parameter 'category' implicitly has an 'any' type.
+src/catalog/catalog.service.ts(77,48): error TS7006: Parameter 'product' implicitly has an 'any' type.
+src/catalog/catalog.service.ts(236,44): error TS7006: Parameter 'product' implicitly has an 'any' type.
+src/catalog/catalog.service.ts(285,69): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/catalog/catalog.service.ts(285,75): error TS7006: Parameter 'order' implicitly has an 'any' type.
+src/catalog/catalog.service.ts(295,52): error TS18046: 'nested' is of type 'unknown'.
+src/common/cors.ts(1,29): error TS2307: Cannot find module '@nestjs/common/interfaces/external/cors-options.interface' or its corresponding type declarations.
+src/common/date-range.ts(1,37): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/common/roles.guard.ts(1,92): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/common/roles.guard.ts(2,27): error TS2307: Cannot find module '@nestjs/core' or its corresponding type declarations.
+src/common/schemas.ts(1,45): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/common/schemas.ts(2,41): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/common/schemas.ts(389,17): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+src/common/tenant.guard.ts(1,79): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/customers/customers.controller.ts(1,83): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/customers/customers.controller.ts(2,49): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/customers/customers.module.ts(1,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/customers/customers.service.ts(1,68): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/customers/customers.service.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/customers/customers.service.ts(3,23): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/customers/customers.service.ts(14,229): error TS7006: Parameter 'address' implicitly has an 'any' type.
+src/customers/customers.service.ts(15,437): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/development-fee/development-fee.controller.ts(1,77): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/development-fee/development-fee.controller.ts(2,27): error TS2307: Cannot find module 'class-transformer' or its corresponding type declarations.
+src/development-fee/development-fee.controller.ts(3,45): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/development-fee/development-fee.controller.ts(10,17): error TS7031: Binding element 'value' implicitly has an 'any' type.
+src/development-fee/development-fee.module.ts(5,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/development-fee/development-fee.module.ts(6,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/development-fee/development-fee.schema.ts(1,45): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/development-fee/development-fee.schema.ts(2,36): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/development-fee/development-fee.service.ts(1,88): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/development-fee/development-fee.service.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/development-fee/development-fee.service.ts(3,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/development-fee/development-fee.service.ts(52,63): error TS7006: Parameter 'revision' implicitly has an 'any' type.
+src/development-fee/weekly-fee.controller.ts(1,116): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/development-fee/weekly-fee.controller.ts(2,56): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/development-fee/weekly-fee.schema.ts(1,45): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/development-fee/weekly-fee.schema.ts(2,23): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/development-fee/weekly-fee.service.ts(1,126): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/development-fee/weekly-fee.service.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/development-fee/weekly-fee.service.ts(3,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/development-fee/weekly-fee.service.ts(75,29): error TS7006: Parameter 'x' implicitly has an 'any' type.
+src/establishment-types/establishment-type-links.ts(1,23): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/establishment-types/establishment-types.controller.ts(1,83): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/establishment-types/establishment-types.controller.ts(2,72): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/establishment-types/establishment-types.module.ts(1,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/establishment-types/establishment-types.module.ts(2,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/establishment-types/establishment-types.service.ts(1,87): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/establishment-types/establishment-types.service.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/establishment-types/establishment-types.service.ts(3,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/establishment-types/establishment-types.service.ts(22,38): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/establishment-types/establishment-types.service.ts(23,22): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/establishment-types/establishment-types.service.ts(28,22): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/home-banners/home-banners.controller.ts(1,141): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/home-banners/home-banners.controller.ts(2,105): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/home-banners/home-banners.controller.ts(3,81): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/home-banners/home-banners.controller.ts(8,39): error TS2307: Cannot find module '@nestjs/platform-express' or its corresponding type declarations.
+src/home-banners/home-banners.controller.ts(9,33): error TS2307: Cannot find module 'class-transformer' or its corresponding type declarations.
+src/home-banners/home-banners.controller.ts(23,30): error TS7006: Parameter '_' implicitly has an 'any' type.
+src/home-banners/home-banners.controller.ts(23,33): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/home-banners/home-banners.controller.ts(33,30): error TS7006: Parameter '_' implicitly has an 'any' type.
+src/home-banners/home-banners.controller.ts(33,33): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/home-banners/home-banners.module.ts(1,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/home-banners/home-banners.module.ts(2,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/home-banners/home-banners.service.ts(1,47): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/home-banners/home-banners.service.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/home-banners/home-banners.service.ts(3,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/home-banners/home-banners.service.ts(15,147): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/home-banners/home-banners.service.ts(16,202): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/integrations/integrations.module.ts(1,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/integrations/integrations.module.ts(2,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/integrations/rappidex.controller.ts(1,51): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/integrations/rappidex.controller.ts(2,52): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/integrations/rappidex.guard.ts(1,82): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/integrations/rappidex.guard.ts(2,31): error TS2307: Cannot find module '@nestjs/config' or its corresponding type declarations.
+src/integrations/rappidex.service.ts(8,8): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/integrations/rappidex.service.ts(9,31): error TS2307: Cannot find module '@nestjs/config' or its corresponding type declarations.
+src/integrations/rappidex.service.ts(10,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/integrations/rappidex.service.ts(11,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/integrations/rappidex.service.ts(759,51): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/integrations/rappidex.service.ts(760,47): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/integrations/rappidex.service.ts(761,46): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/locations/locations.controller.ts(1,40): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/locations/locations.module.ts(1,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/locations/locations.service.ts(1,70): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/main.ts(1,32): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/main.ts(2,29): error TS2307: Cannot find module '@nestjs/core' or its corresponding type declarations.
+src/main.ts(3,48): error TS2307: Cannot find module '@nestjs/swagger' or its corresponding type declarations.
+src/merchant-tools/merchant-loyalty.controller.ts(1,111): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/merchant-tools/merchant-loyalty.controller.ts(2,44): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/merchant-tools/merchant-loyalty.controller.ts(3,71): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/merchant-tools/merchant-loyalty.controller.ts(4,66): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/merchant-tools/merchant-loyalty.controller.ts(24,33): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/merchant-tools/merchant-loyalty.controller.ts(32,44): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/merchant-tools/merchant-loyalty.schemas.ts(1,28): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/merchant-tools/merchant-operations.controller.ts(1,111): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/merchant-tools/merchant-operations.controller.ts(2,44): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/merchant-tools/merchant-operations.controller.ts(3,101): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/merchant-tools/merchant-operations.controller.ts(4,38): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/merchant-tools/merchant-operations.controller.ts(31,37): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/merchant-tools/merchant-operations.controller.ts(44,154): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/merchant-tools/merchant-operations.schemas.ts(1,29): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/merchant-tools/merchant-operations.service.ts(1,75): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/merchant-tools/merchant-operations.service.ts(2,44): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/merchant-tools/merchant-operations.service.ts(3,38): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/merchant-tools/merchant-operations.service.ts(45,414): error TS7006: Parameter 'err' implicitly has an 'any' type.
+src/merchant-tools/merchant-operations.service.ts(65,93): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/merchant-tools/merchant-operations.service.ts(66,32): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/merchant-tools/merchant-operations.service.ts(66,47): error TS7006: Parameter 'l' implicitly has an 'any' type.
+src/merchant-tools/merchant-tools.controller.ts(1,142): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/merchant-tools/merchant-tools.controller.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/merchant-tools/merchant-tools.controller.ts(3,22): error TS2307: Cannot find module 'class-transformer' or its corresponding type declarations.
+src/merchant-tools/merchant-tools.controller.ts(4,167): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/merchant-tools/merchant-tools.controller.ts(5,45): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/merchant-tools/merchant-tools.controller.ts(56,1496): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/merchant-tools/merchant-tools.controller.ts(56,1551): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/merchant-tools/merchant-tools.controller.ts(56,1749): error TS2339: Property 'length' does not exist on type '{}'.
+src/merchant-tools/merchant-tools.controller.ts(56,1763): error TS2339: Property 'some' does not exist on type '{}'.
+src/merchant-tools/merchant-tools.controller.ts(56,1768): error TS7006: Parameter 'l' implicitly has an 'any' type.
+src/merchant-tools/merchant-tools.controller.ts(56,1849): error TS2339: Property 'map' does not exist on type '{}'.
+src/merchant-tools/merchant-tools.controller.ts(56,1853): error TS7006: Parameter 'l' implicitly has an 'any' type.
+src/merchant-tools/merchant-tools.module.ts(1,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/merchant-tools/merchant-tools.module.ts(2,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/merchant-tools/merchant-tools.schemas.ts(1,31): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/notifications/notifications-push.controller.ts(1,40): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/notifications/notifications-push.controller.ts(2,47): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/notifications/notifications.controller.ts(1,76): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/notifications/notifications.controller.ts(2,80): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/notifications/notifications.module.ts(2,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/notifications/notifications.module.ts(3,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/notifications/notifications.service.ts(1,69): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/notifications/notifications.service.ts(2,31): error TS2307: Cannot find module '@nestjs/config' or its corresponding type declarations.
+src/notifications/notifications.service.ts(3,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/notifications/notifications.service.ts(4,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/notifications/notifications.service.ts(335,58): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/notifications/notifications.service.ts(345,35): error TS2339: Property 'enabled' does not exist on type '{}'.
+src/notifications/notifications.service.ts(346,27): error TS7053: Element implicitly has an 'any' type because expression of type 'NotificationKind' can't be used to index type '{}'.
+  Property 'newOrder' does not exist on type '{}'.
+src/orders/merchant-crm.controller.ts(1,143): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/orders/merchant-crm.controller.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/orders/merchant-crm.controller.ts(3,81): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/orders/merchant-crm.controller.ts(4,45): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/orders/order-metrics.service.ts(1,49): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/orders/order-metrics.service.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/orders/order-metrics.service.ts(3,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/orders/order-metrics.service.ts(40,40): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/orders/order-metrics.service.ts(41,56): error TS2339: Property 'count' does not exist on type '{}'.
+src/orders/order-metrics.service.ts(42,62): error TS2339: Property 'grossOrderVolumeCents' does not exist on type '{}'.
+src/orders/order-metrics.service.ts(43,74): error TS2339: Property 'serviceFeesCents' does not exist on type '{}'.
+src/orders/order-metrics.service.ts(44,65): error TS2339: Property 'developmentFeeCents' does not exist on type '{}'.
+src/orders/order-metrics.service.ts(54,47): error TS2339: Property 'count' does not exist on type '{}'.
+src/orders/order-metrics.service.ts(55,51): error TS2339: Property 'count' does not exist on type '{}'.
+src/orders/order-metrics.service.ts(56,43): error TS2339: Property 'count' does not exist on type '{}'.
+src/orders/order-metrics.service.ts(57,52): error TS2339: Property 'count' does not exist on type '{}'.
+src/orders/order-metrics.service.ts(57,93): error TS2339: Property 'count' does not exist on type '{}'.
+src/orders/order-whatsapp.ts(2,37): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/orders/orders-realtime.module.ts(1,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/orders/orders.controller.ts(1,130): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/orders/orders.controller.ts(2,22): error TS2307: Cannot find module 'class-transformer' or its corresponding type declarations.
+src/orders/orders.controller.ts(3,164): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/orders/orders.controller.ts(33,16): error TS7006: Parameter '_' implicitly has an 'any' type.
+src/orders/orders.controller.ts(33,19): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/orders/orders.gateway.ts(1,28): error TS2307: Cannot find module '@nestjs/jwt' or its corresponding type declarations.
+src/orders/orders.gateway.ts(2,72): error TS2307: Cannot find module '@nestjs/websockets' or its corresponding type declarations.
+src/orders/orders.gateway.ts(3,32): error TS2307: Cannot find module 'socket.io' or its corresponding type declarations.
+src/orders/orders.module.ts(1,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/orders/orders.module.ts(2,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/orders/orders.service.ts(10,8): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/orders/orders.service.ts(11,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/orders/orders.service.ts(12,31): error TS2307: Cannot find module '@nestjs/config' or its corresponding type declarations.
+src/orders/orders.service.ts(14,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/orders/orders.service.ts(285,32): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/orders/orders.service.ts(299,21): error TS7006: Parameter 'product' implicitly has an 'any' type.
+src/orders/orders.service.ts(317,31): error TS2339: Property 'addonGroups' does not exist on type '{}'.
+src/orders/orders.service.ts(337,35): error TS2339: Property 'addonGroups' does not exist on type '{}'.
+src/orders/orders.service.ts(349,54): error TS2339: Property 'addonGroups' does not exist on type '{}'.
+src/orders/orders.service.ts(351,17): error TS2339: Property 'promotionalPriceCents' does not exist on type '{}'.
+src/orders/orders.service.ts(352,17): error TS2339: Property 'promotionalPrice' does not exist on type '{}'.
+src/orders/orders.service.ts(352,45): error TS2339: Property 'price' does not exist on type '{}'.
+src/orders/orders.service.ts(355,28): error TS2339: Property '_id' does not exist on type '{}'.
+src/orders/orders.service.ts(356,30): error TS2339: Property 'name' does not exist on type '{}'.
+src/orders/orders.service.ts(964,51): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/orders/orders.service.ts(969,47): error TS7006: Parameter 'product' implicitly has an 'any' type.
+src/printer/printer.controller.ts(1,84): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/printer/printer.controller.ts(2,75): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/printer/printer.module.ts(2,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/printer/printer.module.ts(3,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/printer/printer.service.ts(1,130): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/printer/printer.service.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/printer/printer.service.ts(4,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/printer/printer.service.ts(347,37): error TS7006: Parameter 't' implicitly has an 'any' type.
+src/restaurants/business-hours.ts(1,37): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/restaurants/merchant-overview.ts(1,116): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/restaurants/merchant-overview.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/restaurants/merchant-overview.ts(3,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/restaurants/public-restaurants.controller.ts(1,48): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/restaurants/public-restaurants.controller.ts(2,33): error TS2307: Cannot find module 'class-transformer' or its corresponding type declarations.
+src/restaurants/public-restaurants.controller.ts(3,66): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/restaurants/public-restaurants.controller.ts(11,31): error TS7031: Binding element 'value' implicitly has an 'any' type.
+src/restaurants/restaurant-development-settings.schema.ts(1,45): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/restaurants/restaurant-development-settings.schema.ts(2,36): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/restaurants/restaurants.controller.ts(1,91): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/restaurants/restaurants.controller.ts(2,33): error TS2307: Cannot find module 'class-transformer' or its corresponding type declarations.
+src/restaurants/restaurants.controller.ts(3,202): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/restaurants/restaurants.controller.ts(18,17): error TS7031: Binding element 'value' implicitly has an 'any' type.
+src/restaurants/restaurants.controller.ts(21,30): error TS7006: Parameter '_' implicitly has an 'any' type.
+src/restaurants/restaurants.controller.ts(21,33): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/restaurants/restaurants.controller.ts(31,30): error TS7006: Parameter '_' implicitly has an 'any' type.
+src/restaurants/restaurants.controller.ts(31,33): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/restaurants/restaurants.controller.ts(32,30): error TS7006: Parameter '_' implicitly has an 'any' type.
+src/restaurants/restaurants.controller.ts(32,33): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/restaurants/restaurants.controller.ts(33,30): error TS7006: Parameter '_' implicitly has an 'any' type.
+src/restaurants/restaurants.controller.ts(33,33): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/restaurants/restaurants.controller.ts(34,30): error TS7006: Parameter '_' implicitly has an 'any' type.
+src/restaurants/restaurants.controller.ts(34,33): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/restaurants/restaurants.controller.ts(35,30): error TS7006: Parameter '_' implicitly has an 'any' type.
+src/restaurants/restaurants.controller.ts(35,33): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/restaurants/restaurants.module.ts(1,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/restaurants/restaurants.module.ts(2,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/restaurants/restaurants.service.ts(1,160): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/restaurants/restaurants.service.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/restaurants/restaurants.service.ts(3,43): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/restaurants/restaurants.service.ts(4,25): error TS2307: Cannot find module 'bcrypt' or its corresponding type declarations.
+src/restaurants/restaurants.service.ts(78,26): error TS18046: 'error' is of type 'unknown'.
+src/restaurants/restaurants.service.ts(98,93): error TS7006: Parameter 'user' implicitly has an 'any' type.
+src/restaurants/restaurants.service.ts(123,44): error TS7006: Parameter 'restaurant' implicitly has an 'any' type.
+src/restaurants/restaurants.service.ts(125,56): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/restaurants/restaurants.service.ts(126,29): error TS7006: Parameter 'restaurant' implicitly has an 'any' type.
+src/restaurants/restaurants.service.ts(136,41): error TS2339: Property 'deliveryEnabled' does not exist on type '{}'.
+src/restaurants/restaurants.service.ts(137,41): error TS2339: Property 'rappidexEnabled' does not exist on type '{}'.
+src/restaurants/restaurants.service.ts(201,51): error TS7006: Parameter 'owner' implicitly has an 'any' type.
+src/restaurants/restaurants.service.ts(202,63): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/restaurants/restaurants.service.ts(248,244): error TS7006: Parameter 'user' implicitly has an 'any' type.
+src/restaurants/restaurants.service.ts(319,53): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/restaurants/restaurants.service.ts(322,75): error TS2345: Argument of type '{}' is not assignable to parameter of type 'BusinessDay[]'.
+  Type '{}' is missing the following properties from type 'BusinessDay[]': length, pop, push, concat, and 29 more.
+src/restaurants/restaurants.service.ts(480,175): error TS7006: Parameter 'zone' implicitly has an 'any' type.
+src/restaurants/restaurants.service.ts(508,387): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/scripts/check-legacy-user-links.ts(13,54): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/scripts/check-legacy-user-links.ts(54,62): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'RawRestaurant | undefined'.
+src/scripts/create-super-admin.ts(1,25): error TS2307: Cannot find module 'bcrypt' or its corresponding type declarations.
+src/scripts/create-super-admin.ts(2,41): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/scripts/legacy-restaurant-links.ts(2,33): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/scripts/legacy-restaurant-links.ts(43,60): error TS18046: 'value' is of type 'unknown'.
+src/scripts/migrate-business-hours.ts(2,33): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/scripts/migrate-delivery-coverage.ts(1,22): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/scripts/migrate-establishment-types.ts(1,33): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/scripts/migrate-establishment-types.ts(20,46): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/scripts/migrate-establishment-types.ts(23,48): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+src/scripts/migrate-establishment-types.ts(23,77): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+src/scripts/migrate-establishment-types.ts(29,49): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/scripts/migrate-establishment-types.ts(30,52): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/scripts/migrate-integration-contracts.ts(1,39): error TS2307: Cannot find module 'mongodb' or its corresponding type declarations.
+src/scripts/migrate-integration-contracts.ts(14,126): error TS7031: Binding element '_id' implicitly has an 'any' type.
+src/scripts/migrate-order-links.ts(1,39): error TS2307: Cannot find module 'mongodb' or its corresponding type declarations.
+src/scripts/migrate-order-money-addons.ts(1,33): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/scripts/migrate-order-money-addons.ts(2,45): error TS2307: Cannot find module '@nestjs/config' or its corresponding type declarations.
+src/scripts/migrate-order-whatsapp.ts(1,37): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/support/support.module.ts(1,130): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/support/support.module.ts(2,74): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/support/support.module.ts(3,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/support/support.module.ts(4,40): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/tables/tables.controller.ts(1,75): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/tables/tables.controller.ts(2,22): error TS2307: Cannot find module 'class-transformer' or its corresponding type declarations.
+src/tables/tables.controller.ts(3,147): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/tables/tables.module.ts(2,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/tables/tables.module.ts(3,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/tables/tables.service.ts(1,115): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/tables/tables.service.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/tables/tables.service.ts(4,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/tables/tables.service.ts(39,44): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/tables/tables.service.ts(41,38): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/tables/tables.service.ts(62,31): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/tables/tables.service.ts(70,23): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/tables/tables.service.ts(79,153): error TS7006: Parameter 'table' implicitly has an 'any' type.
+src/tables/tables.service.ts(218,46): error TS7006: Parameter 'state' implicitly has an 'any' type.
+src/tables/tables.service.ts(218,98): error TS7006: Parameter 'state' implicitly has an 'any' type.
+src/tables/tables.service.ts(236,23): error TS7006: Parameter 'state' implicitly has an 'any' type.
+src/tables/tables.service.ts(324,46): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/tables/tables.service.ts(324,51): error TS7006: Parameter 'payment' implicitly has an 'any' type.
+src/tables/tables.service.ts(362,48): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/tables/tables.service.ts(362,53): error TS7006: Parameter 'payment' implicitly has an 'any' type.
+src/tables/tables.service.ts(420,54): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/tables/tables.service.ts(420,59): error TS7006: Parameter 'payment' implicitly has an 'any' type.
+src/tables/tables.service.ts(460,33): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/tables/tables.service.ts(464,46): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/tables/tables.service.ts(484,51): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/tables/tables.service.ts(522,42): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/tables/tables.service.ts(522,47): error TS7006: Parameter 'order' implicitly has an 'any' type.
+src/tables/tables.service.ts(527,56): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/tables/tables.service.ts(527,61): error TS7006: Parameter 'payment' implicitly has an 'any' type.
+src/users/report-whatsapp.ts(1,37): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/users/users.controller.ts(1,141): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/users/users.controller.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/users/users.controller.ts(3,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/users/users.controller.ts(4,88): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/users/users.controller.ts(5,25): error TS2307: Cannot find module 'bcrypt' or its corresponding type declarations.
+src/users/users.controller.ts(33,505): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/users/users.module.ts(1,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/users/users.module.ts(2,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/whatsapp/whatsapp-ai.schema.ts(1,45): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/whatsapp/whatsapp-ai.schema.ts(2,23): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/whatsapp/whatsapp-ai.service.ts(1,71): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/whatsapp/whatsapp-ai.service.ts(2,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/whatsapp/whatsapp-ai.service.ts(3,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/whatsapp/whatsapp-ai.service.ts(133,202): error TS7006: Parameter 'o' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(137,26): error TS7006: Parameter 'o' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(137,55): error TS7006: Parameter 'k' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(139,21): error TS7006: Parameter 'o' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(143,391): error TS7006: Parameter 'x' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(144,105): error TS7006: Parameter 'x' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(149,132): error TS7006: Parameter 'x' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(149,162): error TS7006: Parameter 'x' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(151,197): error TS7006: Parameter 'x' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(156,26): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(156,100): error TS7006: Parameter 'x' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(156,162): error TS7006: Parameter 'x' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(156,183): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(156,185): error TS7006: Parameter 'b' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(157,52): error TS7006: Parameter 'x' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(157,74): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(159,35): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(163,140): error TS7006: Parameter 'x' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(163,299): error TS7006: Parameter 'g' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(163,454): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(251,157): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(251,177): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(259,78): error TS18046: 'e' is of type 'unknown'.
+src/whatsapp/whatsapp-ai.service.ts(516,280): error TS7006: Parameter 'z' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(516,366): error TS7006: Parameter 'z' implicitly has an 'any' type.
+src/whatsapp/whatsapp-ai.service.ts(551,140): error TS2339: Property 'completed' does not exist on type '{}'.
+src/whatsapp/whatsapp-ai.service.ts(551,175): error TS2339: Property 'orders' does not exist on type '{}'.
+src/whatsapp/whatsapp-ai.service.ts(551,223): error TS2339: Property 'receivedFeeCents' does not exist on type '{}'.
+src/whatsapp/whatsapp-ai.service.ts(551,381): error TS2339: Property 'receivedFeeCents' does not exist on type '{}'.
+src/whatsapp/whatsapp.controller.ts(1,140): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/whatsapp/whatsapp.controller.ts(2,98): error TS2307: Cannot find module 'class-validator' or its corresponding type declarations.
+src/whatsapp/whatsapp.controller.ts(3,40): error TS2307: Cannot find module '@nestjs/throttler' or its corresponding type declarations.
+src/whatsapp/whatsapp.module.ts(5,24): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/whatsapp/whatsapp.module.ts(6,32): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/whatsapp/whatsapp.schemas.ts(1,45): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/whatsapp/whatsapp.schemas.ts(2,23): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/whatsapp/whatsapp.service.ts(7,155): error TS2307: Cannot find module '@nestjs/common' or its corresponding type declarations.
+src/whatsapp/whatsapp.service.ts(8,29): error TS2307: Cannot find module '@nestjs/mongoose' or its corresponding type declarations.
+src/whatsapp/whatsapp.service.ts(9,30): error TS2307: Cannot find module 'mongoose' or its corresponding type declarations.
+src/whatsapp/whatsapp.service.ts(84,41): error TS7006: Parameter 'c' implicitly has an 'any' type.
+src/whatsapp/whatsapp.service.ts(85,54): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/whatsapp/whatsapp.service.ts(95,119): error TS2554: Expected 0 arguments, but got 1.
+src/whatsapp/whatsapp.service.ts(251,35): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/whatsapp/whatsapp.service.ts(256,115): error TS18046: 'error' is of type 'unknown'.
