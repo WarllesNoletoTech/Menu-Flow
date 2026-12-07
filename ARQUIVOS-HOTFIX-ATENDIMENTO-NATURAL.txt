@@ -1,0 +1,13 @@
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.logic.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.provider.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.logic.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.schemas.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.service.ts
+Menu-Flow-backend/test/whatsapp-ai-checkout.test.js
+Menu-Flow-backend/test/whatsapp-ai-service.test.js
+Menu-Flow-backend/test/whatsapp-human.test.js
+Menu-Flow-backend/test/whatsapp.test.js
+Menu-Flow-frontend/app/empresa/whatsapp/page.tsx
+HOTFIX-ATENDIMENTO-NATURAL.md
+ARQUIVOS-HOTFIX-ATENDIMENTO-NATURAL.txt
