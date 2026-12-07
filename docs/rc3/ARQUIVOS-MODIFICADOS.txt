@@ -1,0 +1,43 @@
+Menu-Flow-frontend/app/admin/banners/page.tsx
+Menu-Flow-frontend/app/admin/cobrancas/mensalidades/page.tsx
+Menu-Flow-frontend/app/admin/cobrancas/planos/page.tsx
+Menu-Flow-frontend/app/admin/integracoes/page.tsx
+Menu-Flow-frontend/app/admin/page.tsx
+Menu-Flow-frontend/app/admin/restaurantes/[id]/page.tsx
+Menu-Flow-frontend/app/admin/restaurantes/page.tsx
+Menu-Flow-frontend/app/admin/taxa-de-desenvolvimento/page.tsx
+Menu-Flow-frontend/app/admin/tipos-estabelecimento/page.tsx
+Menu-Flow-frontend/app/admin/usuarios/page.tsx
+Menu-Flow-frontend/app/admin/whatsapp/page.tsx
+Menu-Flow-frontend/app/cliente/pedidos/page.tsx
+Menu-Flow-frontend/app/empresa/assinatura/page.tsx
+Menu-Flow-frontend/app/empresa/faturamento/page.tsx
+Menu-Flow-frontend/app/empresa/funcionarios/page.tsx
+Menu-Flow-frontend/app/empresa/page.tsx
+Menu-Flow-frontend/app/empresa/whatsapp/page.tsx
+Menu-Flow-frontend/app/funcionario/instalar-app/page.tsx
+Menu-Flow-frontend/app/globals.css
+Menu-Flow-frontend/app/layout.tsx
+Menu-Flow-frontend/app/page.tsx
+Menu-Flow-frontend/components/auth/AuthFrame.tsx
+Menu-Flow-frontend/components/auth/UserMenu.tsx
+Menu-Flow-frontend/components/dashboard/OrdersList.tsx
+Menu-Flow-frontend/components/empresa/BusinessHoursEditor.tsx
+Menu-Flow-frontend/components/empresa/CatalogManager.tsx
+Menu-Flow-frontend/components/finance/FinanceNavigation.tsx
+Menu-Flow-frontend/components/finance/WeeklyDevelopmentFee.tsx
+Menu-Flow-frontend/components/home/Header.tsx
+Menu-Flow-frontend/components/menu.tsx
+Menu-Flow-frontend/components/notifications/NotificationSettings.tsx
+Menu-Flow-frontend/components/pwa/PwaInstallPrompt.tsx
+Menu-Flow-frontend/components/tables/TablesWorkspace.tsx
+Menu-Flow-frontend/components/ui/charts.tsx
+Menu-Flow-frontend/components/ui/dashboard.tsx
+Menu-Flow-frontend/components/dashboard/DashboardShell.tsx
+Menu-Flow-frontend/app/empresa/clientes/page.tsx
+Menu-Flow-frontend/components/merchant-tools/MerchantTools.tsx
+Menu-Flow-frontend/components/merchant-tools/MerchantOperations.tsx
+
+NOVO CÓDIGO: Menu-Flow-frontend/components/pwa/ViewportObserver.tsx
+NOVOS SCRIPTS: scripts/check-responsive-css.py, scripts/check-responsive-pages.py
+NOVOS RELATÓRIOS: docs/rc3/ e ATUALIZACAO-FASE10.0-RC3-RESPONSIVIDADE.md

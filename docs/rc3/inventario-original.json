@@ -1,0 +1,2850 @@
+[
+  {
+    "arquivo": "app/(public)/cliente/login/page.tsx",
+    "rota": "/cliente/login",
+    "linhas": 91,
+    "sinais": {
+      "grid": [
+        "grid-cols-2"
+      ],
+      "flex": [
+        "flex"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/[slug]/login/page.tsx",
+    "rota": "/[slug]/login",
+    "linhas": 6,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/[slug]/page.tsx",
+    "rota": "/[slug]",
+    "linhas": 85,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/acompanhar/[orderNumber]/page.tsx",
+    "rota": "/acompanhar/[orderNumber]",
+    "linhas": 346,
+    "sinais": {
+      "grid": [
+        "grid-cols-[minmax(0,1fr)_minmax(300px,.8fr)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [
+        "min-h-screen"
+      ],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": [
+        "whitespace-nowrap"
+      ]
+    }
+  },
+  {
+    "arquivo": "app/admin/banners/page.tsx",
+    "rota": "/admin/banners",
+    "linhas": 315,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-4",
+        "grid-cols-[minmax(0,1fr)_145px]",
+        "grid-cols-[minmax(0,1fr)_minmax(72px,26%)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [
+        "overflow-hidden"
+      ],
+      "campos": [
+        "<form",
+        "<input",
+        "<textarea"
+      ],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/admin/cobrancas/mensalidades/page.tsx",
+    "rota": "/admin/cobrancas/mensalidades",
+    "linhas": 275,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-4",
+        "grid-cols-[minmax(160px,1fr)_minmax(120px,.8fr)_minmax(120px,.7fr)_minmax(180px,1fr)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<input",
+        "<select"
+      ],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [],
+      "graficos": [
+        "<ChartCard"
+      ],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/admin/cobrancas/page.tsx",
+    "rota": "/admin/cobrancas",
+    "linhas": 4,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/admin/cobrancas/planos/page.tsx",
+    "rota": "/admin/cobrancas/planos",
+    "linhas": 187,
+    "sinais": {
+      "grid": [
+        "grid-cols-3"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<fieldset",
+        "<form",
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [
+        "<DataTable"
+      ],
+      "graficos": [],
+      "nowrap": [
+        "whitespace-nowrap"
+      ]
+    }
+  },
+  {
+    "arquivo": "app/admin/conta/page.tsx",
+    "rota": "/admin/conta",
+    "linhas": 1,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/admin/integracoes/page.tsx",
+    "rota": "/admin/integracoes",
+    "linhas": 142,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-4",
+        "grid-cols-[.75fr_1.25fr]",
+        "grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input",
+        "<select"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [
+        "<ChartCard"
+      ],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/admin/layout.tsx",
+    "rota": "",
+    "linhas": 2,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/admin/notificacoes/page.tsx",
+    "rota": "/admin/notificacoes",
+    "linhas": 13,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/admin/page.tsx",
+    "rota": "/admin",
+    "linhas": 182,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-4",
+        "grid-cols-5"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input",
+        "<select"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [
+        "<ChartCard"
+      ],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/admin/pedidos/page.tsx",
+    "rota": "/admin/pedidos",
+    "linhas": 11,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/admin/restaurantes/[id]/page.tsx",
+    "rota": "/admin/restaurantes/[id]",
+    "linhas": 470,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-[minmax(0,1fr)_minmax(0,120px)_auto]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [],
+      "campos": [
+        "<fieldset",
+        "<form",
+        "<input",
+        "<select"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/admin/restaurantes/page.tsx",
+    "rota": "/admin/restaurantes",
+    "linhas": 749,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-4",
+        "grid-cols-5",
+        "grid-cols-[1.4fr_.9fr]",
+        "grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input",
+        "<select",
+        "<textarea"
+      ],
+      "dialogos": [
+        "<Dialog",
+        "<Modal"
+      ],
+      "tabelas": [],
+      "graficos": [
+        "<ChartCard"
+      ],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/admin/suporte/page.tsx",
+    "rota": "/admin/suporte",
+    "linhas": 2,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/admin/taxa-de-desenvolvimento/page.tsx",
+    "rota": "/admin/taxa-de-desenvolvimento",
+    "linhas": 211,
+    "sinais": {
+      "grid": [
+        "grid-cols-3",
+        "grid-cols-[minmax(0,1.5fr)_minmax(280px,1fr)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [
+        "<DataTable"
+      ],
+      "graficos": [
+        "<ChartCard"
+      ],
+      "nowrap": [
+        "whitespace-nowrap"
+      ]
+    }
+  },
+  {
+    "arquivo": "app/admin/tipos-estabelecimento/page.tsx",
+    "rota": "/admin/tipos-estabelecimento",
+    "linhas": 194,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-4",
+        "grid-cols-[minmax(180px,1.4fr)_minmax(200px,1fr)_auto]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input",
+        "<select"
+      ],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [],
+      "graficos": [
+        "<ChartCard"
+      ],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/admin/usuarios/page.tsx",
+    "rota": "/admin/usuarios",
+    "linhas": 295,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-4",
+        "grid-cols-[minmax(0,1.5fr)_minmax(0,1.1fr)_minmax(100px,.6fr)_auto]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [
+        "min-w-[min(100%,220px)]"
+      ],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input",
+        "<select"
+      ],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/admin/whatsapp/page.tsx",
+    "rota": "/admin/whatsapp",
+    "linhas": 192,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-5",
+        "grid-cols-[.7fr_1.3fr]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [
+        "overflow-auto",
+        "overflow-y-auto"
+      ],
+      "campos": [
+        "<form",
+        "<input",
+        "<select"
+      ],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [
+        "<table"
+      ],
+      "graficos": [
+        "<ChartCard"
+      ],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/cliente/conta/page.tsx",
+    "rota": "/cliente/conta",
+    "linhas": 5,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/cliente/enderecos/page.tsx",
+    "rota": "/cliente/enderecos",
+    "linhas": 188,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<fieldset",
+        "<form",
+        "<input"
+      ],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/cliente/layout.tsx",
+    "rota": "",
+    "linhas": 6,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/cliente/page.tsx",
+    "rota": "/cliente",
+    "linhas": 49,
+    "sinais": {
+      "grid": [
+        "grid-cols-3",
+        "grid-cols-[1fr_auto]"
+      ],
+      "flex": [
+        "flex"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/cliente/pedidos/page.tsx",
+    "rota": "/cliente/pedidos",
+    "linhas": 169,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [],
+      "campos": [
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/alertas/page.tsx",
+    "rota": "/empresa/alertas",
+    "linhas": 2,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/assinatura/page.tsx",
+    "rota": "/empresa/assinatura",
+    "linhas": 172,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-4",
+        "grid-cols-[minmax(140px,1fr)_minmax(150px,1fr)_minmax(90px,.6fr)_minmax(180px,1fr)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [
+        "overflow-hidden"
+      ],
+      "campos": [],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [],
+      "graficos": [
+        "<ChartCard"
+      ],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/cardapio/page.tsx",
+    "rota": "/empresa/cardapio",
+    "linhas": 8,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/categorias/page.tsx",
+    "rota": "/empresa/categorias",
+    "linhas": 5,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/clientes/page.tsx",
+    "rota": "/empresa/clientes",
+    "linhas": 87,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-5",
+        "grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,.8fr))_auto]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input",
+        "<select"
+      ],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [],
+      "graficos": [
+        "<ChartCard"
+      ],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/configuracoes/page.tsx",
+    "rota": "/empresa/configuracoes",
+    "linhas": 186,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-[minmax(0,15rem)_auto]",
+        "grid-cols-[minmax(0,1fr)_minmax(0,10rem)_auto]",
+        "grid-cols-[minmax(0,1fr)_minmax(18rem,.55fr)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [],
+      "campos": [
+        "<fieldset",
+        "<form",
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/conta/page.tsx",
+    "rota": "/empresa/conta",
+    "linhas": 5,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/dados/page.tsx",
+    "rota": "/empresa/dados",
+    "linhas": 250,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1.1fr)]"
+      ],
+      "flex": [
+        "flex"
+      ],
+      "largura": [
+        "max-w-[220px]"
+      ],
+      "altura": [],
+      "posicionamento": [
+        "sticky"
+      ],
+      "overflow": [
+        "overflow-hidden"
+      ],
+      "campos": [
+        "<form",
+        "<input",
+        "<textarea"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/despesas/page.tsx",
+    "rota": "/empresa/despesas",
+    "linhas": 2,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/estoque/page.tsx",
+    "rota": "/empresa/estoque",
+    "linhas": 2,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/faturamento/page.tsx",
+    "rota": "/empresa/faturamento",
+    "linhas": 433,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-4",
+        "grid-cols-[1fr_1fr_auto]",
+        "grid-cols-[minmax(0,1.6fr)_minmax(280px,1fr)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [
+        "sticky"
+      ],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input",
+        "<select"
+      ],
+      "dialogos": [],
+      "tabelas": [
+        "<DataTable"
+      ],
+      "graficos": [
+        "<ChartCard"
+      ],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/funcionarios/page.tsx",
+    "rota": "/empresa/funcionarios",
+    "linhas": 201,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-[minmax(0,1fr)_auto]",
+        "grid-cols-[minmax(0,1fr)_minmax(0,14rem)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<fieldset",
+        "<form",
+        "<input",
+        "<select"
+      ],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [],
+      "graficos": [
+        "<ChartCard"
+      ],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/horarios/page.tsx",
+    "rota": "/empresa/horarios",
+    "linhas": 2,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/instalar-app/page.tsx",
+    "rota": "/empresa/instalar-app",
+    "linhas": 61,
+    "sinais": {
+      "grid": [
+        "grid-cols-3",
+        "grid-cols-[auto_minmax(0,1fr)]",
+        "grid-cols-[minmax(0,1.5fr)_minmax(0,.85fr)]"
+      ],
+      "flex": [
+        "flex"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/layout.tsx",
+    "rota": "",
+    "linhas": 17,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/marketing/page.tsx",
+    "rota": "/empresa/marketing",
+    "linhas": 2,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/mesas/page.tsx",
+    "rota": "/empresa/mesas",
+    "linhas": 2,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/notificacoes/page.tsx",
+    "rota": "/empresa/notificacoes",
+    "linhas": 10,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/page.tsx",
+    "rota": "/empresa",
+    "linhas": 286,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-4",
+        "grid-cols-[minmax(0,1fr)_8rem_7rem_7rem]",
+        "grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input",
+        "<select"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [
+        "<ChartCard"
+      ],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/pedidos/page.tsx",
+    "rota": "/empresa/pedidos",
+    "linhas": 16,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/suporte/page.tsx",
+    "rota": "/empresa/suporte",
+    "linhas": 2,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/empresa/whatsapp/page.tsx",
+    "rota": "/empresa/whatsapp",
+    "linhas": 178,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-[minmax(0,1fr)_minmax(0,.7fr)]",
+        "grid-cols-[minmax(15rem,.7fr)_minmax(0,1.3fr)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [
+        "max-w-[82%]",
+        "max-w-[90%]"
+      ],
+      "altura": [
+        "max-h-[25rem]",
+        "max-h-[32rem]",
+        "min-h-[34rem]"
+      ],
+      "posicionamento": [],
+      "overflow": [
+        "overflow-hidden",
+        "overflow-y-auto"
+      ],
+      "campos": [
+        "<form",
+        "<input",
+        "<select",
+        "<textarea"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/error.tsx",
+    "rota": "",
+    "linhas": 18,
+    "sinais": {
+      "grid": [],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [
+        "min-h-[70dvh]"
+      ],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/exclusao-de-dados/page.tsx",
+    "rota": "/exclusao-de-dados",
+    "linhas": 53,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/funcionario/conta/page.tsx",
+    "rota": "/funcionario/conta",
+    "linhas": 1,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/funcionario/instalar-app/page.tsx",
+    "rota": "/funcionario/instalar-app",
+    "linhas": 37,
+    "sinais": {
+      "grid": [
+        "grid-cols-[1.1fr_.9fr]"
+      ],
+      "flex": [
+        "flex"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/funcionario/layout.tsx",
+    "rota": "",
+    "linhas": 11,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/funcionario/mesas/page.tsx",
+    "rota": "/funcionario/mesas",
+    "linhas": 2,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/funcionario/page.tsx",
+    "rota": "/funcionario",
+    "linhas": 36,
+    "sinais": {
+      "grid": [
+        "grid-cols-2"
+      ],
+      "flex": [
+        "flex"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/funcionario/pedidos/page.tsx",
+    "rota": "/funcionario/pedidos",
+    "linhas": 11,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/globals.css",
+    "rota": "",
+    "linhas": 139,
+    "sinais": {
+      "grid": [],
+      "flex": [
+        "flex"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [
+        "overflow-wrap"
+      ],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/layout.tsx",
+    "rota": "",
+    "linhas": 57,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/loading.tsx",
+    "rota": "",
+    "linhas": 10,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [
+        "min-h-[65dvh]"
+      ],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/login/page.tsx",
+    "rota": "/login",
+    "linhas": 76,
+    "sinais": {
+      "grid": [],
+      "flex": [
+        "flex"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/not-found.tsx",
+    "rota": "",
+    "linhas": 13,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [
+        "min-h-[75dvh]"
+      ],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/page.tsx",
+    "rota": "/",
+    "linhas": 163,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-[.8fr_1.2fr]",
+        "grid-cols-[1.1fr_1fr]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [
+        "max-w-[13ch]",
+        "max-w-[1440px]",
+        "max-w-[28rem]"
+      ],
+      "altura": [
+        "min-h-[620px]",
+        "min-h-screen"
+      ],
+      "posicionamento": [
+        "absolute",
+        "fixed"
+      ],
+      "overflow": [
+        "overflow-hidden"
+      ],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/politica-de-privacidade/page.tsx",
+    "rota": "/politica-de-privacidade",
+    "linhas": 66,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "app/termos-de-uso/page.tsx",
+    "rota": "/termos-de-uso",
+    "linhas": 61,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/AuthProvider.tsx",
+    "rota": "",
+    "linhas": 185,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/BrandLogo.tsx",
+    "rota": "",
+    "linhas": 23,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/DevelopmentFeeRow.tsx",
+    "rota": "",
+    "linhas": 12,
+    "sinais": {
+      "grid": [],
+      "flex": [
+        "flex"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/WhatsAppIcon.tsx",
+    "rota": "",
+    "linhas": 6,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [
+        "<svg"
+      ],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/admin/ImageUrlField.tsx",
+    "rota": "",
+    "linhas": 86,
+    "sinais": {
+      "grid": [],
+      "flex": [
+        "flex"
+      ],
+      "largura": [
+        "max-w-[260px]"
+      ],
+      "altura": [
+        "max-h-[420px]"
+      ],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/auth/AuthFrame.tsx",
+    "rota": "",
+    "linhas": 26,
+    "sinais": {
+      "grid": [
+        "grid-cols-[1fr_1.1fr]"
+      ],
+      "flex": [
+        "flex"
+      ],
+      "largura": [
+        "max-w-[12ch]"
+      ],
+      "altura": [
+        "min-h-[100dvh]",
+        "min-h-[36rem]",
+        "min-h-[9rem]"
+      ],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [
+        "overflow-hidden"
+      ],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/auth/PasswordField.tsx",
+    "rota": "",
+    "linhas": 19,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [],
+      "campos": [
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/auth/UserMenu.tsx",
+    "rota": "",
+    "linhas": 76,
+    "sinais": {
+      "grid": [],
+      "flex": [
+        "flex"
+      ],
+      "largura": [
+        "max-w-[10rem]",
+        "max-w-[6.25rem]",
+        "max-w-[calc(100vw-2.5rem)]",
+        "w-[6.5rem]"
+      ],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [
+        "overflow-hidden"
+      ],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": [
+        "whitespace-nowrap"
+      ]
+    }
+  },
+  {
+    "arquivo": "components/dashboard/AccountPage.tsx",
+    "rota": "",
+    "linhas": 109,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-[minmax(0,1.6fr)_minmax(260px,1fr)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/dashboard/DashboardContext.tsx",
+    "rota": "",
+    "linhas": 32,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/dashboard/DashboardShell.tsx",
+    "rota": "",
+    "linhas": 256,
+    "sinais": {
+      "grid": [],
+      "flex": [
+        "flex"
+      ],
+      "largura": [
+        "max-w-[135px]",
+        "max-w-[1700px]",
+        "max-w-[86vw]",
+        "w-[166px]",
+        "w-[258px]",
+        "w-[76px]",
+        "w-[min(260px,calc(100vw-1.2rem))]"
+      ],
+      "altura": [
+        "min-h-[42px]",
+        "min-h-[68px]",
+        "min-h-[74px]"
+      ],
+      "posicionamento": [
+        "absolute",
+        "fixed",
+        "sticky"
+      ],
+      "overflow": [
+        "overflow-y-auto"
+      ],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/dashboard/OrdersList.tsx",
+    "rota": "",
+    "linhas": 777,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-4",
+        "grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [
+        "overflow-hidden"
+      ],
+      "campos": [
+        "<form",
+        "<input",
+        "<select",
+        "<textarea"
+      ],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/dashboard/PrivateDashboard.tsx",
+    "rota": "",
+    "linhas": 4,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/dashboard/RoleGuard.tsx",
+    "rota": "",
+    "linhas": 35,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [
+        "min-h-screen"
+      ],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/empresa/BusinessHoursEditor.tsx",
+    "rota": "",
+    "linhas": 120,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-[minmax(0,14rem)_minmax(0,1fr)]",
+        "grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/empresa/CatalogManager.tsx",
+    "rota": "",
+    "linhas": 1318,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-4",
+        "grid-cols-5",
+        "grid-cols-6",
+        "grid-cols-[1fr_auto]",
+        "grid-cols-[minmax(0,1.15fr)_minmax(320px,.85fr)]",
+        "grid-cols-[minmax(0,1fr)_minmax(130px,.35fr)_48px]",
+        "grid-cols-[minmax(150px,1.3fr)_minmax(150px,1fr)_minmax(150px,.8fr)_auto_auto]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [
+        "overflow-hidden",
+        "overflow-y-auto"
+      ],
+      "campos": [
+        "<form",
+        "<input",
+        "<select",
+        "<textarea"
+      ],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [
+        "<DataTable"
+      ],
+      "graficos": [
+        "<ChartCard"
+      ],
+      "nowrap": [
+        "whitespace-nowrap"
+      ]
+    }
+  },
+  {
+    "arquivo": "components/empresa/EmpresaContext.tsx",
+    "rota": "",
+    "linhas": 42,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [
+        "min-h-screen"
+      ],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/empresa/EmpresaShell.tsx",
+    "rota": "",
+    "linhas": 83,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/empresa/WhatsappAiCommercial.tsx",
+    "rota": "",
+    "linhas": 30,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [
+        "overflow-hidden"
+      ],
+      "campos": [
+        "<form",
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/empresa/WhatsappAiPreferences.tsx",
+    "rota": "",
+    "linhas": 44,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-4"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [
+        "max-w-[85%]"
+      ],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [
+        "overflow-hidden",
+        "overflow-y-auto"
+      ],
+      "campos": [
+        "<input",
+        "<select",
+        "<textarea"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/empresa/WhatsappHandoffAlert.tsx",
+    "rota": "",
+    "linhas": 57,
+    "sinais": {
+      "grid": [],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/empresa/WhatsappSignup.tsx",
+    "rota": "",
+    "linhas": 74,
+    "sinais": {
+      "grid": [],
+      "flex": [
+        "flex"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/finance/FinanceNavigation.tsx",
+    "rota": "",
+    "linhas": 32,
+    "sinais": {
+      "grid": [],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/finance/WeeklyDevelopmentFee.tsx",
+    "rota": "",
+    "linhas": 104,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-4",
+        "grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.65fr)_auto]",
+        "grid-cols-[minmax(170px,1fr)_minmax(150px,1fr)_minmax(120px,.8fr)_minmax(180px,1fr)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<input",
+        "<select"
+      ],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/home/CitySelector.tsx",
+    "rota": "",
+    "linhas": 16,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [],
+      "campos": [
+        "<select"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/home/Discovery.tsx",
+    "rota": "",
+    "linhas": 165,
+    "sinais": {
+      "grid": [
+        "grid-cols-[minmax(9rem,15rem)_1fr]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [
+        "max-w-[1440px]"
+      ],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [
+        "overflow-x-auto"
+      ],
+      "campos": [
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/home/Header.tsx",
+    "rota": "",
+    "linhas": 56,
+    "sinais": {
+      "grid": [],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [
+        "max-w-[1440px]",
+        "max-w-[calc(100vw-2.5rem)]",
+        "w-[clamp(8.75rem,15vw,15.5rem)]"
+      ],
+      "altura": [
+        "min-h-[68px]",
+        "min-h-[94px]"
+      ],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": [
+        "whitespace-nowrap"
+      ]
+    }
+  },
+  {
+    "arquivo": "components/home/HomeBannerCarousel.tsx",
+    "rota": "",
+    "linhas": 54,
+    "sinais": {
+      "grid": [],
+      "flex": [
+        "flex"
+      ],
+      "largura": [
+        "max-w-[calc(100%-1rem)]"
+      ],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [
+        "overflow-hidden",
+        "overflow-x-auto"
+      ],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/home/PublicPricing.tsx",
+    "rota": "",
+    "linhas": 75,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3"
+      ],
+      "flex": [
+        "flex"
+      ],
+      "largura": [
+        "max-w-[1440px]"
+      ],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/home/SearchBar.tsx",
+    "rota": "",
+    "linhas": 11,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [],
+      "campos": [
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/legal/LegalPage.tsx",
+    "rota": "",
+    "linhas": 60,
+    "sinais": {
+      "grid": [
+        "grid-cols-[14rem_minmax(0,1fr)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [
+        "min-h-[72px]",
+        "min-h-screen"
+      ],
+      "posicionamento": [
+        "sticky"
+      ],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/locations/LocationSelects.tsx",
+    "rota": "",
+    "linhas": 8,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<select"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/menu.tsx",
+    "rota": "",
+    "linhas": 984,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-[minmax(0,1fr)_280px]",
+        "grid-cols-[minmax(0,1fr)_320px]",
+        "grid-cols-[minmax(0,1fr)_340px]",
+        "grid-cols-[minmax(0,1fr)_5.5rem]",
+        "grid-cols-[minmax(0,1fr)_7rem]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [
+        "max-w-[1440px]",
+        "w-[calc(100%-2rem)]"
+      ],
+      "altura": [
+        "max-h-[94dvh]",
+        "min-h-screen"
+      ],
+      "posicionamento": [
+        "absolute",
+        "fixed",
+        "sticky"
+      ],
+      "overflow": [
+        "overflow-hidden",
+        "overflow-x-auto",
+        "overflow-y-auto"
+      ],
+      "campos": [
+        "<fieldset",
+        "<form",
+        "<input",
+        "<select",
+        "<textarea"
+      ],
+      "dialogos": [
+        "<ModalFrame",
+        "<dialog"
+      ],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": [
+        "whitespace-nowrap"
+      ]
+    }
+  },
+  {
+    "arquivo": "components/merchant-tools/MerchantLoyalty.tsx",
+    "rota": "",
+    "linhas": 19,
+    "sinais": {
+      "grid": [
+        "grid-cols-2"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input",
+        "<select",
+        "<textarea"
+      ],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/merchant-tools/MerchantOperations.tsx",
+    "rota": "",
+    "linhas": 26,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-4"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input",
+        "<select"
+      ],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/merchant-tools/MerchantTools.tsx",
+    "rota": "",
+    "linhas": 54,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-3';",
+        "grid-cols-4",
+        "grid-cols-[1fr_1fr_auto]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input",
+        "<select",
+        "<textarea"
+      ],
+      "dialogos": [
+        "<Dialog"
+      ],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/notifications/DashboardNotifications.tsx",
+    "rota": "",
+    "linhas": 12,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/notifications/NotificationSettings.tsx",
+    "rota": "",
+    "linhas": 235,
+    "sinais": {
+      "grid": [
+        "grid-cols-3",
+        "grid-cols-[minmax(0,.92fr)_minmax(0,1.08fr)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [],
+      "campos": [
+        "<input"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/pwa/PwaInstallContext.tsx",
+    "rota": "",
+    "linhas": 118,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/pwa/PwaInstallPrompt.tsx",
+    "rota": "",
+    "linhas": 59,
+    "sinais": {
+      "grid": [
+        "grid-cols-[auto_minmax(0,1fr)_auto]"
+      ],
+      "flex": [
+        "flex"
+      ],
+      "largura": [
+        "max-w-[470px]"
+      ],
+      "altura": [],
+      "posicionamento": [
+        "fixed"
+      ],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/pwa/PwaRegister.tsx",
+    "rota": "",
+    "linhas": 32,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/restaurants/RestaurantCard.tsx",
+    "rota": "",
+    "linhas": 48,
+    "sinais": {
+      "grid": [],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [
+        "max-w-[calc(100%-1.5rem)]"
+      ],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [
+        "overflow-hidden"
+      ],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": [
+        "whitespace-nowrap"
+      ]
+    }
+  },
+  {
+    "arquivo": "components/restaurants/RestaurantGrid.tsx",
+    "rota": "",
+    "linhas": 16,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-4';"
+      ],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [
+        "overflow-hidden"
+      ],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/support/SupportPanel.tsx",
+    "rota": "",
+    "linhas": 23,
+    "sinais": {
+      "grid": [
+        "grid-cols-2"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [
+        "<form",
+        "<input",
+        "<select",
+        "<textarea"
+      ],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/tables/TablesWorkspace.tsx",
+    "rota": "",
+    "linhas": 647,
+    "sinais": {
+      "grid": [
+        "grid-cols-2",
+        "grid-cols-3",
+        "grid-cols-4",
+        "grid-cols-6",
+        "grid-cols-[.85fr_1.15fr_.9fr]",
+        "grid-cols-[.8fr_1.2fr]",
+        "grid-cols-[1fr_auto]",
+        "grid-cols-[minmax(0,1.55fr)_minmax(270px,.75fr)]"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [
+        "max-w-[1450px]"
+      ],
+      "altura": [
+        "max-h-[420px]",
+        "min-h-[142px]",
+        "min-h-[82px]"
+      ],
+      "posicionamento": [],
+      "overflow": [
+        "overflow-x-auto",
+        "overflow-y-auto"
+      ],
+      "campos": [
+        "<fieldset",
+        "<form",
+        "<input",
+        "<select",
+        "<textarea"
+      ],
+      "dialogos": [
+        "<Dialog",
+        "<Modal"
+      ],
+      "tabelas": [],
+      "graficos": [
+        "<ChartCard"
+      ],
+      "nowrap": [
+        "whitespace-nowrap"
+      ]
+    }
+  },
+  {
+    "arquivo": "components/ui/charts.tsx",
+    "rota": "",
+    "linhas": 44,
+    "sinais": {
+      "grid": [],
+      "flex": [
+        "flex"
+      ],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [
+        "absolute"
+      ],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [
+        "<svg"
+      ],
+      "nowrap": []
+    }
+  },
+  {
+    "arquivo": "components/ui/dashboard.tsx",
+    "rota": "",
+    "linhas": 102,
+    "sinais": {
+      "grid": [
+        "grid-cols-1",
+        "grid-cols-3"
+      ],
+      "flex": [
+        "flex",
+        "flex-wrap"
+      ],
+      "largura": [
+        "max-w-[65ch]",
+        "w-[calc(100%-2rem)]"
+      ],
+      "altura": [
+        "max-h-[calc(100dvh-2rem)]"
+      ],
+      "posicionamento": [],
+      "overflow": [
+        "overflow-x-auto",
+        "overflow-y-auto"
+      ],
+      "campos": [],
+      "dialogos": [
+        "<dialog"
+      ],
+      "tabelas": [
+        "<table"
+      ],
+      "graficos": [],
+      "nowrap": [
+        "whitespace-nowrap"
+      ]
+    }
+  },
+  {
+    "arquivo": "tailwind.config.ts",
+    "rota": "",
+    "linhas": 36,
+    "sinais": {
+      "grid": [],
+      "flex": [],
+      "largura": [],
+      "altura": [],
+      "posicionamento": [],
+      "overflow": [],
+      "campos": [],
+      "dialogos": [],
+      "tabelas": [],
+      "graficos": [],
+      "nowrap": []
+    }
+  }
+]

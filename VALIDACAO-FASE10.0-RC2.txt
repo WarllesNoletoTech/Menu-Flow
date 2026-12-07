@@ -1,0 +1,28 @@
+Base: RC1.
+Frontend: 44/44 testes existentes de bibliotecas.
+Backend: 14 aprovados (9 novos e 5 existentes). 1 integração nova ignorada: ausência de URI de MongoDB de teste.
+Typecheck estrito dos três módulos puros passou.
+Transpilação sintática: 267 arquivos TS/TSX, zero erros.
+Build/typecheck integral: pendente. npm ci --offline --ignore-scripts: ENOTCACHED @nestjs/cli.
+Sem deploy ou testes com serviços reais.
+Arquivos modificados:
+Menu-Flow-backend/src/notifications/notifications.service.ts
+Menu-Flow-backend/src/merchant-tools/merchant-tools.controller.ts
+Menu-Flow-backend/src/merchant-tools/merchant-tools.module.ts
+Menu-Flow-backend/src/merchant-tools/merchant-tools.schemas.ts
+Menu-Flow-frontend/components/merchant-tools/MerchantTools.tsx
+Novos arquivos:
+ATUALIZACAO-FASE10.0-RC2-OPERACOES-FIDELIDADE.md
+Menu-Flow-backend/src/merchant-tools/merchant-loyalty-logic.ts
+Menu-Flow-backend/src/merchant-tools/merchant-loyalty.controller.ts
+Menu-Flow-backend/src/merchant-tools/merchant-loyalty.schemas.ts
+Menu-Flow-backend/src/merchant-tools/merchant-operations-logic.ts
+Menu-Flow-backend/src/merchant-tools/merchant-operations.controller.ts
+Menu-Flow-backend/src/merchant-tools/merchant-operations.schemas.ts
+Menu-Flow-backend/src/merchant-tools/merchant-operations.service.ts
+Menu-Flow-backend/test/merchant-operations-logic.test.js
+Menu-Flow-backend/test/merchant-operations.integration.test.js
+Menu-Flow-frontend/components/merchant-tools/MerchantLoyalty.tsx
+Menu-Flow-frontend/components/merchant-tools/MerchantOperations.tsx
+VALIDACAO-FASE10.0-RC2.txt
+Nenhum arquivo da base removido.

@@ -1,0 +1,529 @@
+[
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      360,
+      640
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      360,
+      800
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      375,
+      667
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      375,
+      812
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      393,
+      852
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      412,
+      915
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      414,
+      896
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      430,
+      932
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      600,
+      960
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      768,
+      1024
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      820,
+      1180
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      1024,
+      1366
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      1024,
+      600
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      1280,
+      720
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      1366,
+      768
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      1536,
+      864
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      1600,
+      900
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      2560,
+      1440
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      3440,
+      1440
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      3840,
+      2160
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      568,
+      320
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      667,
+      375
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      540,
+      720
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      280,
+      653
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  },
+  {
+    "viewport": [
+      640,
+      360
+    ],
+    "checks": {
+      "documento_sem_overflow": true,
+      "tabela_localizada": true,
+      "dialogo_na_viewport": true,
+      "escape": true,
+      "tema": true,
+      "tema_sem_overflow": true,
+      "campo_preservado_ao_girar": true,
+      "menu_fixture": true
+    },
+    "ok": true
+  }
+]

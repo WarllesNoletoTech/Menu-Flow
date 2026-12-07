@@ -1,0 +1,17 @@
+
+> build
+> npm run build --workspace @menu-flow/frontend && npm run build --workspace @menu-flow/backend
+
+
+> build
+> next build
+
+sh: 1: next: not found
+npm error Lifecycle script `build` failed with error:
+npm error code 127
+npm error path /tmp/mfrc3/Menu-Flow-frontend
+npm error workspace @menu-flow/frontend
+npm error location /tmp/mfrc3/Menu-Flow-frontend
+npm error command failed
+npm error command sh -c next build
+exit=127
