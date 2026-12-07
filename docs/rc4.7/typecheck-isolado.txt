@@ -1,0 +1,1 @@
+TypeScript strict: exit 0; módulos whatsapp-conversation, whatsapp-language, whatsapp-ai.provider e método informationalReply extraído, com declarações tipadas substitutas para dependências. Não é typecheck integral.

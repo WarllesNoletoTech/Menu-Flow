@@ -1,0 +1,375 @@
+TAP version 13
+# Subtest: conversational pickup, payment, cash change and confirmation create exactly one order with authoritative pricing
+ok 1 - conversational pickup, payment, cash change and confirmation create exactly one order with authoritative pricing
+  ---
+  duration_ms: 88.420361
+  type: 'test'
+  ...
+# Subtest: delivery requires address and valid payment, then uses delivery pricing from checkout
+ok 2 - delivery requires address and valid payment, then uses delivery pricing from checkout
+  ---
+  duration_ms: 21.243214
+  type: 'test'
+  ...
+# Subtest: price change invalidates prior confirmation and asks for a new one
+ok 3 - price change invalidates prior confirmation and asks for a new one
+  ---
+  duration_ms: 6.503336
+  type: 'test'
+  ...
+# Subtest: unavailable or missing addon prevents cart mutation and displays clarification
+ok 4 - unavailable or missing addon prevents cart mutation and displays clarification
+  ---
+  duration_ms: 3.694339
+  type: 'test'
+  ...
+# Subtest: pilot off never creates order and offers public menu link
+ok 5 - pilot off never creates order and offers public menu link
+  ---
+  duration_ms: 3.122171
+  type: 'test'
+  ...
+# Subtest: checkout aliases and address validation are deterministic
+ok 6 - checkout aliases and address validation are deterministic
+  ---
+  duration_ms: 0.729921
+  type: 'test'
+  ...
+# Subtest: plain customer name is captured in checkout without provider or prefix
+ok 7 - plain customer name is captured in checkout without provider or prefix
+  ---
+  duration_ms: 10.406013
+  type: 'test'
+  ...
+# Subtest: a yes without a pending quote does not create a purchase
+ok 8 - a yes without a pending quote does not create a purchase
+  ---
+  duration_ms: 0.446511
+  type: 'test'
+  ...
+# Subtest: delivery can switch from pickup and accept a plain street, complete missing fields, store the map and confirm
+ok 9 - delivery can switch from pickup and accept a plain street, complete missing fields, store the map and confirm
+  ---
+  duration_ms: 6.652607
+  type: 'test'
+  ...
+# Subtest: delivery fragments preserve prior fields, CEP is optional, payment skips optional map
+ok 10 - delivery fragments preserve prior fields, CEP is optional, payment skips optional map
+  ---
+  duration_ms: 5.279304
+  type: 'test'
+  ...
+# Subtest: combined greeting at checkout does not clear the cart, advance state or call provider
+ok 11 - combined greeting at checkout does not clear the cart, advance state or call provider
+  ---
+  duration_ms: 3.629953
+  type: 'test'
+  ...
+# Subtest: generic product request sends actual store products and returns real price
+ok 12 - generic product request sends actual store products and returns real price
+  ---
+  duration_ms: 79.147144
+  type: 'test'
+  ...
+# Subtest: OpenAI error uses catalog fallback and records unconfirmed usage
+ok 13 - OpenAI error uses catalog fallback and records unconfirmed usage
+  ---
+  duration_ms: 5.775659
+  type: 'test'
+  ...
+# Subtest: disabled AI never queries provider or products
+ok 14 - disabled AI never queries provider or products
+  ---
+  duration_ms: 0.427804
+  type: 'test'
+  ...
+# Subtest: fixed greeting never consumes provider
+ok 15 - fixed greeting never consumes provider
+  ---
+  duration_ms: 0.911399
+  type: 'test'
+  ...
+# Subtest: configured usage limit prevents a provider call but still shows catalog
+ok 16 - configured usage limit prevents a provider call but still shows catalog
+  ---
+  duration_ms: 2.037566
+  type: 'test'
+  ...
+# Subtest: diagnostic verifies explicit price question and selected product
+ok 17 - diagnostic verifies explicit price question and selected product
+  ---
+  duration_ms: 1.53359
+  type: 'test'
+  ...
+# Subtest: diagnostic distinguishes valid structured response from wrong intent
+ok 18 - diagnostic distinguishes valid structured response from wrong intent
+  ---
+  duration_ms: 1.062022
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects wrong product and HTTP failure separately
+ok 19 - diagnostic rejects wrong product and HTTP failure separately
+  ---
+  duration_ms: 2.331411
+  type: 'test'
+  ...
+# Subtest: pizza request never selects esfiha with same flavor, and size clarification stays short
+not ok 20 - pizza request never selects esfiha with same flavor, and size clarification stays short
+  ---
+  duration_ms: 11.612639
+  type: 'test'
+  location: '/tmp/mf46/Menu-Flow-backend/test/whatsapp-ai-service.test.js:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /Sabor 9|Grande/. Input:
+    
+    'Monte sua Pizza - Média — R$ 60,00\n' +
+      'Qual sabor você prefere? Pode escolher até 2. \n' +
+      '1. Calabresa\n' +
+      '2. Sabor 0\n' +
+      '3. Sabor 1\n' +
+      '4. Sabor 2\n' +
+      '5. Sabor 3\n' +
+      '6. Sabor 4\n' +
+      '7. Sabor 5\n' +
+      '8. Sabor 6\n' +
+      '9. Sabor 7\n' +
+      '10. Sabor 8\n' +
+      '11. Sabor 9\n' +
+      '12. Sabor 10\n' +
+      '13. Sabor 11\n' +
+      'Cardápio digital: https://example.test/loja'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    Monte sua Pizza - Média — R$ 60,00
+    Qual sabor você prefere? Pode escolher até 2. 
+    1. Calabresa
+    2. Sabor 0
+    3. Sabor 1
+    4. Sabor 2
+    5. Sabor 3
+    6. Sabor 4
+    7. Sabor 5
+    8. Sabor 6
+    9. Sabor 7
+    10. Sabor 8
+    11. Sabor 9
+    12. Sabor 10
+    13. Sabor 11
+    Cardápio digital: https://example.test/loja
+  operator: 'doesNotMatch'
+  stack: |-
+    /tmp/mf46/Menu-Flow-backend/test/whatsapp-ai-service.test.js:43:129
+    async run (/tmp/mf46/Menu-Flow-backend/test/whatsapp-ai-service.test.js:18:373)
+    async TestContext.<anonymous> (/tmp/mf46/Menu-Flow-backend/test/whatsapp-ai-service.test.js:41:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: all pizza sizes are shown, G selects only Grande, and follow-up flavor cannot switch to Gigante
+ok 21 - all pizza sizes are shown, G selects only Grande, and follow-up flavor cannot switch to Gigante
+  ---
+  duration_ms: 21.0717
+  type: 'test'
+  ...
+# Subtest: non-food size variants and drink volume constrain model candidates
+ok 22 - non-food size variants and drink volume constrain model candidates
+  ---
+  duration_ms: 8.207269
+  type: 'test'
+  ...
+# Subtest: linked orders accepts only string keys scoped to the current conversation and preserves missing status
+ok 23 - linked orders accepts only string keys scoped to the current conversation and preserves missing status
+  ---
+  duration_ms: 0.792653
+  type: 'test'
+  ...
+# Subtest: civil date follows shop timezone, including the UTC day boundary
+ok 24 - civil date follows shop timezone, including the UTC day boundary
+  ---
+  duration_ms: 19.527068
+  type: 'test'
+  ...
+# Subtest: relative references use previous calendar week/month and last named weekday
+ok 25 - relative references use previous calendar week/month and last named weekday
+  ---
+  duration_ms: 1.587921
+  type: 'test'
+  ...
+# Subtest: tracking and modification are not treated as repeat permission
+ok 26 - tracking and modification are not treated as repeat permission
+  ---
+  duration_ms: 0.218173
+  type: 'test'
+  ...
+# Subtest: history date filters and previous order do not substitute the latest
+ok 27 - history date filters and previous order do not substitute the latest
+  ---
+  duration_ms: 1.147489
+  type: 'test'
+  ...
+# Subtest: favorites use frequency and recency; duplicate lines count as one order
+ok 28 - favorites use frequency and recency; duplicate lines count as one order
+  ---
+  duration_ms: 1.096923
+  type: 'test'
+  ...
+# Subtest: FAQ understands clear synonyms but abstains on competing or dynamic topics
+ok 29 - FAQ understands clear synonyms but abstains on competing or dynamic topics
+  ---
+  duration_ms: 2.318342
+  type: 'test'
+  ...
+# Subtest: personalized suggestions favor history only among available safe products
+ok 30 - personalized suggestions favor history only among available safe products
+  ---
+  duration_ms: 1.245474
+  type: 'test'
+  ...
+# Subtest: explicit day uses shop year and rejects invalid dates and compound historical orders
+ok 31 - explicit day uses shop year and rejects invalid dates and compound historical orders
+  ---
+  duration_ms: 0.748368
+  type: 'test'
+  ...
+# Subtest: funnel and simulation stats are separately scoped to the merchant and never infer profit
+ok 32 - funnel and simulation stats are separately scoped to the merchant and never infer profit
+  ---
+  duration_ms: 13.870131
+  type: 'test'
+  ...
+# Subtest: recovery query is tenant scoped in both stages and requires latest abandoned, unconfirmed session
+ok 33 - recovery query is tenant scoped in both stages and requires latest abandoned, unconfirmed session
+  ---
+  duration_ms: 2.547862
+  type: 'test'
+  ...
+# Subtest: store budget report includes all three call kinds and applies tenant scope to counts and aggregation
+ok 34 - store budget report includes all three call kinds and applies tenant scope to counts and aggregation
+  ---
+  duration_ms: 20.874158
+  type: 'test'
+  ...
+# Subtest: numbered choices are contextual and accept spoken or typed options, not arbitrary numbers
+ok 35 - numbered choices are contextual and accept spoken or typed options, not arbitrary numbers
+  ---
+  duration_ms: 4.211264
+  type: 'test'
+  ...
+# Subtest: voice punctuation, spoken CEP digits, slang and quantity hints
+ok 36 - voice punctuation, spoken CEP digits, slang and quantity hints
+  ---
+  duration_ms: 3.112217
+  type: 'test'
+  ...
+# Subtest: ambiguous product model selection is blocked; a numbered choice builds the exact product and payment without provider
+ok 37 - ambiguous product model selection is blocked; a numbered choice builds the exact product and payment without provider
+  ---
+  duration_ms: 57.281414
+  type: 'test'
+  ...
+# Subtest: price consultation followed by a number does not add to cart until customer agrees
+ok 38 - price consultation followed by a number does not add to cart until customer agrees
+  ---
+  duration_ms: 4.212245
+  type: 'test'
+  ...
+# Subtest: numbered multi-flavor selection respects minimum, optional add-on, quantity and original product
+ok 39 - numbered multi-flavor selection respects minimum, optional add-on, quantity and original product
+  ---
+  duration_ms: 5.28312
+  type: 'test'
+  ...
+# Subtest: multiple distinct items across food and beverage categories reach the model and cart
+ok 40 - multiple distinct items across food and beverage categories reach the model and cart
+  ---
+  duration_ms: 2.223992
+  type: 'test'
+  ...
+# Subtest: a model classifying uncertainty as HUMAN does not silently pause an AI conversation
+ok 41 - a model classifying uncertainty as HUMAN does not silently pause an AI conversation
+  ---
+  duration_ms: 2.446361
+  type: 'test'
+  ...
+# Subtest: download refreshes an expired media URL once and never leaks credentials to an untrusted redirect
+ok 42 - download refreshes an expired media URL once and never leaks credentials to an untrusted redirect
+  ---
+  duration_ms: 5.823099
+  type: 'test'
+  ...
+# Subtest: trusted redirect is followed, forbidden provider response is not retried, safe diagnostics contain no raw error message
+ok 43 - trusted redirect is followed, forbidden provider response is not retried, safe diagnostics contain no raw error message
+  ---
+  duration_ms: 1.871841
+  type: 'test'
+  ...
+# Subtest: audio diagnostic uses valid synthetic Ogg and a real-shaped transcriptions request
+ok 44 - audio diagnostic uses valid synthetic Ogg and a real-shaped transcriptions request
+  ---
+  duration_ms: 0.948004
+  type: 'test'
+  ...
+# Subtest: session-based usage scope keeps daily and monthly limits independent
+ok 45 - session-based usage scope keeps daily and monthly limits independent
+  ---
+  duration_ms: 0.211023
+  type: 'test'
+  ...
+# Subtest: failed audio stays automatic, persists safe failure, next text is processed and explicit human still works
+ok 46 - failed audio stays automatic, persists safe failure, next text is processed and explicit human still works
+  ---
+  duration_ms: 3.047101
+  type: 'test'
+  ...
+# Subtest: successful voice uses the same text flow and contextual 4 does not trigger handoff
+ok 47 - successful voice uses the same text flow and contextual 4 does not trigger handoff
+  ---
+  duration_ms: 0.866793
+  type: 'test'
+  ...
+# Subtest: catalog aliases support marmitas, acai, hamburgers, drinks and spelling suggestions
+not ok 48 - catalog aliases support marmitas, acai, hamburgers, drinks and spelling suggestions
+  ---
+  duration_ms: 1.027081
+  type: 'test'
+  location: '/tmp/mf46/Menu-Flow-backend/test/whatsapp-resilience.test.js:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'quero uma marmita'
+    - 'me ve uma marmita'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'me ve uma marmita'
+  actual: 'quero uma marmita'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/mf46/Menu-Flow-backend/test/whatsapp-resilience.test.js:43:234)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: numbered options for non-pizza menu select the requested marmita or acai without guessing
+ok 49 - numbered options for non-pizza menu select the requested marmita or acai without guessing
+  ---
+  duration_ms: 6.138136
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 47
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 394.412584

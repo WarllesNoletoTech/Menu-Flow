@@ -1,0 +1,46 @@
+TAP version 13
+# node:internal/modules/cjs/loader:1404
+#   throw err;
+#   ^
+# Error: Cannot find module '@nestjs/common'
+# Require stack:
+# - /tmp/mf46/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js
+# - /tmp/mf46/Menu-Flow-backend/test/whatsapp-ai-checkout.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+#     at Function._load (node:internal/modules/cjs/loader:1211:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/tmp/mf46/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js:18:18)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/tmp/mf46/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.service.js',
+#     '/tmp/mf46/Menu-Flow-backend/test/whatsapp-ai-checkout.test.js'
+#   ]
+# }
+# Node.js v22.16.0
+# Subtest: test/whatsapp-ai-checkout.test.js
+not ok 1 - test/whatsapp-ai-checkout.test.js
+  ---
+  duration_ms: 35.19738
+  type: 'test'
+  location: '/tmp/mf46/Menu-Flow-backend/test/whatsapp-ai-checkout.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 41.602032
