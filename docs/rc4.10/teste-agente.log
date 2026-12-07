@@ -1,0 +1,388 @@
+TAP version 13
+# Subtest: agent uses Responses tools, strict output, no provider persistence, bounded continuation
+ok 1 - agent uses Responses tools, strict output, no provider persistence, bounded continuation
+  ---
+  duration_ms: 1.805475
+  type: 'test'
+  ...
+# Subtest: provider transport uses expected API and returns observed usage
+ok 2 - provider transport uses expected API and returns observed usage
+  ---
+  duration_ms: 16.225542
+  type: 'test'
+  ...
+# Subtest: no unnecessary second API call for final answer
+ok 3 - no unnecessary second API call for final answer
+  ---
+  duration_ms: 1.062761
+  type: 'test'
+  ...
+# Subtest: search tool sends a stateless function_call_output matched to call_id, new IDs only read-only
+ok 4 - search tool sends a stateless function_call_output matched to call_id, new IDs only read-only
+  ---
+  duration_ms: 0.784557
+  type: 'test'
+  ...
+# Subtest: active choice search cannot broaden product scope
+ok 5 - active choice search cannot broaden product scope
+  ---
+  duration_ms: 0.397902
+  type: 'test'
+  ...
+# Subtest: unknown ID cannot retrieve option data
+ok 6 - unknown ID cannot retrieve option data
+  ---
+  duration_ms: 0.354297
+  type: 'test'
+  ...
+# Subtest: option lookup returns actual group IDs and prices
+ok 7 - option lookup returns actual group IDs and prices
+  ---
+  duration_ms: 0.339185
+  type: 'test'
+  ...
+# Subtest: cart tool returns only supplied safe state, without external side effects
+ok 8 - cart tool returns only supplied safe state, without external side effects
+  ---
+  duration_ms: 0.22847
+  type: 'test'
+  ...
+# Subtest: store info tool uses supplied data and no client identifiers
+ok 9 - store info tool uses supplied data and no client identifiers
+  ---
+  duration_ms: 0.461577
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool confirmar_pedido{}
+ok 10 - reject unsafe or invalid tool confirmar_pedido{}
+  ---
+  duration_ms: 0.607123
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_cardapio{"busca":"pizza","restaurantId":"aaaaaaa
+ok 11 - reject unsafe or invalid tool consultar_cardapio{"busca":"pizza","restaurantId":"aaaaaaa
+  ---
+  duration_ms: 0.218885
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_cardapio{"busca":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ok 12 - reject unsafe or invalid tool consultar_cardapio{"busca":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  ---
+  duration_ms: 0.099518
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_opcoes{"produtoId":"bad"}
+ok 13 - reject unsafe or invalid tool consultar_opcoes{"produtoId":"bad"}
+  ---
+  duration_ms: 0.12781
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_carrinho{"customerPhone":"123"}
+ok 14 - reject unsafe or invalid tool consultar_carrinho{"customerPhone":"123"}
+  ---
+  duration_ms: 0.08753
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_loja{"restaurantId":"aaaaaaaaaaaaaaaaaaaaaaa
+ok 15 - reject unsafe or invalid tool consultar_loja{"restaurantId":"aaaaaaaaaaaaaaaaaaaaaaa
+  ---
+  duration_ms: 0.070996
+  type: 'test'
+  ...
+# Subtest: refuse multiple function calls, even if provider violates parallel_tool_calls
+ok 16 - refuse multiple function calls, even if provider violates parallel_tool_calls
+  ---
+  duration_ms: 0.258735
+  type: 'test'
+  ...
+# Subtest: continuation refuses third paid request and repeated tool execution
+ok 17 - continuation refuses third paid request and repeated tool execution
+  ---
+  duration_ms: 0.249862
+  type: 'test'
+  ...
+# Subtest: budget denied on second request ends safely without a third request
+ok 18 - budget denied on second request ends safely without a third request
+  ---
+  duration_ms: 0.14758
+  type: 'test'
+  ...
+# Subtest: incomplete and refusal cannot become plans
+ok 19 - incomplete and refusal cannot become plans
+  ---
+  duration_ms: 0.222021
+  type: 'test'
+  ...
+# Subtest: configuration plan requires matching single ID
+ok 20 - configuration plan requires matching single ID
+  ---
+  duration_ms: 1.160486
+  type: 'test'
+  ...
+# Subtest: partial mandatory selection remains incomplete, preserves selection
+ok 21 - partial mandatory selection remains incomplete, preserves selection
+  ---
+  duration_ms: 0.407606
+  type: 'test'
+  ...
+# Subtest: complete mandatory selection proceeds to optional group
+ok 22 - complete mandatory selection proceeds to optional group
+  ---
+  duration_ms: 0.117655
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: foreign addon
+ok 23 - reject invalid plan: foreign addon
+  ---
+  duration_ms: 0.065757
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: foreign product
+ok 24 - reject invalid plan: foreign product
+  ---
+  duration_ms: 0.03339
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: duplicate option
+ok 25 - reject invalid plan: duplicate option
+  ---
+  duration_ms: 0.132206
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: wrong group
+ok 26 - reject invalid plan: wrong group
+  ---
+  duration_ms: 0.049494
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: quantity changed
+ok 27 - reject invalid plan: quantity changed
+  ---
+  duration_ms: 0.035623
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: required group not complete
+ok 28 - reject invalid plan: required group not complete
+  ---
+  duration_ms: 0.040139
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: quantity over max
+ok 29 - reject invalid plan: quantity over max
+  ---
+  duration_ms: 0.029303
+  type: 'test'
+  ...
+# Subtest: short contextual question Qual tipo de produto você procura?
+ok 30 - short contextual question Qual tipo de produto você procura?
+  ---
+  duration_ms: 0.350942
+  type: 'test'
+  ...
+# Subtest: short contextual question Você prefere algo doce ou salgado?
+ok 31 - short contextual question Você prefere algo doce ou salgado?
+  ---
+  duration_ms: 0.056323
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual seu CPF?
+ok 32 - block unsafe generated question Qual seu CPF?
+  ---
+  duration_ms: 0.059118
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual sua senha?
+ok 33 - block unsafe generated question Qual sua senha?
+  ---
+  duration_ms: 0.032769
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Pode pagar no Pix?
+ok 34 - block unsafe generated question Pode pagar no Pix?
+  ---
+  duration_ms: 0.031126
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Seu pedido foi confirmado. Quer mais?
+ok 35 - block unsafe generated question Seu pedido foi confirmado. Quer mais?
+  ---
+  duration_ms: 0.083043
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Quer nossa promoção grátis?
+ok 36 - block unsafe generated question Quer nossa promoção grátis?
+  ---
+  duration_ms: 0.044426
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual https://bad.test?
+ok 37 - block unsafe generated question Qual https://bad.test?
+  ---
+  duration_ms: 0.032468
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Quer 5 pizzas?
+ok 38 - block unsafe generated question Quer 5 pizzas?
+  ---
+  duration_ms: 0.041501
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual opção? Qual outra?
+ok 39 - block unsafe generated question Qual opção? Qual outra?
+  ---
+  duration_ms: 0.03355
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual cartão?
+ok 40 - block unsafe generated question Qual cartão?
+  ---
+  duration_ms: 0.034121
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual seu endereço?
+ok 41 - block unsafe generated question Qual seu endereço?
+  ---
+  duration_ms: 0.036405
+  type: 'test'
+  ...
+# Subtest: social generated only for safe social openings, no operational promises
+ok 42 - social generated only for safe social openings, no operational promises
+  ---
+  duration_ms: 0.886729
+  type: 'test'
+  ...
+# Subtest: full natural pizza request: size by slices, two named halves, no repeated flavors, optional border and checkout
+ok 43 - full natural pizza request: size by slices, two named halves, no repeated flavors, optional border and checkout
+  ---
+  duration_ms: 41.470569
+  type: 'test'
+  ...
+# Subtest: one flavor in incomplete required group is retained when the client supplies the missing flavor
+ok 44 - one flavor in incomplete required group is retained when the client supplies the missing flavor
+  ---
+  duration_ms: 4.371793
+  type: 'test'
+  ...
+# Subtest: ambiguous spoken flavor plan gets a concise confirmation before mutation, then preserves choices
+ok 45 - ambiguous spoken flavor plan gets a concise confirmation before mutation, then preserves choices
+  ---
+  duration_ms: 2.543643
+  type: 'test'
+  ...
+# Subtest: declining proposal leaves pending line and cart unchanged
+ok 46 - declining proposal leaves pending line and cart unchanged
+  ---
+  duration_ms: 1.51946
+  type: 'test'
+  ...
+# Subtest: model side question cannot insert a flavor
+ok 47 - model side question cannot insert a flavor
+  ---
+  duration_ms: 2.085803
+  type: 'test'
+  ...
+# Subtest: actual tool continuation reserves and accounts for both requests separately, no checkout mutation
+ok 48 - actual tool continuation reserves and accounts for both requests separately, no checkout mutation
+  ---
+  duration_ms: 5.362105
+  type: 'test'
+  ...
+# Subtest: hard conversation limit stops paid second request without exceeding quota
+ok 49 - hard conversation limit stops paid second request without exceeding quota
+  ---
+  duration_ms: 3.555619
+  type: 'test'
+  ...
+# Subtest: duplicate message reservation does not trigger another paid request
+ok 50 - duplicate message reservation does not trigger another paid request
+  ---
+  duration_ms: 2.471807
+  type: 'test'
+  ...
+# Subtest: agent opt-out restores legacy request body and no tools
+ok 51 - agent opt-out restores legacy request body and no tools
+  ---
+  duration_ms: 1.454954
+  type: 'test'
+  ...
+# Subtest: unknown social response can be naturally phrased without asking the catalog
+ok 52 - unknown social response can be naturally phrased without asking the catalog
+  ---
+  duration_ms: 1.339102
+  type: 'test'
+  ...
+# Subtest: current pending line is sent without personal checkout data
+ok 53 - current pending line is sent without personal checkout data
+  ---
+  duration_ms: 0.963944
+  type: 'test'
+  ...
+# Subtest: catalog-independent validated option plan: Açaí
+ok 54 - catalog-independent validated option plan: Açaí
+  ---
+  duration_ms: 0.129242
+  type: 'test'
+  ...
+# Subtest: catalog-independent validated option plan: Hamburgueria
+ok 55 - catalog-independent validated option plan: Hamburgueria
+  ---
+  duration_ms: 0.050305
+  type: 'test'
+  ...
+# Subtest: catalog-independent validated option plan: Marmitaria
+ok 56 - catalog-independent validated option plan: Marmitaria
+  ---
+  duration_ms: 0.171805
+  type: 'test'
+  ...
+# Subtest: catalog-independent validated option plan: Padaria
+ok 57 - catalog-independent validated option plan: Padaria
+  ---
+  duration_ms: 0.061031
+  type: 'test'
+  ...
+# Subtest: generated clarification cannot request precise location or mobile phone
+ok 58 - generated clarification cannot request precise location or mobile phone
+  ---
+  duration_ms: 0.063274
+  type: 'test'
+  ...
+# Subtest: RC4.10 grouped customer fragments are sent in one model request and retain size and both flavors
+ok 59 - RC4.10 grouped customer fragments are sent in one model request and retain size and both flavors
+  ---
+  duration_ms: 1.871323
+  type: 'test'
+  ...
+# Subtest: RC4.10 grouped independent products are both represented in a complete validated cart
+ok 60 - RC4.10 grouped independent products are both represented in a complete validated cart
+  ---
+  duration_ms: 2.914505
+  type: 'test'
+  ...
+# Subtest: RC4.10 active session memory is persisted with the draft and sent to the next inference, without customer data
+ok 61 - RC4.10 active session memory is persisted with the draft and sent to the next inference, without customer data
+  ---
+  duration_ms: 3.431964
+  type: 'test'
+  ...
+# Subtest: RC4.10 old session history is not sent to a new session
+ok 62 - RC4.10 old session history is not sent to a new session
+  ---
+  duration_ms: 1.463386
+  type: 'test'
+  ...
+# Subtest: RC4.10 explicit forget clears session context without deleting commercial records
+ok 63 - RC4.10 explicit forget clears session context without deleting commercial records
+  ---
+  duration_ms: 0.55825
+  type: 'test'
+  ...
+1..63
+# tests 63
+# suites 0
+# pass 63
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 206.936342

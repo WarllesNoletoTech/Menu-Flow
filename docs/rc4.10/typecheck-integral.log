@@ -1,0 +1,57 @@
+
+> typecheck
+> tsc --noEmit
+
+error TS2688: Cannot find type definition file for 'bcrypt'.
+  The file is in the program because:
+    Entry point for implicit type library 'bcrypt'
+error TS2688: Cannot find type definition file for 'cors'.
+  The file is in the program because:
+    Entry point for implicit type library 'cors'
+error TS2688: Cannot find type definition file for 'eslint'.
+  The file is in the program because:
+    Entry point for implicit type library 'eslint'
+error TS2688: Cannot find type definition file for 'eslint-scope'.
+  The file is in the program because:
+    Entry point for implicit type library 'eslint-scope'
+error TS2688: Cannot find type definition file for 'estree'.
+  The file is in the program because:
+    Entry point for implicit type library 'estree'
+error TS2688: Cannot find type definition file for 'json-schema'.
+  The file is in the program because:
+    Entry point for implicit type library 'json-schema'
+error TS2688: Cannot find type definition file for 'jsonwebtoken'.
+  The file is in the program because:
+    Entry point for implicit type library 'jsonwebtoken'
+error TS2688: Cannot find type definition file for 'ms'.
+  The file is in the program because:
+    Entry point for implicit type library 'ms'
+error TS2688: Cannot find type definition file for 'node'.
+  The file is in the program because:
+    Entry point for implicit type library 'node'
+error TS2688: Cannot find type definition file for 'react'.
+  The file is in the program because:
+    Entry point for implicit type library 'react'
+error TS2688: Cannot find type definition file for 'react-dom'.
+  The file is in the program because:
+    Entry point for implicit type library 'react-dom'
+error TS2688: Cannot find type definition file for 'validator'.
+  The file is in the program because:
+    Entry point for implicit type library 'validator'
+error TS2688: Cannot find type definition file for 'webidl-conversions'.
+  The file is in the program because:
+    Entry point for implicit type library 'webidl-conversions'
+error TS2688: Cannot find type definition file for 'whatwg-url'.
+  The file is in the program because:
+    Entry point for implicit type library 'whatwg-url'
+error TS2688: Cannot find type definition file for 'ws'.
+  The file is in the program because:
+    Entry point for implicit type library 'ws'
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 2
+npm error path /tmp/mf410/Menu-Flow-backend
+npm error workspace @menu-flow/backend
+npm error location /tmp/mf410/Menu-Flow-backend
+npm error command failed
+npm error command sh -c tsc --noEmit
+exit=2
