@@ -1,0 +1,13 @@
+MODIFICADO Menu-Flow-backend/src/whatsapp/whatsapp-ai.schema.ts
+MODIFICADO Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+MODIFICADO Menu-Flow-backend/src/whatsapp/whatsapp-audio.ts
+NOVO Menu-Flow-backend/src/whatsapp/whatsapp-history.ts
+MODIFICADO Menu-Flow-backend/src/whatsapp/whatsapp-personalization.ts
+MODIFICADO Menu-Flow-backend/src/whatsapp/whatsapp.controller.ts
+MODIFICADO Menu-Flow-backend/src/whatsapp/whatsapp.schemas.ts
+MODIFICADO Menu-Flow-backend/src/whatsapp/whatsapp.service.ts
+MODIFICADO Menu-Flow-backend/test/whatsapp-audio-session.test.js
+MODIFICADO Menu-Flow-backend/test/whatsapp-personalization.test.js
+NOVO Menu-Flow-backend/test/whatsapp-phase8.test.js
+MODIFICADO Menu-Flow-frontend/app/admin/whatsapp/page.tsx
+MODIFICADO Menu-Flow-frontend/components/empresa/WhatsappAiPreferences.tsx
