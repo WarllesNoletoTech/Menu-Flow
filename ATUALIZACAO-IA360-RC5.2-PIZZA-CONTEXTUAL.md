@@ -1,0 +1,16 @@
+# IA 360 RC5.2 — Tamanho e sabores de pizzas em contexto
+Base: Menu-Flow-fase10-IA360-RC5.1-reenvio-cardapio.zip.
+
+## Correção
+- Reproduzido o diálogo `quero uma pizza metade frango ao creme metade calabresa` → `gg` / `tradicional gg` com catálogo simulado de oito variantes (P/M/G/GG, tradicionais e doces). O fluxo antigo delegava o tamanho abreviado ao plano genérico e podia manter os dois tipos de pizza como candidatos. Um plano de esclarecimento podia interromper a progressão apesar da escolha inequívoca.
+- No modo IA-primeiro, a interpretação continua consultando a IA; o backend resolve respostas curtas de tamanho/tipo, em qualquer ordem, ou fatias contra os IDs da escolha pendente e produtos ativos da loja. Não requer que o modelo acerte a classificação para executar uma escolha exata. O rótulo AI continua condicionado a uma interpretação bem-sucedida pela API.
+- Para um pedido explícito de metades, somente variantes com correspondência completa de sabores no mesmo grupo cadastrado são oferecidas pelo novo caminho. Não infere o tipo pelo nome do alimento. Sem correspondência inequívoca, a lógica anterior continua disponível para esclarecimento; não é uma solução universal de linguagem natural.
+- Exibe uma opção por linha, aceita nome, sigla ou número; apresenta os sabores já reconhecidos. Não lista tipos incompatíveis. Na seleção contextual de tamanho, não exibe valor-base como se fosse o total da pizza; valores finais são calculados pelo checkout existente. Nas consultas genéricas de pizza, o catálogo continua exibindo os preços cadastrados, em linhas separadas no modo IA-primeiro.
+- Preserva quantidade, IDs dos sabores, mapeamento numérico e etapa pendente; prossegue aos adicionais. Reconsulta o catálogo antes de avançar. Combinação indisponível não é substituída automaticamente. Reconhece rascunhos anteriores com as opções de pizza e trechos de tamanho anexados, quando a correspondência dos sabores é inequívoca.
+- Reforço do prompt do agente sobre tamanhos e contexto. Sem alteração na precificação, horários, permissões, anexos de cardápio, confirmação, banco, frontend ou Rappidex.
+
+## Validação
+990 testes selecionados aprovados (27 novos em relação à RC5.1), 0 falhas. 147 fontes TypeScript transpiladas para verificação sintática. Os novos testes cobrem diálogo reproduzido com respostas equivocadas simuladas do modelo, seleção por sigla/nome/tipo/fatias/número, rascunhos antigos, preservação das metades, borda, checkout, confirmação única nos cenários testados, tipo incompatível, produto indisponível e correspondência dos números com a lista. Dependências, banco e API simulados. Não executado build/typecheck completo nem homologação com OpenAI/Meta/MongoDB reais. Log: docs/ia360/validacao-rc5.2.txt. Reproduzir: `NODE_PATH=$(npm root -g) node docs/ia360/validar-offline.cjs`.
+
+## Implantação
+Nenhuma variável ou migração nova. Atualizar backend pelo procedimento habitual; manter WHATSAPP_AI_FIRST=true e WHATSAPP_AI_ORDER_PILOT=true e demais permissões existentes. Testar com catálogo real, em loja de homologação, com sabores cadastrados. Rascunhos antigos podem ser reaproveitados se ainda válidos; para teste limpo, iniciar nova sessão. Rollback: reimplantar o backend RC5.1.

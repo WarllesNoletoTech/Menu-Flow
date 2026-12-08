@@ -1,0 +1,7 @@
+Menu-Flow-backend/src/whatsapp/whatsapp-choice.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-agent.ts
+Menu-Flow-backend/test/whatsapp-rc49-agent.test.js
+ATUALIZACAO-IA360-RC5.2-PIZZA-CONTEXTUAL.md
+ARQUIVOS-IA360-RC5.2.txt
+docs/ia360/validacao-rc5.2.txt
