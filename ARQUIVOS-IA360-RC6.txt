@@ -1,0 +1,8 @@
+Menu-Flow-backend/src/whatsapp/whatsapp-agent.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-cart-edit.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-choice.ts
+Menu-Flow-backend/test/whatsapp-rc49-agent.test.js
+ATUALIZACAO-IA360-RC6-AGENTE-OPERACIONAL.md
+ARQUIVOS-IA360-RC6.txt
+docs/ia360/validacao-rc6.txt
