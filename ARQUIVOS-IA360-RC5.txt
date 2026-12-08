@@ -1,0 +1,9 @@
+.env.example
+Menu-Flow-backend/src/whatsapp/whatsapp-agent.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.logic.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-checkout-context.ts
+Menu-Flow-backend/test/whatsapp-rc49-agent.test.js
+ATUALIZACAO-IA360-RC5-CHECKOUT-CONTEXTUAL.md
+docs/ia360/validacao-rc5.txt
+ARQUIVOS-IA360-RC5.txt

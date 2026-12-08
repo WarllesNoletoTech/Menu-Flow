@@ -1,0 +1,10 @@
+Menu-Flow-backend/src/whatsapp/whatsapp.logic.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-agent.ts
+Menu-Flow-backend/test/whatsapp-greeting-menu.test.js
+Menu-Flow-backend/test/whatsapp-rc49-agent.test.js
+docs/ia360/validar-offline.cjs
+docs/ia360/validacao-rc5.1.txt
+ATUALIZACAO-IA360-RC5.1-REENVIO-CARDAPIO.md
+ARQUIVOS-IA360-RC5.1.txt
