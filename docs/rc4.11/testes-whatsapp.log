@@ -1,0 +1,2926 @@
+TAP version 13
+# Subtest: street name without prefix, single number, neighborhood complete the address without CEP
+ok 1 - street name without prefix, single number, neighborhood complete the address without CEP
+  ---
+  duration_ms: 6.447342
+  type: 'test'
+  ...
+# Subtest: complete address with comma, labels, number after street and abbreviations
+ok 2 - complete address with comma, labels, number after street and abbreviations
+  ---
+  duration_ms: 2.807625
+  type: 'test'
+  ...
+# Subtest: numberless address and a numbered street do not invent a house number
+ok 3 - numberless address and a numbered street do not invent a house number
+  ---
+  duration_ms: 0.214468
+  type: 'test'
+  ...
+# Subtest: complement and reference are preserved
+ok 4 - complement and reference are preserved
+  ---
+  duration_ms: 0.31109
+  type: 'test'
+  ...
+# Subtest: unprovided CEP is never fabricated; other explicit municipality rejected
+ok 5 - unprovided CEP is never fabricated; other explicit municipality rejected
+  ---
+  duration_ms: 0.25028
+  type: 'test'
+  ...
+# Subtest: native WhatsApp coordinates produce correct maps URL and reject invalid coordinates
+ok 6 - native WhatsApp coordinates produce correct maps URL and reject invalid coordinates
+  ---
+  duration_ms: 0.170552
+  type: 'test'
+  ...
+# Subtest: accept Google Maps links only, never unsafe protocols or spoofed hostnames
+ok 7 - accept Google Maps links only, never unsafe protocols or spoofed hostnames
+  ---
+  duration_ms: 0.40532
+  type: 'test'
+  ...
+# Subtest: map sent early is retained; changing a known street or number drops stale map
+ok 8 - map sent early is retained; changing a known street or number drops stale map
+  ---
+  duration_ms: 0.492188
+  type: 'test'
+  ...
+# Subtest: location remains optional and explicit skip is recognized
+ok 9 - location remains optional and explicit skip is recognized
+  ---
+  duration_ms: 0.683281
+  type: 'test'
+  ...
+# Subtest: number and neighborhood may arrive together after plain street
+ok 10 - number and neighborhood may arrive together after plain street
+  ---
+  duration_ms: 0.407904
+  type: 'test'
+  ...
+# Subtest: labeled neighborhood and standalone number can arrive before the street
+ok 11 - labeled neighborhood and standalone number can arrive before the street
+  ---
+  duration_ms: 0.234888
+  type: 'test'
+  ...
+# Subtest: street plus neighborhood then number, no CEP
+ok 12 - street plus neighborhood then number, no CEP
+  ---
+  duration_ms: 0.159366
+  type: 'test'
+  ...
+# Subtest: reference fragment does not overwrite a missing house number
+ok 13 - reference fragment does not overwrite a missing house number
+  ---
+  duration_ms: 0.192525
+  type: 'test'
+  ...
+# Subtest: explicit correction preserves other fields, invalidates only stale coordinates
+ok 14 - explicit correction preserves other fields, invalidates only stale coordinates
+  ---
+  duration_ms: 0.157984
+  type: 'test'
+  ...
+# Subtest: prompts never require CEP, entire address in one message, or external maps link
+ok 15 - prompts never require CEP, entire address in one message, or external maps link
+  ---
+  duration_ms: 1.049063
+  type: 'test'
+  ...
+# Subtest: number and neighborhood without comma after street
+ok 16 - number and neighborhood without comma after street
+  ---
+  duration_ms: 0.147778
+  type: 'test'
+  ...
+# Subtest: explicit street number neighborhood without punctuation
+ok 17 - explicit street number neighborhood without punctuation
+  ---
+  duration_ms: 0.213656
+  type: 'test'
+  ...
+# Subtest: questions and uncertainty never become street or neighborhood
+ok 18 - questions and uncertainty never become street or neighborhood
+  ---
+  duration_ms: 0.178424
+  type: 'test'
+  ...
+# Subtest: numberless address in everyday wording is accepted without inventing a number
+ok 19 - numberless address in everyday wording is accepted without inventing a number
+  ---
+  duration_ms: 0.157373
+  type: 'test'
+  ...
+# Subtest: informal payment and delivery replies preserve contextual commands
+ok 20 - informal payment and delivery replies preserve contextual commands
+  ---
+  duration_ms: 0.215519
+  type: 'test'
+  ...
+# Subtest: conversational pickup, payment, cash change and confirmation create exactly one order with authoritative pricing
+ok 21 - conversational pickup, payment, cash change and confirmation create exactly one order with authoritative pricing
+  ---
+  duration_ms: 80.121517
+  type: 'test'
+  ...
+# Subtest: delivery requires address and valid payment, then uses delivery pricing from checkout
+ok 22 - delivery requires address and valid payment, then uses delivery pricing from checkout
+  ---
+  duration_ms: 15.711162
+  type: 'test'
+  ...
+# Subtest: price change invalidates prior confirmation and asks for a new one
+ok 23 - price change invalidates prior confirmation and asks for a new one
+  ---
+  duration_ms: 3.913792
+  type: 'test'
+  ...
+# Subtest: unavailable or missing addon prevents cart mutation and displays clarification
+ok 24 - unavailable or missing addon prevents cart mutation and displays clarification
+  ---
+  duration_ms: 3.111875
+  type: 'test'
+  ...
+# Subtest: pilot off never creates order and offers public menu link
+ok 25 - pilot off never creates order and offers public menu link
+  ---
+  duration_ms: 1.463666
+  type: 'test'
+  ...
+# Subtest: checkout aliases and address validation are deterministic
+ok 26 - checkout aliases and address validation are deterministic
+  ---
+  duration_ms: 0.409536
+  type: 'test'
+  ...
+# Subtest: plain customer name is captured in checkout without provider or prefix
+ok 27 - plain customer name is captured in checkout without provider or prefix
+  ---
+  duration_ms: 4.212034
+  type: 'test'
+  ...
+# Subtest: a yes without a pending quote does not create a purchase
+ok 28 - a yes without a pending quote does not create a purchase
+  ---
+  duration_ms: 0.246105
+  type: 'test'
+  ...
+# Subtest: delivery can switch from pickup and accept a plain street, complete missing fields, store the map and confirm
+ok 29 - delivery can switch from pickup and accept a plain street, complete missing fields, store the map and confirm
+  ---
+  duration_ms: 4.17588
+  type: 'test'
+  ...
+# Subtest: delivery fragments preserve prior fields, CEP is optional, payment skips optional map
+ok 30 - delivery fragments preserve prior fields, CEP is optional, payment skips optional map
+  ---
+  duration_ms: 7.244657
+  type: 'test'
+  ...
+# Subtest: combined greeting at checkout does not clear the cart, advance state or call provider
+ok 31 - combined greeting at checkout does not clear the cart, advance state or call provider
+  ---
+  duration_ms: 4.347985
+  type: 'test'
+  ...
+# Subtest: side question and wait at confirmation preserve quote; confirmation still requires an explicit yes
+ok 32 - side question and wait at confirmation preserve quote; confirmation still requires an explicit yes
+  ---
+  duration_ms: 5.423627
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 unknown reply and hallucinated WAIT do not erase quote; explicit finalization works
+ok 33 - RC4.10.1 unknown reply and hallucinated WAIT do not erase quote; explicit finalization works
+  ---
+  duration_ms: 4.71668
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 complaint invalidates authorization but retains cart; a new summary must be confirmed
+ok 34 - RC4.10.1 complaint invalidates authorization but retains cart; a new summary must be confirmed
+  ---
+  duration_ms: 4.110083
+  type: 'test'
+  ...
+# Subtest: RC4.11 model review cannot authorize an order, explicit confirmation can
+ok 35 - RC4.11 model review cannot authorize an order, explicit confirmation can
+  ---
+  duration_ms: 8.089171
+  type: 'test'
+  ...
+# Subtest: RC4.11 changed name invalidates quote even when total stays identical
+ok 36 - RC4.11 changed name invalidates quote even when total stays identical
+  ---
+  duration_ms: 4.908074
+  type: 'test'
+  ...
+# Subtest: valida IDs, quantidades e adicionais obrigatórios
+ok 37 - valida IDs, quantidades e adicionais obrigatórios
+  ---
+  duration_ms: 1.995494
+  type: 'test'
+  ...
+# Subtest: rejeita produto de outra loja, ID inválido, quantidade excessiva e preço inventado não é usado
+ok 38 - rejeita produto de outra loja, ID inválido, quantidade excessiva e preço inventado não é usado
+  ---
+  duration_ms: 0.366513
+  type: 'test'
+  ...
+# Subtest: rejeita adicional estranho, duplicado ou obrigatório ausente
+ok 39 - rejeita adicional estranho, duplicado ou obrigatório ausente
+  ---
+  duration_ms: 0.207567
+  type: 'test'
+  ...
+# Subtest: limita termos de pesquisa e omite identificadores comuns
+ok 40 - limita termos de pesquisa e omite identificadores comuns
+  ---
+  duration_ms: 1.122982
+  type: 'test'
+  ...
+# Subtest: calcula custos só com tarifas configuradas e valida limites
+ok 41 - calcula custos só com tarifas configuradas e valida limites
+  ---
+  duration_ms: 0.238352
+  type: 'test'
+  ...
+# Subtest: Portuguese sizes use exact aliases: G is Grande, GG is Gigante, not interchangeable
+ok 42 - Portuguese sizes use exact aliases: G is Grande, GG is Gigante, not interchangeable
+  ---
+  duration_ms: 3.150332
+  type: 'test'
+  ...
+# Subtest: volumes and weights normalized without confusing G with a size
+ok 43 - volumes and weights normalized without confusing G with a size
+  ---
+  duration_ms: 0.383858
+  type: 'test'
+  ...
+# Subtest: sorts real variants by size and keeps G visible
+ok 44 - sorts real variants by size and keeps G visible
+  ---
+  duration_ms: 0.533239
+  type: 'test'
+  ...
+# Subtest: catalog aliases and category plurals work beyond pizza
+ok 45 - catalog aliases and category plurals work beyond pizza
+  ---
+  duration_ms: 1.87802
+  type: 'test'
+  ...
+# Subtest: generic catalog query no longer matches literal word produtos
+ok 46 - generic catalog query no longer matches literal word produtos
+  ---
+  duration_ms: 2.282408
+  type: 'test'
+  ...
+# Subtest: catalog search handles accents and plural terms
+ok 47 - catalog search handles accents and plural terms
+  ---
+  duration_ms: 0.484256
+  type: 'test'
+  ...
+# Subtest: Luna uses strict structured format and bounded output without reasoning
+ok 48 - Luna uses strict structured format and bounded output without reasoning
+  ---
+  duration_ms: 0.277821
+  type: 'test'
+  ...
+# Subtest: parses real REST response shape including reasoning item
+ok 49 - parses real REST response shape including reasoning item
+  ---
+  duration_ms: 0.292143
+  type: 'test'
+  ...
+# Subtest: refusals and incomplete responses never become valid intents
+ok 50 - refusals and incomplete responses never become valid intents
+  ---
+  duration_ms: 0.494351
+  type: 'test'
+  ...
+# Subtest: invalid or missing outputs rejected
+ok 51 - invalid or missing outputs rejected
+  ---
+  duration_ms: 0.327454
+  type: 'test'
+  ...
+# Subtest: request uses configured model and reports usage
+ok 52 - request uses configured model and reports usage
+  ---
+  duration_ms: 18.01369
+  type: 'test'
+  ...
+# Subtest: HTTP error contains code/param/request ID but never raw provider message
+ok 53 - HTTP error contains code/param/request ID but never raw provider message
+  ---
+  duration_ms: 1.039288
+  type: 'test'
+  ...
+# Subtest: timeout is distinguished from generic network errors without raw messages
+ok 54 - timeout is distinguished from generic network errors without raw messages
+  ---
+  duration_ms: 0.320334
+  type: 'test'
+  ...
+# Subtest: legacy mode is preserved; invalid values rejected, no arbitrary model from admin
+ok 55 - legacy mode is preserved; invalid values rejected, no arbitrary model from admin
+  ---
+  duration_ms: 1.335647
+  type: 'test'
+  ...
+# Subtest: explicit modes map only to approved model identifiers
+ok 56 - explicit modes map only to approved model identifiers
+  ---
+  duration_ms: 0.279904
+  type: 'test'
+  ...
+# Subtest: simple requests stay cheap regardless of remaining advanced quota
+ok 57 - simple requests stay cheap regardless of remaining advanced quota
+  ---
+  duration_ms: 1.248548
+  type: 'test'
+  ...
+# Subtest: multi-intent and edits increase complexity; exceptional corrections use Astra when permitted
+ok 58 - multi-intent and edits increase complexity; exceptional corrections use Astra when permitted
+  ---
+  duration_ms: 0.362747
+  type: 'test'
+  ...
+# Subtest: advanced models do not exceed monthly shares; first Astra eligible at 50 reservations
+ok 59 - advanced models do not exceed monthly shares; first Astra eligible at 50 reservations
+  ---
+  duration_ms: 0.224673
+  type: 'test'
+  ...
+# Subtest: 500 mixed reservations preserve both quota invariants, including failed calls
+ok 60 - 500 mixed reservations preserve both quota invariants, including failed calls
+  ---
+  duration_ms: 3.370348
+  type: 'test'
+  ...
+# Subtest: actual selected model determines estimate; existing unknown models use configured rates
+ok 61 - actual selected model determines estimate; existing unknown models use configured rates
+  ---
+  duration_ms: 0.355967
+  type: 'test'
+  ...
+# Subtest: all models use bounded structured requests; Sol/Astra never get unsupported none effort
+ok 62 - all models use bounded structured requests; Sol/Astra never get unsupported none effort
+  ---
+  duration_ms: 0.29734
+  type: 'test'
+  ...
+# Subtest: one selected model request only, no paid fallback after provider failure
+ok 63 - one selected model request only, no paid fallback after provider failure
+  ---
+  duration_ms: 24.596021
+  type: 'test'
+  ...
+# Subtest: generic product request sends actual store products and returns real price
+ok 64 - generic product request sends actual store products and returns real price
+  ---
+  duration_ms: 81.400756
+  type: 'test'
+  ...
+# Subtest: OpenAI error uses catalog fallback and records unconfirmed usage
+ok 65 - OpenAI error uses catalog fallback and records unconfirmed usage
+  ---
+  duration_ms: 10.022834
+  type: 'test'
+  ...
+# Subtest: disabled AI never queries provider or products
+ok 66 - disabled AI never queries provider or products
+  ---
+  duration_ms: 0.604655
+  type: 'test'
+  ...
+# Subtest: fixed greeting never consumes provider
+ok 67 - fixed greeting never consumes provider
+  ---
+  duration_ms: 1.055612
+  type: 'test'
+  ...
+# Subtest: configured usage limit prevents a provider call but still shows catalog
+ok 68 - configured usage limit prevents a provider call but still shows catalog
+  ---
+  duration_ms: 2.833744
+  type: 'test'
+  ...
+# Subtest: diagnostic verifies explicit price question and selected product
+ok 69 - diagnostic verifies explicit price question and selected product
+  ---
+  duration_ms: 1.147799
+  type: 'test'
+  ...
+# Subtest: diagnostic distinguishes valid structured response from wrong intent
+ok 70 - diagnostic distinguishes valid structured response from wrong intent
+  ---
+  duration_ms: 0.626417
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects wrong product and HTTP failure separately
+ok 71 - diagnostic rejects wrong product and HTTP failure separately
+  ---
+  duration_ms: 1.433301
+  type: 'test'
+  ...
+# Subtest: pizza request never selects esfiha with same flavor, and size clarification stays short
+ok 72 - pizza request never selects esfiha with same flavor, and size clarification stays short
+  ---
+  duration_ms: 15.889125
+  type: 'test'
+  ...
+# Subtest: all pizza sizes are shown, G selects only Grande, and follow-up flavor cannot switch to Gigante
+ok 73 - all pizza sizes are shown, G selects only Grande, and follow-up flavor cannot switch to Gigante
+  ---
+  duration_ms: 9.686897
+  type: 'test'
+  ...
+# Subtest: non-food size variants and drink volume constrain model candidates
+ok 74 - non-food size variants and drink volume constrain model candidates
+  ---
+  duration_ms: 12.447973
+  type: 'test'
+  ...
+# Subtest: linked orders accepts only string keys scoped to the current conversation and preserves missing status
+ok 75 - linked orders accepts only string keys scoped to the current conversation and preserves missing status
+  ---
+  duration_ms: 0.524056
+  type: 'test'
+  ...
+# Subtest: Ogg/Opus duration uses the 48 kHz granule and rejects over two minutes and truncated files
+ok 76 - Ogg/Opus duration uses the 48 kHz granule and rejects over two minutes and truncated files
+  ---
+  duration_ms: 2.328937
+  type: 'test'
+  ...
+# Subtest: Meta download cannot leak the token through an arbitrary host or redirect
+ok 77 - Meta download cannot leak the token through an arbitrary host or redirect
+  ---
+  duration_ms: 29.04081
+  type: 'test'
+  ...
+# Subtest: oversize metadata aborts before downloading or billing
+ok 78 - oversize metadata aborts before downloading or billing
+  ---
+  duration_ms: 0.935064
+  type: 'test'
+  ...
+# Subtest: transcription uses multipart, not the Meta token; returns faithful plain text
+ok 79 - transcription uses multipart, not the Meta token; returns faithful plain text
+  ---
+  duration_ms: 1.991747
+  type: 'test'
+  ...
+# Subtest: idle boundary is one hour, active orders and uncertain confirmation remain protected
+ok 80 - idle boundary is one hour, active orders and uncertain confirmation remain protected
+  ---
+  duration_ms: 0.301906
+  type: 'test'
+  ...
+# Subtest: only terminal order status closes an order session, without discarding a new active cart
+ok 81 - only terminal order status closes an order session, without discarding a new active cart
+  ---
+  duration_ms: 0.199606
+  type: 'test'
+  ...
+# Subtest: default greeting is short, personalized and links to the correct menu only once
+ok 82 - default greeting is short, personalized and links to the correct menu only once
+  ---
+  duration_ms: 2.759694
+  type: 'test'
+  ...
+# Subtest: custom greeting is preserved without a duplicated menu link
+ok 83 - custom greeting is preserved without a duplicated menu link
+  ---
+  duration_ms: 0.564786
+  type: 'test'
+  ...
+# Subtest: unrecognized question gives a short answer and canonical menu without repeating greeting
+ok 84 - unrecognized question gives a short answer and canonical menu without repeating greeting
+  ---
+  duration_ms: 0.251723
+  type: 'test'
+  ...
+# Subtest: natural requests for a human are recognized without matching unrelated sentences
+ok 85 - natural requests for a human are recognized without matching unrelated sentences
+  ---
+  duration_ms: 0.209119
+  type: 'test'
+  ...
+# Subtest: delivery and pickup replies respect actual settings
+ok 86 - delivery and pickup replies respect actual settings
+  ---
+  duration_ms: 0.183351
+  type: 'test'
+  ...
+# Subtest: legacy templates are replaced automatically without retaining obsolete URLs
+ok 87 - legacy templates are replaced automatically without retaining obsolete URLs
+  ---
+  duration_ms: 0.484137
+  type: 'test'
+  ...
+# Subtest: new short templates are editable but cannot inject a stale URL
+ok 88 - new short templates are editable but cannot inject a stale URL
+  ---
+  duration_ms: 0.252974
+  type: 'test'
+  ...
+# Subtest: natural menu requests work for every merchant without AI
+ok 89 - natural menu requests work for every merchant without AI
+  ---
+  duration_ms: 0.476616
+  type: 'test'
+  ...
+# Subtest: search terms: qro uma pizza G pfv
+ok 90 - search terms: qro uma pizza G pfv
+  ---
+  duration_ms: 1.671094
+  type: 'test'
+  ...
+# Subtest: search terms: me arruma dois x bacon
+ok 91 - search terms: me arruma dois x bacon
+  ---
+  duration_ms: 1.08775
+  type: 'test'
+  ...
+# Subtest: search terms: me vê uma quentinha
+ok 92 - search terms: me vê uma quentinha
+  ---
+  duration_ms: 0.155961
+  type: 'test'
+  ...
+# Subtest: search terms: vcs tem açaí tbm?
+ok 93 - search terms: vcs tem açaí tbm?
+  ---
+  duration_ms: 0.136833
+  type: 'test'
+  ...
+# Subtest: search terms: me traz um refri
+ok 94 - search terms: me traz um refri
+  ---
+  duration_ms: 0.090674
+  type: 'test'
+  ...
+# Subtest: search terms: kero uma esfirra
+ok 95 - search terms: kero uma esfirra
+  ---
+  duration_ms: 0.064826
+  type: 'test'
+  ...
+# Subtest: search terms: manda aí um milkshake
+ok 96 - search terms: manda aí um milkshake
+  ---
+  duration_ms: 0.117725
+  type: 'test'
+  ...
+# Subtest: search terms: bota aí uma porção
+ok 97 - search terms: bota aí uma porção
+  ---
+  duration_ms: 0.085447
+  type: 'test'
+  ...
+# Subtest: search terms: me manda um espetinho
+ok 98 - search terms: me manda um espetinho
+  ---
+  duration_ms: 0.395465
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: qto sai a pizza?
+ok 99 - inquiry not authorization: qto sai a pizza?
+  ---
+  duration_ms: 1.575782
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: qnt custa o x bacon
+ok 100 - inquiry not authorization: qnt custa o x bacon
+  ---
+  duration_ms: 0.415114
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: vcs tem açaí?
+ok 101 - inquiry not authorization: vcs tem açaí?
+  ---
+  duration_ms: 0.068351
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: qro saber o preço
+ok 102 - inquiry not authorization: qro saber o preço
+  ---
+  duration_ms: 0.053189
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: qual valor da marmita?
+ok 103 - inquiry not authorization: qual valor da marmita?
+  ---
+  duration_ms: 0.042203
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: me fala o valor do combo
+ok 104 - inquiry not authorization: me fala o valor do combo
+  ---
+  duration_ms: 0.035082
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: me diz o valor da porção
+ok 105 - inquiry not authorization: me diz o valor da porção
+  ---
+  duration_ms: 0.034251
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: vc tem refri?
+ok 106 - inquiry not authorization: vc tem refri?
+  ---
+  duration_ms: 0.034421
+  type: 'test'
+  ...
+# Subtest: checkout: qro pra entrega
+ok 107 - checkout: qro pra entrega
+  ---
+  duration_ms: 0.77044
+  type: 'test'
+  ...
+# Subtest: checkout: manda aqui em casa
+ok 108 - checkout: manda aqui em casa
+  ---
+  duration_ms: 0.311671
+  type: 'test'
+  ...
+# Subtest: checkout: vou buscar
+ok 109 - checkout: vou buscar
+  ---
+  duration_ms: 0.293244
+  type: 'test'
+  ...
+# Subtest: checkout: pego aí
+ok 110 - checkout: pego aí
+  ---
+  duration_ms: 0.261357
+  type: 'test'
+  ...
+# Subtest: checkout: pago via pix
+ok 111 - checkout: pago via pix
+  ---
+  duration_ms: 0.134338
+  type: 'test'
+  ...
+# Subtest: checkout: pago no débito
+ok 112 - checkout: pago no débito
+  ---
+  duration_ms: 0.134489
+  type: 'test'
+  ...
+# Subtest: checkout: pago em dinheiro
+ok 113 - checkout: pago em dinheiro
+  ---
+  duration_ms: 0.058617
+  type: 'test'
+  ...
+# Subtest: checkout: n precisa de troco
+ok 114 - checkout: n precisa de troco
+  ---
+  duration_ms: 0.081
+  type: 'test'
+  ...
+# Subtest: checkout: troca a coca
+ok 115 - checkout: troca a coca
+  ---
+  duration_ms: 0.278222
+  type: 'test'
+  ...
+# Subtest: checkout: tira cebola
+ok 116 - checkout: tira cebola
+  ---
+  duration_ms: 0.18919
+  type: 'test'
+  ...
+# Subtest: informal greetings, gratitude and handoff are not purchase confirmations
+ok 117 - informal greetings, gratitude and handoff are not purchase confirmations
+  ---
+  duration_ms: 2.166045
+  type: 'test'
+  ...
+# Subtest: do not rewrite single-letter variants, addresses or quantities into acknowledgements
+ok 118 - do not rewrite single-letter variants, addresses or quantities into acknowledgements
+  ---
+  duration_ms: 0.618326
+  type: 'test'
+  ...
+# Subtest: aliases only normalize spelling and preserve distinct flavors
+ok 119 - aliases only normalize spelling and preserve distinct flavors
+  ---
+  duration_ms: 2.075492
+  type: 'test'
+  ...
+# Subtest: exact flavors: meia de calabresa e meia de frango com catupiri
+ok 120 - exact flavors: meia de calabresa e meia de frango com catupiri
+  ---
+  duration_ms: 1.153707
+  type: 'test'
+  ...
+# Subtest: exact flavors: 1/2 calabresa e 1/2 frango com catupiry
+ok 121 - exact flavors: 1/2 calabresa e 1/2 frango com catupiry
+  ---
+  duration_ms: 0.20289
+  type: 'test'
+  ...
+# Subtest: exact flavors: metade calabresa metade frango com catupiry
+ok 122 - exact flavors: metade calabresa metade frango com catupiry
+  ---
+  duration_ms: 0.116091
+  type: 'test'
+  ...
+# Subtest: exact flavors: calabresa, frango com catupiry
+ok 123 - exact flavors: calabresa, frango com catupiry
+  ---
+  duration_ms: 0.099778
+  type: 'test'
+  ...
+# Subtest: exact flavors: calabresa/frango com catupiry
+ok 124 - exact flavors: calabresa/frango com catupiry
+  ---
+  duration_ms: 0.085176
+  type: 'test'
+  ...
+# Subtest: ambiguous/unavailable flavors are never guessed
+ok 125 - ambiguous/unavailable flavors are never guessed
+  ---
+  duration_ms: 0.2096
+  type: 'test'
+  ...
+# Subtest: twenty add-ons are displayed and numbered consistently; later options remain available by exact name
+ok 126 - twenty add-ons are displayed and numbered consistently; later options remain available by exact name
+  ---
+  duration_ms: 0.620529
+  type: 'test'
+  ...
+# Subtest: multi-product language recognizes beverage and separate items but not flavor or ingredient lists
+ok 127 - multi-product language recognizes beverage and separate items but not flavor or ingredient lists
+  ---
+  duration_ms: 1.119828
+  type: 'test'
+  ...
+# Subtest: slang edits route within existing caps, not extra calls
+ok 128 - slang edits route within existing caps, not extra calls
+  ---
+  duration_ms: 0.706465
+  type: 'test'
+  ...
+# Subtest: provider retains strict schema and segment-specific grounding guidance
+ok 129 - provider retains strict schema and segment-specific grounding guidance
+  ---
+  duration_ms: 0.247006
+  type: 'test'
+  ...
+# Subtest: new features default off and merchant preferences cannot enable a blocked feature
+ok 130 - new features default off and merchant preferences cannot enable a blocked feature
+  ---
+  duration_ms: 2.35122
+  type: 'test'
+  ...
+# Subtest: suggestion never includes cart products, unavailable groups, alcohol or pharmacy products
+ok 131 - suggestion never includes cart products, unavailable groups, alcohol or pharmacy products
+  ---
+  duration_ms: 1.852592
+  type: 'test'
+  ...
+# Subtest: personalization presents IA identity and FAQs do not override dynamic data
+ok 132 - personalization presents IA identity and FAQs do not override dynamic data
+  ---
+  duration_ms: 1.796669
+  type: 'test'
+  ...
+# Subtest: automatic memory: no chat authorization needed, still scoped and never creates an order
+ok 133 - automatic memory: no chat authorization needed, still scoped and never creates an order
+  ---
+  duration_ms: 33.981812
+  type: 'test'
+  ...
+# Subtest: automatic memory still honors an explicit forget command without reactivating
+ok 134 - automatic memory still honors an explicit forget command without reactivating
+  ---
+  duration_ms: 1.634129
+  type: 'test'
+  ...
+# Subtest: store memory disabled still forbids historical lookup
+ok 135 - store memory disabled still forbids historical lookup
+  ---
+  duration_ms: 0.514732
+  type: 'test'
+  ...
+# Subtest: automatic memory still asks to confirm prior delivery address
+ok 136 - automatic memory still asks to confirm prior delivery address
+  ---
+  duration_ms: 3.113558
+  type: 'test'
+  ...
+# Subtest: authorized repeat reads only completed tenant-conversation orders and reprices current products
+ok 137 - authorized repeat reads only completed tenant-conversation orders and reprices current products
+  ---
+  duration_ms: 1.050955
+  type: 'test'
+  ...
+# Subtest: memory address reveals only neighborhood before explicit approval, then validates new checkout
+ok 138 - memory address reveals only neighborhood before explicit approval, then validates new checkout
+  ---
+  duration_ms: 1.726495
+  type: 'test'
+  ...
+# Subtest: suggestion is generated once; invalid option retains it; acceptance adds exact item only
+ok 139 - suggestion is generated once; invalid option retains it; acceptance adds exact item only
+  ---
+  duration_ms: 6.962313
+  type: 'test'
+  ...
+# Subtest: decline or finalize never implicitly adds a suggestion; no second offer
+ok 140 - decline or finalize never implicitly adds a suggestion; no second offer
+  ---
+  duration_ms: 3.253084
+  type: 'test'
+  ...
+# Subtest: price change between offer and acceptance does not add the item
+ok 141 - price change between offer and acceptance does not add the item
+  ---
+  duration_ms: 1.055342
+  type: 'test'
+  ...
+# Subtest: preview is read-only and config write refuses foreign products
+ok 142 - preview is read-only and config write refuses foreign products
+  ---
+  duration_ms: 1.15496
+  type: 'test'
+  ...
+# Subtest: dated or habitual requests do not silently substitute the last order
+ok 143 - dated or habitual requests do not silently substitute the last order
+  ---
+  duration_ms: 1.037145
+  type: 'test'
+  ...
+# Subtest: multiple historical matches use a scoped numbered selection and do not create orders
+ok 144 - multiple historical matches use a scoped numbered selection and do not create orders
+  ---
+  duration_ms: 1.762188
+  type: 'test'
+  ...
+# Subtest: advanced memory never queries history after objection
+ok 145 - advanced memory never queries history after objection
+  ---
+  duration_ms: 0.735118
+  type: 'test'
+  ...
+# Subtest: simulator invokes structured provider with isolated usage and no real order or conversation writes
+ok 146 - simulator invokes structured provider with isolated usage and no real order or conversation writes
+  ---
+  duration_ms: 24.475613
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 legacy custom greeting no longer tells customers to opt into memory
+ok 147 - RC4.10.1 legacy custom greeting no longer tells customers to opt into memory
+  ---
+  duration_ms: 0.497596
+  type: 'test'
+  ...
+# Subtest: civil date follows shop timezone, including the UTC day boundary
+ok 148 - civil date follows shop timezone, including the UTC day boundary
+  ---
+  duration_ms: 14.590524
+  type: 'test'
+  ...
+# Subtest: relative references use previous calendar week/month and last named weekday
+ok 149 - relative references use previous calendar week/month and last named weekday
+  ---
+  duration_ms: 2.034932
+  type: 'test'
+  ...
+# Subtest: tracking and modification are not treated as repeat permission
+ok 150 - tracking and modification are not treated as repeat permission
+  ---
+  duration_ms: 0.142521
+  type: 'test'
+  ...
+# Subtest: history date filters and previous order do not substitute the latest
+ok 151 - history date filters and previous order do not substitute the latest
+  ---
+  duration_ms: 0.647778
+  type: 'test'
+  ...
+# Subtest: favorites use frequency and recency; duplicate lines count as one order
+ok 152 - favorites use frequency and recency; duplicate lines count as one order
+  ---
+  duration_ms: 0.550785
+  type: 'test'
+  ...
+# Subtest: FAQ understands clear synonyms but abstains on competing or dynamic topics
+ok 153 - FAQ understands clear synonyms but abstains on competing or dynamic topics
+  ---
+  duration_ms: 2.150322
+  type: 'test'
+  ...
+# Subtest: personalized suggestions favor history only among available safe products
+ok 154 - personalized suggestions favor history only among available safe products
+  ---
+  duration_ms: 1.170953
+  type: 'test'
+  ...
+# Subtest: explicit day uses shop year and rejects invalid dates and compound historical orders
+ok 155 - explicit day uses shop year and rejects invalid dates and compound historical orders
+  ---
+  duration_ms: 0.409867
+  type: 'test'
+  ...
+# Subtest: funnel and simulation stats are separately scoped to the merchant and never infer profit
+ok 156 - funnel and simulation stats are separately scoped to the merchant and never infer profit
+  ---
+  duration_ms: 17.465858
+  type: 'test'
+  ...
+# Subtest: legacy stores inherit existing defaults; overrides cannot increase server ceiling
+ok 157 - legacy stores inherit existing defaults; overrides cannot increase server ceiling
+  ---
+  duration_ms: 4.387549
+  type: 'test'
+  ...
+# Subtest: zero suspends all paid calls; exact day, month and conversation thresholds block
+ok 158 - zero suspends all paid calls; exact day, month and conversation thresholds block
+  ---
+  duration_ms: 0.169381
+  type: 'test'
+  ...
+# Subtest: budget validation rejects partial, unknown, string, negative, fractional and oversized inputs
+ok 159 - budget validation rejects partial, unknown, string, negative, fractional and oversized inputs
+  ---
+  duration_ms: 0.48621
+  type: 'test'
+  ...
+# Subtest: unknown or unconfirmed costs stay unknown rather than zero
+ok 160 - unknown or unconfirmed costs stay unknown rather than zero
+  ---
+  duration_ms: 0.205364
+  type: 'test'
+  ...
+# Subtest: cart-aware recommendations skip drinks already selected, preserve exclusion and suggest missing complement
+ok 161 - cart-aware recommendations skip drinks already selected, preserve exclusion and suggest missing complement
+  ---
+  duration_ms: 2.463015
+  type: 'test'
+  ...
+# Subtest: recovery query is tenant scoped in both stages and requires latest abandoned, unconfirmed session
+ok 162 - recovery query is tenant scoped in both stages and requires latest abandoned, unconfirmed session
+  ---
+  duration_ms: 1.480742
+  type: 'test'
+  ...
+# Subtest: store budget report includes all three call kinds and applies tenant scope to counts and aggregation
+ok 163 - store budget report includes all three call kinds and applies tenant scope to counts and aggregation
+  ---
+  duration_ms: 13.238312
+  type: 'test'
+  ...
+# Subtest: six pizza products are displayed and numbers 5 and 6 resolve to the exact large pizzas
+ok 164 - six pizza products are displayed and numbers 5 and 6 resolve to the exact large pizzas
+  ---
+  duration_ms: 18.141619
+  type: 'test'
+  ...
+# Subtest: after choosing Grande, asks which pizza instead of repeating the size question
+ok 165 - after choosing Grande, asks which pizza instead of repeating the size question
+  ---
+  duration_ms: 0.345121
+  type: 'test'
+  ...
+# Subtest: variant display stays bounded to 20; ordinary suggestions remain concise
+ok 166 - variant display stays bounded to 20; ordinary suggestions remain concise
+  ---
+  duration_ms: 3.24928
+  type: 'test'
+  ...
+# Subtest: Meta network errors retry once, then carry a safe stage-specific code
+ok 167 - Meta network errors retry once, then carry a safe stage-specific code
+  ---
+  duration_ms: 1.265463
+  type: 'test'
+  ...
+# Subtest: download failures identify the stage separately from metadata
+ok 168 - download failures identify the stage separately from metadata
+  ---
+  duration_ms: 20.380473
+  type: 'test'
+  ...
+# Subtest: paid transcription network failure is classified without retrying the paid request
+ok 169 - paid transcription network failure is classified without retrying the paid request
+  ---
+  duration_ms: 0.973651
+  type: 'test'
+  ...
+# Subtest: invalid OpenAI response is distinguishable from a silent recording
+ok 170 - invalid OpenAI response is distinguishable from a silent recording
+  ---
+  duration_ms: 0.997116
+  type: 'test'
+  ...
+# Subtest: default, opt-out, and bounded configuration
+ok 171 - default, opt-out, and bounded configuration
+  ---
+  duration_ms: 1.631225
+  type: 'test'
+  ...
+# Subtest: fragmented order is selected as a single turn after quiet interval
+ok 172 - fragmented order is selected as a single turn after quiet interval
+  ---
+  duration_ms: 6.317749
+  type: 'test'
+  ...
+# Subtest: wait for more messages during the quiet interval
+ok 173 - wait for more messages during the quiet interval
+  ---
+  duration_ms: 0.328296
+  type: 'test'
+  ...
+# Subtest: window never extends indefinitely
+ok 174 - window never extends indefinitely
+  ---
+  duration_ms: 0.37831
+  type: 'test'
+  ...
+# Subtest: max message count is enforced
+ok 175 - max message count is enforced
+  ---
+  duration_ms: 0.234617
+  type: 'test'
+  ...
+# Subtest: max characters are enforced without truncating original texts
+ok 176 - max characters are enforced without truncating original texts
+  ---
+  duration_ms: 0.370669
+  type: 'test'
+  ...
+# Subtest: late/out-of-order Meta message stops grouping
+ok 177 - late/out-of-order Meta message stops grouping
+  ---
+  duration_ms: 0.217102
+  type: 'test'
+  ...
+# Subtest: legacy pending messages without native text metadata do not merge
+ok 178 - legacy pending messages without native text metadata do not merge
+  ---
+  duration_ms: 0.090554
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: sim
+ok 179 - critical or independent turn stays separate: sim
+  ---
+  duration_ms: 0.37168
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: pode mandar
+ok 180 - critical or independent turn stays separate: pode mandar
+  ---
+  duration_ms: 0.427813
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: confirmar A1B2C3D4
+ok 181 - critical or independent turn stays separate: confirmar A1B2C3D4
+  ---
+  duration_ms: 0.20216
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: pode fechar
+ok 182 - critical or independent turn stays separate: pode fechar
+  ---
+  duration_ms: 0.152736
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: fechar pedido
+ok 183 - critical or independent turn stays separate: fechar pedido
+  ---
+  duration_ms: 0.122521
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: não quero mais
+ok 184 - critical or independent turn stays separate: não quero mais
+  ---
+  duration_ms: 0.227266
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: desisti
+ok 185 - critical or independent turn stays separate: desisti
+  ---
+  duration_ms: 0.12155
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: não
+ok 186 - critical or independent turn stays separate: não
+  ---
+  duration_ms: 0.112446
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: 2
+ok 187 - critical or independent turn stays separate: 2
+  ---
+  duration_ms: 0.167247
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: 1 e 2
+ok 188 - critical or independent turn stays separate: 1 e 2
+  ---
+  duration_ms: 0.144855
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: parar
+ok 189 - critical or independent turn stays separate: parar
+  ---
+  duration_ms: 0.102481
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: SAIR
+ok 190 - critical or independent turn stays separate: SAIR
+  ---
+  duration_ms: 0.098425
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: menu
+ok 191 - critical or independent turn stays separate: menu
+  ---
+  duration_ms: 0.095852
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: atendente
+ok 192 - critical or independent turn stays separate: atendente
+  ---
+  duration_ms: 0.084725
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: qro falar com gerente pfv
+ok 193 - critical or independent turn stays separate: qro falar com gerente pfv
+  ---
+  duration_ms: 0.10796
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: esqueça meus dados
+ok 194 - critical or independent turn stays separate: esqueça meus dados
+  ---
+  duration_ms: 0.077966
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: pode lembrar meus pedidos
+ok 195 - critical or independent turn stays separate: pode lembrar meus pedidos
+  ---
+  duration_ms: 0.110854
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: Pix pfv
+ok 196 - critical or independent turn stays separate: Pix pfv
+  ---
+  duration_ms: 0.128781
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: pagamento dinheiro
+ok 197 - critical or independent turn stays separate: pagamento dinheiro
+  ---
+  duration_ms: 0.09454
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: entrega
+ok 198 - critical or independent turn stays separate: entrega
+  ---
+  duration_ms: 0.076573
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: retirada
+ok 199 - critical or independent turn stays separate: retirada
+  ---
+  duration_ms: 0.071806
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: sem troco
+ok 200 - critical or independent turn stays separate: sem troco
+  ---
+  duration_ms: 0.137654
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: Rua A, 12
+ok 201 - critical or independent turn stays separate: Rua A, 12
+  ---
+  duration_ms: 0.125576
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: bairro Centro
+ok 202 - critical or independent turn stays separate: bairro Centro
+  ---
+  duration_ms: 0.089202
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: https://maps.google.com/?q=1,2
+ok 203 - critical or independent turn stays separate: https://maps.google.com/?q=1,2
+  ---
+  duration_ms: 0.085867
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: quais sabores?
+ok 204 - critical or independent turn stays separate: quais sabores?
+  ---
+  duration_ms: 0.087079
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: Quanto custa?
+ok 205 - critical or independent turn stays separate: Quanto custa?
+  ---
+  duration_ms: 0.072106
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: já volto
+ok 206 - critical or independent turn stays separate: já volto
+  ---
+  duration_ms: 0.072137
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: obg
+ok 207 - critical or independent turn stays separate: obg
+  ---
+  duration_ms: 0.063665
+  type: 'test'
+  ...
+# Subtest: media and queue barrier audio
+ok 208 - media and queue barrier audio
+  ---
+  duration_ms: 0.064285
+  type: 'test'
+  ...
+# Subtest: media and queue barrier native location
+ok 209 - media and queue barrier native location
+  ---
+  duration_ms: 0.031306
+  type: 'test'
+  ...
+# Subtest: media and queue barrier outbound
+ok 210 - media and queue barrier outbound
+  ---
+  duration_ms: 0.032197
+  type: 'test'
+  ...
+# Subtest: media and queue barrier already consumed
+ok 211 - media and queue barrier already consumed
+  ---
+  duration_ms: 0.02691
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: confirm
+ok 212 - checkout stage is not batched: confirm
+  ---
+  duration_ms: 0.184073
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: address
+ok 213 - checkout stage is not batched: address
+  ---
+  duration_ms: 0.043494
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: payment
+ok 214 - checkout stage is not batched: payment
+  ---
+  duration_ms: 0.032258
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: change
+ok 215 - checkout stage is not batched: change
+  ---
+  duration_ms: 0.029273
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: location
+ok 216 - checkout stage is not batched: location
+  ---
+  duration_ms: 0.02682
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: name
+ok 217 - checkout stage is not batched: name
+  ---
+  duration_ms: 0.026369
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: fulfillment
+ok 218 - checkout stage is not batched: fulfillment
+  ---
+  duration_ms: 0.061911
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: offer
+ok 219 - checkout stage is not batched: offer
+  ---
+  duration_ms: 0.042744
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: memoryAddress
+ok 220 - checkout stage is not batched: memoryAddress
+  ---
+  duration_ms: 0.035552
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: historyChoice
+ok 221 - checkout stage is not batched: historyChoice
+  ---
+  duration_ms: 0.04059
+  type: 'test'
+  ...
+# Subtest: pending quote, confirmation, proposal, and offer always prevent grouping
+ok 222 - pending quote, confirmation, proposal, and offer always prevent grouping
+  ---
+  duration_ms: 0.110263
+  type: 'test'
+  ...
+# Subtest: snapshot is allow-listed, no customer PII, addresses, links, notes or raw history
+ok 223 - snapshot is allow-listed, no customer PII, addresses, links, notes or raw history
+  ---
+  duration_ms: 1.141409
+  type: 'test'
+  ...
+# Subtest: memory removes consecutive duplicate snapshots and caps size and number
+ok 224 - memory removes consecutive duplicate snapshots and caps size and number
+  ---
+  duration_ms: 0.591475
+  type: 'test'
+  ...
+# Subtest: malformed stored history is sanitized and bounded
+ok 225 - malformed stored history is sanitized and bounded
+  ---
+  duration_ms: 0.197052
+  type: 'test'
+  ...
+# Subtest: worker persists immutable membership, original text and identifiers preserved; consumes only same tenant/conversation
+ok 226 - worker persists immutable membership, original text and identifiers preserved; consumes only same tenant/conversation
+  ---
+  duration_ms: 1.478137
+  type: 'test'
+  ...
+# Subtest: worker restart resumes exact persisted membership and excludes later message
+ok 227 - worker restart resumes exact persisted membership and excludes later message
+  ---
+  duration_ms: 0.652916
+  type: 'test'
+  ...
+# Subtest: partly consumed persisted batch resumes remaining members after restart
+ok 228 - partly consumed persisted batch resumes remaining members after restart
+  ---
+  duration_ms: 0.350669
+  type: 'test'
+  ...
+# Subtest: worker with incomplete claimed group fails closed instead of sending partial order
+ok 229 - worker with incomplete claimed group fails closed instead of sending partial order
+  ---
+  duration_ms: 0.576273
+  type: 'test'
+  ...
+# Subtest: already claimed fragment cannot become another AI request
+ok 230 - already claimed fragment cannot become another AI request
+  ---
+  duration_ms: 0.282749
+  type: 'test'
+  ...
+# Subtest: worker does not group when ineligible: {"human":true}
+ok 231 - worker does not group when ineligible: {"human":true}
+  ---
+  duration_ms: 0.188829
+  type: 'test'
+  ...
+# Subtest: worker does not group when ineligible: {"optedOut":true}
+ok 232 - worker does not group when ineligible: {"optedOut":true}
+  ---
+  duration_ms: 0.124053
+  type: 'test'
+  ...
+# Subtest: worker does not group when ineligible: {"sessionClosedAt":"2026-12-08T00:16:55.890Z"}
+ok 233 - worker does not group when ineligible: {"sessionClosedAt":"2026-12-08T00:16:55.890Z"}
+  ---
+  duration_ms: 0.108511
+  type: 'test'
+  ...
+# Subtest: worker does not group when ineligible: {"aiDraft":{"stage":"confirm"}}
+ok 234 - worker does not group when ineligible: {"aiDraft":{"stage":"confirm"}}
+  ---
+  duration_ms: 0.138074
+  type: 'test'
+  ...
+# Subtest: worker does not group when ineligible: {"phoneNumberId":"other"}
+ok 235 - worker does not group when ineligible: {"phoneNumberId":"other"}
+  ---
+  duration_ms: 0.145085
+  type: 'test'
+  ...
+# Subtest: AI disabled retains conventional queue
+ok 236 - AI disabled retains conventional queue
+  ---
+  duration_ms: 0.151274
+  type: 'test'
+  ...
+# Subtest: contextual explicit authorization: S
+ok 237 - contextual explicit authorization: S
+  ---
+  duration_ms: 3.20952
+  type: 'test'
+  ...
+# Subtest: contextual explicit authorization: Sim
+ok 238 - contextual explicit authorization: Sim
+  ---
+  duration_ms: 1.241677
+  type: 'test'
+  ...
+# Subtest: contextual explicit authorization: Fechou!
+ok 239 - contextual explicit authorization: Fechou!
+  ---
+  duration_ms: 0.481002
+  type: 'test'
+  ...
+# Subtest: contextual explicit authorization: pode mandar aí
+ok 240 - contextual explicit authorization: pode mandar aí
+  ---
+  duration_ms: 0.301697
+  type: 'test'
+  ...
+# Subtest: contextual explicit authorization: ss
+ok 241 - contextual explicit authorization: ss
+  ---
+  duration_ms: 0.102862
+  type: 'test'
+  ...
+# Subtest: contextual explicit authorization: tudo certo pode mandar
+ok 242 - contextual explicit authorization: tudo certo pode mandar
+  ---
+  duration_ms: 0.380884
+  type: 'test'
+  ...
+# Subtest: contextual explicit authorization: quero finalizar meu pedido
+ok 243 - contextual explicit authorization: quero finalizar meu pedido
+  ---
+  duration_ms: 0.180748
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: sim?
+ok 244 - not an explicit authorization: sim?
+  ---
+  duration_ms: 0.079868
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: pode enviar?
+ok 245 - not an explicit authorization: pode enviar?
+  ---
+  duration_ms: 0.259033
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: não
+ok 246 - not an explicit authorization: não
+  ---
+  duration_ms: 0.473531
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: nada
+ok 247 - not an explicit authorization: nada
+  ---
+  duration_ms: 0.13542
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: sim mas tira a borda
+ok 248 - not an explicit authorization: sim mas tira a borda
+  ---
+  duration_ms: 0.092908
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: pode enviar amanhã
+ok 249 - not an explicit authorization: pode enviar amanhã
+  ---
+  duration_ms: 0.076073
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: não pode enviar
+ok 250 - not an explicit authorization: não pode enviar
+  ---
+  duration_ms: 0.054831
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: vou ver
+ok 251 - not an explicit authorization: vou ver
+  ---
+  duration_ms: 0.048262
+  type: 'test'
+  ...
+# Subtest: no more items is not authorization
+ok 252 - no more items is not authorization
+  ---
+  duration_ms: 0.318392
+  type: 'test'
+  ...
+# Subtest: audio retry is not a second audio
+ok 253 - audio retry is not a second audio
+  ---
+  duration_ms: 0.102471
+  type: 'test'
+  ...
+# Subtest: learning ignores unknown codes and message data and deduplicates
+ok 254 - learning ignores unknown codes and message data and deduplicates
+  ---
+  duration_ms: 0.593768
+  type: 'test'
+  ...
+# Subtest: learning history is bounded
+ok 255 - learning history is bounded
+  ---
+  duration_ms: 0.159056
+  type: 'test'
+  ...
+# Subtest: safe acknowledgment is short and excludes claims or prices
+ok 256 - safe acknowledgment is short and excludes claims or prices
+  ---
+  duration_ms: 0.386372
+  type: 'test'
+  ...
+# Subtest: greeting: Oie, boa noite!
+ok 257 - greeting: Oie, boa noite!
+  ---
+  duration_ms: 4.281607
+  type: 'test'
+  ...
+# Subtest: greeting: Oie boa noite
+ok 258 - greeting: Oie boa noite
+  ---
+  duration_ms: 0.307845
+  type: 'test'
+  ...
+# Subtest: greeting: Oiii, bom dia!!
+ok 259 - greeting: Oiii, bom dia!!
+  ---
+  duration_ms: 0.258673
+  type: 'test'
+  ...
+# Subtest: greeting: Olá! Boa tarde, tudo bem?
+ok 260 - greeting: Olá! Boa tarde, tudo bem?
+  ---
+  duration_ms: 0.631515
+  type: 'test'
+  ...
+# Subtest: greeting: Oiê, boa noite 😊
+ok 261 - greeting: Oiê, boa noite 😊
+  ---
+  duration_ms: 1.349507
+  type: 'test'
+  ...
+# Subtest: greeting: Opa, boa noite, blz?
+ok 262 - greeting: Opa, boa noite, blz?
+  ---
+  duration_ms: 0.186325
+  type: 'test'
+  ...
+# Subtest: greeting: E aí, bom dia!
+ok 263 - greeting: E aí, bom dia!
+  ---
+  duration_ms: 0.271822
+  type: 'test'
+  ...
+# Subtest: greeting: Salve, boa tarde
+ok 264 - greeting: Salve, boa tarde
+  ---
+  duration_ms: 0.152495
+  type: 'test'
+  ...
+# Subtest: greeting: Oi, como vai?
+ok 265 - greeting: Oi, como vai?
+  ---
+  duration_ms: 0.515213
+  type: 'test'
+  ...
+# Subtest: greeting: 👋 Oie!
+ok 266 - greeting: 👋 Oie!
+  ---
+  duration_ms: 0.463306
+  type: 'test'
+  ...
+# Subtest: greeting: boa noite, oi
+ok 267 - greeting: boa noite, oi
+  ---
+  duration_ms: 0.21628
+  type: 'test'
+  ...
+# Subtest: greeting: Oieee, tudo certo?
+ok 268 - greeting: Oieee, tudo certo?
+  ---
+  duration_ms: 0.164804
+  type: 'test'
+  ...
+# Subtest: greeting: Oi, boa noite, tudo bem?
+ok 269 - greeting: Oi, boa noite, tudo bem?
+  ---
+  duration_ms: 0.11471
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: Oie, boa noite! Quero uma pizza
+ok 270 - not a pure greeting: Oie, boa noite! Quero uma pizza
+  ---
+  duration_ms: 0.311281
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: Oi, vocês entregam?
+ok 271 - not a pure greeting: Oi, vocês entregam?
+  ---
+  duration_ms: 0.153277
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: Boa noite, quanto custa a pizza?
+ok 272 - not a pure greeting: Boa noite, quanto custa a pizza?
+  ---
+  duration_ms: 0.088211
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: Olá, pix
+ok 273 - not a pure greeting: Olá, pix
+  ---
+  duration_ms: 0.06796
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: Oi, cancelar pedido
+ok 274 - not a pure greeting: Oi, cancelar pedido
+  ---
+  duration_ms: 0.115601
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: Oi, confirmar
+ok 275 - not a pure greeting: Oi, confirmar
+  ---
+  duration_ms: 0.062513
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: Boa noite, Rua A 12
+ok 276 - not a pure greeting: Boa noite, Rua A 12
+  ---
+  duration_ms: 0.060039
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: Oi, sem troco
+ok 277 - not a pure greeting: Oi, sem troco
+  ---
+  duration_ms: 0.055592
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: Bom dia, quero falar com atendente
+ok 278 - not a pure greeting: Bom dia, quero falar com atendente
+  ---
+  duration_ms: 0.075702
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: Boa noite, 2
+ok 279 - not a pure greeting: Boa noite, 2
+  ---
+  duration_ms: 0.069383
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: Oie, boa noite, manda uma coca
+ok 280 - not a pure greeting: Oie, boa noite, manda uma coca
+  ---
+  duration_ms: 0.06774
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: Oi, tudo bem? Quero um açaí
+ok 281 - not a pure greeting: Oi, tudo bem? Quero um açaí
+  ---
+  duration_ms: 0.1283
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: Boa noite, não quero mais
+ok 282 - not a pure greeting: Boa noite, não quero mais
+  ---
+  duration_ms: 0.086398
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: oi não
+ok 283 - not a pure greeting: oi não
+  ---
+  duration_ms: 0.063224
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: 123
+ok 284 - not a pure greeting: 123
+  ---
+  duration_ms: 0.113218
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: pix
+ok 285 - not a pure greeting: pix
+  ---
+  duration_ms: 0.066188
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: boa noite pizza
+ok 286 - not a pure greeting: boa noite pizza
+  ---
+  duration_ms: 0.112827
+  type: 'test'
+  ...
+# Subtest: not a pure greeting: oi 👎
+ok 287 - not a pure greeting: oi 👎
+  ---
+  duration_ms: 0.164553
+  type: 'test'
+  ...
+# Subtest: closed shop does not promise service
+ok 288 - closed shop does not promise service
+  ---
+  duration_ms: 0.125987
+  type: 'test'
+  ...
+# Subtest: structured read-only intent: GREETING
+ok 289 - structured read-only intent: GREETING
+  ---
+  duration_ms: 1.993991
+  type: 'test'
+  ...
+# Subtest: structured read-only intent: THANKS
+ok 290 - structured read-only intent: THANKS
+  ---
+  duration_ms: 0.242479
+  type: 'test'
+  ...
+# Subtest: structured read-only intent: WAIT
+ok 291 - structured read-only intent: WAIT
+  ---
+  duration_ms: 0.186076
+  type: 'test'
+  ...
+# Subtest: structured read-only intent: CLARIFY
+ok 292 - structured read-only intent: CLARIFY
+  ---
+  duration_ms: 0.170863
+  type: 'test'
+  ...
+# Subtest: structured read-only intent: PAYMENT_INFO
+ok 293 - structured read-only intent: PAYMENT_INFO
+  ---
+  duration_ms: 0.181429
+  type: 'test'
+  ...
+# Subtest: operational question: Oie, boa noite! Vcs tão entregando?
+ok 294 - operational question: Oie, boa noite! Vcs tão entregando?
+  ---
+  duration_ms: 0.99324
+  type: 'test'
+  ...
+# Subtest: operational question: Vcs fazem entrega?
+ok 295 - operational question: Vcs fazem entrega?
+  ---
+  duration_ms: 0.312643
+  type: 'test'
+  ...
+# Subtest: operational question: qual a taxa de entrega?
+ok 296 - operational question: qual a taxa de entrega?
+  ---
+  duration_ms: 0.077184
+  type: 'test'
+  ...
+# Subtest: operational question: Tá aberto?
+ok 297 - operational question: Tá aberto?
+  ---
+  duration_ms: 1.260826
+  type: 'test'
+  ...
+# Subtest: operational question: Que hrs vcs fecham?
+ok 298 - operational question: Que hrs vcs fecham?
+  ---
+  duration_ms: 0.465459
+  type: 'test'
+  ...
+# Subtest: operational question: Aceita pix?
+ok 299 - operational question: Aceita pix?
+  ---
+  duration_ms: 0.505508
+  type: 'test'
+  ...
+# Subtest: operational question: Vcs aceitam cartão de débito?
+ok 300 - operational question: Vcs aceitam cartão de débito?
+  ---
+  duration_ms: 0.185635
+  type: 'test'
+  ...
+# Subtest: operational question: Como posso pagar?
+ok 301 - operational question: Como posso pagar?
+  ---
+  duration_ms: 0.095902
+  type: 'test'
+  ...
+# Subtest: not an isolated operational question: quero pra entrega
+ok 302 - not an isolated operational question: quero pra entrega
+  ---
+  duration_ms: 0.084024
+  type: 'test'
+  ...
+# Subtest: not an isolated operational question: manda uma coca e vcs aceitam pix?
+ok 303 - not an isolated operational question: manda uma coca e vcs aceitam pix?
+  ---
+  duration_ms: 0.060079
+  type: 'test'
+  ...
+# Subtest: not an isolated operational question: aceitam pix e quero uma pizza
+ok 304 - not an isolated operational question: aceitam pix e quero uma pizza
+  ---
+  duration_ms: 0.059478
+  type: 'test'
+  ...
+# Subtest: not an isolated operational question: Rua A
+ok 305 - not an isolated operational question: Rua A
+  ---
+  duration_ms: 0.093539
+  type: 'test'
+  ...
+# Subtest: not an isolated operational question: 632 Vila Paulista
+ok 306 - not an isolated operational question: 632 Vila Paulista
+  ---
+  duration_ms: 0.085617
+  type: 'test'
+  ...
+# Subtest: not an isolated operational question: Pix pfv
+ok 307 - not an isolated operational question: Pix pfv
+  ---
+  duration_ms: 0.071346
+  type: 'test'
+  ...
+# Subtest: not an isolated operational question: Vcs fazem pizza?
+ok 308 - not an isolated operational question: Vcs fazem pizza?
+  ---
+  duration_ms: 0.046789
+  type: 'test'
+  ...
+# Subtest: local wait: pera aí
+ok 309 - local wait: pera aí
+  ---
+  duration_ms: 0.168489
+  type: 'test'
+  ...
+# Subtest: local wait: só um minutinho
+ok 310 - local wait: só um minutinho
+  ---
+  duration_ms: 0.133517
+  type: 'test'
+  ...
+# Subtest: local wait: já volto
+ok 311 - local wait: já volto
+  ---
+  duration_ms: 0.049173
+  type: 'test'
+  ...
+# Subtest: local wait: vou ver aqui
+ok 312 - local wait: vou ver aqui
+  ---
+  duration_ms: 0.036654
+  type: 'test'
+  ...
+# Subtest: local wait: deixa eu pensar
+ok 313 - local wait: deixa eu pensar
+  ---
+  duration_ms: 0.034201
+  type: 'test'
+  ...
+# Subtest: not isolated wait: pera aí, quero uma pizza
+ok 314 - not isolated wait: pera aí, quero uma pizza
+  ---
+  duration_ms: 0.061561
+  type: 'test'
+  ...
+# Subtest: not isolated wait: vou ver o endereço
+ok 315 - not isolated wait: vou ver o endereço
+  ---
+  duration_ms: 0.034901
+  type: 'test'
+  ...
+# Subtest: not isolated wait: espera que vou pagar pix
+ok 316 - not isolated wait: espera que vou pagar pix
+  ---
+  duration_ms: 0.036424
+  type: 'test'
+  ...
+# Subtest: not isolated wait: sim
+ok 317 - not isolated wait: sim
+  ---
+  duration_ms: 0.034401
+  type: 'test'
+  ...
+# Subtest: not isolated wait: Rua A
+ok 318 - not isolated wait: Rua A
+  ---
+  duration_ms: 0.084715
+  type: 'test'
+  ...
+# Subtest: checkout context includes missing field but does not serialize address, phone, payment or location
+ok 319 - checkout context includes missing field but does not serialize address, phone, payment or location
+  ---
+  duration_ms: 0.272353
+  type: 'test'
+  ...
+# Subtest: unknown greeting uses one model call and no fake product or cart
+ok 320 - unknown greeting uses one model call and no fake product or cart
+  ---
+  duration_ms: 48.251941
+  type: 'test'
+  ...
+# Subtest: unknown utterance asks for clarification instead of displaying semantic sample
+ok 321 - unknown utterance asks for clarification instead of displaying semantic sample
+  ---
+  duration_ms: 5.791121
+  type: 'test'
+  ...
+# Subtest: semantic discovery may display only model-selected live IDs, not unrelated or invented items
+ok 322 - semantic discovery may display only model-selected live IDs, not unrelated or invented items
+  ---
+  duration_ms: 7.808536
+  type: 'test'
+  ...
+# Subtest: unmatched semantic CART asks for explicit product selection, never mutates cart automatically
+ok 323 - unmatched semantic CART asks for explicit product selection, never mutates cart automatically
+  ---
+  duration_ms: 4.441824
+  type: 'test'
+  ...
+# Subtest: invented semantic product ID produces clarification, not arbitrary product list
+ok 324 - invented semantic product ID produces clarification, not arbitrary product list
+  ---
+  duration_ms: 3.037986
+  type: 'test'
+  ...
+# Subtest: provider failure does not expose semantic sample as product matches or retry a paid call
+ok 325 - provider failure does not expose semantic sample as product matches or retry a paid call
+  ---
+  duration_ms: 1.488192
+  type: 'test'
+  ...
+# Subtest: disabled merchant never calls model or catalog
+ok 326 - disabled merchant never calls model or catalog
+  ---
+  duration_ms: 0.185134
+  type: 'test'
+  ...
+# Subtest: unknown side question while collecting address receives context without writing address or cart
+ok 327 - unknown side question while collecting address receives context without writing address or cart
+  ---
+  duration_ms: 2.835857
+  type: 'test'
+  ...
+# Subtest: payment info uses actual configured methods and keeps the address stage without provider cost
+ok 328 - payment info uses actual configured methods and keeps the address stage without provider cost
+  ---
+  duration_ms: 0.652886
+  type: 'test'
+  ...
+# Subtest: wait during address keeps street and number without provider cost
+ok 329 - wait during address keeps street and number without provider cost
+  ---
+  duration_ms: 0.474773
+  type: 'test'
+  ...
+# Subtest: a misclassified side question cannot set a cart or confirm order
+ok 330 - a misclassified side question cannot set a cart or confirm order
+  ---
+  duration_ms: 1.952059
+  type: 'test'
+  ...
+# Subtest: unknown operational question can resolve via model without catalog reply
+ok 331 - unknown operational question can resolve via model without catalog reply
+  ---
+  duration_ms: 3.218743
+  type: 'test'
+  ...
+# Subtest: greeting plus actual purchase is not a side question
+ok 332 - greeting plus actual purchase is not a side question
+  ---
+  duration_ms: 0.099548
+  type: 'test'
+  ...
+# Subtest: RC4.11 scoped learning uses fixed guidance only and records clarification on inbound message
+ok 333 - RC4.11 scoped learning uses fixed guidance only and records clarification on inbound message
+  ---
+  duration_ms: 1.844279
+  type: 'test'
+  ...
+# Subtest: agent uses Responses tools, strict output, no provider persistence, bounded continuation
+ok 334 - agent uses Responses tools, strict output, no provider persistence, bounded continuation
+  ---
+  duration_ms: 3.180678
+  type: 'test'
+  ...
+# Subtest: provider transport uses expected API and returns observed usage
+ok 335 - provider transport uses expected API and returns observed usage
+  ---
+  duration_ms: 24.786663
+  type: 'test'
+  ...
+# Subtest: no unnecessary second API call for final answer
+ok 336 - no unnecessary second API call for final answer
+  ---
+  duration_ms: 1.67536
+  type: 'test'
+  ...
+# Subtest: search tool sends a stateless function_call_output matched to call_id, new IDs only read-only
+ok 337 - search tool sends a stateless function_call_output matched to call_id, new IDs only read-only
+  ---
+  duration_ms: 1.038628
+  type: 'test'
+  ...
+# Subtest: active choice search cannot broaden product scope
+ok 338 - active choice search cannot broaden product scope
+  ---
+  duration_ms: 0.57416
+  type: 'test'
+  ...
+# Subtest: unknown ID cannot retrieve option data
+ok 339 - unknown ID cannot retrieve option data
+  ---
+  duration_ms: 0.539679
+  type: 'test'
+  ...
+# Subtest: option lookup returns actual group IDs and prices
+ok 340 - option lookup returns actual group IDs and prices
+  ---
+  duration_ms: 0.622462
+  type: 'test'
+  ...
+# Subtest: cart tool returns only supplied safe state, without external side effects
+ok 341 - cart tool returns only supplied safe state, without external side effects
+  ---
+  duration_ms: 0.538297
+  type: 'test'
+  ...
+# Subtest: store info tool uses supplied data and no client identifiers
+ok 342 - store info tool uses supplied data and no client identifiers
+  ---
+  duration_ms: 1.756059
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool confirmar_pedido{}
+ok 343 - reject unsafe or invalid tool confirmar_pedido{}
+  ---
+  duration_ms: 0.961644
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_cardapio{"busca":"pizza","restaurantId":"aaaaaaa
+ok 344 - reject unsafe or invalid tool consultar_cardapio{"busca":"pizza","restaurantId":"aaaaaaa
+  ---
+  duration_ms: 0.292943
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_cardapio{"busca":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ok 345 - reject unsafe or invalid tool consultar_cardapio{"busca":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  ---
+  duration_ms: 0.097034
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_opcoes{"produtoId":"bad"}
+ok 346 - reject unsafe or invalid tool consultar_opcoes{"produtoId":"bad"}
+  ---
+  duration_ms: 0.118666
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_carrinho{"customerPhone":"123"}
+ok 347 - reject unsafe or invalid tool consultar_carrinho{"customerPhone":"123"}
+  ---
+  duration_ms: 0.107019
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_loja{"restaurantId":"aaaaaaaaaaaaaaaaaaaaaaa
+ok 348 - reject unsafe or invalid tool consultar_loja{"restaurantId":"aaaaaaaaaaaaaaaaaaaaaaa
+  ---
+  duration_ms: 0.065918
+  type: 'test'
+  ...
+# Subtest: refuse multiple function calls, even if provider violates parallel_tool_calls
+ok 349 - refuse multiple function calls, even if provider violates parallel_tool_calls
+  ---
+  duration_ms: 0.369697
+  type: 'test'
+  ...
+# Subtest: continuation refuses third paid request and repeated tool execution
+ok 350 - continuation refuses third paid request and repeated tool execution
+  ---
+  duration_ms: 0.147388
+  type: 'test'
+  ...
+# Subtest: budget denied on second request ends safely without a third request
+ok 351 - budget denied on second request ends safely without a third request
+  ---
+  duration_ms: 0.196671
+  type: 'test'
+  ...
+# Subtest: incomplete and refusal cannot become plans
+ok 352 - incomplete and refusal cannot become plans
+  ---
+  duration_ms: 0.388635
+  type: 'test'
+  ...
+# Subtest: configuration plan requires matching single ID
+ok 353 - configuration plan requires matching single ID
+  ---
+  duration_ms: 0.199796
+  type: 'test'
+  ...
+# Subtest: partial mandatory selection remains incomplete, preserves selection
+ok 354 - partial mandatory selection remains incomplete, preserves selection
+  ---
+  duration_ms: 0.490366
+  type: 'test'
+  ...
+# Subtest: complete mandatory selection proceeds to optional group
+ok 355 - complete mandatory selection proceeds to optional group
+  ---
+  duration_ms: 0.210972
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: foreign addon
+ok 356 - reject invalid plan: foreign addon
+  ---
+  duration_ms: 0.138655
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: foreign product
+ok 357 - reject invalid plan: foreign product
+  ---
+  duration_ms: 0.078206
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: duplicate option
+ok 358 - reject invalid plan: duplicate option
+  ---
+  duration_ms: 0.097865
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: wrong group
+ok 359 - reject invalid plan: wrong group
+  ---
+  duration_ms: 0.160708
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: quantity changed
+ok 360 - reject invalid plan: quantity changed
+  ---
+  duration_ms: 0.079718
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: required group not complete
+ok 361 - reject invalid plan: required group not complete
+  ---
+  duration_ms: 0.115702
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: quantity over max
+ok 362 - reject invalid plan: quantity over max
+  ---
+  duration_ms: 0.154278
+  type: 'test'
+  ...
+# Subtest: short contextual question Qual tipo de produto você procura?
+ok 363 - short contextual question Qual tipo de produto você procura?
+  ---
+  duration_ms: 0.472339
+  type: 'test'
+  ...
+# Subtest: short contextual question Você prefere algo doce ou salgado?
+ok 364 - short contextual question Você prefere algo doce ou salgado?
+  ---
+  duration_ms: 0.155911
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual seu CPF?
+ok 365 - block unsafe generated question Qual seu CPF?
+  ---
+  duration_ms: 0.125145
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual sua senha?
+ok 366 - block unsafe generated question Qual sua senha?
+  ---
+  duration_ms: 0.100859
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Pode pagar no Pix?
+ok 367 - block unsafe generated question Pode pagar no Pix?
+  ---
+  duration_ms: 0.092818
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Seu pedido foi confirmado. Quer mais?
+ok 368 - block unsafe generated question Seu pedido foi confirmado. Quer mais?
+  ---
+  duration_ms: 0.074861
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Quer nossa promoção grátis?
+ok 369 - block unsafe generated question Quer nossa promoção grátis?
+  ---
+  duration_ms: 0.089192
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual https://bad.test?
+ok 370 - block unsafe generated question Qual https://bad.test?
+  ---
+  duration_ms: 0.082051
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Quer 5 pizzas?
+ok 371 - block unsafe generated question Quer 5 pizzas?
+  ---
+  duration_ms: 0.102842
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual opção? Qual outra?
+ok 372 - block unsafe generated question Qual opção? Qual outra?
+  ---
+  duration_ms: 0.08788
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual cartão?
+ok 373 - block unsafe generated question Qual cartão?
+  ---
+  duration_ms: 0.117043
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual seu endereço?
+ok 374 - block unsafe generated question Qual seu endereço?
+  ---
+  duration_ms: 0.079147
+  type: 'test'
+  ...
+# Subtest: social generated only for safe social openings, no operational promises
+ok 375 - social generated only for safe social openings, no operational promises
+  ---
+  duration_ms: 1.35803
+  type: 'test'
+  ...
+# Subtest: full natural pizza request: size by slices, two named halves, no repeated flavors, optional border and checkout
+ok 376 - full natural pizza request: size by slices, two named halves, no repeated flavors, optional border and checkout
+  ---
+  duration_ms: 65.846146
+  type: 'test'
+  ...
+# Subtest: one flavor in incomplete required group is retained when the client supplies the missing flavor
+ok 377 - one flavor in incomplete required group is retained when the client supplies the missing flavor
+  ---
+  duration_ms: 13.12553
+  type: 'test'
+  ...
+# Subtest: ambiguous spoken flavor plan gets a concise confirmation before mutation, then preserves choices
+ok 378 - ambiguous spoken flavor plan gets a concise confirmation before mutation, then preserves choices
+  ---
+  duration_ms: 2.400363
+  type: 'test'
+  ...
+# Subtest: declining proposal leaves pending line and cart unchanged
+ok 379 - declining proposal leaves pending line and cart unchanged
+  ---
+  duration_ms: 2.699125
+  type: 'test'
+  ...
+# Subtest: model side question cannot insert a flavor
+ok 380 - model side question cannot insert a flavor
+  ---
+  duration_ms: 2.457036
+  type: 'test'
+  ...
+# Subtest: actual tool continuation reserves and accounts for both requests separately, no checkout mutation
+ok 381 - actual tool continuation reserves and accounts for both requests separately, no checkout mutation
+  ---
+  duration_ms: 5.671964
+  type: 'test'
+  ...
+# Subtest: hard conversation limit stops paid second request without exceeding quota
+ok 382 - hard conversation limit stops paid second request without exceeding quota
+  ---
+  duration_ms: 3.418449
+  type: 'test'
+  ...
+# Subtest: duplicate message reservation does not trigger another paid request
+ok 383 - duplicate message reservation does not trigger another paid request
+  ---
+  duration_ms: 3.891039
+  type: 'test'
+  ...
+# Subtest: agent opt-out restores legacy request body and no tools
+ok 384 - agent opt-out restores legacy request body and no tools
+  ---
+  duration_ms: 1.872221
+  type: 'test'
+  ...
+# Subtest: unknown social response can be naturally phrased without asking the catalog
+ok 385 - unknown social response can be naturally phrased without asking the catalog
+  ---
+  duration_ms: 2.404719
+  type: 'test'
+  ...
+# Subtest: current pending line is sent without personal checkout data
+ok 386 - current pending line is sent without personal checkout data
+  ---
+  duration_ms: 1.557444
+  type: 'test'
+  ...
+# Subtest: catalog-independent validated option plan: Açaí
+ok 387 - catalog-independent validated option plan: Açaí
+  ---
+  duration_ms: 0.350288
+  type: 'test'
+  ...
+# Subtest: catalog-independent validated option plan: Hamburgueria
+ok 388 - catalog-independent validated option plan: Hamburgueria
+  ---
+  duration_ms: 0.147028
+  type: 'test'
+  ...
+# Subtest: catalog-independent validated option plan: Marmitaria
+ok 389 - catalog-independent validated option plan: Marmitaria
+  ---
+  duration_ms: 0.235709
+  type: 'test'
+  ...
+# Subtest: catalog-independent validated option plan: Padaria
+ok 390 - catalog-independent validated option plan: Padaria
+  ---
+  duration_ms: 0.1086
+  type: 'test'
+  ...
+# Subtest: generated clarification cannot request precise location or mobile phone
+ok 391 - generated clarification cannot request precise location or mobile phone
+  ---
+  duration_ms: 0.111385
+  type: 'test'
+  ...
+# Subtest: RC4.10 grouped customer fragments are sent in one model request and retain size and both flavors
+ok 392 - RC4.10 grouped customer fragments are sent in one model request and retain size and both flavors
+  ---
+  duration_ms: 2.770841
+  type: 'test'
+  ...
+# Subtest: RC4.10 grouped independent products are both represented in a complete validated cart
+ok 393 - RC4.10 grouped independent products are both represented in a complete validated cart
+  ---
+  duration_ms: 5.423887
+  type: 'test'
+  ...
+# Subtest: RC4.10 active session memory is persisted with the draft and sent to the next inference, without customer data
+ok 394 - RC4.10 active session memory is persisted with the draft and sent to the next inference, without customer data
+  ---
+  duration_ms: 3.461934
+  type: 'test'
+  ...
+# Subtest: RC4.10 old session history is not sent to a new session
+ok 395 - RC4.10 old session history is not sent to a new session
+  ---
+  duration_ms: 1.536144
+  type: 'test'
+  ...
+# Subtest: RC4.10 explicit forget clears session context without deleting commercial records
+ok 396 - RC4.10 explicit forget clears session context without deleting commercial records
+  ---
+  duration_ms: 0.660477
+  type: 'test'
+  ...
+# Subtest: explicit flavor extraction Quero uma pizza de mussarela
+ok 397 - explicit flavor extraction Quero uma pizza de mussarela
+  ---
+  duration_ms: 0.149982
+  type: 'test'
+  ...
+# Subtest: explicit flavor extraction Pizza grande de muçarela
+ok 398 - explicit flavor extraction Pizza grande de muçarela
+  ---
+  duration_ms: 0.085407
+  type: 'test'
+  ...
+# Subtest: explicit flavor extraction Quero uma pizza de 10 fatias de mussarela
+ok 399 - explicit flavor extraction Quero uma pizza de 10 fatias de mussarela
+  ---
+  duration_ms: 0.177883
+  type: 'test'
+  ...
+# Subtest: explicit flavor extraction tradicional de mozzarella
+ok 400 - explicit flavor extraction tradicional de mozzarella
+  ---
+  duration_ms: 0.098536
+  type: 'test'
+  ...
+# Subtest: no unsafe flavor extraction Quais pizzas de mussarela?
+ok 401 - no unsafe flavor extraction Quais pizzas de mussarela?
+  ---
+  duration_ms: 0.053579
+  type: 'test'
+  ...
+# Subtest: no unsafe flavor extraction quero pizza sem mussarela
+ok 402 - no unsafe flavor extraction quero pizza sem mussarela
+  ---
+  duration_ms: 0.036584
+  type: 'test'
+  ...
+# Subtest: no unsafe flavor extraction quero pizza de mussarela ou calabresa
+ok 403 - no unsafe flavor extraction quero pizza de mussarela ou calabresa
+  ---
+  duration_ms: 0.030825
+  type: 'test'
+  ...
+# Subtest: no unsafe flavor extraction quero pizza de mussarela e uma coca
+ok 404 - no unsafe flavor extraction quero pizza de mussarela e uma coca
+  ---
+  duration_ms: 0.0339
+  type: 'test'
+  ...
+# Subtest: no unsafe flavor extraction quero pizza de queijo inventado
+ok 405 - no unsafe flavor extraction quero pizza de queijo inventado
+  ---
+  duration_ms: 0.08822
+  type: 'test'
+  ...
+# Subtest: RC4.10 retains explicitly requested mussarela across numbered pizza selection, advances to border
+ok 406 - RC4.10 retains explicitly requested mussarela across numbered pizza selection, advances to border
+  ---
+  duration_ms: 1.368595
+  type: 'test'
+  ...
+# Subtest: RC4.10 explicitly supplied flavor in pending group accepts informal de mussarela
+ok 407 - RC4.10 explicitly supplied flavor in pending group accepts informal de mussarela
+  ---
+  duration_ms: 0.558256
+  type: 'test'
+  ...
+# Subtest: RC4.10 complete explicit size and mussarela are accepted without a repeated question or paid call
+ok 408 - RC4.10 complete explicit size and mussarela are accepted without a repeated question or paid call
+  ---
+  duration_ms: 1.380583
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 replace Coke with Fanta, collect address and native map, calculate corrected total and accept S exactly once
+ok 409 - RC4.10.1 replace Coke with Fanta, collect address and native map, calculate corrected total and accept S exactly once
+  ---
+  duration_ms: 10.630733
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 explicit full-size single flavor without quero selects traditional pizza directly
+ok 410 - RC4.10.1 explicit full-size single flavor without quero selects traditional pizza directly
+  ---
+  duration_ms: 1.320474
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 quantity prefix 1 borda de mussarela is accepted without asking again
+ok 411 - RC4.10.1 quantity prefix 1 borda de mussarela is accepted without asking again
+  ---
+  duration_ms: 0.836688
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 complaint and removal of optional border preserve size, flavors and other items
+ok 412 - RC4.10.1 complaint and removal of optional border preserve size, flavors and other items
+  ---
+  duration_ms: 3.116742
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 agent EDIT_CART proposal is one scoped change, not adding an extra drink
+ok 413 - RC4.10.1 agent EDIT_CART proposal is one scoped change, not adding an extra drink
+  ---
+  duration_ms: 2.717191
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 ambiguous agent edit can be declined without modifying any line
+ok 414 - RC4.10.1 ambiguous agent edit can be declined without modifying any line
+  ---
+  duration_ms: 2.794165
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 no generic CART fallback may append a product when the customer asked to exchange it
+ok 415 - RC4.10.1 no generic CART fallback may append a product when the customer asked to exchange it
+  ---
+  duration_ms: 1.513109
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 ambiguous remove does not delete required flavor or choose a line when two pizzas have borders
+ok 416 - RC4.10.1 ambiguous remove does not delete required flavor or choose a line when two pizzas have borders
+  ---
+  duration_ms: 1.377489
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 edit plan with foreign replacement ID does not mutate
+ok 417 - RC4.10.1 edit plan with foreign replacement ID does not mutate
+  ---
+  duration_ms: 0.983165
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 invalid edit plan cannot remove multiple lines
+ok 418 - RC4.10.1 invalid edit plan cannot remove multiple lines
+  ---
+  duration_ms: 0.152055
+  type: 'test'
+  ...
+# Subtest: numbered choices are contextual and accept spoken or typed options, not arbitrary numbers
+ok 419 - numbered choices are contextual and accept spoken or typed options, not arbitrary numbers
+  ---
+  duration_ms: 5.821085
+  type: 'test'
+  ...
+# Subtest: voice punctuation, spoken CEP digits, slang and quantity hints
+ok 420 - voice punctuation, spoken CEP digits, slang and quantity hints
+  ---
+  duration_ms: 4.050574
+  type: 'test'
+  ...
+# Subtest: ambiguous product model selection is blocked; a numbered choice builds the exact product and payment without provider
+ok 421 - ambiguous product model selection is blocked; a numbered choice builds the exact product and payment without provider
+  ---
+  duration_ms: 97.610872
+  type: 'test'
+  ...
+# Subtest: price consultation followed by a number does not add to cart until customer agrees
+ok 422 - price consultation followed by a number does not add to cart until customer agrees
+  ---
+  duration_ms: 6.711814
+  type: 'test'
+  ...
+# Subtest: numbered multi-flavor selection respects minimum, optional add-on, quantity and original product
+ok 423 - numbered multi-flavor selection respects minimum, optional add-on, quantity and original product
+  ---
+  duration_ms: 10.785903
+  type: 'test'
+  ...
+# Subtest: multiple distinct items across food and beverage categories reach the model and cart
+ok 424 - multiple distinct items across food and beverage categories reach the model and cart
+  ---
+  duration_ms: 2.704613
+  type: 'test'
+  ...
+# Subtest: a model classifying uncertainty as HUMAN does not silently pause an AI conversation
+ok 425 - a model classifying uncertainty as HUMAN does not silently pause an AI conversation
+  ---
+  duration_ms: 1.908525
+  type: 'test'
+  ...
+# Subtest: download refreshes an expired media URL once and never leaks credentials to an untrusted redirect
+ok 426 - download refreshes an expired media URL once and never leaks credentials to an untrusted redirect
+  ---
+  duration_ms: 6.415335
+  type: 'test'
+  ...
+# Subtest: trusted redirect is followed, forbidden provider response is not retried, safe diagnostics contain no raw error message
+ok 427 - trusted redirect is followed, forbidden provider response is not retried, safe diagnostics contain no raw error message
+  ---
+  duration_ms: 2.010926
+  type: 'test'
+  ...
+# Subtest: audio diagnostic is disabled and never calls a paid API
+ok 428 - audio diagnostic is disabled and never calls a paid API
+  ---
+  duration_ms: 0.610063
+  type: 'test'
+  ...
+# Subtest: session-based usage scope keeps daily and monthly limits independent
+ok 429 - session-based usage scope keeps daily and monthly limits independent
+  ---
+  duration_ms: 0.319112
+  type: 'test'
+  ...
+# Subtest: first audio requests text, no paid AI, next text resets the warning
+ok 430 - first audio requests text, no paid AI, next text resets the warning
+  ---
+  duration_ms: 4.468253
+  type: 'test'
+  ...
+# Subtest: second consecutive audio hands off and subsequent audio stays with staff
+ok 431 - second consecutive audio hands off and subsequent audio stays with staff
+  ---
+  duration_ms: 0.853413
+  type: 'test'
+  ...
+# Subtest: first audio preserves contextual numeric checkout; disabled, opted-out and human modes do not reply
+ok 432 - first audio preserves contextual numeric checkout; disabled, opted-out and human modes do not reply
+  ---
+  duration_ms: 1.408805
+  type: 'test'
+  ...
+# Subtest: different sent prompt cannot authorize prior quote; asks AI service to show new summary
+ok 433 - different sent prompt cannot authorize prior quote; asks AI service to show new summary
+  ---
+  duration_ms: 0.657323
+  type: 'test'
+  ...
+# Subtest: matching sent quote accepts confirmation
+ok 434 - matching sent quote accepts confirmation
+  ---
+  duration_ms: 0.975584
+  type: 'test'
+  ...
+# Subtest: catalog aliases support marmitas, acai, hamburgers, drinks and spelling suggestions
+ok 435 - catalog aliases support marmitas, acai, hamburgers, drinks and spelling suggestions
+  ---
+  duration_ms: 0.454763
+  type: 'test'
+  ...
+# Subtest: numbered options for non-pizza menu select the requested marmita or acai without guessing
+ok 436 - numbered options for non-pizza menu select the requested marmita or acai without guessing
+  ---
+  duration_ms: 6.460902
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Gostaria de fazer um pedido
+ok 437 - RC4.8 starts order naturally: Gostaria de fazer um pedido
+  ---
+  duration_ms: 0.089322
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Queria fazer um pedido
+ok 438 - RC4.8 starts order naturally: Queria fazer um pedido
+  ---
+  duration_ms: 0.099688
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Qro fazer um pedido
+ok 439 - RC4.8 starts order naturally: Qro fazer um pedido
+  ---
+  duration_ms: 0.234157
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Vamos pedir
+ok 440 - RC4.8 starts order naturally: Vamos pedir
+  ---
+  duration_ms: 0.150292
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Oi, boa noite! Gostaria de fazer um pedido
+ok 441 - RC4.8 starts order naturally: Oi, boa noite! Gostaria de fazer um pedido
+  ---
+  duration_ms: 0.097364
+  type: 'test'
+  ...
+# Subtest: RC4.8 order opening must not swallow details: Quero uma pizza
+ok 442 - RC4.8 order opening must not swallow details: Quero uma pizza
+  ---
+  duration_ms: 0.151174
+  type: 'test'
+  ...
+# Subtest: RC4.8 order opening must not swallow details: Gostaria de fazer um pedido de pizza
+ok 443 - RC4.8 order opening must not swallow details: Gostaria de fazer um pedido de pizza
+  ---
+  duration_ms: 0.084805
+  type: 'test'
+  ...
+# Subtest: RC4.8 order opening must not swallow details: Qual o valor do pedido?
+ok 444 - RC4.8 order opening must not swallow details: Qual o valor do pedido?
+  ---
+  duration_ms: 0.079167
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: Vou querer uma de 10 fatias
+ok 445 - RC4.8 slice selection: Vou querer uma de 10 fatias
+  ---
+  duration_ms: 0.238443
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: uma de dez fatias
+ok 446 - RC4.8 slice selection: uma de dez fatias
+  ---
+  duration_ms: 0.140147
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: quero uma pizza de 8 pedaços
+ok 447 - RC4.8 slice selection: quero uma pizza de 8 pedaços
+  ---
+  duration_ms: 0.108571
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: 10 fatias?
+ok 448 - RC4.8 slice selection: 10 fatias?
+  ---
+  duration_ms: 0.148289
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: quero duas pizzas
+ok 449 - RC4.8 slice selection: quero duas pizzas
+  ---
+  duration_ms: 0.124815
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: pizza de 10 fatias e coca
+ok 450 - RC4.8 slice selection: pizza de 10 fatias e coca
+  ---
+  duration_ms: 0.095982
+  type: 'test'
+  ...
+# Subtest: RC4.8 full screenshot conversation: 8 variants grouped, size understood, flavors answered, exact halves kept, no premature order
+ok 451 - RC4.8 full screenshot conversation: 8 variants grouped, size understood, flavors answered, exact halves kept, no premature order
+  ---
+  duration_ms: 18.836217
+  type: 'test'
+  ...
+# Subtest: RC4.8 flavor list can expand and numbered choices remain tied to what was displayed
+ok 452 - RC4.8 flavor list can expand and numbered choices remain tied to what was displayed
+  ---
+  duration_ms: 15.669972
+  type: 'test'
+  ...
+# Subtest: RC4.8 can identify correct pizza type from exact flavors directly after slice choice
+ok 453 - RC4.8 can identify correct pizza type from exact flavors directly after slice choice
+  ---
+  duration_ms: 8.780455
+  type: 'test'
+  ...
+# Subtest: RC4.8 unknown flavor keeps selected size and answers briefly without dumping menu
+ok 454 - RC4.8 unknown flavor keeps selected size and answers briefly without dumping menu
+  ---
+  duration_ms: 8.639967
+  type: 'test'
+  ...
+# Subtest: RC4.8 name selection supports natural halves and refuses unrecognized components
+ok 455 - RC4.8 name selection supports natural halves and refuses unrecognized components
+  ---
+  duration_ms: 0.487331
+  type: 'test'
+  ...
+# Subtest: RC4.8 slices only come from pizza name/description; no fixed size assumption
+ok 456 - RC4.8 slices only come from pizza name/description; no fixed size assumption
+  ---
+  duration_ms: 0.138916
+  type: 'test'
+  ...
+# Subtest: RC4.8 selecting salgada by name preserves 10 slices and starts flavor selection
+ok 457 - RC4.8 selecting salgada by name preserves 10 slices and starts flavor selection
+  ---
+  duration_ms: 7.280645
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice choice does not replace the requested quantity when the reply is just the size
+ok 458 - RC4.8 slice choice does not replace the requested quantity when the reply is just the size
+  ---
+  duration_ms: 5.93943
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 queued next number cannot select a stage whose prompt was not yet sent
+ok 459 - RC4.10.1 queued next number cannot select a stage whose prompt was not yet sent
+  ---
+  duration_ms: 1.002805
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 confirmation cannot authorize an unsent quote
+ok 460 - RC4.10.1 confirmation cannot authorize an unsent quote
+  ---
+  duration_ms: 0.697763
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 sent prompt with earlier timestamp allows contextual numeric selection
+ok 461 - RC4.10.1 sent prompt with earlier timestamp allows contextual numeric selection
+  ---
+  duration_ms: 0.513159
+  type: 'test'
+  ...
+# Subtest: manual-only route contract removes self-service endpoints and restricts connection changes to SUPER_ADMIN
+ok 462 - manual-only route contract removes self-service endpoints and restricts connection changes to SUPER_ADMIN
+  ---
+  duration_ms: 1.746624
+  type: 'test'
+  ...
+# Subtest: old signup environment variables cannot enable self-service in the service
+ok 463 - old signup environment variables cannot enable self-service in the service
+  ---
+  duration_ms: 0.676942
+  type: 'test'
+  ...
+# Subtest: merchant view requests admin connection and keeps automatic replies and conversation management
+ok 464 - merchant view requests admin connection and keeps automatic replies and conversation management
+  ---
+  duration_ms: 3.170122
+  type: 'test'
+  ...
+# Subtest: legacy configuration opts in the sender once, for all valid test recipients
+ok 465 - legacy configuration opts in the sender once, for all valid test recipients
+  ---
+  duration_ms: 5.66868
+  type: 'test'
+  ...
+# Subtest: new setting supports multiple test senders and overrides the legacy setting
+ok 466 - new setting supports multiple test senders and overrides the legacy setting
+  ---
+  duration_ms: 0.53386
+  type: 'test'
+  ...
+# Subtest: empty new setting disables fallback; malformed legacy entries do not opt in senders
+ok 467 - empty new setting disables fallback; malformed legacy entries do not opt in senders
+  ---
+  duration_ms: 12.832761
+  type: 'test'
+  ...
+# Subtest: no fallback for already normalized, landline, foreign or malformed identifiers
+ok 468 - no fallback for already normalized, landline, foreign or malformed identifiers
+  ---
+  duration_ms: 0.381003
+  type: 'test'
+  ...
+# Subtest: only explicit Meta 131030 with a 4xx response qualifies
+ok 469 - only explicit Meta 131030 with a 4xx response qualifies
+  ---
+  duration_ms: 0.352231
+  type: 'test'
+  ...
+# Subtest: original recipient is always tried first and success is not retried
+ok 470 - original recipient is always tried first and success is not retried
+  ---
+  duration_ms: 0.569764
+  type: 'test'
+  ...
+# Subtest: explicit 131030 retries once using authorized alternative and returns its response
+ok 471 - explicit 131030 retries once using authorized alternative and returns its response
+  ---
+  duration_ms: 0.657923
+  type: 'test'
+  ...
+# Subtest: no retry for unconfigured test sender or production sender
+ok 472 - no retry for unconfigured test sender or production sender
+  ---
+  duration_ms: 0.929736
+  type: 'test'
+  ...
+# Subtest: timeout or unrelated failure never triggers alternative
+ok 473 - timeout or unrelated failure never triggers alternative
+  ---
+  duration_ms: 0.812212
+  type: 'test'
+  ...
+# Subtest: a second rejection or ambiguous send is propagated without a third attempt
+ok 474 - a second rejection or ambiguous send is propagated without a third attempt
+  ---
+  duration_ms: 0.831591
+  type: 'test'
+  ...
+# Subtest: second recipient works without modifying the legacy configuration
+ok 475 - second recipient works without modifying the legacy configuration
+  ---
+  duration_ms: 0.344129
+  type: 'test'
+  ...
+# Subtest: non-mobile and already normalized recipients propagate rejection without alternate
+ok 476 - non-mobile and already normalized recipients propagate rejection without alternate
+  ---
+  duration_ms: 0.364729
+  type: 'test'
+  ...
+# Subtest: token must belong to this app, be valid and grant both WhatsApp scopes
+ok 477 - token must belong to this app, be valid and grant both WhatsApp scopes
+  ---
+  duration_ms: 1.801185
+  type: 'test'
+  ...
+# Subtest: verify exact membership and coexistence from Graph, not browser flags
+ok 478 - verify exact membership and coexistence from Graph, not browser flags
+  ---
+  duration_ms: 1.421023
+  type: 'test'
+  ...
+# Subtest: reject phone from another account before fetching phone details
+ok 479 - reject phone from another account before fetching phone details
+  ---
+  duration_ms: 0.345451
+  type: 'test'
+  ...
+# Subtest: pagination uses only the cursor, never a remote URL
+ok 480 - pagination uses only the cursor, never a remote URL
+  ---
+  duration_ms: 2.0271
+  type: 'test'
+  ...
+# Subtest: reject unconfirmed coexistence, missing flags and mismatched phone IDs
+ok 481 - reject unconfirmed coexistence, missing flags and mismatched phone IDs
+  ---
+  duration_ms: 0.421304
+  type: 'test'
+  ...
+# Subtest: standard onboarding registers exactly once and subscribes WABA
+ok 482 - standard onboarding registers exactly once and subscribes WABA
+  ---
+  duration_ms: 0.368195
+  type: 'test'
+  ...
+# Subtest: coexistence never calls register and does not need a PIN
+ok 483 - coexistence never calls register and does not need a PIN
+  ---
+  duration_ms: 0.370969
+  type: 'test'
+  ...
+# Subtest: existing verified connection renews subscription without resetting PIN
+ok 484 - existing verified connection renews subscription without resetting PIN
+  ---
+  duration_ms: 0.187247
+  type: 'test'
+  ...
+# Subtest: missing PIN and failed registration do not subscribe
+ok 485 - missing PIN and failed registration do not subscribe
+  ---
+  duration_ms: 0.555823
+  type: 'test'
+  ...
+# Subtest: failed subscription cannot mark onboarding as successful
+ok 486 - failed subscription cannot mark onboarding as successful
+  ---
+  duration_ms: 0.53377
+  type: 'test'
+  ...
+1..486
+# tests 486
+# suites 0
+# pass 486
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 991.796244
