@@ -1,0 +1,8 @@
+Menu-Flow-backend/src/whatsapp/whatsapp-history.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-personalization.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-agent.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/test/whatsapp-rc49-agent.test.js
+docs/ia360/validacao-rc6.1.txt
+ATUALIZACAO-IA360-RC6.1-MEMORIA-PERSISTENTE.md
+ARQUIVOS-IA360-RC6.1.txt
