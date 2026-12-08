@@ -1,0 +1,17 @@
+Modificados:
+Menu-Flow-backend/src/whatsapp/whatsapp-agent.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/test/whatsapp-rc49-agent.test.js
+
+Adicionados:
+Menu-Flow-backend/src/whatsapp/whatsapp-catalog-grounding.ts
+Menu-Flow-backend/test/whatsapp-catalog-grounding.test.js
+ATUALIZACAO-FASE10.0-RC4.11.3-IA-CATALOGO-GENERICO.md
+docs/rc4.11.3/build-backend.log
+docs/rc4.11.3/npm-ci.log
+docs/rc4.11.3/sintaxe.log
+docs/rc4.11.3/testes-whatsapp-simulados.log
+docs/rc4.11.3/tipagem-isolada.log
+docs/rc4.11.3/ARQUIVOS-ALTERADOS.txt
+
+Removidos: nenhum

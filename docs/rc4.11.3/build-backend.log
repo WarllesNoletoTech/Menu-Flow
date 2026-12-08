@@ -1,0 +1,13 @@
+
+> build
+> nest build
+
+sh: 1: nest: not found
+npm error Lifecycle script `build` failed with error:
+npm error code 127
+npm error path /tmp/rc4113/Menu-Flow-backend
+npm error workspace @menu-flow/backend
+npm error location /tmp/rc4113/Menu-Flow-backend
+npm error command failed
+npm error command sh -c nest build
+exit=127
