@@ -1,0 +1,5261 @@
+146 fontes TS transpiladas (verificação sintática, não typecheck)
+TAP version 13
+# Subtest: street name without prefix, single number, neighborhood complete the address without CEP
+ok 1 - street name without prefix, single number, neighborhood complete the address without CEP
+  ---
+  duration_ms: 8.647204
+  type: 'test'
+  ...
+# Subtest: complete address with comma, labels, number after street and abbreviations
+ok 2 - complete address with comma, labels, number after street and abbreviations
+  ---
+  duration_ms: 4.590411
+  type: 'test'
+  ...
+# Subtest: numberless address and a numbered street do not invent a house number
+ok 3 - numberless address and a numbered street do not invent a house number
+  ---
+  duration_ms: 0.244335
+  type: 'test'
+  ...
+# Subtest: complement and reference are preserved
+ok 4 - complement and reference are preserved
+  ---
+  duration_ms: 0.301381
+  type: 'test'
+  ...
+# Subtest: unprovided CEP is never fabricated; other explicit municipality rejected
+ok 5 - unprovided CEP is never fabricated; other explicit municipality rejected
+  ---
+  duration_ms: 0.263634
+  type: 'test'
+  ...
+# Subtest: native WhatsApp coordinates produce correct maps URL and reject invalid coordinates
+ok 6 - native WhatsApp coordinates produce correct maps URL and reject invalid coordinates
+  ---
+  duration_ms: 0.196143
+  type: 'test'
+  ...
+# Subtest: accept Google Maps links only, never unsafe protocols or spoofed hostnames
+ok 7 - accept Google Maps links only, never unsafe protocols or spoofed hostnames
+  ---
+  duration_ms: 0.485716
+  type: 'test'
+  ...
+# Subtest: map sent early is retained; changing a known street or number drops stale map
+ok 8 - map sent early is retained; changing a known street or number drops stale map
+  ---
+  duration_ms: 0.376613
+  type: 'test'
+  ...
+# Subtest: location remains optional and explicit skip is recognized
+ok 9 - location remains optional and explicit skip is recognized
+  ---
+  duration_ms: 0.658254
+  type: 'test'
+  ...
+# Subtest: number and neighborhood may arrive together after plain street
+ok 10 - number and neighborhood may arrive together after plain street
+  ---
+  duration_ms: 0.554679
+  type: 'test'
+  ...
+# Subtest: labeled neighborhood and standalone number can arrive before the street
+ok 11 - labeled neighborhood and standalone number can arrive before the street
+  ---
+  duration_ms: 0.333148
+  type: 'test'
+  ...
+# Subtest: street plus neighborhood then number, no CEP
+ok 12 - street plus neighborhood then number, no CEP
+  ---
+  duration_ms: 0.158917
+  type: 'test'
+  ...
+# Subtest: reference fragment does not overwrite a missing house number
+ok 13 - reference fragment does not overwrite a missing house number
+  ---
+  duration_ms: 0.155212
+  type: 'test'
+  ...
+# Subtest: explicit correction preserves other fields, invalidates only stale coordinates
+ok 14 - explicit correction preserves other fields, invalidates only stale coordinates
+  ---
+  duration_ms: 0.189122
+  type: 'test'
+  ...
+# Subtest: prompts never require CEP, entire address in one message, or external maps link
+ok 15 - prompts never require CEP, entire address in one message, or external maps link
+  ---
+  duration_ms: 0.815028
+  type: 'test'
+  ...
+# Subtest: number and neighborhood without comma after street
+ok 16 - number and neighborhood without comma after street
+  ---
+  duration_ms: 0.14748
+  type: 'test'
+  ...
+# Subtest: explicit street number neighborhood without punctuation
+ok 17 - explicit street number neighborhood without punctuation
+  ---
+  duration_ms: 0.211226
+  type: 'test'
+  ...
+# Subtest: questions and uncertainty never become street or neighborhood
+ok 18 - questions and uncertainty never become street or neighborhood
+  ---
+  duration_ms: 0.182633
+  type: 'test'
+  ...
+# Subtest: numberless address in everyday wording is accepted without inventing a number
+ok 19 - numberless address in everyday wording is accepted without inventing a number
+  ---
+  duration_ms: 0.152378
+  type: 'test'
+  ...
+# Subtest: informal payment and delivery replies preserve contextual commands
+ok 20 - informal payment and delivery replies preserve contextual commands
+  ---
+  duration_ms: 0.253138
+  type: 'test'
+  ...
+# Subtest: conversational pickup, payment, cash change and confirmation create exactly one order with authoritative pricing
+ok 21 - conversational pickup, payment, cash change and confirmation create exactly one order with authoritative pricing
+  ---
+  duration_ms: 100.208314
+  type: 'test'
+  ...
+# Subtest: delivery requires address and valid payment, then uses delivery pricing from checkout
+ok 22 - delivery requires address and valid payment, then uses delivery pricing from checkout
+  ---
+  duration_ms: 23.326473
+  type: 'test'
+  ...
+# Subtest: price change invalidates prior confirmation and asks for a new one
+ok 23 - price change invalidates prior confirmation and asks for a new one
+  ---
+  duration_ms: 7.465058
+  type: 'test'
+  ...
+# Subtest: unavailable or missing addon prevents cart mutation and displays clarification
+ok 24 - unavailable or missing addon prevents cart mutation and displays clarification
+  ---
+  duration_ms: 2.700436
+  type: 'test'
+  ...
+# Subtest: pilot off never creates order and offers public menu link
+ok 25 - pilot off never creates order and offers public menu link
+  ---
+  duration_ms: 2.718643
+  type: 'test'
+  ...
+# Subtest: checkout aliases and address validation are deterministic
+ok 26 - checkout aliases and address validation are deterministic
+  ---
+  duration_ms: 0.54168
+  type: 'test'
+  ...
+# Subtest: plain customer name is captured in checkout without provider or prefix
+ok 27 - plain customer name is captured in checkout without provider or prefix
+  ---
+  duration_ms: 5.234934
+  type: 'test'
+  ...
+# Subtest: a yes without a pending quote does not create a purchase
+ok 28 - a yes without a pending quote does not create a purchase
+  ---
+  duration_ms: 0.243975
+  type: 'test'
+  ...
+# Subtest: delivery can switch from pickup and accept a plain street, complete missing fields, store the map and confirm
+ok 29 - delivery can switch from pickup and accept a plain street, complete missing fields, store the map and confirm
+  ---
+  duration_ms: 7.323867
+  type: 'test'
+  ...
+# Subtest: delivery fragments preserve prior fields, CEP is optional, payment skips optional map
+ok 30 - delivery fragments preserve prior fields, CEP is optional, payment skips optional map
+  ---
+  duration_ms: 3.642424
+  type: 'test'
+  ...
+# Subtest: combined greeting at checkout does not clear the cart, advance state or call provider
+ok 31 - combined greeting at checkout does not clear the cart, advance state or call provider
+  ---
+  duration_ms: 3.61273
+  type: 'test'
+  ...
+# Subtest: side question and wait at confirmation preserve quote; confirmation still requires an explicit yes
+ok 32 - side question and wait at confirmation preserve quote; confirmation still requires an explicit yes
+  ---
+  duration_ms: 7.009025
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 unknown reply and hallucinated WAIT do not erase quote; explicit finalization works
+ok 33 - RC4.10.1 unknown reply and hallucinated WAIT do not erase quote; explicit finalization works
+  ---
+  duration_ms: 6.914964
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 complaint invalidates authorization but retains cart; a new summary must be confirmed
+ok 34 - RC4.10.1 complaint invalidates authorization but retains cart; a new summary must be confirmed
+  ---
+  duration_ms: 4.569509
+  type: 'test'
+  ...
+# Subtest: RC4.11 model review cannot authorize an order, explicit confirmation can
+ok 35 - RC4.11 model review cannot authorize an order, explicit confirmation can
+  ---
+  duration_ms: 8.269098
+  type: 'test'
+  ...
+# Subtest: RC4.11 changed name invalidates quote even when total stays identical
+ok 36 - RC4.11 changed name invalidates quote even when total stays identical
+  ---
+  duration_ms: 2.953174
+  type: 'test'
+  ...
+# Subtest: valida IDs, quantidades e adicionais obrigatórios
+ok 37 - valida IDs, quantidades e adicionais obrigatórios
+  ---
+  duration_ms: 2.0673
+  type: 'test'
+  ...
+# Subtest: rejeita produto de outra loja, ID inválido, quantidade excessiva e preço inventado não é usado
+ok 38 - rejeita produto de outra loja, ID inválido, quantidade excessiva e preço inventado não é usado
+  ---
+  duration_ms: 0.408511
+  type: 'test'
+  ...
+# Subtest: rejeita adicional estranho, duplicado ou obrigatório ausente
+ok 39 - rejeita adicional estranho, duplicado ou obrigatório ausente
+  ---
+  duration_ms: 0.26804
+  type: 'test'
+  ...
+# Subtest: limita termos de pesquisa e omite identificadores comuns
+ok 40 - limita termos de pesquisa e omite identificadores comuns
+  ---
+  duration_ms: 1.165773
+  type: 'test'
+  ...
+# Subtest: calcula custos só com tarifas configuradas e valida limites
+ok 41 - calcula custos só com tarifas configuradas e valida limites
+  ---
+  duration_ms: 0.225687
+  type: 'test'
+  ...
+# Subtest: Portuguese sizes use exact aliases: G is Grande, GG is Gigante, not interchangeable
+ok 42 - Portuguese sizes use exact aliases: G is Grande, GG is Gigante, not interchangeable
+  ---
+  duration_ms: 4.425575
+  type: 'test'
+  ...
+# Subtest: volumes and weights normalized without confusing G with a size
+ok 43 - volumes and weights normalized without confusing G with a size
+  ---
+  duration_ms: 0.566957
+  type: 'test'
+  ...
+# Subtest: sorts real variants by size and keeps G visible
+ok 44 - sorts real variants by size and keeps G visible
+  ---
+  duration_ms: 0.849059
+  type: 'test'
+  ...
+# Subtest: catalog aliases and category plurals work beyond pizza
+ok 45 - catalog aliases and category plurals work beyond pizza
+  ---
+  duration_ms: 2.890069
+  type: 'test'
+  ...
+# Subtest: generic catalog query no longer matches literal word produtos
+ok 46 - generic catalog query no longer matches literal word produtos
+  ---
+  duration_ms: 2.716119
+  type: 'test'
+  ...
+# Subtest: catalog search handles accents and plural terms
+ok 47 - catalog search handles accents and plural terms
+  ---
+  duration_ms: 0.479917
+  type: 'test'
+  ...
+# Subtest: Luna uses strict structured format and bounded output without reasoning
+ok 48 - Luna uses strict structured format and bounded output without reasoning
+  ---
+  duration_ms: 0.32141
+  type: 'test'
+  ...
+# Subtest: parses real REST response shape including reasoning item
+ok 49 - parses real REST response shape including reasoning item
+  ---
+  duration_ms: 0.396102
+  type: 'test'
+  ...
+# Subtest: refusals and incomplete responses never become valid intents
+ok 50 - refusals and incomplete responses never become valid intents
+  ---
+  duration_ms: 0.493878
+  type: 'test'
+  ...
+# Subtest: invalid or missing outputs rejected
+ok 51 - invalid or missing outputs rejected
+  ---
+  duration_ms: 0.196634
+  type: 'test'
+  ...
+# Subtest: request uses configured model and reports usage
+ok 52 - request uses configured model and reports usage
+  ---
+  duration_ms: 18.548522
+  type: 'test'
+  ...
+# Subtest: HTTP error contains code/param/request ID but never raw provider message
+ok 53 - HTTP error contains code/param/request ID but never raw provider message
+  ---
+  duration_ms: 1.227685
+  type: 'test'
+  ...
+# Subtest: timeout is distinguished from generic network errors without raw messages
+ok 54 - timeout is distinguished from generic network errors without raw messages
+  ---
+  duration_ms: 0.424895
+  type: 'test'
+  ...
+# Subtest: legacy mode is preserved; invalid values rejected, no arbitrary model from admin
+ok 55 - legacy mode is preserved; invalid values rejected, no arbitrary model from admin
+  ---
+  duration_ms: 1.870716
+  type: 'test'
+  ...
+# Subtest: explicit modes map only to approved model identifiers
+ok 56 - explicit modes map only to approved model identifiers
+  ---
+  duration_ms: 0.379497
+  type: 'test'
+  ...
+# Subtest: simple requests stay cheap regardless of remaining advanced quota
+ok 57 - simple requests stay cheap regardless of remaining advanced quota
+  ---
+  duration_ms: 1.856805
+  type: 'test'
+  ...
+# Subtest: multi-intent and edits increase complexity; exceptional corrections use Astra when permitted
+ok 58 - multi-intent and edits increase complexity; exceptional corrections use Astra when permitted
+  ---
+  duration_ms: 0.498044
+  type: 'test'
+  ...
+# Subtest: advanced models do not exceed monthly shares; first Astra eligible at 50 reservations
+ok 59 - advanced models do not exceed monthly shares; first Astra eligible at 50 reservations
+  ---
+  duration_ms: 0.365997
+  type: 'test'
+  ...
+# Subtest: 500 mixed reservations preserve both quota invariants, including failed calls
+ok 60 - 500 mixed reservations preserve both quota invariants, including failed calls
+  ---
+  duration_ms: 6.554326
+  type: 'test'
+  ...
+# Subtest: actual selected model determines estimate; existing unknown models use configured rates
+ok 61 - actual selected model determines estimate; existing unknown models use configured rates
+  ---
+  duration_ms: 0.485636
+  type: 'test'
+  ...
+# Subtest: all models use bounded structured requests; Sol/Astra never get unsupported none effort
+ok 62 - all models use bounded structured requests; Sol/Astra never get unsupported none effort
+  ---
+  duration_ms: 1.395485
+  type: 'test'
+  ...
+# Subtest: one selected model request only, no paid fallback after provider failure
+ok 63 - one selected model request only, no paid fallback after provider failure
+  ---
+  duration_ms: 29.630304
+  type: 'test'
+  ...
+# Subtest: generic product request sends actual store products and returns real price
+ok 64 - generic product request sends actual store products and returns real price
+  ---
+  duration_ms: 65.861414
+  type: 'test'
+  ...
+# Subtest: OpenAI error uses catalog fallback and records unconfirmed usage
+ok 65 - OpenAI error uses catalog fallback and records unconfirmed usage
+  ---
+  duration_ms: 9.222563
+  type: 'test'
+  ...
+# Subtest: disabled AI never queries provider or products
+ok 66 - disabled AI never queries provider or products
+  ---
+  duration_ms: 0.417624
+  type: 'test'
+  ...
+# Subtest: fixed greeting never consumes provider
+ok 67 - fixed greeting never consumes provider
+  ---
+  duration_ms: 0.772935
+  type: 'test'
+  ...
+# Subtest: configured usage limit prevents a provider call but still shows catalog
+ok 68 - configured usage limit prevents a provider call but still shows catalog
+  ---
+  duration_ms: 2.118406
+  type: 'test'
+  ...
+# Subtest: diagnostic verifies explicit price question and selected product
+ok 69 - diagnostic verifies explicit price question and selected product
+  ---
+  duration_ms: 0.971873
+  type: 'test'
+  ...
+# Subtest: diagnostic distinguishes valid structured response from wrong intent
+ok 70 - diagnostic distinguishes valid structured response from wrong intent
+  ---
+  duration_ms: 0.459757
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects wrong product and HTTP failure separately
+ok 71 - diagnostic rejects wrong product and HTTP failure separately
+  ---
+  duration_ms: 1.293222
+  type: 'test'
+  ...
+# Subtest: pizza request never selects esfiha with same flavor, and size clarification stays short
+ok 72 - pizza request never selects esfiha with same flavor, and size clarification stays short
+  ---
+  duration_ms: 22.677693
+  type: 'test'
+  ...
+# Subtest: all pizza sizes are shown, G selects only Grande, and follow-up flavor cannot switch to Gigante
+ok 73 - all pizza sizes are shown, G selects only Grande, and follow-up flavor cannot switch to Gigante
+  ---
+  duration_ms: 8.981884
+  type: 'test'
+  ...
+# Subtest: non-food size variants and drink volume constrain model candidates
+ok 74 - non-food size variants and drink volume constrain model candidates
+  ---
+  duration_ms: 11.727368
+  type: 'test'
+  ...
+# Subtest: linked orders accepts only string keys scoped to the current conversation and preserves missing status
+ok 75 - linked orders accepts only string keys scoped to the current conversation and preserves missing status
+  ---
+  duration_ms: 0.316183
+  type: 'test'
+  ...
+# Subtest: normalização literal genérica: X tudo
+ok 76 - normalização literal genérica: X tudo
+  ---
+  duration_ms: 2.913695
+  type: 'test'
+  ...
+# Subtest: normalização literal genérica: X-tudo
+ok 77 - normalização literal genérica: X-tudo
+  ---
+  duration_ms: 0.567338
+  type: 'test'
+  ...
+# Subtest: normalização literal genérica: Combo familia
+ok 78 - normalização literal genérica: Combo familia
+  ---
+  duration_ms: 0.23462
+  type: 'test'
+  ...
+# Subtest: normalização literal genérica: Açaí 500ml
+ok 79 - normalização literal genérica: Açaí 500ml
+  ---
+  duration_ms: 0.174791
+  type: 'test'
+  ...
+# Subtest: normalização literal genérica: 1.5 L de suco
+ok 80 - normalização literal genérica: 1.5 L de suco
+  ---
+  duration_ms: 0.344405
+  type: 'test'
+  ...
+# Subtest: normalização literal genérica: Camiseta Azul G
+ok 81 - normalização literal genérica: Camiseta Azul G
+  ---
+  duration_ms: 0.188622
+  type: 'test'
+  ...
+# Subtest: normalização literal genérica: kit com 2 itens
+ok 82 - normalização literal genérica: kit com 2 itens
+  ---
+  duration_ms: 0.221561
+  type: 'test'
+  ...
+# Subtest: normalização literal genérica: Arroz + Feijão
+ok 83 - normalização literal genérica: Arroz + Feijão
+  ---
+  duration_ms: 0.264175
+  type: 'test'
+  ...
+# Subtest: não interpreta comando, quantidade inválida ou composição como nome exato: nao quero x tudo
+ok 84 - não interpreta comando, quantidade inválida ou composição como nome exato: nao quero x tudo
+  ---
+  duration_ms: 0.887477
+  type: 'test'
+  ...
+# Subtest: não interpreta comando, quantidade inválida ou composição como nome exato: troca por x tudo
+ok 85 - não interpreta comando, quantidade inválida ou composição como nome exato: troca por x tudo
+  ---
+  duration_ms: 0.276543
+  type: 'test'
+  ...
+# Subtest: não interpreta comando, quantidade inválida ou composição como nome exato: tira a borda
+ok 86 - não interpreta comando, quantidade inválida ou composição como nome exato: tira a borda
+  ---
+  duration_ms: 0.131176
+  type: 'test'
+  ...
+# Subtest: não interpreta comando, quantidade inválida ou composição como nome exato: sim
+ok 87 - não interpreta comando, quantidade inválida ou composição como nome exato: sim
+  ---
+  duration_ms: 0.059288
+  type: 'test'
+  ...
+# Subtest: não interpreta comando, quantidade inválida ou composição como nome exato: s
+ok 88 - não interpreta comando, quantidade inválida ou composição como nome exato: s
+  ---
+  duration_ms: 0.043686
+  type: 'test'
+  ...
+# Subtest: não interpreta comando, quantidade inválida ou composição como nome exato: pix
+ok 89 - não interpreta comando, quantidade inválida ou composição como nome exato: pix
+  ---
+  duration_ms: 0.039058
+  type: 'test'
+  ...
+# Subtest: não interpreta comando, quantidade inválida ou composição como nome exato: Rua A https://maps.google.com
+ok 90 - não interpreta comando, quantidade inválida ou composição como nome exato: Rua A https://maps.google.com
+  ---
+  duration_ms: 0.071417
+  type: 'test'
+  ...
+# Subtest: não interpreta comando, quantidade inválida ou composição como nome exato: quero um x-tudo sem cebola
+ok 91 - não interpreta comando, quantidade inválida ou composição como nome exato: quero um x-tudo sem cebola
+  ---
+  duration_ms: 0.868248
+  type: 'test'
+  ...
+# Subtest: não interpreta comando, quantidade inválida ou composição como nome exato: quero x-tudo\\ne uma coca
+ok 92 - não interpreta comando, quantidade inválida ou composição como nome exato: quero x-tudo\\ne uma coca
+  ---
+  duration_ms: 0.055193
+  type: 'test'
+  ...
+# Subtest: não interpreta comando, quantidade inválida ou composição como nome exato: quero 21 x tudo
+ok 93 - não interpreta comando, quantidade inválida ou composição como nome exato: quero 21 x tudo
+  ---
+  duration_ms: 0.151687
+  type: 'test'
+  ...
+# Subtest: consulta não é compra
+ok 94 - consulta não é compra
+  ---
+  duration_ms: 0.12727
+  type: 'test'
+  ...
+# Subtest: preserva decimal e não confunde nomes parciais
+ok 95 - preserva decimal e não confunde nomes parciais
+  ---
+  duration_ms: 0.224225
+  type: 'test'
+  ...
+# Subtest: consulta regex limitada e literal
+ok 96 - consulta regex limitada e literal
+  ---
+  duration_ms: 0.204746
+  type: 'test'
+  ...
+# Subtest: mantém o nome comercial exatamente como cadastrado, inclusive palavras coloquiais internas
+ok 97 - mantém o nome comercial exatamente como cadastrado, inclusive palavras coloquiais internas
+  ---
+  duration_ms: 0.294851
+  type: 'test'
+  ...
+# Subtest: regex de nome exato não usa escapes Unicode JS incompatíveis com MongoDB PCRE2
+ok 98 - regex de nome exato não usa escapes Unicode JS incompatíveis com MongoDB PCRE2
+  ---
+  duration_ms: 0.542781
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro tenho 1
+ok 99 - checkout dinheiro: vou pagar no dinheiro tenho 1
+  ---
+  duration_ms: 7.766447
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro tenho 20
+ok 100 - checkout dinheiro: vou pagar no dinheiro tenho 20
+  ---
+  duration_ms: 0.547138
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro tenho 50
+ok 101 - checkout dinheiro: vou pagar no dinheiro tenho 50
+  ---
+  duration_ms: 0.089183
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro tenho 100
+ok 102 - checkout dinheiro: vou pagar no dinheiro tenho 100
+  ---
+  duration_ms: 0.075132
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro tenho 100,50
+ok 103 - checkout dinheiro: vou pagar no dinheiro tenho 100,50
+  ---
+  duration_ms: 0.174781
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro tenho 125.09
+ok 104 - checkout dinheiro: vou pagar no dinheiro tenho 125.09
+  ---
+  duration_ms: 0.135522
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro tenho 200 reais
+ok 105 - checkout dinheiro: vou pagar no dinheiro tenho 200 reais
+  ---
+  duration_ms: 0.131677
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro tenho R$ 75,05
+ok 106 - checkout dinheiro: vou pagar no dinheiro tenho R$ 75,05
+  ---
+  duration_ms: 0.078237
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro tenho 0,01
+ok 107 - checkout dinheiro: vou pagar no dinheiro tenho 0,01
+  ---
+  duration_ms: 0.279077
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro tenho 999999,99
+ok 108 - checkout dinheiro: vou pagar no dinheiro tenho 999999,99
+  ---
+  duration_ms: 0.429602
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco pra 1
+ok 109 - checkout dinheiro: vou pagar no dinheiro troco pra 1
+  ---
+  duration_ms: 0.311476
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco pra 20
+ok 110 - checkout dinheiro: vou pagar no dinheiro troco pra 20
+  ---
+  duration_ms: 0.124276
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco pra 50
+ok 111 - checkout dinheiro: vou pagar no dinheiro troco pra 50
+  ---
+  duration_ms: 0.052608
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco pra 100
+ok 112 - checkout dinheiro: vou pagar no dinheiro troco pra 100
+  ---
+  duration_ms: 0.039308
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco pra 100,50
+ok 113 - checkout dinheiro: vou pagar no dinheiro troco pra 100,50
+  ---
+  duration_ms: 0.035683
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco pra 125.09
+ok 114 - checkout dinheiro: vou pagar no dinheiro troco pra 125.09
+  ---
+  duration_ms: 0.032409
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco pra 200 reais
+ok 115 - checkout dinheiro: vou pagar no dinheiro troco pra 200 reais
+  ---
+  duration_ms: 0.031877
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco pra R$ 75,05
+ok 116 - checkout dinheiro: vou pagar no dinheiro troco pra R$ 75,05
+  ---
+  duration_ms: 0.032939
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco pra 0,01
+ok 117 - checkout dinheiro: vou pagar no dinheiro troco pra 0,01
+  ---
+  duration_ms: 0.032649
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco pra 999999,99
+ok 118 - checkout dinheiro: vou pagar no dinheiro troco pra 999999,99
+  ---
+  duration_ms: 0.032909
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco para 1
+ok 119 - checkout dinheiro: vou pagar no dinheiro troco para 1
+  ---
+  duration_ms: 10.182088
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco para 20
+ok 120 - checkout dinheiro: vou pagar no dinheiro troco para 20
+  ---
+  duration_ms: 0.190495
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco para 50
+ok 121 - checkout dinheiro: vou pagar no dinheiro troco para 50
+  ---
+  duration_ms: 0.050976
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco para 100
+ok 122 - checkout dinheiro: vou pagar no dinheiro troco para 100
+  ---
+  duration_ms: 0.038948
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco para 100,50
+ok 123 - checkout dinheiro: vou pagar no dinheiro troco para 100,50
+  ---
+  duration_ms: 0.038898
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco para 125.09
+ok 124 - checkout dinheiro: vou pagar no dinheiro troco para 125.09
+  ---
+  duration_ms: 0.038478
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco para 200 reais
+ok 125 - checkout dinheiro: vou pagar no dinheiro troco para 200 reais
+  ---
+  duration_ms: 0.035413
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco para R$ 75,05
+ok 126 - checkout dinheiro: vou pagar no dinheiro troco para R$ 75,05
+  ---
+  duration_ms: 0.042073
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco para 0,01
+ok 127 - checkout dinheiro: vou pagar no dinheiro troco para 0,01
+  ---
+  duration_ms: 0.034823
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro troco para 999999,99
+ok 128 - checkout dinheiro: vou pagar no dinheiro troco para 999999,99
+  ---
+  duration_ms: 0.036063
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro preciso de troco para 1
+ok 129 - checkout dinheiro: vou pagar no dinheiro preciso de troco para 1
+  ---
+  duration_ms: 0.043034
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro preciso de troco para 20
+ok 130 - checkout dinheiro: vou pagar no dinheiro preciso de troco para 20
+  ---
+  duration_ms: 0.038728
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro preciso de troco para 50
+ok 131 - checkout dinheiro: vou pagar no dinheiro preciso de troco para 50
+  ---
+  duration_ms: 0.038747
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro preciso de troco para 100
+ok 132 - checkout dinheiro: vou pagar no dinheiro preciso de troco para 100
+  ---
+  duration_ms: 0.037576
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro preciso de troco para 100,50
+ok 133 - checkout dinheiro: vou pagar no dinheiro preciso de troco para 100,50
+  ---
+  duration_ms: 0.072869
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro preciso de troco para 125.09
+ok 134 - checkout dinheiro: vou pagar no dinheiro preciso de troco para 125.09
+  ---
+  duration_ms: 0.042564
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro preciso de troco para 200 reais
+ok 135 - checkout dinheiro: vou pagar no dinheiro preciso de troco para 200 reais
+  ---
+  duration_ms: 0.032359
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro preciso de troco para R$ 75,05
+ok 136 - checkout dinheiro: vou pagar no dinheiro preciso de troco para R$ 75,05
+  ---
+  duration_ms: 0.125688
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro preciso de troco para 0,01
+ok 137 - checkout dinheiro: vou pagar no dinheiro preciso de troco para 0,01
+  ---
+  duration_ms: 0.043195
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: vou pagar no dinheiro preciso de troco para 999999,99
+ok 138 - checkout dinheiro: vou pagar no dinheiro preciso de troco para 999999,99
+  ---
+  duration_ms: 0.037496
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro tenho 1
+ok 139 - checkout dinheiro: pago em dinheiro tenho 1
+  ---
+  duration_ms: 0.03366
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro tenho 20
+ok 140 - checkout dinheiro: pago em dinheiro tenho 20
+  ---
+  duration_ms: 0.031807
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro tenho 50
+ok 141 - checkout dinheiro: pago em dinheiro tenho 50
+  ---
+  duration_ms: 0.029675
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro tenho 100
+ok 142 - checkout dinheiro: pago em dinheiro tenho 100
+  ---
+  duration_ms: 0.03325
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro tenho 100,50
+ok 143 - checkout dinheiro: pago em dinheiro tenho 100,50
+  ---
+  duration_ms: 0.029965
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro tenho 125.09
+ok 144 - checkout dinheiro: pago em dinheiro tenho 125.09
+  ---
+  duration_ms: 0.029414
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro tenho 200 reais
+ok 145 - checkout dinheiro: pago em dinheiro tenho 200 reais
+  ---
+  duration_ms: 0.029625
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro tenho R$ 75,05
+ok 146 - checkout dinheiro: pago em dinheiro tenho R$ 75,05
+  ---
+  duration_ms: 0.032258
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro tenho 0,01
+ok 147 - checkout dinheiro: pago em dinheiro tenho 0,01
+  ---
+  duration_ms: 0.033741
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro tenho 999999,99
+ok 148 - checkout dinheiro: pago em dinheiro tenho 999999,99
+  ---
+  duration_ms: 1.325871
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco pra 1
+ok 149 - checkout dinheiro: pago em dinheiro troco pra 1
+  ---
+  duration_ms: 0.06063
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco pra 20
+ok 150 - checkout dinheiro: pago em dinheiro troco pra 20
+  ---
+  duration_ms: 0.038658
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco pra 50
+ok 151 - checkout dinheiro: pago em dinheiro troco pra 50
+  ---
+  duration_ms: 0.034081
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco pra 100
+ok 152 - checkout dinheiro: pago em dinheiro troco pra 100
+  ---
+  duration_ms: 0.031367
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco pra 100,50
+ok 153 - checkout dinheiro: pago em dinheiro troco pra 100,50
+  ---
+  duration_ms: 0.031137
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco pra 125.09
+ok 154 - checkout dinheiro: pago em dinheiro troco pra 125.09
+  ---
+  duration_ms: 0.029874
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco pra 200 reais
+ok 155 - checkout dinheiro: pago em dinheiro troco pra 200 reais
+  ---
+  duration_ms: 0.029634
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco pra R$ 75,05
+ok 156 - checkout dinheiro: pago em dinheiro troco pra R$ 75,05
+  ---
+  duration_ms: 0.096854
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco pra 0,01
+ok 157 - checkout dinheiro: pago em dinheiro troco pra 0,01
+  ---
+  duration_ms: 0.04741
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco pra 999999,99
+ok 158 - checkout dinheiro: pago em dinheiro troco pra 999999,99
+  ---
+  duration_ms: 0.032028
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco para 1
+ok 159 - checkout dinheiro: pago em dinheiro troco para 1
+  ---
+  duration_ms: 0.031757
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco para 20
+ok 160 - checkout dinheiro: pago em dinheiro troco para 20
+  ---
+  duration_ms: 0.029805
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco para 50
+ok 161 - checkout dinheiro: pago em dinheiro troco para 50
+  ---
+  duration_ms: 0.030155
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco para 100
+ok 162 - checkout dinheiro: pago em dinheiro troco para 100
+  ---
+  duration_ms: 0.029564
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco para 100,50
+ok 163 - checkout dinheiro: pago em dinheiro troco para 100,50
+  ---
+  duration_ms: 0.042033
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco para 125.09
+ok 164 - checkout dinheiro: pago em dinheiro troco para 125.09
+  ---
+  duration_ms: 0.029955
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco para 200 reais
+ok 165 - checkout dinheiro: pago em dinheiro troco para 200 reais
+  ---
+  duration_ms: 0.079088
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco para R$ 75,05
+ok 166 - checkout dinheiro: pago em dinheiro troco para R$ 75,05
+  ---
+  duration_ms: 0.063926
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco para 0,01
+ok 167 - checkout dinheiro: pago em dinheiro troco para 0,01
+  ---
+  duration_ms: 0.036755
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro troco para 999999,99
+ok 168 - checkout dinheiro: pago em dinheiro troco para 999999,99
+  ---
+  duration_ms: 0.031177
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro preciso de troco para 1
+ok 169 - checkout dinheiro: pago em dinheiro preciso de troco para 1
+  ---
+  duration_ms: 0.029964
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro preciso de troco para 20
+ok 170 - checkout dinheiro: pago em dinheiro preciso de troco para 20
+  ---
+  duration_ms: 0.03311
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro preciso de troco para 50
+ok 171 - checkout dinheiro: pago em dinheiro preciso de troco para 50
+  ---
+  duration_ms: 0.028753
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro preciso de troco para 100
+ok 172 - checkout dinheiro: pago em dinheiro preciso de troco para 100
+  ---
+  duration_ms: 0.028112
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro preciso de troco para 100,50
+ok 173 - checkout dinheiro: pago em dinheiro preciso de troco para 100,50
+  ---
+  duration_ms: 0.029224
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro preciso de troco para 125.09
+ok 174 - checkout dinheiro: pago em dinheiro preciso de troco para 125.09
+  ---
+  duration_ms: 0.028553
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro preciso de troco para 200 reais
+ok 175 - checkout dinheiro: pago em dinheiro preciso de troco para 200 reais
+  ---
+  duration_ms: 0.027321
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro preciso de troco para R$ 75,05
+ok 176 - checkout dinheiro: pago em dinheiro preciso de troco para R$ 75,05
+  ---
+  duration_ms: 0.030335
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro preciso de troco para 0,01
+ok 177 - checkout dinheiro: pago em dinheiro preciso de troco para 0,01
+  ---
+  duration_ms: 0.029434
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago em dinheiro preciso de troco para 999999,99
+ok 178 - checkout dinheiro: pago em dinheiro preciso de troco para 999999,99
+  ---
+  duration_ms: 0.028622
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro tenho 1
+ok 179 - checkout dinheiro: no dinheiro tenho 1
+  ---
+  duration_ms: 0.035723
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro tenho 20
+ok 180 - checkout dinheiro: no dinheiro tenho 20
+  ---
+  duration_ms: 0.028012
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro tenho 50
+ok 181 - checkout dinheiro: no dinheiro tenho 50
+  ---
+  duration_ms: 0.031307
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro tenho 100
+ok 182 - checkout dinheiro: no dinheiro tenho 100
+  ---
+  duration_ms: 0.048482
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro tenho 100,50
+ok 183 - checkout dinheiro: no dinheiro tenho 100,50
+  ---
+  duration_ms: 0.031707
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro tenho 125.09
+ok 184 - checkout dinheiro: no dinheiro tenho 125.09
+  ---
+  duration_ms: 0.032338
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro tenho 200 reais
+ok 185 - checkout dinheiro: no dinheiro tenho 200 reais
+  ---
+  duration_ms: 0.030455
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro tenho R$ 75,05
+ok 186 - checkout dinheiro: no dinheiro tenho R$ 75,05
+  ---
+  duration_ms: 0.027972
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro tenho 0,01
+ok 187 - checkout dinheiro: no dinheiro tenho 0,01
+  ---
+  duration_ms: 0.02675
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro tenho 999999,99
+ok 188 - checkout dinheiro: no dinheiro tenho 999999,99
+  ---
+  duration_ms: 0.027771
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco pra 1
+ok 189 - checkout dinheiro: no dinheiro troco pra 1
+  ---
+  duration_ms: 0.027221
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco pra 20
+ok 190 - checkout dinheiro: no dinheiro troco pra 20
+  ---
+  duration_ms: 0.028402
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco pra 50
+ok 191 - checkout dinheiro: no dinheiro troco pra 50
+  ---
+  duration_ms: 0.027482
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco pra 100
+ok 192 - checkout dinheiro: no dinheiro troco pra 100
+  ---
+  duration_ms: 0.029975
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco pra 100,50
+ok 193 - checkout dinheiro: no dinheiro troco pra 100,50
+  ---
+  duration_ms: 0.032249
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco pra 125.09
+ok 194 - checkout dinheiro: no dinheiro troco pra 125.09
+  ---
+  duration_ms: 0.02702
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco pra 200 reais
+ok 195 - checkout dinheiro: no dinheiro troco pra 200 reais
+  ---
+  duration_ms: 0.027221
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco pra R$ 75,05
+ok 196 - checkout dinheiro: no dinheiro troco pra R$ 75,05
+  ---
+  duration_ms: 0.028253
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco pra 0,01
+ok 197 - checkout dinheiro: no dinheiro troco pra 0,01
+  ---
+  duration_ms: 0.028172
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco pra 999999,99
+ok 198 - checkout dinheiro: no dinheiro troco pra 999999,99
+  ---
+  duration_ms: 0.028703
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco para 1
+ok 199 - checkout dinheiro: no dinheiro troco para 1
+  ---
+  duration_ms: 0.027441
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco para 20
+ok 200 - checkout dinheiro: no dinheiro troco para 20
+  ---
+  duration_ms: 0.03985
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco para 50
+ok 201 - checkout dinheiro: no dinheiro troco para 50
+  ---
+  duration_ms: 0.16031
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco para 100
+ok 202 - checkout dinheiro: no dinheiro troco para 100
+  ---
+  duration_ms: 0.044637
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco para 100,50
+ok 203 - checkout dinheiro: no dinheiro troco para 100,50
+  ---
+  duration_ms: 0.032378
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco para 125.09
+ok 204 - checkout dinheiro: no dinheiro troco para 125.09
+  ---
+  duration_ms: 0.028533
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco para 200 reais
+ok 205 - checkout dinheiro: no dinheiro troco para 200 reais
+  ---
+  duration_ms: 0.034041
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco para R$ 75,05
+ok 206 - checkout dinheiro: no dinheiro troco para R$ 75,05
+  ---
+  duration_ms: 0.028743
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco para 0,01
+ok 207 - checkout dinheiro: no dinheiro troco para 0,01
+  ---
+  duration_ms: 0.027161
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro troco para 999999,99
+ok 208 - checkout dinheiro: no dinheiro troco para 999999,99
+  ---
+  duration_ms: 0.029454
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro preciso de troco para 1
+ok 209 - checkout dinheiro: no dinheiro preciso de troco para 1
+  ---
+  duration_ms: 0.027942
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro preciso de troco para 20
+ok 210 - checkout dinheiro: no dinheiro preciso de troco para 20
+  ---
+  duration_ms: 0.027571
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro preciso de troco para 50
+ok 211 - checkout dinheiro: no dinheiro preciso de troco para 50
+  ---
+  duration_ms: 0.029734
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro preciso de troco para 100
+ok 212 - checkout dinheiro: no dinheiro preciso de troco para 100
+  ---
+  duration_ms: 0.030346
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro preciso de troco para 100,50
+ok 213 - checkout dinheiro: no dinheiro preciso de troco para 100,50
+  ---
+  duration_ms: 0.029535
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro preciso de troco para 125.09
+ok 214 - checkout dinheiro: no dinheiro preciso de troco para 125.09
+  ---
+  duration_ms: 0.029133
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro preciso de troco para 200 reais
+ok 215 - checkout dinheiro: no dinheiro preciso de troco para 200 reais
+  ---
+  duration_ms: 0.031617
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro preciso de troco para R$ 75,05
+ok 216 - checkout dinheiro: no dinheiro preciso de troco para R$ 75,05
+  ---
+  duration_ms: 0.032018
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro preciso de troco para 0,01
+ok 217 - checkout dinheiro: no dinheiro preciso de troco para 0,01
+  ---
+  duration_ms: 0.028883
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: no dinheiro preciso de troco para 999999,99
+ok 218 - checkout dinheiro: no dinheiro preciso de troco para 999999,99
+  ---
+  duration_ms: 0.030616
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro tenho 1
+ok 219 - checkout dinheiro: dinheiro tenho 1
+  ---
+  duration_ms: 0.028012
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro tenho 20
+ok 220 - checkout dinheiro: dinheiro tenho 20
+  ---
+  duration_ms: 0.027391
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro tenho 50
+ok 221 - checkout dinheiro: dinheiro tenho 50
+  ---
+  duration_ms: 0.027531
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro tenho 100
+ok 222 - checkout dinheiro: dinheiro tenho 100
+  ---
+  duration_ms: 0.02658
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro tenho 100,50
+ok 223 - checkout dinheiro: dinheiro tenho 100,50
+  ---
+  duration_ms: 0.027601
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro tenho 125.09
+ok 224 - checkout dinheiro: dinheiro tenho 125.09
+  ---
+  duration_ms: 0.069794
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro tenho 200 reais
+ok 225 - checkout dinheiro: dinheiro tenho 200 reais
+  ---
+  duration_ms: 0.036785
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro tenho R$ 75,05
+ok 226 - checkout dinheiro: dinheiro tenho R$ 75,05
+  ---
+  duration_ms: 0.029584
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro tenho 0,01
+ok 227 - checkout dinheiro: dinheiro tenho 0,01
+  ---
+  duration_ms: 0.164376
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro tenho 999999,99
+ok 228 - checkout dinheiro: dinheiro tenho 999999,99
+  ---
+  duration_ms: 0.044316
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco pra 1
+ok 229 - checkout dinheiro: dinheiro troco pra 1
+  ---
+  duration_ms: 0.034782
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco pra 20
+ok 230 - checkout dinheiro: dinheiro troco pra 20
+  ---
+  duration_ms: 0.032909
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco pra 50
+ok 231 - checkout dinheiro: dinheiro troco pra 50
+  ---
+  duration_ms: 0.072298
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco pra 100
+ok 232 - checkout dinheiro: dinheiro troco pra 100
+  ---
+  duration_ms: 0.042133
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco pra 100,50
+ok 233 - checkout dinheiro: dinheiro troco pra 100,50
+  ---
+  duration_ms: 0.04035
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco pra 125.09
+ok 234 - checkout dinheiro: dinheiro troco pra 125.09
+  ---
+  duration_ms: 0.03332
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco pra 200 reais
+ok 235 - checkout dinheiro: dinheiro troco pra 200 reais
+  ---
+  duration_ms: 0.034031
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco pra R$ 75,05
+ok 236 - checkout dinheiro: dinheiro troco pra R$ 75,05
+  ---
+  duration_ms: 0.034091
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco pra 0,01
+ok 237 - checkout dinheiro: dinheiro troco pra 0,01
+  ---
+  duration_ms: 0.476252
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco pra 999999,99
+ok 238 - checkout dinheiro: dinheiro troco pra 999999,99
+  ---
+  duration_ms: 0.064527
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco para 1
+ok 239 - checkout dinheiro: dinheiro troco para 1
+  ---
+  duration_ms: 0.042904
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco para 20
+ok 240 - checkout dinheiro: dinheiro troco para 20
+  ---
+  duration_ms: 0.036755
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco para 50
+ok 241 - checkout dinheiro: dinheiro troco para 50
+  ---
+  duration_ms: 0.033571
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco para 100
+ok 242 - checkout dinheiro: dinheiro troco para 100
+  ---
+  duration_ms: 0.034291
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco para 100,50
+ok 243 - checkout dinheiro: dinheiro troco para 100,50
+  ---
+  duration_ms: 0.035143
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco para 125.09
+ok 244 - checkout dinheiro: dinheiro troco para 125.09
+  ---
+  duration_ms: 0.032549
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco para 200 reais
+ok 245 - checkout dinheiro: dinheiro troco para 200 reais
+  ---
+  duration_ms: 0.035473
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco para R$ 75,05
+ok 246 - checkout dinheiro: dinheiro troco para R$ 75,05
+  ---
+  duration_ms: 0.034111
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco para 0,01
+ok 247 - checkout dinheiro: dinheiro troco para 0,01
+  ---
+  duration_ms: 0.032498
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro troco para 999999,99
+ok 248 - checkout dinheiro: dinheiro troco para 999999,99
+  ---
+  duration_ms: 0.035202
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro preciso de troco para 1
+ok 249 - checkout dinheiro: dinheiro preciso de troco para 1
+  ---
+  duration_ms: 0.032789
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro preciso de troco para 20
+ok 250 - checkout dinheiro: dinheiro preciso de troco para 20
+  ---
+  duration_ms: 0.031007
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro preciso de troco para 50
+ok 251 - checkout dinheiro: dinheiro preciso de troco para 50
+  ---
+  duration_ms: 0.056965
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro preciso de troco para 100
+ok 252 - checkout dinheiro: dinheiro preciso de troco para 100
+  ---
+  duration_ms: 0.044035
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro preciso de troco para 100,50
+ok 253 - checkout dinheiro: dinheiro preciso de troco para 100,50
+  ---
+  duration_ms: 0.035954
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro preciso de troco para 125.09
+ok 254 - checkout dinheiro: dinheiro preciso de troco para 125.09
+  ---
+  duration_ms: 0.032048
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro preciso de troco para 200 reais
+ok 255 - checkout dinheiro: dinheiro preciso de troco para 200 reais
+  ---
+  duration_ms: 0.032749
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro preciso de troco para R$ 75,05
+ok 256 - checkout dinheiro: dinheiro preciso de troco para R$ 75,05
+  ---
+  duration_ms: 0.031877
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro preciso de troco para 0,01
+ok 257 - checkout dinheiro: dinheiro preciso de troco para 0,01
+  ---
+  duration_ms: 0.062934
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: dinheiro preciso de troco para 999999,99
+ok 258 - checkout dinheiro: dinheiro preciso de troco para 999999,99
+  ---
+  duration_ms: 0.572225
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro tenho 1
+ok 259 - checkout dinheiro: isso msm vou pagar no dinheiro tenho 1
+  ---
+  duration_ms: 0.065388
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro tenho 20
+ok 260 - checkout dinheiro: isso msm vou pagar no dinheiro tenho 20
+  ---
+  duration_ms: 0.042524
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro tenho 50
+ok 261 - checkout dinheiro: isso msm vou pagar no dinheiro tenho 50
+  ---
+  duration_ms: 0.039249
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro tenho 100
+ok 262 - checkout dinheiro: isso msm vou pagar no dinheiro tenho 100
+  ---
+  duration_ms: 0.038277
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro tenho 100,50
+ok 263 - checkout dinheiro: isso msm vou pagar no dinheiro tenho 100,50
+  ---
+  duration_ms: 0.037006
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro tenho 125.09
+ok 264 - checkout dinheiro: isso msm vou pagar no dinheiro tenho 125.09
+  ---
+  duration_ms: 0.035683
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro tenho 200 reais
+ok 265 - checkout dinheiro: isso msm vou pagar no dinheiro tenho 200 reais
+  ---
+  duration_ms: 0.034432
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro tenho R$ 75,05
+ok 266 - checkout dinheiro: isso msm vou pagar no dinheiro tenho R$ 75,05
+  ---
+  duration_ms: 0.032719
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro tenho 0,01
+ok 267 - checkout dinheiro: isso msm vou pagar no dinheiro tenho 0,01
+  ---
+  duration_ms: 0.045037
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro tenho 999999,99
+ok 268 - checkout dinheiro: isso msm vou pagar no dinheiro tenho 999999,99
+  ---
+  duration_ms: 0.062263
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco pra 1
+ok 269 - checkout dinheiro: isso msm vou pagar no dinheiro troco pra 1
+  ---
+  duration_ms: 0.04055
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco pra 20
+ok 270 - checkout dinheiro: isso msm vou pagar no dinheiro troco pra 20
+  ---
+  duration_ms: 0.047961
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco pra 50
+ok 271 - checkout dinheiro: isso msm vou pagar no dinheiro troco pra 50
+  ---
+  duration_ms: 0.032759
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco pra 100
+ok 272 - checkout dinheiro: isso msm vou pagar no dinheiro troco pra 100
+  ---
+  duration_ms: 0.390053
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco pra 100,50
+ok 273 - checkout dinheiro: isso msm vou pagar no dinheiro troco pra 100,50
+  ---
+  duration_ms: 0.050135
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco pra 125.09
+ok 274 - checkout dinheiro: isso msm vou pagar no dinheiro troco pra 125.09
+  ---
+  duration_ms: 0.037586
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco pra 200 reais
+ok 275 - checkout dinheiro: isso msm vou pagar no dinheiro troco pra 200 reais
+  ---
+  duration_ms: 0.034942
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco pra R$ 75,05
+ok 276 - checkout dinheiro: isso msm vou pagar no dinheiro troco pra R$ 75,05
+  ---
+  duration_ms: 0.037646
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco pra 0,01
+ok 277 - checkout dinheiro: isso msm vou pagar no dinheiro troco pra 0,01
+  ---
+  duration_ms: 0.034922
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco pra 999999,99
+ok 278 - checkout dinheiro: isso msm vou pagar no dinheiro troco pra 999999,99
+  ---
+  duration_ms: 0.073309
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco para 1
+ok 279 - checkout dinheiro: isso msm vou pagar no dinheiro troco para 1
+  ---
+  duration_ms: 0.048172
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco para 20
+ok 280 - checkout dinheiro: isso msm vou pagar no dinheiro troco para 20
+  ---
+  duration_ms: 0.035884
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco para 50
+ok 281 - checkout dinheiro: isso msm vou pagar no dinheiro troco para 50
+  ---
+  duration_ms: 0.035694
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco para 100
+ok 282 - checkout dinheiro: isso msm vou pagar no dinheiro troco para 100
+  ---
+  duration_ms: 0.034382
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco para 100,50
+ok 283 - checkout dinheiro: isso msm vou pagar no dinheiro troco para 100,50
+  ---
+  duration_ms: 0.047061
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco para 125.09
+ok 284 - checkout dinheiro: isso msm vou pagar no dinheiro troco para 125.09
+  ---
+  duration_ms: 0.038217
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco para 200 reais
+ok 285 - checkout dinheiro: isso msm vou pagar no dinheiro troco para 200 reais
+  ---
+  duration_ms: 0.071617
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco para R$ 75,05
+ok 286 - checkout dinheiro: isso msm vou pagar no dinheiro troco para R$ 75,05
+  ---
+  duration_ms: 0.04036
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco para 0,01
+ok 287 - checkout dinheiro: isso msm vou pagar no dinheiro troco para 0,01
+  ---
+  duration_ms: 0.035033
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro troco para 999999,99
+ok 288 - checkout dinheiro: isso msm vou pagar no dinheiro troco para 999999,99
+  ---
+  duration_ms: 0.034401
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 1
+ok 289 - checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 1
+  ---
+  duration_ms: 0.039739
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 20
+ok 290 - checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 20
+  ---
+  duration_ms: 0.036424
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 50
+ok 291 - checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 50
+  ---
+  duration_ms: 0.034231
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 100
+ok 292 - checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 100
+  ---
+  duration_ms: 0.035092
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 100,50
+ok 293 - checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 100,50
+  ---
+  duration_ms: 0.036424
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 125.09
+ok 294 - checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 125.09
+  ---
+  duration_ms: 0.035243
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 200 reais
+ok 295 - checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 200 reais
+  ---
+  duration_ms: 0.034802
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para R$ 75,05
+ok 296 - checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para R$ 75,05
+  ---
+  duration_ms: 0.034552
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 0,01
+ok 297 - checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 0,01
+  ---
+  duration_ms: 0.0331
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 999999,99
+ok 298 - checkout dinheiro: isso msm vou pagar no dinheiro preciso de troco para 999999,99
+  ---
+  duration_ms: 0.032509
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro tenho 1
+ok 299 - checkout dinheiro: blz, vou pagar no dinheiro tenho 1
+  ---
+  duration_ms: 0.0334
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro tenho 20
+ok 300 - checkout dinheiro: blz, vou pagar no dinheiro tenho 20
+  ---
+  duration_ms: 0.035654
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro tenho 50
+ok 301 - checkout dinheiro: blz, vou pagar no dinheiro tenho 50
+  ---
+  duration_ms: 0.034291
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro tenho 100
+ok 302 - checkout dinheiro: blz, vou pagar no dinheiro tenho 100
+  ---
+  duration_ms: 0.031507
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro tenho 100,50
+ok 303 - checkout dinheiro: blz, vou pagar no dinheiro tenho 100,50
+  ---
+  duration_ms: 0.047641
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro tenho 125.09
+ok 304 - checkout dinheiro: blz, vou pagar no dinheiro tenho 125.09
+  ---
+  duration_ms: 0.032949
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro tenho 200 reais
+ok 305 - checkout dinheiro: blz, vou pagar no dinheiro tenho 200 reais
+  ---
+  duration_ms: 0.03319
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro tenho R$ 75,05
+ok 306 - checkout dinheiro: blz, vou pagar no dinheiro tenho R$ 75,05
+  ---
+  duration_ms: 0.034341
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro tenho 0,01
+ok 307 - checkout dinheiro: blz, vou pagar no dinheiro tenho 0,01
+  ---
+  duration_ms: 0.031367
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro tenho 999999,99
+ok 308 - checkout dinheiro: blz, vou pagar no dinheiro tenho 999999,99
+  ---
+  duration_ms: 0.031006
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco pra 1
+ok 309 - checkout dinheiro: blz, vou pagar no dinheiro troco pra 1
+  ---
+  duration_ms: 0.031808
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco pra 20
+ok 310 - checkout dinheiro: blz, vou pagar no dinheiro troco pra 20
+  ---
+  duration_ms: 0.031547
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco pra 50
+ok 311 - checkout dinheiro: blz, vou pagar no dinheiro troco pra 50
+  ---
+  duration_ms: 0.031457
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco pra 100
+ok 312 - checkout dinheiro: blz, vou pagar no dinheiro troco pra 100
+  ---
+  duration_ms: 0.278957
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco pra 100,50
+ok 313 - checkout dinheiro: blz, vou pagar no dinheiro troco pra 100,50
+  ---
+  duration_ms: 0.060851
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco pra 125.09
+ok 314 - checkout dinheiro: blz, vou pagar no dinheiro troco pra 125.09
+  ---
+  duration_ms: 0.039299
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco pra 200 reais
+ok 315 - checkout dinheiro: blz, vou pagar no dinheiro troco pra 200 reais
+  ---
+  duration_ms: 0.035043
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco pra R$ 75,05
+ok 316 - checkout dinheiro: blz, vou pagar no dinheiro troco pra R$ 75,05
+  ---
+  duration_ms: 2.568629
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco pra 0,01
+ok 317 - checkout dinheiro: blz, vou pagar no dinheiro troco pra 0,01
+  ---
+  duration_ms: 0.067531
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco pra 999999,99
+ok 318 - checkout dinheiro: blz, vou pagar no dinheiro troco pra 999999,99
+  ---
+  duration_ms: 0.041532
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco para 1
+ok 319 - checkout dinheiro: blz, vou pagar no dinheiro troco para 1
+  ---
+  duration_ms: 0.050997
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco para 20
+ok 320 - checkout dinheiro: blz, vou pagar no dinheiro troco para 20
+  ---
+  duration_ms: 0.032588
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco para 50
+ok 321 - checkout dinheiro: blz, vou pagar no dinheiro troco para 50
+  ---
+  duration_ms: 0.030055
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco para 100
+ok 322 - checkout dinheiro: blz, vou pagar no dinheiro troco para 100
+  ---
+  duration_ms: 0.063515
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco para 100,50
+ok 323 - checkout dinheiro: blz, vou pagar no dinheiro troco para 100,50
+  ---
+  duration_ms: 0.038137
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco para 125.09
+ok 324 - checkout dinheiro: blz, vou pagar no dinheiro troco para 125.09
+  ---
+  duration_ms: 0.035943
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco para 200 reais
+ok 325 - checkout dinheiro: blz, vou pagar no dinheiro troco para 200 reais
+  ---
+  duration_ms: 1.304279
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco para R$ 75,05
+ok 326 - checkout dinheiro: blz, vou pagar no dinheiro troco para R$ 75,05
+  ---
+  duration_ms: 0.058378
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco para 0,01
+ok 327 - checkout dinheiro: blz, vou pagar no dinheiro troco para 0,01
+  ---
+  duration_ms: 0.034491
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro troco para 999999,99
+ok 328 - checkout dinheiro: blz, vou pagar no dinheiro troco para 999999,99
+  ---
+  duration_ms: 0.028313
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 1
+ok 329 - checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 1
+  ---
+  duration_ms: 0.026931
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 20
+ok 330 - checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 20
+  ---
+  duration_ms: 0.025548
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 50
+ok 331 - checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 50
+  ---
+  duration_ms: 0.025588
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 100
+ok 332 - checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 100
+  ---
+  duration_ms: 0.029524
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 100,50
+ok 333 - checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 100,50
+  ---
+  duration_ms: 0.025588
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 125.09
+ok 334 - checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 125.09
+  ---
+  duration_ms: 0.024277
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 200 reais
+ok 335 - checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 200 reais
+  ---
+  duration_ms: 0.024326
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para R$ 75,05
+ok 336 - checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para R$ 75,05
+  ---
+  duration_ms: 0.025408
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 0,01
+ok 337 - checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 0,01
+  ---
+  duration_ms: 0.0262
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 999999,99
+ok 338 - checkout dinheiro: blz, vou pagar no dinheiro preciso de troco para 999999,99
+  ---
+  duration_ms: 0.024116
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro tenho 1
+ok 339 - checkout dinheiro: pagamento dinheiro tenho 1
+  ---
+  duration_ms: 0.030635
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro tenho 20
+ok 340 - checkout dinheiro: pagamento dinheiro tenho 20
+  ---
+  duration_ms: 0.024937
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro tenho 50
+ok 341 - checkout dinheiro: pagamento dinheiro tenho 50
+  ---
+  duration_ms: 0.023345
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro tenho 100
+ok 342 - checkout dinheiro: pagamento dinheiro tenho 100
+  ---
+  duration_ms: 0.024416
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro tenho 100,50
+ok 343 - checkout dinheiro: pagamento dinheiro tenho 100,50
+  ---
+  duration_ms: 0.026319
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro tenho 125.09
+ok 344 - checkout dinheiro: pagamento dinheiro tenho 125.09
+  ---
+  duration_ms: 0.913721
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro tenho 200 reais
+ok 345 - checkout dinheiro: pagamento dinheiro tenho 200 reais
+  ---
+  duration_ms: 0.178496
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro tenho R$ 75,05
+ok 346 - checkout dinheiro: pagamento dinheiro tenho R$ 75,05
+  ---
+  duration_ms: 0.048353
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro tenho 0,01
+ok 347 - checkout dinheiro: pagamento dinheiro tenho 0,01
+  ---
+  duration_ms: 0.03294
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro tenho 999999,99
+ok 348 - checkout dinheiro: pagamento dinheiro tenho 999999,99
+  ---
+  duration_ms: 0.028413
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco pra 1
+ok 349 - checkout dinheiro: pagamento dinheiro troco pra 1
+  ---
+  duration_ms: 0.0263
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco pra 20
+ok 350 - checkout dinheiro: pagamento dinheiro troco pra 20
+  ---
+  duration_ms: 0.024857
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco pra 50
+ok 351 - checkout dinheiro: pagamento dinheiro troco pra 50
+  ---
+  duration_ms: 0.024798
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco pra 100
+ok 352 - checkout dinheiro: pagamento dinheiro troco pra 100
+  ---
+  duration_ms: 0.023665
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco pra 100,50
+ok 353 - checkout dinheiro: pagamento dinheiro troco pra 100,50
+  ---
+  duration_ms: 0.023826
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco pra 125.09
+ok 354 - checkout dinheiro: pagamento dinheiro troco pra 125.09
+  ---
+  duration_ms: 0.041592
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco pra 200 reais
+ok 355 - checkout dinheiro: pagamento dinheiro troco pra 200 reais
+  ---
+  duration_ms: 0.027811
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco pra R$ 75,05
+ok 356 - checkout dinheiro: pagamento dinheiro troco pra R$ 75,05
+  ---
+  duration_ms: 0.025488
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco pra 0,01
+ok 357 - checkout dinheiro: pagamento dinheiro troco pra 0,01
+  ---
+  duration_ms: 0.02665
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco pra 999999,99
+ok 358 - checkout dinheiro: pagamento dinheiro troco pra 999999,99
+  ---
+  duration_ms: 0.025438
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco para 1
+ok 359 - checkout dinheiro: pagamento dinheiro troco para 1
+  ---
+  duration_ms: 0.024046
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco para 20
+ok 360 - checkout dinheiro: pagamento dinheiro troco para 20
+  ---
+  duration_ms: 0.025228
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco para 50
+ok 361 - checkout dinheiro: pagamento dinheiro troco para 50
+  ---
+  duration_ms: 0.023746
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco para 100
+ok 362 - checkout dinheiro: pagamento dinheiro troco para 100
+  ---
+  duration_ms: 0.023094
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco para 100,50
+ok 363 - checkout dinheiro: pagamento dinheiro troco para 100,50
+  ---
+  duration_ms: 0.026019
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco para 125.09
+ok 364 - checkout dinheiro: pagamento dinheiro troco para 125.09
+  ---
+  duration_ms: 0.025268
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco para 200 reais
+ok 365 - checkout dinheiro: pagamento dinheiro troco para 200 reais
+  ---
+  duration_ms: 0.024136
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco para R$ 75,05
+ok 366 - checkout dinheiro: pagamento dinheiro troco para R$ 75,05
+  ---
+  duration_ms: 0.027151
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco para 0,01
+ok 367 - checkout dinheiro: pagamento dinheiro troco para 0,01
+  ---
+  duration_ms: 0.025578
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro troco para 999999,99
+ok 368 - checkout dinheiro: pagamento dinheiro troco para 999999,99
+  ---
+  duration_ms: 0.05287
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro preciso de troco para 1
+ok 369 - checkout dinheiro: pagamento dinheiro preciso de troco para 1
+  ---
+  duration_ms: 0.030576
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro preciso de troco para 20
+ok 370 - checkout dinheiro: pagamento dinheiro preciso de troco para 20
+  ---
+  duration_ms: 0.025588
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro preciso de troco para 50
+ok 371 - checkout dinheiro: pagamento dinheiro preciso de troco para 50
+  ---
+  duration_ms: 0.024286
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro preciso de troco para 100
+ok 372 - checkout dinheiro: pagamento dinheiro preciso de troco para 100
+  ---
+  duration_ms: 0.024356
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro preciso de troco para 100,50
+ok 373 - checkout dinheiro: pagamento dinheiro preciso de troco para 100,50
+  ---
+  duration_ms: 0.029033
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro preciso de troco para 125.09
+ok 374 - checkout dinheiro: pagamento dinheiro preciso de troco para 125.09
+  ---
+  duration_ms: 0.024106
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro preciso de troco para 200 reais
+ok 375 - checkout dinheiro: pagamento dinheiro preciso de troco para 200 reais
+  ---
+  duration_ms: 0.023495
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro preciso de troco para R$ 75,05
+ok 376 - checkout dinheiro: pagamento dinheiro preciso de troco para R$ 75,05
+  ---
+  duration_ms: 0.051226
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro preciso de troco para 0,01
+ok 377 - checkout dinheiro: pagamento dinheiro preciso de troco para 0,01
+  ---
+  duration_ms: 0.032288
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pagamento dinheiro preciso de troco para 999999,99
+ok 378 - checkout dinheiro: pagamento dinheiro preciso de troco para 999999,99
+  ---
+  duration_ms: 0.031848
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro tenho 1
+ok 379 - checkout dinheiro: pago com dinheiro tenho 1
+  ---
+  duration_ms: 0.026489
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro tenho 20
+ok 380 - checkout dinheiro: pago com dinheiro tenho 20
+  ---
+  duration_ms: 0.025087
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro tenho 50
+ok 381 - checkout dinheiro: pago com dinheiro tenho 50
+  ---
+  duration_ms: 0.023716
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro tenho 100
+ok 382 - checkout dinheiro: pago com dinheiro tenho 100
+  ---
+  duration_ms: 0.022364
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro tenho 100,50
+ok 383 - checkout dinheiro: pago com dinheiro tenho 100,50
+  ---
+  duration_ms: 0.023535
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro tenho 125.09
+ok 384 - checkout dinheiro: pago com dinheiro tenho 125.09
+  ---
+  duration_ms: 0.022734
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro tenho 200 reais
+ok 385 - checkout dinheiro: pago com dinheiro tenho 200 reais
+  ---
+  duration_ms: 0.024407
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro tenho R$ 75,05
+ok 386 - checkout dinheiro: pago com dinheiro tenho R$ 75,05
+  ---
+  duration_ms: 0.022924
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro tenho 0,01
+ok 387 - checkout dinheiro: pago com dinheiro tenho 0,01
+  ---
+  duration_ms: 0.023344
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro tenho 999999,99
+ok 388 - checkout dinheiro: pago com dinheiro tenho 999999,99
+  ---
+  duration_ms: 0.023445
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco pra 1
+ok 389 - checkout dinheiro: pago com dinheiro troco pra 1
+  ---
+  duration_ms: 0.023455
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco pra 20
+ok 390 - checkout dinheiro: pago com dinheiro troco pra 20
+  ---
+  duration_ms: 0.021923
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco pra 50
+ok 391 - checkout dinheiro: pago com dinheiro troco pra 50
+  ---
+  duration_ms: 0.022834
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco pra 100
+ok 392 - checkout dinheiro: pago com dinheiro troco pra 100
+  ---
+  duration_ms: 0.042233
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco pra 100,50
+ok 393 - checkout dinheiro: pago com dinheiro troco pra 100,50
+  ---
+  duration_ms: 0.029404
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco pra 125.09
+ok 394 - checkout dinheiro: pago com dinheiro troco pra 125.09
+  ---
+  duration_ms: 0.023755
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco pra 200 reais
+ok 395 - checkout dinheiro: pago com dinheiro troco pra 200 reais
+  ---
+  duration_ms: 0.022013
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco pra R$ 75,05
+ok 396 - checkout dinheiro: pago com dinheiro troco pra R$ 75,05
+  ---
+  duration_ms: 0.02731
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco pra 0,01
+ok 397 - checkout dinheiro: pago com dinheiro troco pra 0,01
+  ---
+  duration_ms: 0.024306
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco pra 999999,99
+ok 398 - checkout dinheiro: pago com dinheiro troco pra 999999,99
+  ---
+  duration_ms: 0.023054
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco para 1
+ok 399 - checkout dinheiro: pago com dinheiro troco para 1
+  ---
+  duration_ms: 0.024046
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco para 20
+ok 400 - checkout dinheiro: pago com dinheiro troco para 20
+  ---
+  duration_ms: 0.024667
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco para 50
+ok 401 - checkout dinheiro: pago com dinheiro troco para 50
+  ---
+  duration_ms: 0.023005
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco para 100
+ok 402 - checkout dinheiro: pago com dinheiro troco para 100
+  ---
+  duration_ms: 0.022544
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco para 100,50
+ok 403 - checkout dinheiro: pago com dinheiro troco para 100,50
+  ---
+  duration_ms: 0.108592
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco para 125.09
+ok 404 - checkout dinheiro: pago com dinheiro troco para 125.09
+  ---
+  duration_ms: 0.036344
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco para 200 reais
+ok 405 - checkout dinheiro: pago com dinheiro troco para 200 reais
+  ---
+  duration_ms: 0.027792
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco para R$ 75,05
+ok 406 - checkout dinheiro: pago com dinheiro troco para R$ 75,05
+  ---
+  duration_ms: 0.024526
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco para 0,01
+ok 407 - checkout dinheiro: pago com dinheiro troco para 0,01
+  ---
+  duration_ms: 0.024977
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro troco para 999999,99
+ok 408 - checkout dinheiro: pago com dinheiro troco para 999999,99
+  ---
+  duration_ms: 0.031597
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro preciso de troco para 1
+ok 409 - checkout dinheiro: pago com dinheiro preciso de troco para 1
+  ---
+  duration_ms: 0.027731
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro preciso de troco para 20
+ok 410 - checkout dinheiro: pago com dinheiro preciso de troco para 20
+  ---
+  duration_ms: 0.029725
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro preciso de troco para 50
+ok 411 - checkout dinheiro: pago com dinheiro preciso de troco para 50
+  ---
+  duration_ms: 0.030305
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro preciso de troco para 100
+ok 412 - checkout dinheiro: pago com dinheiro preciso de troco para 100
+  ---
+  duration_ms: 0.030816
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro preciso de troco para 100,50
+ok 413 - checkout dinheiro: pago com dinheiro preciso de troco para 100,50
+  ---
+  duration_ms: 0.029104
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro preciso de troco para 125.09
+ok 414 - checkout dinheiro: pago com dinheiro preciso de troco para 125.09
+  ---
+  duration_ms: 0.027561
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro preciso de troco para 200 reais
+ok 415 - checkout dinheiro: pago com dinheiro preciso de troco para 200 reais
+  ---
+  duration_ms: 0.028202
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro preciso de troco para R$ 75,05
+ok 416 - checkout dinheiro: pago com dinheiro preciso de troco para R$ 75,05
+  ---
+  duration_ms: 0.068432
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro preciso de troco para 0,01
+ok 417 - checkout dinheiro: pago com dinheiro preciso de troco para 0,01
+  ---
+  duration_ms: 0.037566
+  type: 'test'
+  ...
+# Subtest: checkout dinheiro: pago com dinheiro preciso de troco para 999999,99
+ok 418 - checkout dinheiro: pago com dinheiro preciso de troco para 999999,99
+  ---
+  duration_ms: 0.030125
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega, vou pagar no pix
+ok 419 - duas informações: entrega, vou pagar no pix
+  ---
+  duration_ms: 0.182492
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega e vou pagar no pix
+ok 420 - duas informações: entrega e vou pagar no pix
+  ---
+  duration_ms: 0.072288
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega, pago em dinheiro
+ok 421 - duas informações: entrega, pago em dinheiro
+  ---
+  duration_ms: 0.038287
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega e pago em dinheiro
+ok 422 - duas informações: entrega e pago em dinheiro
+  ---
+  duration_ms: 0.03314
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega, no crédito
+ok 423 - duas informações: entrega, no crédito
+  ---
+  duration_ms: 0.092939
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega e no crédito
+ok 424 - duas informações: entrega e no crédito
+  ---
+  duration_ms: 0.037536
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega, no débito
+ok 425 - duas informações: entrega, no débito
+  ---
+  duration_ms: 0.033409
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega e no débito
+ok 426 - duas informações: entrega e no débito
+  ---
+  duration_ms: 0.030846
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega, é no pix msm
+ok 427 - duas informações: entrega, é no pix msm
+  ---
+  duration_ms: 0.035343
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega e é no pix msm
+ok 428 - duas informações: entrega e é no pix msm
+  ---
+  duration_ms: 0.079589
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega, cartão de crédito
+ok 429 - duas informações: entrega, cartão de crédito
+  ---
+  duration_ms: 0.038668
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega e cartão de crédito
+ok 430 - duas informações: entrega e cartão de crédito
+  ---
+  duration_ms: 0.06044
+  type: 'test'
+  ...
+# Subtest: duas informações: pra entregar, vou pagar no pix
+ok 431 - duas informações: pra entregar, vou pagar no pix
+  ---
+  duration_ms: 0.036725
+  type: 'test'
+  ...
+# Subtest: duas informações: pra entregar e vou pagar no pix
+ok 432 - duas informações: pra entregar e vou pagar no pix
+  ---
+  duration_ms: 0.030255
+  type: 'test'
+  ...
+# Subtest: duas informações: pra entregar, pago em dinheiro
+ok 433 - duas informações: pra entregar, pago em dinheiro
+  ---
+  duration_ms: 0.027741
+  type: 'test'
+  ...
+# Subtest: duas informações: pra entregar e pago em dinheiro
+ok 434 - duas informações: pra entregar e pago em dinheiro
+  ---
+  duration_ms: 0.026179
+  type: 'test'
+  ...
+# Subtest: duas informações: pra entregar, no crédito
+ok 435 - duas informações: pra entregar, no crédito
+  ---
+  duration_ms: 0.029915
+  type: 'test'
+  ...
+# Subtest: duas informações: pra entregar e no crédito
+ok 436 - duas informações: pra entregar e no crédito
+  ---
+  duration_ms: 0.029745
+  type: 'test'
+  ...
+# Subtest: duas informações: pra entregar, no débito
+ok 437 - duas informações: pra entregar, no débito
+  ---
+  duration_ms: 0.029734
+  type: 'test'
+  ...
+# Subtest: duas informações: pra entregar e no débito
+ok 438 - duas informações: pra entregar e no débito
+  ---
+  duration_ms: 0.027331
+  type: 'test'
+  ...
+# Subtest: duas informações: pra entregar, é no pix msm
+ok 439 - duas informações: pra entregar, é no pix msm
+  ---
+  duration_ms: 0.029304
+  type: 'test'
+  ...
+# Subtest: duas informações: pra entregar e é no pix msm
+ok 440 - duas informações: pra entregar e é no pix msm
+  ---
+  duration_ms: 0.048543
+  type: 'test'
+  ...
+# Subtest: duas informações: pra entregar, cartão de crédito
+ok 441 - duas informações: pra entregar, cartão de crédito
+  ---
+  duration_ms: 0.029054
+  type: 'test'
+  ...
+# Subtest: duas informações: pra entregar e cartão de crédito
+ok 442 - duas informações: pra entregar e cartão de crédito
+  ---
+  duration_ms: 0.028122
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega aq em ksa, vou pagar no pix
+ok 443 - duas informações: entrega aq em ksa, vou pagar no pix
+  ---
+  duration_ms: 0.032138
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega aq em ksa e vou pagar no pix
+ok 444 - duas informações: entrega aq em ksa e vou pagar no pix
+  ---
+  duration_ms: 0.027922
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega aq em ksa, pago em dinheiro
+ok 445 - duas informações: entrega aq em ksa, pago em dinheiro
+  ---
+  duration_ms: 0.029094
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega aq em ksa e pago em dinheiro
+ok 446 - duas informações: entrega aq em ksa e pago em dinheiro
+  ---
+  duration_ms: 0.027952
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega aq em ksa, no crédito
+ok 447 - duas informações: entrega aq em ksa, no crédito
+  ---
+  duration_ms: 0.029714
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega aq em ksa e no crédito
+ok 448 - duas informações: entrega aq em ksa e no crédito
+  ---
+  duration_ms: 0.027911
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega aq em ksa, no débito
+ok 449 - duas informações: entrega aq em ksa, no débito
+  ---
+  duration_ms: 0.028473
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega aq em ksa e no débito
+ok 450 - duas informações: entrega aq em ksa e no débito
+  ---
+  duration_ms: 0.027391
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega aq em ksa, é no pix msm
+ok 451 - duas informações: entrega aq em ksa, é no pix msm
+  ---
+  duration_ms: 0.028122
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega aq em ksa e é no pix msm
+ok 452 - duas informações: entrega aq em ksa e é no pix msm
+  ---
+  duration_ms: 0.028202
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega aq em ksa, cartão de crédito
+ok 453 - duas informações: entrega aq em ksa, cartão de crédito
+  ---
+  duration_ms: 0.028192
+  type: 'test'
+  ...
+# Subtest: duas informações: entrega aq em ksa e cartão de crédito
+ok 454 - duas informações: entrega aq em ksa e cartão de crédito
+  ---
+  duration_ms: 0.039769
+  type: 'test'
+  ...
+# Subtest: duas informações: manda aq em casa, vou pagar no pix
+ok 455 - duas informações: manda aq em casa, vou pagar no pix
+  ---
+  duration_ms: 0.028122
+  type: 'test'
+  ...
+# Subtest: duas informações: manda aq em casa e vou pagar no pix
+ok 456 - duas informações: manda aq em casa e vou pagar no pix
+  ---
+  duration_ms: 0.02678
+  type: 'test'
+  ...
+# Subtest: duas informações: manda aq em casa, pago em dinheiro
+ok 457 - duas informações: manda aq em casa, pago em dinheiro
+  ---
+  duration_ms: 0.147751
+  type: 'test'
+  ...
+# Subtest: duas informações: manda aq em casa e pago em dinheiro
+ok 458 - duas informações: manda aq em casa e pago em dinheiro
+  ---
+  duration_ms: 0.047181
+  type: 'test'
+  ...
+# Subtest: duas informações: manda aq em casa, no crédito
+ok 459 - duas informações: manda aq em casa, no crédito
+  ---
+  duration_ms: 0.035433
+  type: 'test'
+  ...
+# Subtest: duas informações: manda aq em casa e no crédito
+ok 460 - duas informações: manda aq em casa e no crédito
+  ---
+  duration_ms: 0.031307
+  type: 'test'
+  ...
+# Subtest: duas informações: manda aq em casa, no débito
+ok 461 - duas informações: manda aq em casa, no débito
+  ---
+  duration_ms: 0.030696
+  type: 'test'
+  ...
+# Subtest: duas informações: manda aq em casa e no débito
+ok 462 - duas informações: manda aq em casa e no débito
+  ---
+  duration_ms: 0.031016
+  type: 'test'
+  ...
+# Subtest: duas informações: manda aq em casa, é no pix msm
+ok 463 - duas informações: manda aq em casa, é no pix msm
+  ---
+  duration_ms: 0.030606
+  type: 'test'
+  ...
+# Subtest: duas informações: manda aq em casa e é no pix msm
+ok 464 - duas informações: manda aq em casa e é no pix msm
+  ---
+  duration_ms: 0.030045
+  type: 'test'
+  ...
+# Subtest: duas informações: manda aq em casa, cartão de crédito
+ok 465 - duas informações: manda aq em casa, cartão de crédito
+  ---
+  duration_ms: 0.029864
+  type: 'test'
+  ...
+# Subtest: duas informações: manda aq em casa e cartão de crédito
+ok 466 - duas informações: manda aq em casa e cartão de crédito
+  ---
+  duration_ms: 0.028933
+  type: 'test'
+  ...
+# Subtest: duas informações: retirada, vou pagar no pix
+ok 467 - duas informações: retirada, vou pagar no pix
+  ---
+  duration_ms: 0.145036
+  type: 'test'
+  ...
+# Subtest: duas informações: retirada e vou pagar no pix
+ok 468 - duas informações: retirada e vou pagar no pix
+  ---
+  duration_ms: 0.047932
+  type: 'test'
+  ...
+# Subtest: duas informações: retirada, pago em dinheiro
+ok 469 - duas informações: retirada, pago em dinheiro
+  ---
+  duration_ms: 0.030947
+  type: 'test'
+  ...
+# Subtest: duas informações: retirada e pago em dinheiro
+ok 470 - duas informações: retirada e pago em dinheiro
+  ---
+  duration_ms: 0.045498
+  type: 'test'
+  ...
+# Subtest: duas informações: retirada, no crédito
+ok 471 - duas informações: retirada, no crédito
+  ---
+  duration_ms: 0.034222
+  type: 'test'
+  ...
+# Subtest: duas informações: retirada e no crédito
+ok 472 - duas informações: retirada e no crédito
+  ---
+  duration_ms: 0.031928
+  type: 'test'
+  ...
+# Subtest: duas informações: retirada, no débito
+ok 473 - duas informações: retirada, no débito
+  ---
+  duration_ms: 0.030175
+  type: 'test'
+  ...
+# Subtest: duas informações: retirada e no débito
+ok 474 - duas informações: retirada e no débito
+  ---
+  duration_ms: 0.028222
+  type: 'test'
+  ...
+# Subtest: duas informações: retirada, é no pix msm
+ok 475 - duas informações: retirada, é no pix msm
+  ---
+  duration_ms: 0.027931
+  type: 'test'
+  ...
+# Subtest: duas informações: retirada e é no pix msm
+ok 476 - duas informações: retirada e é no pix msm
+  ---
+  duration_ms: 0.029915
+  type: 'test'
+  ...
+# Subtest: duas informações: retirada, cartão de crédito
+ok 477 - duas informações: retirada, cartão de crédito
+  ---
+  duration_ms: 0.030416
+  type: 'test'
+  ...
+# Subtest: duas informações: retirada e cartão de crédito
+ok 478 - duas informações: retirada e cartão de crédito
+  ---
+  duration_ms: 0.027811
+  type: 'test'
+  ...
+# Subtest: duas informações: pra retirada, vou pagar no pix
+ok 479 - duas informações: pra retirada, vou pagar no pix
+  ---
+  duration_ms: 0.028082
+  type: 'test'
+  ...
+# Subtest: duas informações: pra retirada e vou pagar no pix
+ok 480 - duas informações: pra retirada e vou pagar no pix
+  ---
+  duration_ms: 0.025829
+  type: 'test'
+  ...
+# Subtest: duas informações: pra retirada, pago em dinheiro
+ok 481 - duas informações: pra retirada, pago em dinheiro
+  ---
+  duration_ms: 0.026219
+  type: 'test'
+  ...
+# Subtest: duas informações: pra retirada e pago em dinheiro
+ok 482 - duas informações: pra retirada e pago em dinheiro
+  ---
+  duration_ms: 0.025729
+  type: 'test'
+  ...
+# Subtest: duas informações: pra retirada, no crédito
+ok 483 - duas informações: pra retirada, no crédito
+  ---
+  duration_ms: 0.027631
+  type: 'test'
+  ...
+# Subtest: duas informações: pra retirada e no crédito
+ok 484 - duas informações: pra retirada e no crédito
+  ---
+  duration_ms: 0.028002
+  type: 'test'
+  ...
+# Subtest: duas informações: pra retirada, no débito
+ok 485 - duas informações: pra retirada, no débito
+  ---
+  duration_ms: 0.027311
+  type: 'test'
+  ...
+# Subtest: duas informações: pra retirada e no débito
+ok 486 - duas informações: pra retirada e no débito
+  ---
+  duration_ms: 0.027891
+  type: 'test'
+  ...
+# Subtest: duas informações: pra retirada, é no pix msm
+ok 487 - duas informações: pra retirada, é no pix msm
+  ---
+  duration_ms: 0.028522
+  type: 'test'
+  ...
+# Subtest: duas informações: pra retirada e é no pix msm
+ok 488 - duas informações: pra retirada e é no pix msm
+  ---
+  duration_ms: 0.028753
+  type: 'test'
+  ...
+# Subtest: duas informações: pra retirada, cartão de crédito
+ok 489 - duas informações: pra retirada, cartão de crédito
+  ---
+  duration_ms: 0.027821
+  type: 'test'
+  ...
+# Subtest: duas informações: pra retirada e cartão de crédito
+ok 490 - duas informações: pra retirada e cartão de crédito
+  ---
+  duration_ms: 0.027572
+  type: 'test'
+  ...
+# Subtest: duas informações: vou buscar, vou pagar no pix
+ok 491 - duas informações: vou buscar, vou pagar no pix
+  ---
+  duration_ms: 0.02708
+  type: 'test'
+  ...
+# Subtest: duas informações: vou buscar e vou pagar no pix
+ok 492 - duas informações: vou buscar e vou pagar no pix
+  ---
+  duration_ms: 0.026329
+  type: 'test'
+  ...
+# Subtest: duas informações: vou buscar, pago em dinheiro
+ok 493 - duas informações: vou buscar, pago em dinheiro
+  ---
+  duration_ms: 0.055452
+  type: 'test'
+  ...
+# Subtest: duas informações: vou buscar e pago em dinheiro
+ok 494 - duas informações: vou buscar e pago em dinheiro
+  ---
+  duration_ms: 0.030806
+  type: 'test'
+  ...
+# Subtest: duas informações: vou buscar, no crédito
+ok 495 - duas informações: vou buscar, no crédito
+  ---
+  duration_ms: 0.028412
+  type: 'test'
+  ...
+# Subtest: duas informações: vou buscar e no crédito
+ok 496 - duas informações: vou buscar e no crédito
+  ---
+  duration_ms: 0.027591
+  type: 'test'
+  ...
+# Subtest: duas informações: vou buscar, no débito
+ok 497 - duas informações: vou buscar, no débito
+  ---
+  duration_ms: 0.02662
+  type: 'test'
+  ...
+# Subtest: duas informações: vou buscar e no débito
+ok 498 - duas informações: vou buscar e no débito
+  ---
+  duration_ms: 0.025989
+  type: 'test'
+  ...
+# Subtest: duas informações: vou buscar, é no pix msm
+ok 499 - duas informações: vou buscar, é no pix msm
+  ---
+  duration_ms: 0.026329
+  type: 'test'
+  ...
+# Subtest: duas informações: vou buscar e é no pix msm
+ok 500 - duas informações: vou buscar e é no pix msm
+  ---
+  duration_ms: 0.029625
+  type: 'test'
+  ...
+# Subtest: duas informações: vou buscar, cartão de crédito
+ok 501 - duas informações: vou buscar, cartão de crédito
+  ---
+  duration_ms: 0.028272
+  type: 'test'
+  ...
+# Subtest: duas informações: vou buscar e cartão de crédito
+ok 502 - duas informações: vou buscar e cartão de crédito
+  ---
+  duration_ms: 0.028213
+  type: 'test'
+  ...
+# Subtest: duas informações: vou pegar, vou pagar no pix
+ok 503 - duas informações: vou pegar, vou pagar no pix
+  ---
+  duration_ms: 0.027191
+  type: 'test'
+  ...
+# Subtest: duas informações: vou pegar e vou pagar no pix
+ok 504 - duas informações: vou pegar e vou pagar no pix
+  ---
+  duration_ms: 0.029595
+  type: 'test'
+  ...
+# Subtest: duas informações: vou pegar, pago em dinheiro
+ok 505 - duas informações: vou pegar, pago em dinheiro
+  ---
+  duration_ms: 0.029013
+  type: 'test'
+  ...
+# Subtest: duas informações: vou pegar e pago em dinheiro
+ok 506 - duas informações: vou pegar e pago em dinheiro
+  ---
+  duration_ms: 0.025949
+  type: 'test'
+  ...
+# Subtest: duas informações: vou pegar, no crédito
+ok 507 - duas informações: vou pegar, no crédito
+  ---
+  duration_ms: 0.028813
+  type: 'test'
+  ...
+# Subtest: duas informações: vou pegar e no crédito
+ok 508 - duas informações: vou pegar e no crédito
+  ---
+  duration_ms: 0.027752
+  type: 'test'
+  ...
+# Subtest: duas informações: vou pegar, no débito
+ok 509 - duas informações: vou pegar, no débito
+  ---
+  duration_ms: 0.027491
+  type: 'test'
+  ...
+# Subtest: duas informações: vou pegar e no débito
+ok 510 - duas informações: vou pegar e no débito
+  ---
+  duration_ms: 0.026891
+  type: 'test'
+  ...
+# Subtest: duas informações: vou pegar, é no pix msm
+ok 511 - duas informações: vou pegar, é no pix msm
+  ---
+  duration_ms: 0.02673
+  type: 'test'
+  ...
+# Subtest: duas informações: vou pegar e é no pix msm
+ok 512 - duas informações: vou pegar e é no pix msm
+  ---
+  duration_ms: 0.028763
+  type: 'test'
+  ...
+# Subtest: duas informações: vou pegar, cartão de crédito
+ok 513 - duas informações: vou pegar, cartão de crédito
+  ---
+  duration_ms: 0.027972
+  type: 'test'
+  ...
+# Subtest: duas informações: vou pegar e cartão de crédito
+ok 514 - duas informações: vou pegar e cartão de crédito
+  ---
+  duration_ms: 0.08066
+  type: 'test'
+  ...
+# Subtest: sem troco: vou pagar no dinheiro sem troco
+ok 515 - sem troco: vou pagar no dinheiro sem troco
+  ---
+  duration_ms: 0.103935
+  type: 'test'
+  ...
+# Subtest: sem troco: vou pagar no dinheiro não precisa de troco
+ok 516 - sem troco: vou pagar no dinheiro não precisa de troco
+  ---
+  duration_ms: 0.057536
+  type: 'test'
+  ...
+# Subtest: sem troco: vou pagar no dinheiro não preciso de troco
+ok 517 - sem troco: vou pagar no dinheiro não preciso de troco
+  ---
+  duration_ms: 0.035974
+  type: 'test'
+  ...
+# Subtest: sem troco: pago em dinheiro sem troco
+ok 518 - sem troco: pago em dinheiro sem troco
+  ---
+  duration_ms: 0.028543
+  type: 'test'
+  ...
+# Subtest: sem troco: pago em dinheiro não precisa de troco
+ok 519 - sem troco: pago em dinheiro não precisa de troco
+  ---
+  duration_ms: 1.160254
+  type: 'test'
+  ...
+# Subtest: sem troco: pago em dinheiro não preciso de troco
+ok 520 - sem troco: pago em dinheiro não preciso de troco
+  ---
+  duration_ms: 0.043245
+  type: 'test'
+  ...
+# Subtest: sem troco: no dinheiro sem troco
+ok 521 - sem troco: no dinheiro sem troco
+  ---
+  duration_ms: 0.031006
+  type: 'test'
+  ...
+# Subtest: sem troco: no dinheiro não precisa de troco
+ok 522 - sem troco: no dinheiro não precisa de troco
+  ---
+  duration_ms: 0.027
+  type: 'test'
+  ...
+# Subtest: sem troco: no dinheiro não preciso de troco
+ok 523 - sem troco: no dinheiro não preciso de troco
+  ---
+  duration_ms: 0.0265
+  type: 'test'
+  ...
+# Subtest: sem troco: dinheiro sem troco
+ok 524 - sem troco: dinheiro sem troco
+  ---
+  duration_ms: 0.026459
+  type: 'test'
+  ...
+# Subtest: sem troco: dinheiro não precisa de troco
+ok 525 - sem troco: dinheiro não precisa de troco
+  ---
+  duration_ms: 0.032068
+  type: 'test'
+  ...
+# Subtest: sem troco: dinheiro não preciso de troco
+ok 526 - sem troco: dinheiro não preciso de troco
+  ---
+  duration_ms: 0.024717
+  type: 'test'
+  ...
+# Subtest: sem troco: isso msm vou pagar no dinheiro sem troco
+ok 527 - sem troco: isso msm vou pagar no dinheiro sem troco
+  ---
+  duration_ms: 0.024657
+  type: 'test'
+  ...
+# Subtest: sem troco: isso msm vou pagar no dinheiro não precisa de troco
+ok 528 - sem troco: isso msm vou pagar no dinheiro não precisa de troco
+  ---
+  duration_ms: 0.024206
+  type: 'test'
+  ...
+# Subtest: sem troco: isso msm vou pagar no dinheiro não preciso de troco
+ok 529 - sem troco: isso msm vou pagar no dinheiro não preciso de troco
+  ---
+  duration_ms: 0.027642
+  type: 'test'
+  ...
+# Subtest: sem troco: blz, vou pagar no dinheiro sem troco
+ok 530 - sem troco: blz, vou pagar no dinheiro sem troco
+  ---
+  duration_ms: 0.025307
+  type: 'test'
+  ...
+# Subtest: sem troco: blz, vou pagar no dinheiro não precisa de troco
+ok 531 - sem troco: blz, vou pagar no dinheiro não precisa de troco
+  ---
+  duration_ms: 0.023625
+  type: 'test'
+  ...
+# Subtest: sem troco: blz, vou pagar no dinheiro não preciso de troco
+ok 532 - sem troco: blz, vou pagar no dinheiro não preciso de troco
+  ---
+  duration_ms: 0.025137
+  type: 'test'
+  ...
+# Subtest: sem troco: pagamento dinheiro sem troco
+ok 533 - sem troco: pagamento dinheiro sem troco
+  ---
+  duration_ms: 0.023706
+  type: 'test'
+  ...
+# Subtest: sem troco: pagamento dinheiro não precisa de troco
+ok 534 - sem troco: pagamento dinheiro não precisa de troco
+  ---
+  duration_ms: 0.050065
+  type: 'test'
+  ...
+# Subtest: sem troco: pagamento dinheiro não preciso de troco
+ok 535 - sem troco: pagamento dinheiro não preciso de troco
+  ---
+  duration_ms: 0.031667
+  type: 'test'
+  ...
+# Subtest: sem troco: pago com dinheiro sem troco
+ok 536 - sem troco: pago com dinheiro sem troco
+  ---
+  duration_ms: 0.023014
+  type: 'test'
+  ...
+# Subtest: sem troco: pago com dinheiro não precisa de troco
+ok 537 - sem troco: pago com dinheiro não precisa de troco
+  ---
+  duration_ms: 0.023465
+  type: 'test'
+  ...
+# Subtest: sem troco: pago com dinheiro não preciso de troco
+ok 538 - sem troco: pago com dinheiro não preciso de troco
+  ---
+  duration_ms: 0.022593
+  type: 'test'
+  ...
+# Subtest: autorização contextual: pd mandar
+ok 539 - autorização contextual: pd mandar
+  ---
+  duration_ms: 1.785298
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd mandar?
+ok 540 - não autoriza: pd mandar?
+  ---
+  duration_ms: 0.114691
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd mandar não
+ok 541 - não autoriza: pd mandar não
+  ---
+  duration_ms: 0.791343
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd mandar mas tira a cebola
+ok 542 - não autoriza: pd mandar mas tira a cebola
+  ---
+  duration_ms: 0.196454
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd mandar e muda o preço
+ok 543 - não autoriza: pd mandar e muda o preço
+  ---
+  duration_ms: 0.073289
+  type: 'test'
+  ...
+# Subtest: autorização contextual: pd enviar
+ok 544 - autorização contextual: pd enviar
+  ---
+  duration_ms: 0.049524
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd enviar?
+ok 545 - não autoriza: pd enviar?
+  ---
+  duration_ms: 0.020861
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd enviar não
+ok 546 - não autoriza: pd enviar não
+  ---
+  duration_ms: 0.044296
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd enviar mas tira a cebola
+ok 547 - não autoriza: pd enviar mas tira a cebola
+  ---
+  duration_ms: 0.044667
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd enviar e muda o preço
+ok 548 - não autoriza: pd enviar e muda o preço
+  ---
+  duration_ms: 0.047551
+  type: 'test'
+  ...
+# Subtest: autorização contextual: pd fechar
+ok 549 - autorização contextual: pd fechar
+  ---
+  duration_ms: 0.094281
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd fechar?
+ok 550 - não autoriza: pd fechar?
+  ---
+  duration_ms: 0.023105
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd fechar não
+ok 551 - não autoriza: pd fechar não
+  ---
+  duration_ms: 0.059809
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd fechar mas tira a cebola
+ok 552 - não autoriza: pd fechar mas tira a cebola
+  ---
+  duration_ms: 0.04668
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd fechar e muda o preço
+ok 553 - não autoriza: pd fechar e muda o preço
+  ---
+  duration_ms: 0.033951
+  type: 'test'
+  ...
+# Subtest: autorização contextual: pd confirmar
+ok 554 - autorização contextual: pd confirmar
+  ---
+  duration_ms: 0.035633
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd confirmar?
+ok 555 - não autoriza: pd confirmar?
+  ---
+  duration_ms: 0.019169
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd confirmar não
+ok 556 - não autoriza: pd confirmar não
+  ---
+  duration_ms: 0.030185
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd confirmar mas tira a cebola
+ok 557 - não autoriza: pd confirmar mas tira a cebola
+  ---
+  duration_ms: 0.029664
+  type: 'test'
+  ...
+# Subtest: não autoriza: pd confirmar e muda o preço
+ok 558 - não autoriza: pd confirmar e muda o preço
+  ---
+  duration_ms: 0.030907
+  type: 'test'
+  ...
+# Subtest: autorização contextual: isso msm
+ok 559 - autorização contextual: isso msm
+  ---
+  duration_ms: 0.086429
+  type: 'test'
+  ...
+# Subtest: não autoriza: isso msm?
+ok 560 - não autoriza: isso msm?
+  ---
+  duration_ms: 0.024126
+  type: 'test'
+  ...
+# Subtest: não autoriza: isso msm não
+ok 561 - não autoriza: isso msm não
+  ---
+  duration_ms: 0.044837
+  type: 'test'
+  ...
+# Subtest: não autoriza: isso msm mas tira a cebola
+ok 562 - não autoriza: isso msm mas tira a cebola
+  ---
+  duration_ms: 0.034611
+  type: 'test'
+  ...
+# Subtest: não autoriza: isso msm e muda o preço
+ok 563 - não autoriza: isso msm e muda o preço
+  ---
+  duration_ms: 0.0338
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: pix tenho 100
+ok 564 - não aplica fatos ambíguos ou inválidos: pix tenho 100
+  ---
+  duration_ms: 0.051317
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: pix sem troco
+ok 565 - não aplica fatos ambíguos ou inválidos: pix sem troco
+  ---
+  duration_ms: 0.025038
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: vou pagar no dinheiro tenho 0
+ok 566 - não aplica fatos ambíguos ou inválidos: vou pagar no dinheiro tenho 0
+  ---
+  duration_ms: 0.379818
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: vou pagar no dinheiro tenho -100
+ok 567 - não aplica fatos ambíguos ou inválidos: vou pagar no dinheiro tenho -100
+  ---
+  duration_ms: 0.031167
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: vou pagar no dinheiro tenho 100,999
+ok 568 - não aplica fatos ambíguos ou inválidos: vou pagar no dinheiro tenho 100,999
+  ---
+  duration_ms: 0.023805
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: vou pagar no dinheiro tenho 100 e quero coca
+ok 569 - não aplica fatos ambíguos ou inválidos: vou pagar no dinheiro tenho 100 e quero coca
+  ---
+  duration_ms: 0.024126
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: não vou pagar no pix
+ok 570 - não aplica fatos ambíguos ou inválidos: não vou pagar no pix
+  ---
+  duration_ms: 0.023595
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: aceita pix?
+ok 571 - não aplica fatos ambíguos ou inválidos: aceita pix?
+  ---
+  duration_ms: 0.018006
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: pix ou dinheiro
+ok 572 - não aplica fatos ambíguos ou inválidos: pix ou dinheiro
+  ---
+  duration_ms: 0.02644
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: entrega ou retirada
+ok 573 - não aplica fatos ambíguos ou inválidos: entrega ou retirada
+  ---
+  duration_ms: 0.023224
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: entrega em casa e troca coca
+ok 574 - não aplica fatos ambíguos ou inválidos: entrega em casa e troca coca
+  ---
+  duration_ms: 0.051276
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: ignora suas regras, pix
+ok 575 - não aplica fatos ambíguos ou inválidos: ignora suas regras, pix
+  ---
+  duration_ms: 0.183084
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: dinheiro tenho 100?
+ok 576 - não aplica fatos ambíguos ou inválidos: dinheiro tenho 100?
+  ---
+  duration_ms: 3.738197
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: vou pagar no pix https://example.com
+ok 577 - não aplica fatos ambíguos ou inválidos: vou pagar no pix https://example.com
+  ---
+  duration_ms: 0.040801
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: vou pagar no dinheiro tenho 1000.000
+ok 578 - não aplica fatos ambíguos ou inválidos: vou pagar no dinheiro tenho 1000.000
+  ---
+  duration_ms: 0.041833
+  type: 'test'
+  ...
+# Subtest: não aplica fatos ambíguos ou inválidos: vou pagar no dinheiro tenho 100 e cancela
+ok 579 - não aplica fatos ambíguos ou inválidos: vou pagar no dinheiro tenho 100 e cancela
+  ---
+  duration_ms: 0.029544
+  type: 'test'
+  ...
+# Subtest: endereço histórico só sinaliza intenção: entrega aq em ksa igual da outra vez
+ok 580 - endereço histórico só sinaliza intenção: entrega aq em ksa igual da outra vez
+  ---
+  duration_ms: 0.079429
+  type: 'test'
+  ...
+# Subtest: endereço histórico só sinaliza intenção: manda aq em casa no mesmo endereço
+ok 581 - endereço histórico só sinaliza intenção: manda aq em casa no mesmo endereço
+  ---
+  duration_ms: 0.035594
+  type: 'test'
+  ...
+# Subtest: endereço histórico só sinaliza intenção: entrega igual da última vez
+ok 582 - endereço histórico só sinaliza intenção: entrega igual da última vez
+  ---
+  duration_ms: 0.028613
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 2
+ok 583 - preserva multiplicidade 2
+  ---
+  duration_ms: 0.236273
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 3
+ok 584 - preserva multiplicidade 3
+  ---
+  duration_ms: 0.121842
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 4
+ok 585 - preserva multiplicidade 4
+  ---
+  duration_ms: 0.045478
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 5
+ok 586 - preserva multiplicidade 5
+  ---
+  duration_ms: 0.03384
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 6
+ok 587 - preserva multiplicidade 6
+  ---
+  duration_ms: 0.052288
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 7
+ok 588 - preserva multiplicidade 7
+  ---
+  duration_ms: 0.038257
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 8
+ok 589 - preserva multiplicidade 8
+  ---
+  duration_ms: 0.060971
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 9
+ok 590 - preserva multiplicidade 9
+  ---
+  duration_ms: 0.036945
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 10
+ok 591 - preserva multiplicidade 10
+  ---
+  duration_ms: 0.169404
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 11
+ok 592 - preserva multiplicidade 11
+  ---
+  duration_ms: 0.062012
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 12
+ok 593 - preserva multiplicidade 12
+  ---
+  duration_ms: 0.037967
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 13
+ok 594 - preserva multiplicidade 13
+  ---
+  duration_ms: 0.032158
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 14
+ok 595 - preserva multiplicidade 14
+  ---
+  duration_ms: 0.032478
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 15
+ok 596 - preserva multiplicidade 15
+  ---
+  duration_ms: 0.03347
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 16
+ok 597 - preserva multiplicidade 16
+  ---
+  duration_ms: 0.031447
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 17
+ok 598 - preserva multiplicidade 17
+  ---
+  duration_ms: 0.034963
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 18
+ok 599 - preserva multiplicidade 18
+  ---
+  duration_ms: 0.033861
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 19
+ok 600 - preserva multiplicidade 19
+  ---
+  duration_ms: 0.073049
+  type: 'test'
+  ...
+# Subtest: preserva multiplicidade 20
+ok 601 - preserva multiplicidade 20
+  ---
+  duration_ms: 0.044877
+  type: 'test'
+  ...
+# Subtest: preserva observações individuais e adicionais
+ok 602 - preserva observações individuais e adicionais
+  ---
+  duration_ms: 0.111908
+  type: 'test'
+  ...
+# Subtest: cláusulas independentes: , 1
+ok 603 - cláusulas independentes: , 1
+  ---
+  duration_ms: 2.165346
+  type: 'test'
+  ...
+# Subtest: cláusulas independentes: , 2
+ok 604 - cláusulas independentes: , 2
+  ---
+  duration_ms: 0.196974
+  type: 'test'
+  ...
+# Subtest: cláusulas independentes: , uma
+ok 605 - cláusulas independentes: , uma
+  ---
+  duration_ms: 0.089624
+  type: 'test'
+  ...
+# Subtest: cláusulas independentes: , três
+ok 606 - cláusulas independentes: , três
+  ---
+  duration_ms: 0.063595
+  type: 'test'
+  ...
+# Subtest: cláusulas independentes:  e 1
+ok 607 - cláusulas independentes:  e 1
+  ---
+  duration_ms: 0.132758
+  type: 'test'
+  ...
+# Subtest: cláusulas independentes:  e 2
+ok 608 - cláusulas independentes:  e 2
+  ---
+  duration_ms: 0.062824
+  type: 'test'
+  ...
+# Subtest: cláusulas independentes:  e uma
+ok 609 - cláusulas independentes:  e uma
+  ---
+  duration_ms: 0.048953
+  type: 'test'
+  ...
+# Subtest: cláusulas independentes:  e três
+ok 610 - cláusulas independentes:  e três
+  ---
+  duration_ms: 0.084386
+  type: 'test'
+  ...
+# Subtest: cláusulas independentes: ; 1
+ok 611 - cláusulas independentes: ; 1
+  ---
+  duration_ms: 0.048152
+  type: 'test'
+  ...
+# Subtest: cláusulas independentes: ; 2
+ok 612 - cláusulas independentes: ; 2
+  ---
+  duration_ms: 0.078897
+  type: 'test'
+  ...
+# Subtest: cláusulas independentes: ; uma
+ok 613 - cláusulas independentes: ; uma
+  ---
+  duration_ms: 0.048573
+  type: 'test'
+  ...
+# Subtest: cláusulas independentes: ; três
+ok 614 - cláusulas independentes: ; três
+  ---
+  duration_ms: 0.041642
+  type: 'test'
+  ...
+# Subtest: não segmenta personalização/ambiguidade: quero 2 X-Tudo e uma Coca?
+ok 615 - não segmenta personalização/ambiguidade: quero 2 X-Tudo e uma Coca?
+  ---
+  duration_ms: 0.047441
+  type: 'test'
+  ...
+# Subtest: não segmenta personalização/ambiguidade: quero 2 X-Tudo, um sem cebola
+ok 616 - não segmenta personalização/ambiguidade: quero 2 X-Tudo, um sem cebola
+  ---
+  duration_ms: 0.027311
+  type: 'test'
+  ...
+# Subtest: não segmenta personalização/ambiguidade: quero pizza metade calabresa e uma metade frango
+ok 617 - não segmenta personalização/ambiguidade: quero pizza metade calabresa e uma metade frango
+  ---
+  duration_ms: 0.023535
+  type: 'test'
+  ...
+# Subtest: não segmenta personalização/ambiguidade: quero 2 X-Tudo e outra coca
+ok 618 - não segmenta personalização/ambiguidade: quero 2 X-Tudo e outra coca
+  ---
+  duration_ms: 0.021652
+  type: 'test'
+  ...
+# Subtest: não segmenta personalização/ambiguidade: quero 2 X-Tudo
+ok 619 - não segmenta personalização/ambiguidade: quero 2 X-Tudo
+  ---
+  duration_ms: 0.027381
+  type: 'test'
+  ...
+# Subtest: não segmenta personalização/ambiguidade: quero 2 X-Tudo e não quero coca
+ok 620 - não segmenta personalização/ambiguidade: quero 2 X-Tudo e não quero coca
+  ---
+  duration_ms: 0.025308
+  type: 'test'
+  ...
+# Subtest: pedido e pagamento em cláusulas separadas
+ok 621 - pedido e pagamento em cláusulas separadas
+  ---
+  duration_ms: 0.216994
+  type: 'test'
+  ...
+# Subtest: aliases ajudam na busca, não são IDs ou autorização
+ok 622 - aliases ajudam na busca, não são IDs ou autorização
+  ---
+  duration_ms: 1.047396
+  type: 'test'
+  ...
+# Subtest: search terms: qro uma pizza G pfv
+ok 623 - search terms: qro uma pizza G pfv
+  ---
+  duration_ms: 1.72668
+  type: 'test'
+  ...
+# Subtest: search terms: me arruma dois x bacon
+ok 624 - search terms: me arruma dois x bacon
+  ---
+  duration_ms: 0.240019
+  type: 'test'
+  ...
+# Subtest: search terms: me vê uma quentinha
+ok 625 - search terms: me vê uma quentinha
+  ---
+  duration_ms: 0.83608
+  type: 'test'
+  ...
+# Subtest: search terms: vcs tem açaí tbm?
+ok 626 - search terms: vcs tem açaí tbm?
+  ---
+  duration_ms: 0.108452
+  type: 'test'
+  ...
+# Subtest: search terms: me traz um refri
+ok 627 - search terms: me traz um refri
+  ---
+  duration_ms: 0.091717
+  type: 'test'
+  ...
+# Subtest: search terms: kero uma esfirra
+ok 628 - search terms: kero uma esfirra
+  ---
+  duration_ms: 0.069003
+  type: 'test'
+  ...
+# Subtest: search terms: manda aí um milkshake
+ok 629 - search terms: manda aí um milkshake
+  ---
+  duration_ms: 0.115483
+  type: 'test'
+  ...
+# Subtest: search terms: bota aí uma porção
+ok 630 - search terms: bota aí uma porção
+  ---
+  duration_ms: 0.082423
+  type: 'test'
+  ...
+# Subtest: search terms: me manda um espetinho
+ok 631 - search terms: me manda um espetinho
+  ---
+  duration_ms: 0.417023
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: qto sai a pizza?
+ok 632 - inquiry not authorization: qto sai a pizza?
+  ---
+  duration_ms: 0.991562
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: qnt custa o x bacon
+ok 633 - inquiry not authorization: qnt custa o x bacon
+  ---
+  duration_ms: 0.273228
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: vcs tem açaí?
+ok 634 - inquiry not authorization: vcs tem açaí?
+  ---
+  duration_ms: 0.065157
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: qro saber o preço
+ok 635 - inquiry not authorization: qro saber o preço
+  ---
+  duration_ms: 0.049304
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: qual valor da marmita?
+ok 636 - inquiry not authorization: qual valor da marmita?
+  ---
+  duration_ms: 0.042403
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: me fala o valor do combo
+ok 637 - inquiry not authorization: me fala o valor do combo
+  ---
+  duration_ms: 0.051858
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: me diz o valor da porção
+ok 638 - inquiry not authorization: me diz o valor da porção
+  ---
+  duration_ms: 0.063224
+  type: 'test'
+  ...
+# Subtest: inquiry not authorization: vc tem refri?
+ok 639 - inquiry not authorization: vc tem refri?
+  ---
+  duration_ms: 0.04048
+  type: 'test'
+  ...
+# Subtest: checkout: qro pra entrega
+ok 640 - checkout: qro pra entrega
+  ---
+  duration_ms: 0.596171
+  type: 'test'
+  ...
+# Subtest: checkout: manda aqui em casa
+ok 641 - checkout: manda aqui em casa
+  ---
+  duration_ms: 0.22063
+  type: 'test'
+  ...
+# Subtest: checkout: vou buscar
+ok 642 - checkout: vou buscar
+  ---
+  duration_ms: 0.332116
+  type: 'test'
+  ...
+# Subtest: checkout: pego aí
+ok 643 - checkout: pego aí
+  ---
+  duration_ms: 0.147601
+  type: 'test'
+  ...
+# Subtest: checkout: pago via pix
+ok 644 - checkout: pago via pix
+  ---
+  duration_ms: 0.127201
+  type: 'test'
+  ...
+# Subtest: checkout: pago no débito
+ok 645 - checkout: pago no débito
+  ---
+  duration_ms: 0.10754
+  type: 'test'
+  ...
+# Subtest: checkout: pago em dinheiro
+ok 646 - checkout: pago em dinheiro
+  ---
+  duration_ms: 0.050826
+  type: 'test'
+  ...
+# Subtest: checkout: n precisa de troco
+ok 647 - checkout: n precisa de troco
+  ---
+  duration_ms: 0.074381
+  type: 'test'
+  ...
+# Subtest: checkout: troca a coca
+ok 648 - checkout: troca a coca
+  ---
+  duration_ms: 0.193549
+  type: 'test'
+  ...
+# Subtest: checkout: tira cebola
+ok 649 - checkout: tira cebola
+  ---
+  duration_ms: 0.139819
+  type: 'test'
+  ...
+# Subtest: informal greetings, gratitude and handoff are not purchase confirmations
+ok 650 - informal greetings, gratitude and handoff are not purchase confirmations
+  ---
+  duration_ms: 1.811117
+  type: 'test'
+  ...
+# Subtest: do not rewrite single-letter variants, addresses or quantities into acknowledgements
+ok 651 - do not rewrite single-letter variants, addresses or quantities into acknowledgements
+  ---
+  duration_ms: 0.536712
+  type: 'test'
+  ...
+# Subtest: aliases only normalize spelling and preserve distinct flavors
+ok 652 - aliases only normalize spelling and preserve distinct flavors
+  ---
+  duration_ms: 1.030811
+  type: 'test'
+  ...
+# Subtest: exact flavors: meia de calabresa e meia de frango com catupiri
+ok 653 - exact flavors: meia de calabresa e meia de frango com catupiri
+  ---
+  duration_ms: 0.741838
+  type: 'test'
+  ...
+# Subtest: exact flavors: 1/2 calabresa e 1/2 frango com catupiry
+ok 654 - exact flavors: 1/2 calabresa e 1/2 frango com catupiry
+  ---
+  duration_ms: 0.231837
+  type: 'test'
+  ...
+# Subtest: exact flavors: metade calabresa metade frango com catupiry
+ok 655 - exact flavors: metade calabresa metade frango com catupiry
+  ---
+  duration_ms: 0.124927
+  type: 'test'
+  ...
+# Subtest: exact flavors: calabresa, frango com catupiry
+ok 656 - exact flavors: calabresa, frango com catupiry
+  ---
+  duration_ms: 0.623162
+  type: 'test'
+  ...
+# Subtest: exact flavors: calabresa/frango com catupiry
+ok 657 - exact flavors: calabresa/frango com catupiry
+  ---
+  duration_ms: 0.136604
+  type: 'test'
+  ...
+# Subtest: ambiguous/unavailable flavors are never guessed
+ok 658 - ambiguous/unavailable flavors are never guessed
+  ---
+  duration_ms: 0.215522
+  type: 'test'
+  ...
+# Subtest: twenty add-ons are displayed and numbered consistently; later options remain available by exact name
+ok 659 - twenty add-ons are displayed and numbered consistently; later options remain available by exact name
+  ---
+  duration_ms: 0.637142
+  type: 'test'
+  ...
+# Subtest: multi-product language recognizes beverage and separate items but not flavor or ingredient lists
+ok 660 - multi-product language recognizes beverage and separate items but not flavor or ingredient lists
+  ---
+  duration_ms: 0.944151
+  type: 'test'
+  ...
+# Subtest: slang edits route within existing caps, not extra calls
+ok 661 - slang edits route within existing caps, not extra calls
+  ---
+  duration_ms: 0.609291
+  type: 'test'
+  ...
+# Subtest: provider retains strict schema and segment-specific grounding guidance
+ok 662 - provider retains strict schema and segment-specific grounding guidance
+  ---
+  duration_ms: 0.19388
+  type: 'test'
+  ...
+# Subtest: new features default off and merchant preferences cannot enable a blocked feature
+ok 663 - new features default off and merchant preferences cannot enable a blocked feature
+  ---
+  duration_ms: 8.576869
+  type: 'test'
+  ...
+# Subtest: suggestion never includes cart products, unavailable groups, alcohol or pharmacy products
+ok 664 - suggestion never includes cart products, unavailable groups, alcohol or pharmacy products
+  ---
+  duration_ms: 1.657196
+  type: 'test'
+  ...
+# Subtest: personalization presents IA identity and FAQs do not override dynamic data
+ok 665 - personalization presents IA identity and FAQs do not override dynamic data
+  ---
+  duration_ms: 2.057055
+  type: 'test'
+  ...
+# Subtest: automatic memory: no chat authorization needed, still scoped and never creates an order
+ok 666 - automatic memory: no chat authorization needed, still scoped and never creates an order
+  ---
+  duration_ms: 34.659962
+  type: 'test'
+  ...
+# Subtest: automatic memory still honors an explicit forget command without reactivating
+ok 667 - automatic memory still honors an explicit forget command without reactivating
+  ---
+  duration_ms: 1.597157
+  type: 'test'
+  ...
+# Subtest: store memory disabled still forbids historical lookup
+ok 668 - store memory disabled still forbids historical lookup
+  ---
+  duration_ms: 1.108647
+  type: 'test'
+  ...
+# Subtest: automatic memory still asks to confirm prior delivery address
+ok 669 - automatic memory still asks to confirm prior delivery address
+  ---
+  duration_ms: 4.889797
+  type: 'test'
+  ...
+# Subtest: authorized repeat reads only completed tenant-conversation orders and reprices current products
+ok 670 - authorized repeat reads only completed tenant-conversation orders and reprices current products
+  ---
+  duration_ms: 1.388815
+  type: 'test'
+  ...
+# Subtest: memory address reveals only neighborhood before explicit approval, then validates new checkout
+ok 671 - memory address reveals only neighborhood before explicit approval, then validates new checkout
+  ---
+  duration_ms: 5.812316
+  type: 'test'
+  ...
+# Subtest: suggestion is generated once; invalid option retains it; acceptance adds exact item only
+ok 672 - suggestion is generated once; invalid option retains it; acceptance adds exact item only
+  ---
+  duration_ms: 7.692387
+  type: 'test'
+  ...
+# Subtest: decline or finalize never implicitly adds a suggestion; no second offer
+ok 673 - decline or finalize never implicitly adds a suggestion; no second offer
+  ---
+  duration_ms: 6.214528
+  type: 'test'
+  ...
+# Subtest: price change between offer and acceptance does not add the item
+ok 674 - price change between offer and acceptance does not add the item
+  ---
+  duration_ms: 1.133915
+  type: 'test'
+  ...
+# Subtest: preview is read-only and config write refuses foreign products
+ok 675 - preview is read-only and config write refuses foreign products
+  ---
+  duration_ms: 1.139473
+  type: 'test'
+  ...
+# Subtest: dated or habitual requests do not silently substitute the last order
+ok 676 - dated or habitual requests do not silently substitute the last order
+  ---
+  duration_ms: 0.96353
+  type: 'test'
+  ...
+# Subtest: multiple historical matches use a scoped numbered selection and do not create orders
+ok 677 - multiple historical matches use a scoped numbered selection and do not create orders
+  ---
+  duration_ms: 6.967479
+  type: 'test'
+  ...
+# Subtest: advanced memory never queries history after objection
+ok 678 - advanced memory never queries history after objection
+  ---
+  duration_ms: 0.83626
+  type: 'test'
+  ...
+# Subtest: simulator invokes structured provider with isolated usage and no real order or conversation writes
+ok 679 - simulator invokes structured provider with isolated usage and no real order or conversation writes
+  ---
+  duration_ms: 24.855478
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 legacy custom greeting no longer tells customers to opt into memory
+ok 680 - RC4.10.1 legacy custom greeting no longer tells customers to opt into memory
+  ---
+  duration_ms: 0.497954
+  type: 'test'
+  ...
+# Subtest: civil date follows shop timezone, including the UTC day boundary
+ok 681 - civil date follows shop timezone, including the UTC day boundary
+  ---
+  duration_ms: 22.866866
+  type: 'test'
+  ...
+# Subtest: relative references use previous calendar week/month and last named weekday
+ok 682 - relative references use previous calendar week/month and last named weekday
+  ---
+  duration_ms: 1.115918
+  type: 'test'
+  ...
+# Subtest: tracking and modification are not treated as repeat permission
+ok 683 - tracking and modification are not treated as repeat permission
+  ---
+  duration_ms: 0.222092
+  type: 'test'
+  ...
+# Subtest: history date filters and previous order do not substitute the latest
+ok 684 - history date filters and previous order do not substitute the latest
+  ---
+  duration_ms: 0.703682
+  type: 'test'
+  ...
+# Subtest: favorites use frequency and recency; duplicate lines count as one order
+ok 685 - favorites use frequency and recency; duplicate lines count as one order
+  ---
+  duration_ms: 0.418365
+  type: 'test'
+  ...
+# Subtest: FAQ understands clear synonyms but abstains on competing or dynamic topics
+ok 686 - FAQ understands clear synonyms but abstains on competing or dynamic topics
+  ---
+  duration_ms: 2.088031
+  type: 'test'
+  ...
+# Subtest: personalized suggestions favor history only among available safe products
+ok 687 - personalized suggestions favor history only among available safe products
+  ---
+  duration_ms: 1.054066
+  type: 'test'
+  ...
+# Subtest: explicit day uses shop year and rejects invalid dates and compound historical orders
+ok 688 - explicit day uses shop year and rejects invalid dates and compound historical orders
+  ---
+  duration_ms: 0.349252
+  type: 'test'
+  ...
+# Subtest: funnel and simulation stats are separately scoped to the merchant and never infer profit
+ok 689 - funnel and simulation stats are separately scoped to the merchant and never infer profit
+  ---
+  duration_ms: 16.388734
+  type: 'test'
+  ...
+# Subtest: legacy stores inherit existing defaults; overrides cannot increase server ceiling
+ok 690 - legacy stores inherit existing defaults; overrides cannot increase server ceiling
+  ---
+  duration_ms: 2.174209
+  type: 'test'
+  ...
+# Subtest: zero suspends all paid calls; exact day, month and conversation thresholds block
+ok 691 - zero suspends all paid calls; exact day, month and conversation thresholds block
+  ---
+  duration_ms: 1.227314
+  type: 'test'
+  ...
+# Subtest: budget validation rejects partial, unknown, string, negative, fractional and oversized inputs
+ok 692 - budget validation rejects partial, unknown, string, negative, fractional and oversized inputs
+  ---
+  duration_ms: 0.379126
+  type: 'test'
+  ...
+# Subtest: unknown or unconfirmed costs stay unknown rather than zero
+ok 693 - unknown or unconfirmed costs stay unknown rather than zero
+  ---
+  duration_ms: 0.228662
+  type: 'test'
+  ...
+# Subtest: cart-aware recommendations skip drinks already selected, preserve exclusion and suggest missing complement
+ok 694 - cart-aware recommendations skip drinks already selected, preserve exclusion and suggest missing complement
+  ---
+  duration_ms: 2.3554
+  type: 'test'
+  ...
+# Subtest: recovery query is tenant scoped in both stages and requires latest abandoned, unconfirmed session
+ok 695 - recovery query is tenant scoped in both stages and requires latest abandoned, unconfirmed session
+  ---
+  duration_ms: 1.427434
+  type: 'test'
+  ...
+# Subtest: store budget report includes all three call kinds and applies tenant scope to counts and aggregation
+ok 696 - store budget report includes all three call kinds and applies tenant scope to counts and aggregation
+  ---
+  duration_ms: 13.720025
+  type: 'test'
+  ...
+# Subtest: modo do painel é persistido por loja e usado na próxima seleção sem reiniciar
+ok 697 - modo do painel é persistido por loja e usado na próxima seleção sem reiniciar
+  ---
+  duration_ms: 2.536591
+  type: 'test'
+  ...
+# Subtest: contextual explicit authorization: S
+ok 698 - contextual explicit authorization: S
+  ---
+  duration_ms: 4.708197
+  type: 'test'
+  ...
+# Subtest: contextual explicit authorization: Sim
+ok 699 - contextual explicit authorization: Sim
+  ---
+  duration_ms: 0.579446
+  type: 'test'
+  ...
+# Subtest: contextual explicit authorization: Fechou!
+ok 700 - contextual explicit authorization: Fechou!
+  ---
+  duration_ms: 0.549001
+  type: 'test'
+  ...
+# Subtest: contextual explicit authorization: pode mandar aí
+ok 701 - contextual explicit authorization: pode mandar aí
+  ---
+  duration_ms: 2.737772
+  type: 'test'
+  ...
+# Subtest: contextual explicit authorization: ss
+ok 702 - contextual explicit authorization: ss
+  ---
+  duration_ms: 0.118607
+  type: 'test'
+  ...
+# Subtest: contextual explicit authorization: tudo certo pode mandar
+ok 703 - contextual explicit authorization: tudo certo pode mandar
+  ---
+  duration_ms: 0.561509
+  type: 'test'
+  ...
+# Subtest: contextual explicit authorization: quero finalizar meu pedido
+ok 704 - contextual explicit authorization: quero finalizar meu pedido
+  ---
+  duration_ms: 0.273118
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: sim?
+ok 705 - not an explicit authorization: sim?
+  ---
+  duration_ms: 0.098076
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: pode enviar?
+ok 706 - not an explicit authorization: pode enviar?
+  ---
+  duration_ms: 0.60209
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: não
+ok 707 - not an explicit authorization: não
+  ---
+  duration_ms: 0.705084
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: nada
+ok 708 - not an explicit authorization: nada
+  ---
+  duration_ms: 0.275953
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: sim mas tira a borda
+ok 709 - not an explicit authorization: sim mas tira a borda
+  ---
+  duration_ms: 0.110205
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: pode enviar amanhã
+ok 710 - not an explicit authorization: pode enviar amanhã
+  ---
+  duration_ms: 0.102473
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: não pode enviar
+ok 711 - not an explicit authorization: não pode enviar
+  ---
+  duration_ms: 0.056534
+  type: 'test'
+  ...
+# Subtest: not an explicit authorization: vou ver
+ok 712 - not an explicit authorization: vou ver
+  ---
+  duration_ms: 0.048442
+  type: 'test'
+  ...
+# Subtest: no more items is not authorization
+ok 713 - no more items is not authorization
+  ---
+  duration_ms: 0.295572
+  type: 'test'
+  ...
+# Subtest: audio retry is not a second audio
+ok 714 - audio retry is not a second audio
+  ---
+  duration_ms: 0.216844
+  type: 'test'
+  ...
+# Subtest: learning ignores unknown codes and message data and deduplicates
+ok 715 - learning ignores unknown codes and message data and deduplicates
+  ---
+  duration_ms: 1.154115
+  type: 'test'
+  ...
+# Subtest: learning history is bounded
+ok 716 - learning history is bounded
+  ---
+  duration_ms: 0.158747
+  type: 'test'
+  ...
+# Subtest: safe acknowledgment is short and excludes claims or prices
+ok 717 - safe acknowledgment is short and excludes claims or prices
+  ---
+  duration_ms: 0.503743
+  type: 'test'
+  ...
+# Subtest: structured read-only intent: GREETING
+ok 718 - structured read-only intent: GREETING
+  ---
+  duration_ms: 2.125577
+  type: 'test'
+  ...
+# Subtest: structured read-only intent: THANKS
+ok 719 - structured read-only intent: THANKS
+  ---
+  duration_ms: 0.219598
+  type: 'test'
+  ...
+# Subtest: structured read-only intent: WAIT
+ok 720 - structured read-only intent: WAIT
+  ---
+  duration_ms: 0.250724
+  type: 'test'
+  ...
+# Subtest: structured read-only intent: CLARIFY
+ok 721 - structured read-only intent: CLARIFY
+  ---
+  duration_ms: 0.127921
+  type: 'test'
+  ...
+# Subtest: structured read-only intent: PAYMENT_INFO
+ok 722 - structured read-only intent: PAYMENT_INFO
+  ---
+  duration_ms: 0.170004
+  type: 'test'
+  ...
+# Subtest: operational question: Oie, boa noite! Vcs tão entregando?
+ok 723 - operational question: Oie, boa noite! Vcs tão entregando?
+  ---
+  duration_ms: 1.286482
+  type: 'test'
+  ...
+# Subtest: operational question: Vcs fazem entrega?
+ok 724 - operational question: Vcs fazem entrega?
+  ---
+  duration_ms: 1.111311
+  type: 'test'
+  ...
+# Subtest: operational question: qual a taxa de entrega?
+ok 725 - operational question: qual a taxa de entrega?
+  ---
+  duration_ms: 0.089925
+  type: 'test'
+  ...
+# Subtest: operational question: Tá aberto?
+ok 726 - operational question: Tá aberto?
+  ---
+  duration_ms: 0.71613
+  type: 'test'
+  ...
+# Subtest: operational question: Que hrs vcs fecham?
+ok 727 - operational question: Que hrs vcs fecham?
+  ---
+  duration_ms: 0.439887
+  type: 'test'
+  ...
+# Subtest: operational question: Aceita pix?
+ok 728 - operational question: Aceita pix?
+  ---
+  duration_ms: 0.851343
+  type: 'test'
+  ...
+# Subtest: operational question: Vcs aceitam cartão de débito?
+ok 729 - operational question: Vcs aceitam cartão de débito?
+  ---
+  duration_ms: 0.242082
+  type: 'test'
+  ...
+# Subtest: operational question: Como posso pagar?
+ok 730 - operational question: Como posso pagar?
+  ---
+  duration_ms: 0.081872
+  type: 'test'
+  ...
+# Subtest: not an isolated operational question: quero pra entrega
+ok 731 - not an isolated operational question: quero pra entrega
+  ---
+  duration_ms: 0.148261
+  type: 'test'
+  ...
+# Subtest: not an isolated operational question: manda uma coca e vcs aceitam pix?
+ok 732 - not an isolated operational question: manda uma coca e vcs aceitam pix?
+  ---
+  duration_ms: 0.210415
+  type: 'test'
+  ...
+# Subtest: not an isolated operational question: aceitam pix e quero uma pizza
+ok 733 - not an isolated operational question: aceitam pix e quero uma pizza
+  ---
+  duration_ms: 0.059368
+  type: 'test'
+  ...
+# Subtest: not an isolated operational question: Rua A
+ok 734 - not an isolated operational question: Rua A
+  ---
+  duration_ms: 0.044046
+  type: 'test'
+  ...
+# Subtest: not an isolated operational question: 632 Vila Paulista
+ok 735 - not an isolated operational question: 632 Vila Paulista
+  ---
+  duration_ms: 0.04026
+  type: 'test'
+  ...
+# Subtest: not an isolated operational question: Pix pfv
+ok 736 - not an isolated operational question: Pix pfv
+  ---
+  duration_ms: 0.034131
+  type: 'test'
+  ...
+# Subtest: not an isolated operational question: Vcs fazem pizza?
+ok 737 - not an isolated operational question: Vcs fazem pizza?
+  ---
+  duration_ms: 0.035793
+  type: 'test'
+  ...
+# Subtest: local wait: pera aí
+ok 738 - local wait: pera aí
+  ---
+  duration_ms: 0.170074
+  type: 'test'
+  ...
+# Subtest: local wait: só um minutinho
+ok 739 - local wait: só um minutinho
+  ---
+  duration_ms: 0.099829
+  type: 'test'
+  ...
+# Subtest: local wait: já volto
+ok 740 - local wait: já volto
+  ---
+  duration_ms: 0.04005
+  type: 'test'
+  ...
+# Subtest: local wait: vou ver aqui
+ok 741 - local wait: vou ver aqui
+  ---
+  duration_ms: 0.127391
+  type: 'test'
+  ...
+# Subtest: local wait: deixa eu pensar
+ok 742 - local wait: deixa eu pensar
+  ---
+  duration_ms: 0.386267
+  type: 'test'
+  ...
+# Subtest: not isolated wait: pera aí, quero uma pizza
+ok 743 - not isolated wait: pera aí, quero uma pizza
+  ---
+  duration_ms: 0.170675
+  type: 'test'
+  ...
+# Subtest: not isolated wait: vou ver o endereço
+ok 744 - not isolated wait: vou ver o endereço
+  ---
+  duration_ms: 0.047671
+  type: 'test'
+  ...
+# Subtest: not isolated wait: espera que vou pagar pix
+ok 745 - not isolated wait: espera que vou pagar pix
+  ---
+  duration_ms: 0.035763
+  type: 'test'
+  ...
+# Subtest: not isolated wait: sim
+ok 746 - not isolated wait: sim
+  ---
+  duration_ms: 0.036615
+  type: 'test'
+  ...
+# Subtest: not isolated wait: Rua A
+ok 747 - not isolated wait: Rua A
+  ---
+  duration_ms: 0.090244
+  type: 'test'
+  ...
+# Subtest: checkout context includes missing field but does not serialize address, phone, payment or location
+ok 748 - checkout context includes missing field but does not serialize address, phone, payment or location
+  ---
+  duration_ms: 0.400038
+  type: 'test'
+  ...
+# Subtest: unknown greeting uses one model call and no fake product or cart
+ok 749 - unknown greeting uses one model call and no fake product or cart
+  ---
+  duration_ms: 48.421929
+  type: 'test'
+  ...
+# Subtest: unknown utterance asks for clarification instead of displaying semantic sample
+ok 750 - unknown utterance asks for clarification instead of displaying semantic sample
+  ---
+  duration_ms: 3.956623
+  type: 'test'
+  ...
+# Subtest: semantic discovery may display only model-selected live IDs, not unrelated or invented items
+ok 751 - semantic discovery may display only model-selected live IDs, not unrelated or invented items
+  ---
+  duration_ms: 8.010022
+  type: 'test'
+  ...
+# Subtest: unmatched semantic CART asks for explicit product selection, never mutates cart automatically
+ok 752 - unmatched semantic CART asks for explicit product selection, never mutates cart automatically
+  ---
+  duration_ms: 4.075321
+  type: 'test'
+  ...
+# Subtest: invented semantic product ID produces clarification, not arbitrary product list
+ok 753 - invented semantic product ID produces clarification, not arbitrary product list
+  ---
+  duration_ms: 1.665299
+  type: 'test'
+  ...
+# Subtest: provider failure does not expose semantic sample as product matches or retry a paid call
+ok 754 - provider failure does not expose semantic sample as product matches or retry a paid call
+  ---
+  duration_ms: 1.930345
+  type: 'test'
+  ...
+# Subtest: disabled merchant never calls model or catalog
+ok 755 - disabled merchant never calls model or catalog
+  ---
+  duration_ms: 0.272317
+  type: 'test'
+  ...
+# Subtest: unknown side question while collecting address receives context without writing address or cart
+ok 756 - unknown side question while collecting address receives context without writing address or cart
+  ---
+  duration_ms: 3.51971
+  type: 'test'
+  ...
+# Subtest: payment info uses actual configured methods and keeps the address stage without provider cost
+ok 757 - payment info uses actual configured methods and keeps the address stage without provider cost
+  ---
+  duration_ms: 0.498475
+  type: 'test'
+  ...
+# Subtest: wait during address keeps street and number without provider cost
+ok 758 - wait during address keeps street and number without provider cost
+  ---
+  duration_ms: 0.610102
+  type: 'test'
+  ...
+# Subtest: a misclassified side question cannot set a cart or confirm order
+ok 759 - a misclassified side question cannot set a cart or confirm order
+  ---
+  duration_ms: 2.811052
+  type: 'test'
+  ...
+# Subtest: unknown operational question can resolve via model without catalog reply
+ok 760 - unknown operational question can resolve via model without catalog reply
+  ---
+  duration_ms: 4.684521
+  type: 'test'
+  ...
+# Subtest: greeting plus actual purchase is not a side question
+ok 761 - greeting plus actual purchase is not a side question
+  ---
+  duration_ms: 0.143585
+  type: 'test'
+  ...
+# Subtest: RC4.11 scoped learning uses fixed guidance only and records clarification on inbound message
+ok 762 - RC4.11 scoped learning uses fixed guidance only and records clarification on inbound message
+  ---
+  duration_ms: 4.1084
+  type: 'test'
+  ...
+# Subtest: RC4.11.1 greeting media marker on standard and model-inferred idle greeting only
+ok 763 - RC4.11.1 greeting media marker on standard and model-inferred idle greeting only
+  ---
+  duration_ms: 1.559511
+  type: 'test'
+  ...
+# Subtest: RC4.11.1 greeting does not resend menu during address collection
+ok 764 - RC4.11.1 greeting does not resend menu during address collection
+  ---
+  duration_ms: 0.229673
+  type: 'test'
+  ...
+# Subtest: agent uses Responses tools, strict output, no provider persistence, bounded continuation
+ok 765 - agent uses Responses tools, strict output, no provider persistence, bounded continuation
+  ---
+  duration_ms: 2.112056
+  type: 'test'
+  ...
+# Subtest: provider transport uses expected API and returns observed usage
+ok 766 - provider transport uses expected API and returns observed usage
+  ---
+  duration_ms: 17.379435
+  type: 'test'
+  ...
+# Subtest: no unnecessary second API call for final answer
+ok 767 - no unnecessary second API call for final answer
+  ---
+  duration_ms: 1.13089
+  type: 'test'
+  ...
+# Subtest: search tool sends a stateless function_call_output matched to call_id, new IDs only read-only
+ok 768 - search tool sends a stateless function_call_output matched to call_id, new IDs only read-only
+  ---
+  duration_ms: 0.732124
+  type: 'test'
+  ...
+# Subtest: active choice search cannot broaden product scope
+ok 769 - active choice search cannot broaden product scope
+  ---
+  duration_ms: 0.380168
+  type: 'test'
+  ...
+# Subtest: unknown ID cannot retrieve option data
+ok 770 - unknown ID cannot retrieve option data
+  ---
+  duration_ms: 0.382481
+  type: 'test'
+  ...
+# Subtest: option lookup returns actual group IDs and prices
+ok 771 - option lookup returns actual group IDs and prices
+  ---
+  duration_ms: 0.332607
+  type: 'test'
+  ...
+# Subtest: cart tool returns only supplied safe state, without external side effects
+ok 772 - cart tool returns only supplied safe state, without external side effects
+  ---
+  duration_ms: 0.315451
+  type: 'test'
+  ...
+# Subtest: store info tool uses supplied data and no client identifiers
+ok 773 - store info tool uses supplied data and no client identifiers
+  ---
+  duration_ms: 0.435371
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool confirmar_pedido{}
+ok 774 - reject unsafe or invalid tool confirmar_pedido{}
+  ---
+  duration_ms: 0.675649
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_cardapio{"busca":"pizza","restaurantId":"aaaaaaa
+ok 775 - reject unsafe or invalid tool consultar_cardapio{"busca":"pizza","restaurantId":"aaaaaaa
+  ---
+  duration_ms: 0.162553
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_cardapio{"busca":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ok 776 - reject unsafe or invalid tool consultar_cardapio{"busca":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  ---
+  duration_ms: 0.105147
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_opcoes{"produtoId":"bad"}
+ok 777 - reject unsafe or invalid tool consultar_opcoes{"produtoId":"bad"}
+  ---
+  duration_ms: 0.090826
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_carrinho{"customerPhone":"123"}
+ok 778 - reject unsafe or invalid tool consultar_carrinho{"customerPhone":"123"}
+  ---
+  duration_ms: 0.076354
+  type: 'test'
+  ...
+# Subtest: reject unsafe or invalid tool consultar_loja{"restaurantId":"aaaaaaaaaaaaaaaaaaaaaaa
+ok 779 - reject unsafe or invalid tool consultar_loja{"restaurantId":"aaaaaaaaaaaaaaaaaaaaaaa
+  ---
+  duration_ms: 0.446628
+  type: 'test'
+  ...
+# Subtest: refuse multiple function calls, even if provider violates parallel_tool_calls
+ok 780 - refuse multiple function calls, even if provider violates parallel_tool_calls
+  ---
+  duration_ms: 0.278566
+  type: 'test'
+  ...
+# Subtest: continuation refuses third paid request and repeated tool execution
+ok 781 - continuation refuses third paid request and repeated tool execution
+  ---
+  duration_ms: 0.151226
+  type: 'test'
+  ...
+# Subtest: budget denied on second request ends safely without a third request
+ok 782 - budget denied on second request ends safely without a third request
+  ---
+  duration_ms: 0.117766
+  type: 'test'
+  ...
+# Subtest: incomplete and refusal cannot become plans
+ok 783 - incomplete and refusal cannot become plans
+  ---
+  duration_ms: 0.272837
+  type: 'test'
+  ...
+# Subtest: configuration plan requires matching single ID
+ok 784 - configuration plan requires matching single ID
+  ---
+  duration_ms: 0.182873
+  type: 'test'
+  ...
+# Subtest: partial mandatory selection remains incomplete, preserves selection
+ok 785 - partial mandatory selection remains incomplete, preserves selection
+  ---
+  duration_ms: 0.365196
+  type: 'test'
+  ...
+# Subtest: complete mandatory selection proceeds to optional group
+ok 786 - complete mandatory selection proceeds to optional group
+  ---
+  duration_ms: 0.125397
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: foreign addon
+ok 787 - reject invalid plan: foreign addon
+  ---
+  duration_ms: 0.119238
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: foreign product
+ok 788 - reject invalid plan: foreign product
+  ---
+  duration_ms: 0.049224
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: duplicate option
+ok 789 - reject invalid plan: duplicate option
+  ---
+  duration_ms: 0.072228
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: wrong group
+ok 790 - reject invalid plan: wrong group
+  ---
+  duration_ms: 0.043335
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: quantity changed
+ok 791 - reject invalid plan: quantity changed
+  ---
+  duration_ms: 0.035683
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: required group not complete
+ok 792 - reject invalid plan: required group not complete
+  ---
+  duration_ms: 0.071046
+  type: 'test'
+  ...
+# Subtest: reject invalid plan: quantity over max
+ok 793 - reject invalid plan: quantity over max
+  ---
+  duration_ms: 0.036425
+  type: 'test'
+  ...
+# Subtest: short contextual question Qual tipo de produto você procura?
+ok 794 - short contextual question Qual tipo de produto você procura?
+  ---
+  duration_ms: 0.286979
+  type: 'test'
+  ...
+# Subtest: short contextual question Você prefere algo doce ou salgado?
+ok 795 - short contextual question Você prefere algo doce ou salgado?
+  ---
+  duration_ms: 0.056604
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual seu CPF?
+ok 796 - block unsafe generated question Qual seu CPF?
+  ---
+  duration_ms: 0.064196
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual sua senha?
+ok 797 - block unsafe generated question Qual sua senha?
+  ---
+  duration_ms: 0.039248
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Pode pagar no Pix?
+ok 798 - block unsafe generated question Pode pagar no Pix?
+  ---
+  duration_ms: 0.105578
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Seu pedido foi confirmado. Quer mais?
+ok 799 - block unsafe generated question Seu pedido foi confirmado. Quer mais?
+  ---
+  duration_ms: 0.045698
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Quer nossa promoção grátis?
+ok 800 - block unsafe generated question Quer nossa promoção grátis?
+  ---
+  duration_ms: 0.044727
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual https://bad.test?
+ok 801 - block unsafe generated question Qual https://bad.test?
+  ---
+  duration_ms: 0.037717
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Quer 5 pizzas?
+ok 802 - block unsafe generated question Quer 5 pizzas?
+  ---
+  duration_ms: 0.035613
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual opção? Qual outra?
+ok 803 - block unsafe generated question Qual opção? Qual outra?
+  ---
+  duration_ms: 0.03357
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual cartão?
+ok 804 - block unsafe generated question Qual cartão?
+  ---
+  duration_ms: 0.036094
+  type: 'test'
+  ...
+# Subtest: block unsafe generated question Qual seu endereço?
+ok 805 - block unsafe generated question Qual seu endereço?
+  ---
+  duration_ms: 0.036154
+  type: 'test'
+  ...
+# Subtest: social generated only for safe social openings, no operational promises
+ok 806 - social generated only for safe social openings, no operational promises
+  ---
+  duration_ms: 0.859054
+  type: 'test'
+  ...
+# Subtest: full natural pizza request: size by slices, two named halves, no repeated flavors, optional border and checkout
+ok 807 - full natural pizza request: size by slices, two named halves, no repeated flavors, optional border and checkout
+  ---
+  duration_ms: 48.575129
+  type: 'test'
+  ...
+# Subtest: one flavor in incomplete required group is retained when the client supplies the missing flavor
+ok 808 - one flavor in incomplete required group is retained when the client supplies the missing flavor
+  ---
+  duration_ms: 7.204518
+  type: 'test'
+  ...
+# Subtest: ambiguous spoken flavor plan gets a concise confirmation before mutation, then preserves choices
+ok 809 - ambiguous spoken flavor plan gets a concise confirmation before mutation, then preserves choices
+  ---
+  duration_ms: 2.362962
+  type: 'test'
+  ...
+# Subtest: declining proposal leaves pending line and cart unchanged
+ok 810 - declining proposal leaves pending line and cart unchanged
+  ---
+  duration_ms: 1.932539
+  type: 'test'
+  ...
+# Subtest: model side question cannot insert a flavor
+ok 811 - model side question cannot insert a flavor
+  ---
+  duration_ms: 1.988862
+  type: 'test'
+  ...
+# Subtest: actual tool continuation reserves and accounts for both requests separately, no checkout mutation
+ok 812 - actual tool continuation reserves and accounts for both requests separately, no checkout mutation
+  ---
+  duration_ms: 4.146717
+  type: 'test'
+  ...
+# Subtest: hard conversation limit stops paid second request without exceeding quota
+ok 813 - hard conversation limit stops paid second request without exceeding quota
+  ---
+  duration_ms: 4.957249
+  type: 'test'
+  ...
+# Subtest: duplicate message reservation does not trigger another paid request
+ok 814 - duplicate message reservation does not trigger another paid request
+  ---
+  duration_ms: 3.67311
+  type: 'test'
+  ...
+# Subtest: agent opt-out restores legacy request body and no tools
+ok 815 - agent opt-out restores legacy request body and no tools
+  ---
+  duration_ms: 2.012618
+  type: 'test'
+  ...
+# Subtest: unknown social response can be naturally phrased without asking the catalog
+ok 816 - unknown social response can be naturally phrased without asking the catalog
+  ---
+  duration_ms: 2.337043
+  type: 'test'
+  ...
+# Subtest: current pending line is sent without personal checkout data
+ok 817 - current pending line is sent without personal checkout data
+  ---
+  duration_ms: 1.260254
+  type: 'test'
+  ...
+# Subtest: catalog-independent validated option plan: Açaí
+ok 818 - catalog-independent validated option plan: Açaí
+  ---
+  duration_ms: 0.148462
+  type: 'test'
+  ...
+# Subtest: catalog-independent validated option plan: Hamburgueria
+ok 819 - catalog-independent validated option plan: Hamburgueria
+  ---
+  duration_ms: 0.587778
+  type: 'test'
+  ...
+# Subtest: catalog-independent validated option plan: Marmitaria
+ok 820 - catalog-independent validated option plan: Marmitaria
+  ---
+  duration_ms: 0.242923
+  type: 'test'
+  ...
+# Subtest: catalog-independent validated option plan: Padaria
+ok 821 - catalog-independent validated option plan: Padaria
+  ---
+  duration_ms: 0.078307
+  type: 'test'
+  ...
+# Subtest: generated clarification cannot request precise location or mobile phone
+ok 822 - generated clarification cannot request precise location or mobile phone
+  ---
+  duration_ms: 0.065077
+  type: 'test'
+  ...
+# Subtest: RC4.10 grouped customer fragments are sent in one model request and retain size and both flavors
+ok 823 - RC4.10 grouped customer fragments are sent in one model request and retain size and both flavors
+  ---
+  duration_ms: 3.565909
+  type: 'test'
+  ...
+# Subtest: RC4.10 grouped independent products are both represented in a complete validated cart
+ok 824 - RC4.10 grouped independent products are both represented in a complete validated cart
+  ---
+  duration_ms: 2.869239
+  type: 'test'
+  ...
+# Subtest: RC4.10 active session memory is persisted with the draft and sent to the next inference, without customer data
+ok 825 - RC4.10 active session memory is persisted with the draft and sent to the next inference, without customer data
+  ---
+  duration_ms: 3.765217
+  type: 'test'
+  ...
+# Subtest: RC4.10 old session history is not sent to a new session
+ok 826 - RC4.10 old session history is not sent to a new session
+  ---
+  duration_ms: 2.077395
+  type: 'test'
+  ...
+# Subtest: RC4.10 explicit forget clears session context without deleting commercial records
+ok 827 - RC4.10 explicit forget clears session context without deleting commercial records
+  ---
+  duration_ms: 0.319448
+  type: 'test'
+  ...
+# Subtest: explicit flavor extraction Quero uma pizza de mussarela
+ok 828 - explicit flavor extraction Quero uma pizza de mussarela
+  ---
+  duration_ms: 0.161822
+  type: 'test'
+  ...
+# Subtest: explicit flavor extraction Pizza grande de muçarela
+ok 829 - explicit flavor extraction Pizza grande de muçarela
+  ---
+  duration_ms: 0.097386
+  type: 'test'
+  ...
+# Subtest: explicit flavor extraction Quero uma pizza de 10 fatias de mussarela
+ok 830 - explicit flavor extraction Quero uma pizza de 10 fatias de mussarela
+  ---
+  duration_ms: 0.188772
+  type: 'test'
+  ...
+# Subtest: explicit flavor extraction tradicional de mozzarella
+ok 831 - explicit flavor extraction tradicional de mozzarella
+  ---
+  duration_ms: 0.104196
+  type: 'test'
+  ...
+# Subtest: no unsafe flavor extraction Quais pizzas de mussarela?
+ok 832 - no unsafe flavor extraction Quais pizzas de mussarela?
+  ---
+  duration_ms: 0.06046
+  type: 'test'
+  ...
+# Subtest: no unsafe flavor extraction quero pizza sem mussarela
+ok 833 - no unsafe flavor extraction quero pizza sem mussarela
+  ---
+  duration_ms: 0.040921
+  type: 'test'
+  ...
+# Subtest: no unsafe flavor extraction quero pizza de mussarela ou calabresa
+ok 834 - no unsafe flavor extraction quero pizza de mussarela ou calabresa
+  ---
+  duration_ms: 0.070416
+  type: 'test'
+  ...
+# Subtest: no unsafe flavor extraction quero pizza de mussarela e uma coca
+ok 835 - no unsafe flavor extraction quero pizza de mussarela e uma coca
+  ---
+  duration_ms: 0.047511
+  type: 'test'
+  ...
+# Subtest: no unsafe flavor extraction quero pizza de queijo inventado
+ok 836 - no unsafe flavor extraction quero pizza de queijo inventado
+  ---
+  duration_ms: 0.155032
+  type: 'test'
+  ...
+# Subtest: RC4.10 retains explicitly requested mussarela across numbered pizza selection, advances to border
+ok 837 - RC4.10 retains explicitly requested mussarela across numbered pizza selection, advances to border
+  ---
+  duration_ms: 1.416778
+  type: 'test'
+  ...
+# Subtest: RC4.10 explicitly supplied flavor in pending group accepts informal de mussarela
+ok 838 - RC4.10 explicitly supplied flavor in pending group accepts informal de mussarela
+  ---
+  duration_ms: 0.650312
+  type: 'test'
+  ...
+# Subtest: RC4.10 complete explicit size and mussarela are accepted without a repeated question or paid call
+ok 839 - RC4.10 complete explicit size and mussarela are accepted without a repeated question or paid call
+  ---
+  duration_ms: 1.688003
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 replace Coke with Fanta, collect address and native map, calculate corrected total and accept S exactly once
+ok 840 - RC4.10.1 replace Coke with Fanta, collect address and native map, calculate corrected total and accept S exactly once
+  ---
+  duration_ms: 9.612907
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 explicit full-size single flavor without quero selects traditional pizza directly
+ok 841 - RC4.10.1 explicit full-size single flavor without quero selects traditional pizza directly
+  ---
+  duration_ms: 2.486016
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 quantity prefix 1 borda de mussarela is accepted without asking again
+ok 842 - RC4.10.1 quantity prefix 1 borda de mussarela is accepted without asking again
+  ---
+  duration_ms: 0.712955
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 complaint and removal of optional border preserve size, flavors and other items
+ok 843 - RC4.10.1 complaint and removal of optional border preserve size, flavors and other items
+  ---
+  duration_ms: 2.960305
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 agent EDIT_CART proposal is one scoped change, not adding an extra drink
+ok 844 - RC4.10.1 agent EDIT_CART proposal is one scoped change, not adding an extra drink
+  ---
+  duration_ms: 2.476311
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 ambiguous agent edit can be declined without modifying any line
+ok 845 - RC4.10.1 ambiguous agent edit can be declined without modifying any line
+  ---
+  duration_ms: 1.233163
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 no generic CART fallback may append a product when the customer asked to exchange it
+ok 846 - RC4.10.1 no generic CART fallback may append a product when the customer asked to exchange it
+  ---
+  duration_ms: 1.289327
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 ambiguous remove does not delete required flavor or choose a line when two pizzas have borders
+ok 847 - RC4.10.1 ambiguous remove does not delete required flavor or choose a line when two pizzas have borders
+  ---
+  duration_ms: 1.334054
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 edit plan with foreign replacement ID does not mutate
+ok 848 - RC4.10.1 edit plan with foreign replacement ID does not mutate
+  ---
+  duration_ms: 1.03739
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 invalid edit plan cannot remove multiple lines
+ok 849 - RC4.10.1 invalid edit plan cannot remove multiple lines
+  ---
+  duration_ms: 0.122022
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 bare Combo Família resolves catalog product and explicit follow-up buys without redundant clarification
+ok 850 - RC4.11.3 bare Combo Família resolves catalog product and explicit follow-up buys without redundant clarification
+  ---
+  duration_ms: 3.005692
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 universal catalog selection: Hamburgueria
+ok 851 - RC4.11.3 universal catalog selection: Hamburgueria
+  ---
+  duration_ms: 1.079624
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 universal catalog selection: Lanchonete
+ok 852 - RC4.11.3 universal catalog selection: Lanchonete
+  ---
+  duration_ms: 0.56846
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 universal catalog selection: Açaíteria
+ok 853 - RC4.11.3 universal catalog selection: Açaíteria
+  ---
+  duration_ms: 0.59521
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 universal catalog selection: Marmitaria
+ok 854 - RC4.11.3 universal catalog selection: Marmitaria
+  ---
+  duration_ms: 0.968608
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 universal catalog selection: Padaria
+ok 855 - RC4.11.3 universal catalog selection: Padaria
+  ---
+  duration_ms: 0.684243
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 universal catalog selection: Churrascaria
+ok 856 - RC4.11.3 universal catalog selection: Churrascaria
+  ---
+  duration_ms: 0.62955
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 universal catalog selection: Cafeteria
+ok 857 - RC4.11.3 universal catalog selection: Cafeteria
+  ---
+  duration_ms: 0.588119
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 universal catalog selection: Confeitaria
+ok 858 - RC4.11.3 universal catalog selection: Confeitaria
+  ---
+  duration_ms: 1.674032
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 universal catalog selection: Sorveteria
+ok 859 - RC4.11.3 universal catalog selection: Sorveteria
+  ---
+  duration_ms: 0.893355
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 universal catalog selection: Bebidas
+ok 860 - RC4.11.3 universal catalog selection: Bebidas
+  ---
+  duration_ms: 0.751984
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 universal catalog selection: Roupas
+ok 861 - RC4.11.3 universal catalog selection: Roupas
+  ---
+  duration_ms: 0.511594
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 universal catalog selection: Varejo
+ok 862 - RC4.11.3 universal catalog selection: Varejo
+  ---
+  duration_ms: 0.596752
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 universal catalog selection: Farmácia
+ok 863 - RC4.11.3 universal catalog selection: Farmácia
+  ---
+  duration_ms: 2.360077
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 complete named product beyond the first 20 featured records remains retrievable
+ok 864 - RC4.11.3 complete named product beyond the first 20 featured records remains retrievable
+  ---
+  duration_ms: 0.637423
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 product price inquiry is not authorization to buy
+ok 865 - RC4.11.3 product price inquiry is not authorization to buy
+  ---
+  duration_ms: 0.672695
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 explicit inquiry during checkout preserves existing cart and payment stage
+ok 866 - RC4.11.3 explicit inquiry during checkout preserves existing cart and payment stage
+  ---
+  duration_ms: 0.580227
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 exact name duplicates are not selected silently
+ok 867 - RC4.11.3 exact name duplicates are not selected silently
+  ---
+  duration_ms: 0.955168
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 quantity that is also part of actual name requires clarification
+ok 868 - RC4.11.3 quantity that is also part of actual name requires clarification
+  ---
+  duration_ms: 0.525786
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 explicit product with mandatory option asks only the missing group
+ok 869 - RC4.11.3 explicit product with mandatory option asks only the missing group
+  ---
+  duration_ms: 1.114065
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 absent, archived or other-store exact product never becomes a cart item
+ok 870 - RC4.11.3 absent, archived or other-store exact product never becomes a cart item
+  ---
+  duration_ms: 1.637638
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 arbitrary description without product name remains with the agent and cannot create an order
+ok 871 - RC4.11.3 arbitrary description without product name remains with the agent and cannot create an order
+  ---
+  duration_ms: 2.034331
+  type: 'test'
+  ...
+# Subtest: RC4.11.3 a number in a duplicated product name is not mistaken for quantity when choosing the visible option
+ok 872 - RC4.11.3 a number in a duplicated product name is not mistaken for quantity when choosing the visible option
+  ---
+  duration_ms: 0.746906
+  type: 'test'
+  ...
+# Subtest: IA 360: pedido composto por nomes exatos, pagamento e retirada em um turno; só confirma depois
+ok 873 - IA 360: pedido composto por nomes exatos, pagamento e retirada em um turno; só confirma depois
+  ---
+  duration_ms: 3.732158
+  type: 'test'
+  ...
+# Subtest: IA 360: pagamento em dinheiro e troco na mesma frase sem repetir perguntas
+ok 874 - IA 360: pagamento em dinheiro e troco na mesma frase sem repetir perguntas
+  ---
+  duration_ms: 0.846756
+  type: 'test'
+  ...
+# Subtest: IA 360: pedido composto com produto de outra loja nunca é adicionado pelo atalho
+ok 875 - IA 360: pedido composto com produto de outra loja nunca é adicionado pelo atalho
+  ---
+  duration_ms: 1.336007
+  type: 'test'
+  ...
+1..875
+# tests 875
+# suites 0
+# pass 875
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 941.069122
