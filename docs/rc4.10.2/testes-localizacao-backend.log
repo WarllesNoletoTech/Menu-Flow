@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: merchant edits company data with no external lookup and keeps city
+ok 1 - merchant edits company data with no external lookup and keeps city
+  ---
+  duration_ms: 2.408224
+  type: 'test'
+  ...
+# Subtest: admin edits establishment and linked owner while city remains unchanged
+ok 2 - admin edits establishment and linked owner while city remains unchanged
+  ---
+  duration_ms: 1.124524
+  type: 'test'
+  ...
+# Subtest: merchant and admin cannot save city outside selected UF
+ok 3 - merchant and admin cannot save city outside selected UF
+  ---
+  duration_ms: 3.658955
+  type: 'test'
+  ...
+# Subtest: city change uses local validated spelling, and explicitly clearing order WhatsApp unsets it
+ok 4 - city change uses local validated spelling, and explicitly clearing order WhatsApp unsets it
+  ---
+  duration_ms: 0.971758
+  type: 'test'
+  ...
+# Subtest: omitting the order WhatsApp field does not erase it
+ok 5 - omitting the order WhatsApp field does not erase it
+  ---
+  duration_ms: 0.219585
+  type: 'test'
+  ...
+# Subtest: 27 UFs and all 144 cities of Pará available without network
+ok 6 - 27 UFs and all 144 cities of Pará available without network
+  ---
+  duration_ms: 4.752083
+  type: 'test'
+  ...
+# Subtest: numeric IBGE UF with cache and concurrent requests coalesced
+ok 7 - numeric IBGE UF with cache and concurrent requests coalesced
+  ---
+  duration_ms: 23.268137
+  type: 'test'
+  ...
+# Subtest: fallback to BrasilAPI on HTTP error or malformed primary result
+ok 8 - fallback to BrasilAPI on HTTP error or malformed primary result
+  ---
+  duration_ms: 1.582903
+  type: 'test'
+  ...
+# Subtest: malformed data does not become a successful empty list; retry recovers
+ok 9 - malformed data does not become a successful empty list; retry recovers
+  ---
+  duration_ms: 1.943436
+  type: 'test'
+  ...
+# Subtest: stale valid cache survives provider failure with a short retry cooldown
+ok 10 - stale valid cache survives provider failure with a short retry cooldown
+  ---
+  duration_ms: 1.004186
+  type: 'test'
+  ...
+# Subtest: unknown states and foreign municipality codes rejected
+ok 11 - unknown states and foreign municipality codes rejected
+  ---
+  duration_ms: 0.308076
+  type: 'test'
+  ...
+# Subtest: editing another field never revalidates or erases an unchanged saved location
+ok 12 - editing another field never revalidates or erases an unchanged saved location
+  ---
+  duration_ms: 0.169171
+  type: 'test'
+  ...
+# Subtest: changing UF or city validates pair and preserves canonical spelling
+ok 13 - changing UF or city validates pair and preserves canonical spelling
+  ---
+  duration_ms: 0.662681
+  type: 'test'
+  ...
+# Subtest: phone with DDD 55 accepted for orders and reports, country prefix not duplicated
+ok 14 - phone with DDD 55 accepted for orders and reports, country prefix not duplicated
+  ---
+  duration_ms: 0.304661
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 119.596246
+exit=0

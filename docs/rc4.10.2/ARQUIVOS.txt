@@ -1,0 +1,40 @@
+MODIFICADOS (10)
+Menu-Flow-backend/src/locations/locations.service.ts
+Menu-Flow-backend/src/orders/order-whatsapp.ts
+Menu-Flow-backend/src/restaurants/restaurants.service.ts
+Menu-Flow-backend/src/users/report-whatsapp.ts
+Menu-Flow-frontend/app/admin/restaurantes/page.tsx
+Menu-Flow-frontend/app/empresa/dados/page.tsx
+Menu-Flow-frontend/components/dashboard/OrdersList.tsx
+Menu-Flow-frontend/components/locations/LocationSelects.tsx
+Menu-Flow-frontend/lib/whatsapp.ts
+Menu-Flow-frontend/package.json
+
+ADICIONADOS (24)
+ATUALIZACAO-FASE10.0-RC4.10.2-CADASTROS-REVISAO.md
+Menu-Flow-backend/src/locations/NOTICE-MUNICIPIOS.txt
+Menu-Flow-backend/src/locations/brazil-states.ts
+Menu-Flow-backend/src/locations/location-validation.ts
+Menu-Flow-backend/src/locations/para-cities.ts
+Menu-Flow-backend/test/location-restaurant-edit.test.js
+Menu-Flow-backend/test/locations.test.js
+Menu-Flow-frontend/lib/NOTICE-MUNICIPIOS.txt
+Menu-Flow-frontend/lib/brazil-states.ts
+Menu-Flow-frontend/lib/location-options.ts
+Menu-Flow-frontend/lib/para-cities.ts
+Menu-Flow-frontend/test/location-options.test.js
+docs/rc4.10.2/ARQUIVOS.txt
+docs/rc4.10.2/LICENCA-DADOS-MUNICIPIOS.txt
+docs/rc4.10.2/build-backend.log
+docs/rc4.10.2/build-frontend.log
+docs/rc4.10.2/harness-isolado.cjs
+docs/rc4.10.2/inventario-estatico.log
+docs/rc4.10.2/npm-ci.log
+docs/rc4.10.2/regressao-backend.log
+docs/rc4.10.2/testes-frontend.log
+docs/rc4.10.2/testes-localizacao-backend.log
+docs/rc4.10.2/transpilacao.log
+docs/rc4.10.2/typecheck-localizacao.log
+
+REMOVIDOS (0)
+
