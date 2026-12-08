@@ -1,0 +1,23 @@
+Modificados:
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.controller.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.schemas.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.service.ts
+Menu-Flow-backend/test/whatsapp-rc47-conversation.test.js
+Menu-Flow-frontend/app/empresa/whatsapp/page.tsx
+
+Adicionados:
+ATUALIZACAO-FASE10.0-RC4.11.1-CARDAPIO-SAUDACAO.md
+Menu-Flow-backend/src/whatsapp/whatsapp-greeting-menu.ts
+Menu-Flow-backend/test/whatsapp-greeting-menu.test.js
+docs/rc4.11.1/ARQUIVOS-ALTERADOS.txt
+docs/rc4.11.1/build-backend.log
+docs/rc4.11.1/build-frontend.log
+docs/rc4.11.1/harness-simulado.cjs
+docs/rc4.11.1/npm-ci.log
+docs/rc4.11.1/sintaxe.log
+docs/rc4.11.1/testes-frontend.log
+docs/rc4.11.1/testes-whatsapp-simulados.log
+docs/rc4.11.1/tipagem-isolada.log
+
+Removidos: 0
