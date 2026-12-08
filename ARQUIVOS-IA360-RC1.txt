@@ -1,0 +1,17 @@
+Arquivos alterados:
+.env.example
+Menu-Flow-backend/src/whatsapp/whatsapp-agent.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.logic.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-language.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-quality.ts
+Menu-Flow-backend/test/whatsapp-rc49-agent.test.js
+
+Arquivos novos:
+ATUALIZACAO-FASE10.0-IA360-RC1.md
+Menu-Flow-backend/src/whatsapp/whatsapp-intelligence.ts
+Menu-Flow-backend/test/whatsapp-intelligence.test.js
+docs/ia360/test-stubs.cjs
+docs/ia360/validar-offline.cjs
+docs/ia360/RESULTADOS-REAIS.txt
+ARQUIVOS-IA360-RC1.txt

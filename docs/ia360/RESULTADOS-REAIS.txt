@@ -1,0 +1,30 @@
+146 fontes TS transpiladas (verificação sintática, não typecheck)
+  ...
+1..873
+# tests 873
+# suites 0
+# pass 873
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 964.854971
+
+Falha de instalação offline:
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/@nestjs/cli/-/cli-11.0.24.tgz failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /home/oai/.npm/_logs/2026-12-08T02_43_24_873Z-debug-0.log
+
+Falha de build:
+
+> build
+> nest build
+
+sh: 1: nest: not found
+npm error Lifecycle script `build` failed with error:
+npm error code 127
+npm error path /mnt/data/mf_work/Menu-Flow-backend
+npm error workspace @menu-flow/backend
+npm error location /mnt/data/mf_work/Menu-Flow-backend
+npm error command failed
+npm error command sh -c nest build
