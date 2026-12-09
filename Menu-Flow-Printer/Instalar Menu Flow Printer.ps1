@@ -1,5 +1,11 @@
 ﻿$ErrorActionPreference = 'Stop'
 $source = $PSScriptRoot
+# Do not install over an active agent, avoiding parallel polling and duplicate output.
+try {
+  $running = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match 'MenuFlowPrinter\.ps1' })
+  if ($running.Count -gt 0) { Write-Host 'Feche o Menu Flow Printer pela bandeja (Sair), depois execute o instalador novamente.' -ForegroundColor Yellow; exit 1 }
+} catch { Write-Warning 'Nao foi possivel conferir processos antigos. Feche o Printer antes de continuar.' }
+
 $target = Join-Path $env:LOCALAPPDATA 'MenuFlowPrinter'
 New-Item -ItemType Directory -Path $target -Force | Out-Null
 Copy-Item (Join-Path $source 'MenuFlowPrinter.ps1') (Join-Path $target 'MenuFlowPrinter.ps1') -Force

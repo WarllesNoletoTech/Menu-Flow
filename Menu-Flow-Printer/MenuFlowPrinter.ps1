@@ -5,6 +5,10 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
+$createdMutex = $false
+$script:InstanceMutex = [System.Threading.Mutex]::new($true, 'Local\MenuFlowPrinter2', [ref]$createdMutex)
+if (!$createdMutex) { $script:InstanceMutex.Dispose(); exit }
+
 
 $script:AppDataDir = Join-Path $env:APPDATA 'MenuFlowPrinter'
 $script:ConfigFile = Join-Path $script:AppDataDir 'config.json'
@@ -43,9 +47,10 @@ public class MenuFlowRawPrinter {
           Marshal.Copy(bytes, 0, p, bytes.Length);
           int written;
           if (!WritePrinter(h, p, bytes.Length, out written)) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+          if (written != bytes.Length) throw new System.IO.IOException("Envio parcial ao spooler; confira a impressora antes de reenviar.");
         } finally { Marshal.FreeCoTaskMem(p); }
-        EndPagePrinter(h);
-      } finally { EndDocPrinter(h); }
+        if (!EndPagePrinter(h)) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+      } finally { if (!EndDocPrinter(h)) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error()); }
     } finally { ClosePrinter(h); }
   }
 }
@@ -108,10 +113,29 @@ function Join-ByteArrays([byte[][]]$Arrays) {
   return $result
 }
 
+function Format-ThermalText([string]$Text, [int]$PaperWidth = 80) {
+  $columns = if ($PaperWidth -eq 58) { 30 } else { 46 }
+  $clean = $Text.Normalize([System.Text.NormalizationForm]::FormC).Replace("`r`n", "`n").Replace("`r", "`n")
+  $clean = $clean -replace '[\p{Cc}\p{Cf}-[\n]]', ' '
+  $clean = $clean.Replace([char]0x2013, '-').Replace([char]0x2014, '-').Replace([char]0x2022, '*').Replace([char]0x00A0, ' ')
+  $lines = New-Object 'System.Collections.Generic.List[string]'
+  foreach ($raw in ($clean -split "`n")) {
+    $line = [string]$raw
+    while ($line.Length -gt $columns) {
+      $cut = $line.LastIndexOf(' ', $columns)
+      if ($cut -le 0) { $cut = $columns }
+      $lines.Add($line.Substring(0,$cut).TrimEnd())
+      $line = $line.Substring($cut).TrimStart()
+    }
+    $lines.Add($line)
+  }
+  return ($lines -join "`n")
+}
+
 function ConvertTo-EscPosBytes([string]$Text, [int]$PaperWidth = 80) {
   try { $encoding = [System.Text.Encoding]::GetEncoding(860) }
   catch { $encoding = [System.Text.Encoding]::ASCII }
-  $clean = $Text.Replace([char]0x2013, '-').Replace([char]0x2014, '-').Replace([char]0x2022, '*')
+  $clean = Format-ThermalText $Text $PaperWidth
   $body = $encoding.GetBytes($clean)
   $init = [byte[]](0x1B,0x40)
   $codePage = [byte[]](0x1B,0x74,0x03)
@@ -120,9 +144,13 @@ function ConvertTo-EscPosBytes([string]$Text, [int]$PaperWidth = 80) {
   $marginLow = [byte]($leftDots -band 0xFF)
   $marginHigh = [byte](($leftDots -shr 8) -band 0xFF)
   $leftMargin = [byte[]](0x1D,0x4C,$marginLow,$marginHigh)
+  # Font A normal, single width/height, 203 dpi. Explicit printable width in dots.
+  $printDots = if ($PaperWidth -eq 58) { 360 } else { 552 }
+  $area = [byte[]](0x1D,0x57,([byte]($printDots -band 0xFF)),([byte](($printDots -shr 8) -band 0xFF)))
+  $font = [byte[]](0x1B,0x21,0x00,0x1B,0x4D,0x00,0x1D,0x21,0x00,0x1B,0x20,0x00,0x1B,0x61,0x00,0x1B,0x33,30)
   $feeds = [byte[]](0x0A,0x0A,0x0A)
   $cut = [byte[]](0x1D,0x56,0x00)
-  return Join-ByteArrays @($init,$codePage,$leftMargin,$body,$feeds,$cut)
+  return Join-ByteArrays @($init,$codePage,$leftMargin,$area,$font,$body,$feeds,$cut)
 }
 
 function Send-MenuFlowPrint([string]$PrinterName, [string]$Content, [int]$Copies = 1, [int]$PaperWidth = 80) {
@@ -162,9 +190,12 @@ function Save-TestPrint([string]$Type, [string]$Role, [string]$Content, [int]$Pa
   $htmlPath = Join-Path $folder ($baseName + '.html')
   $pdfPath = Join-Path $folder ($baseName + '.pdf')
 
+  $Content = Format-ThermalText $Content $paper
   $Content | Set-Content -Path $txtPath -Encoding UTF8
-  $bodyWidth = if ($paper -eq 58) { 52 } else { 74 }
-  $fontSize = if ($paper -eq 58) { 9.3 } else { 10.4 }
+  $bodyWidth = if ($paper -eq 58) { 45 } else { 69 }
+  $leftMm = if ($paper -eq 58) { '1' } else { '1.5' }
+  $pageHeight = [Math]::Max(30, [Math]::Ceiling((($Content -split "`n").Count + 4) * 3.75 + 6))
+  $fontSize = 7
   $encoded = ConvertTo-HtmlEncoded $Content
   $html = @"
 <!doctype html>
@@ -173,10 +204,10 @@ function Save-TestPrint([string]$Type, [string]$Role, [string]$Content, [int]$Pa
 <meta charset="utf-8">
 <title>Menu Flow Printer - $safeType</title>
 <style>
-@page { size: ${paper}mm auto; margin: 0; }
+@page { size: ${paper}mm ${pageHeight}mm; margin: 0; }
 html, body { margin: 0; padding: 0; background: white; }
-body { width: ${paper}mm; box-sizing: border-box; padding: 3mm; font-family: Consolas, 'Courier New', monospace; font-size: ${fontSize}pt; line-height: 1.24; color: #111; }
-.receipt { width: ${bodyWidth}mm; margin: 0; white-space: pre-wrap; overflow-wrap: normal; word-break: normal; }
+body { width: ${paper}mm; box-sizing: border-box; padding: 2mm ${leftMm}mm; font-family: 'Courier New', monospace; font-size: ${fontSize}pt; line-height: 3.75mm; color: #111; }
+.receipt { width: ${bodyWidth}mm; margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; }
 </style>
 </head>
 <body><pre class="receipt">$encoded</pre></body>
@@ -203,10 +234,11 @@ function Open-TestFolder {
 function Get-SampleReceipt([string]$Role, [int]$PaperWidth) {
   $w = if ($PaperWidth -eq 58) { 30 } else { 46 }
   $line = '-' * $w
+  $calibration = "TESTE DE LARGURA ${PaperWidth}mm`n" + '|' + ('1234567890' * 5).Substring(0,($w-2)) + "|`n" + "Acentos: ação, café, pão`n$line`n"
   switch ($Role) {
-    'BAR' { return "          MENU FLOW`n        PEDIDO - BAR`n$line`nMesa 07     #MF-1024`nGarcom: Joao`n$line`n2x Coca-Cola Lata`n1x Suco de Maracuja`n  OBS: SEM GELO`n$line`n             BAR`n" }
-    'CASHIER' { return "          MENU FLOW`n           PRE-CONTA`n$line`nMesa: Mesa 07`nGarcom: Joao`nPessoas: 3`n$line`n2x X-Bacon             R$ 50,00`n2x Coca-Cola           R$ 12,00`n1x Batata G            R$ 18,00`n$line`nSubtotal                R$ 80,00`nServico 10%              R$ 8,00`n$line`nTOTAL                   R$ 88,00`nSaldo                   R$ 88,00`n$line`n     Esta nao e uma nota fiscal.`n            MENU FLOW`n" }
-    default { return "          MENU FLOW`n      PEDIDO - COZINHA`n$line`nMesa 07     #MF-1024`nGarcom: Joao`n$line`n2x X-Bacon`n  + Bacon extra`n  OBS: SEM CEBOLA`n1x Batata Grande`n$line`n           COZINHA`n" }
+    'BAR' { return ($calibration + "          MENU FLOW`n        PEDIDO - BAR`n$line`nMesa 07     #MF-1024`nGarcom: Joao`n$line`n2x Coca-Cola Lata`n1x Suco de Maracuja`n  OBS: SEM GELO`n$line`n             BAR`n") }
+    'CASHIER' { return ($calibration + "          MENU FLOW`n           PRE-CONTA`n$line`nMesa: Mesa 07`nGarcom: Joao`nPessoas: 3`n$line`n2x X-Bacon             R$ 50,00`n2x Coca-Cola           R$ 12,00`n1x Batata G            R$ 18,00`n$line`nSubtotal                R$ 80,00`nServico 10%              R$ 8,00`n$line`nTOTAL                   R$ 88,00`nSaldo                   R$ 88,00`n$line`n     Esta nao e uma nota fiscal.`n            MENU FLOW`n") }
+    default { return ($calibration + "          MENU FLOW`n      PEDIDO - COZINHA`n$line`nMesa 07     #MF-1024`nGarcom: Joao`n$line`n2x X-Bacon`n  + Bacon extra`n  OBS: SEM CEBOLA`n1x Batata Grande`n$line`n           COZINHA`n") }
   }
 }
 
@@ -221,10 +253,10 @@ function Invoke-MenuFlowApi([string]$Path, [string]$Method = 'GET', $Body = $nul
 }
 
 function Get-ConfiguredRoles {
-  if ([bool]$script:Config.testMode) { return @('KITCHEN','BAR','CASHIER') }
+  if ([bool]$script:Config.testMode) { return @() }
   $roles = @()
   if ($script:Config.kitchenPrinter) { $roles += 'KITCHEN' }
-  if (($script:Config.sharedProductionPrinter -and $script:Config.kitchenPrinter) -or $script:Config.barPrinter) { $roles += 'BAR' }
+  if (($script:Config.sharedProductionPrinter -and $script:Config.kitchenPrinter) -or (!$script:Config.sharedProductionPrinter -and $script:Config.barPrinter)) { $roles += 'BAR' }
   if ($script:Config.cashierPrinter) { $roles += 'CASHIER' }
   return $roles
 }
@@ -243,54 +275,67 @@ function Set-Status([string]$Text, [bool]$IsError = $false) {
   $script:StatusLabel.ForeColor = if ($IsError) { [Drawing.Color]::Firebrick } else { [Drawing.Color]::ForestGreen }
 }
 
+# Ack journal: a spooler success is never converted into a failed print just
+# because the network dropped. Replay only the acknowledgement, not the paper.
+$script:AckDir = Join-Path $script:AppDataDir 'ack-v2'
+New-Item -ItemType Directory -Path $script:AckDir -Force | Out-Null
+function Flush-PrintAcks {
+  foreach ($file in @(Get-ChildItem -Path $script:AckDir -Filter '*.json' -File)) {
+    $record = Get-Content $file.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($record.apiUrl -ne $script:Config.apiUrl -or $record.deviceId -ne $script:Config.deviceId) { continue }
+    try {
+      Invoke-MenuFlowApi ('/printer/agent/jobs/' + $record.id) 'PATCH' @{
+        deviceId = [string]$record.deviceId; attempt = [int]$record.attempt; success = [bool]$record.success; error = [string]$record.error
+      } | Out-Null
+      Remove-Item $file.FullName -Force
+    } catch {
+      $response = $_.Exception.Response
+      if ($response -and ([int]$response.StatusCode -in @(404,409))) {
+        Move-Item $file.FullName ($file.FullName + '.review') -Force
+      } else { throw }
+    }
+  }
+}
+function Save-PrintAck($job, [bool]$success, [string]$message) {
+  if ([string]$job.id -notmatch '^[a-fA-F0-9]{24}$') { throw 'ID de trabalho inválido.' }
+  $path = Join-Path $script:AckDir ($job.id + '-' + $job.attempts + '.json')
+  $temp = $path + '.tmp'
+  @{ id = [string]$job.id; attempt = [int]$job.attempts; deviceId = [string]$script:Config.deviceId; apiUrl = [string]$script:Config.apiUrl; success = $success; error = $message.Substring(0,[Math]::Min(900,$message.Length)) } | ConvertTo-Json -Compress | Set-Content $temp -Encoding UTF8
+  Move-Item $temp $path -Force
+}
 function Invoke-Poll {
-  if ($script:Busy -or !$script:Config.enabled -or !$script:Config.apiUrl -or !$script:Config.token) { return }
+  if ($script:Busy -or !$script:Config.enabled) { return }
+  if ([bool]$script:Config.testMode) { Set-Status 'Modo de teste local · fila real pausada' $false; return }
+  if (!$script:Config.apiUrl -or !$script:Config.token) { return }
   $roles = @(Get-ConfiguredRoles)
   if ($roles.Count -eq 0) { return }
   $script:Busy = $true
   try {
+    Flush-PrintAcks
     $result = Invoke-MenuFlowApi '/printer/agent/claim' 'POST' @{
-      deviceId = [string]$script:Config.deviceId
-      deviceName = [string]$script:Config.deviceName
-      roles = $roles
+      deviceId = [string]$script:Config.deviceId; deviceName = [string]$script:Config.deviceName; roles = $roles
     }
-    $script:LastError = $null
-    if ($result.job) {
-      $job = $result.job
-      try {
-        $paper = if ($job.paperWidth -eq 58) { 58 } else { 80 }
-        if ([bool]$script:Config.testMode) {
-          $preview = Save-TestPrint ([string]$job.type) ([string]$job.printerRole) ([string]$job.content) $paper
-          $script:LastPrinted = (Get-Date).ToString('dd/MM/yyyy HH:mm:ss') + ' · TESTE · ' + $job.type + ' · ' + $job.printerRole + ' · ' + $paper + 'mm'
-          Invoke-MenuFlowApi ('/printer/agent/jobs/' + $job.id) 'PATCH' @{ deviceId = [string]$script:Config.deviceId; success = $true } | Out-Null
-          Set-Status ('Modo de teste · previa salva · ' + $paper + 'mm') $false
-          $script:NotifyIcon.ShowBalloonTip(1600, 'Menu Flow Printer', 'Prévia salva em ' + $preview.Folder, [System.Windows.Forms.ToolTipIcon]::Info)
-        } else {
-          $printer = Get-PrinterForRole ([string]$job.printerRole)
-          Send-MenuFlowPrint $printer ([string]$job.content) ([int]$job.copies) $paper
-          $script:LastPrinted = (Get-Date).ToString('dd/MM/yyyy HH:mm:ss') + ' · ' + $job.type + ' · ' + $job.printerRole + ' · ' + $paper + 'mm'
-          Invoke-MenuFlowApi ('/printer/agent/jobs/' + $job.id) 'PATCH' @{ deviceId = [string]$script:Config.deviceId; success = $true } | Out-Null
-          Set-Status ('Conectado · ultima impressao: ' + $script:LastPrinted) $false
-          $script:NotifyIcon.ShowBalloonTip(1200, 'Menu Flow Printer', 'Impressão enviada para ' + $printer, [System.Windows.Forms.ToolTipIcon]::Info)
-        }
-        # Drena rapidamente a fila sem esperar o proximo timer.
-        $script:Busy = $false
-        Start-Sleep -Milliseconds 100
-        Invoke-Poll
-        return
-      } catch {
-        $msg = $_.Exception.Message
-        $script:LastError = $msg
-        try { Invoke-MenuFlowApi ('/printer/agent/jobs/' + $job.id) 'PATCH' @{ deviceId = [string]$script:Config.deviceId; success = $false; error = $msg } | Out-Null } catch {}
-        Set-Status ('Erro de impressao: ' + $msg) $true
-        $script:NotifyIcon.ShowBalloonTip(3000, 'Menu Flow Printer', $msg, [System.Windows.Forms.ToolTipIcon]::Error)
-      }
-    } else {
-      Set-Status ('Conectado · aguardando impressoes' + $(if($script:LastPrinted){' · ' + $script:LastPrinted}else{''})) $false
-    }
+    $script:Timer.Interval = 4000
+    if (!$result.job) { Set-Status 'Conectado · aguardando impressoes' $false; return }
+    $job = $result.job
+    $paper = if ($job.paperWidth -eq 58) { 58 } else { 80 }
+    $printer = Get-PrinterForRole ([string]$job.printerRole)
+    # Do not start printing if the reservation has expired or the server cannot confirm it.
+    Invoke-MenuFlowApi ('/printer/agent/jobs/' + $job.id + '/start') 'POST' @{ deviceId = [string]$script:Config.deviceId; attempt = [int]$job.attempts } | Out-Null
+    $sent = $false; $message = ''
+    try { Send-MenuFlowPrint $printer ([string]$job.content) ([int]$job.copies) $paper; $sent = $true }
+    catch { $message = $_.Exception.Message }
+    Save-PrintAck $job $sent $message
+    Flush-PrintAcks
+    if ($sent) {
+      $script:LastPrinted = (Get-Date).ToString('dd/MM/yyyy HH:mm:ss') + ' · ' + $job.type + ' · ' + $paper + 'mm'
+      Set-Status ('Enviado ao spooler · ' + $script:LastPrinted) $false
+      $script:Timer.Interval = 500
+    } else { Set-Status ('Confira a impressora antes de reenviar: ' + $message) $true }
   } catch {
     $script:LastError = $_.Exception.Message
-    Set-Status ('Sem conexao: ' + $script:LastError) $true
+    Set-Status ('Falha de comunicacao ou reserva: ' + $script:LastError) $true
+    $script:Timer.Interval = 10000
   } finally { $script:Busy = $false }
 }
 
@@ -421,7 +466,7 @@ $hideButton.Size = New-Object Drawing.Size(114,42)
 $form.Controls.Add($hideButton)
 
 $hint = New-Object Windows.Forms.Label
-$hint.Text = 'Uma impressora: marque a opcao acima. No Modo de Teste, os trabalhos reais da fila sao salvos em Documentos\Menu Flow Printer\Testes, com largura de 58 mm ou 80 mm. Se o Microsoft Edge estiver instalado, o Printer tambem gera PDF automaticamente.'
+$hint.Text = 'Uma impressora: marque a opcao acima. No Modo de Teste, a fila real fica pausada. Os testes locais sao salvos em Documentos\Menu Flow Printer\Testes, com largura de 58 mm ou 80 mm. Se o Microsoft Edge estiver instalado, o Printer tambem gera PDF automaticamente.'
 $hint.Location = New-Object Drawing.Point(28,620)
 $hint.Size = New-Object Drawing.Size(730,80)
 $hint.ForeColor = [Drawing.Color]::DimGray
@@ -463,12 +508,14 @@ $script:NotifyIcon.Add_DoubleClick({ $form.Show(); $form.WindowState='Normal'; $
 $form.Add_FormClosing({ param($sender,$e) if ($form.Tag -ne 'EXIT') { $e.Cancel = $true; $form.Hide(); $script:NotifyIcon.ShowBalloonTip(1200,'Menu Flow Printer','Continuo funcionando ao lado do relogio.',[Windows.Forms.ToolTipIcon]::Info) } })
 
 $script:Timer = New-Object Windows.Forms.Timer
-$script:Timer.Interval = 2000
+$script:Timer.Interval = 4000
 $script:Timer.Add_Tick({ Invoke-Poll })
 $script:Timer.Start()
 
-if ($script:Config.apiUrl -and $script:Config.token) { Set-Status $(if($script:Config.testMode){'Conectando em Modo de Teste...'}else{'Conectando...'}) $false; Invoke-Poll }
+if ($script:Config.apiUrl -and $script:Config.token) { Set-Status $(if($script:Config.testMode){'Modo de teste local...'}else{'Conectando...'}) $false; Invoke-Poll }
 else { Set-Status 'Configure o backend, a chave e as impressoras.' $true }
 
 [void][Windows.Forms.Application]::Run($form)
 $script:NotifyIcon.Dispose()
+$script:InstanceMutex.ReleaseMutex()
+$script:InstanceMutex.Dispose()

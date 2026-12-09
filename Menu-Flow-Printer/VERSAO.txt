@@ -1,2 +1,3 @@
-Menu Flow Printer 1.3.0
-Margem segura de impressão + modo de teste + layout térmico 58 mm / 80 mm
+Menu Flow Printer 2.0.0
+Fila protegida + impressão digital/WhatsApp + calibração térmica 58 mm / 80 mm.
+Requer backend atualizado para o protocolo de início de impressão.

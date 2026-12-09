@@ -1,0 +1,256 @@
+TAP version 13
+# Subtest: 58 mm: width and ESC/POS Font A fit typical 203 dpi print area
+ok 1 - 58 mm: width and ESC/POS Font A fit typical 203 dpi print area
+  ---
+  duration_ms: 1.201991
+  type: 'test'
+  ...
+# Subtest: 58 mm: long words and URLs not truncated
+ok 2 - 58 mm: long words and URLs not truncated
+  ---
+  duration_ms: 0.6299
+  type: 'test'
+  ...
+# Subtest: 58 mm: preserving text, blank lines and financial alignment
+ok 3 - 58 mm: preserving text, blank lines and financial alignment
+  ---
+  duration_ms: 0.411901
+  type: 'test'
+  ...
+# Subtest: 58 mm: complete receipt preserves flavors, observations, address and totals
+ok 4 - 58 mm: complete receipt preserves flavors, observations, address and totals
+  ---
+  duration_ms: 2.511314
+  type: 'test'
+  ...
+# Subtest: 80 mm: width and ESC/POS Font A fit typical 203 dpi print area
+ok 5 - 80 mm: width and ESC/POS Font A fit typical 203 dpi print area
+  ---
+  duration_ms: 0.127532
+  type: 'test'
+  ...
+# Subtest: 80 mm: long words and URLs not truncated
+ok 6 - 80 mm: long words and URLs not truncated
+  ---
+  duration_ms: 0.124628
+  type: 'test'
+  ...
+# Subtest: 80 mm: preserving text, blank lines and financial alignment
+ok 7 - 80 mm: preserving text, blank lines and financial alignment
+  ---
+  duration_ms: 0.197758
+  type: 'test'
+  ...
+# Subtest: 80 mm: complete receipt preserves flavors, observations, address and totals
+ok 8 - 80 mm: complete receipt preserves flavors, observations, address and totals
+  ---
+  duration_ms: 12.217088
+  type: 'test'
+  ...
+# Subtest: print command injection removed; decomposed accents normalized
+ok 9 - print command injection removed; decomposed accents normalized
+  ---
+  duration_ms: 0.864182
+  type: 'test'
+  ...
+# Subtest: automatic WhatsApp routes to cashier, kitchen and bar once each
+ok 10 - automatic WhatsApp routes to cashier, kitchen and bar once each
+  ---
+  duration_ms: 21.875482
+  type: 'test'
+  ...
+# Subtest: automatic web honors independent flag and correct origin
+ok 11 - automatic web honors independent flag and correct origin
+  ---
+  duration_ms: 1.481072
+  type: 'test'
+  ...
+# Subtest: digital automatic defaults off when not configured
+ok 12 - digital automatic defaults off when not configured
+  ---
+  duration_ms: 0.183176
+  type: 'test'
+  ...
+# Subtest: unaccepted or cancelled digital orders never auto print
+ok 13 - unaccepted or cancelled digital orders never auto print
+  ---
+  duration_ms: 0.478431
+  type: 'test'
+  ...
+# Subtest: production switches and NONE sector preserved
+ok 14 - production switches and NONE sector preserved
+  ---
+  duration_ms: 0.602437
+  type: 'test'
+  ...
+# Subtest: failed queue write leaves persistent outbox flag; retry recovers without duplicated cashier
+ok 15 - failed queue write leaves persistent outbox flag; retry recovers without duplicated cashier
+  ---
+  duration_ms: 2.820335
+  type: 'test'
+  ...
+# Subtest: reservation query never reclaims already started job
+ok 16 - reservation query never reclaims already started job
+  ---
+  duration_ms: 2.505986
+  type: 'test'
+  ...
+# Subtest: start requires same tenant, device, attempt and unexpired reservation
+ok 17 - start requires same tenant, device, attempt and unexpired reservation
+  ---
+  duration_ms: 0.588216
+  type: 'test'
+  ...
+# Subtest: expired or repeated start refuses print
+ok 18 - expired or repeated start refuses print
+  ---
+  duration_ms: 0.568116
+  type: 'test'
+  ...
+# Subtest: failed spooler send after start is not automatically retried
+ok 19 - failed spooler send after start is not automatically retried
+  ---
+  duration_ms: 0.560985
+  type: 'test'
+  ...
+# Subtest: old attempt and other device cannot acknowledge
+ok 20 - old attempt and other device cannot acknowledge
+  ---
+  duration_ms: 0.401104
+  type: 'test'
+  ...
+# Subtest: ack replay is idempotent; spooler success recorded without further print
+ok 21 - ack replay is idempotent; spooler success recorded without further print
+  ---
+  duration_ms: 0.227443
+  type: 'test'
+  ...
+# Subtest: explicit failed-job reprint is owner only and creates one labeled copy
+ok 22 - explicit failed-job reprint is owner only and creates one labeled copy
+  ---
+  duration_ms: 0.670491
+  type: 'test'
+  ...
+# Subtest: cancelled digital order is refused before spooler start
+ok 23 - cancelled digital order is refused before spooler start
+  ---
+  duration_ms: 0.386993
+  type: 'test'
+  ...
+# Subtest: arrival queues exactly one message with order number; duplicate callbacks do not resend
+ok 24 - arrival queues exactly one message with order number; duplicate callbacks do not resend
+  ---
+  duration_ms: 1.822316
+  type: 'test'
+  ...
+# Subtest: WEB order uses existing same-store conversation with normalized Brazilian number
+ok 25 - WEB order uses existing same-store conversation with normalized Brazilian number
+  ---
+  duration_ms: 0.20516
+  type: 'test'
+  ...
+# Subtest: AI identity is bound to creating conversation, never falls back to unrelated conversation
+ok 26 - AI identity is bound to creating conversation, never falls back to unrelated conversation
+  ---
+  duration_ms: 0.184008
+  type: 'test'
+  ...
+# Subtest: not sent for pickup, cancelled, finished, earlier status, missing event, or old arrival
+ok 27 - not sent for pickup, cancelled, finished, earlier status, missing event, or old arrival
+  ---
+  duration_ms: 0.312601
+  type: 'test'
+  ...
+# Subtest: respects opt-out, expired Meta window, missing conversation and disabled connection
+ok 28 - respects opt-out, expired Meta window, missing conversation and disabled connection
+  ---
+  duration_ms: 0.332551
+  type: 'test'
+  ...
+# Subtest: allows a recently closed bot session and awaiting delivery code, without reopening it
+ok 29 - allows a recently closed bot session and awaiting delivery code, without reopening it
+  ---
+  duration_ms: 0.238219
+  type: 'test'
+  ...
+# Subtest: Brazilian phone normalization refuses invalid or foreign inputs
+ok 30 - Brazilian phone normalization refuses invalid or foreign inputs
+  ---
+  duration_ms: 0.188144
+  type: 'test'
+  ...
+# Subtest: callback stores arrival time and enqueues only after saving; duplicate retries queue safely
+ok 31 - callback stores arrival time and enqueues only after saving; duplicate retries queue safely
+  ---
+  duration_ms: 1.097393
+  type: 'test'
+  ...
+# Subtest: transient queue failure does not lose event: duplicate webhook retries after status commit
+ok 32 - transient queue failure does not lose event: duplicate webhook retries after status commit
+  ---
+  duration_ms: 0.80926
+  type: 'test'
+  ...
+# Subtest: worker sends arrival in a closed bot session and atomic claim prevents duplicate transmission
+ok 33 - worker sends arrival in a closed bot session and atomic claim prevents duplicate transmission
+  ---
+  duration_ms: 1.571668
+  type: 'test'
+  ...
+# Subtest: worker cancels stale, opted-out, disabled or outside-window notifications before Meta call
+ok 34 - worker cancels stale, opted-out, disabled or outside-window notifications before Meta call
+  ---
+  duration_ms: 0.392471
+  type: 'test'
+  ...
+# Subtest: all delivery steps update the same order and publish to staff/customer scope
+ok 35 - all delivery steps update the same order and publish to staff/customer scope
+  ---
+  duration_ms: 2.405064
+  type: 'test'
+  ...
+# Subtest: cancel is reflected in the order and clears release/cancel queue flags
+ok 36 - cancel is reflected in the order and clears release/cancel queue flags
+  ---
+  duration_ms: 0.25205
+  type: 'test'
+  ...
+# Subtest: duplicates and out-of-order statuses do not undo completion
+ok 37 - duplicates and out-of-order statuses do not undo completion
+  ---
+  duration_ms: 0.546153
+  type: 'test'
+  ...
+# Subtest: delivery identity and pickup are protected
+ok 38 - delivery identity and pickup are protected
+  ---
+  duration_ms: 0.545783
+  type: 'test'
+  ...
+# Subtest: release response cannot overwrite a newer callback
+ok 39 - release response cannot overwrite a newer callback
+  ---
+  duration_ms: 0.542408
+  type: 'test'
+  ...
+# Subtest: release response for a free delivery publishes updated status
+ok 40 - release response for a free delivery publishes updated status
+  ---
+  duration_ms: 0.436128
+  type: 'test'
+  ...
+# Subtest: missing release is not falsely marked successful
+ok 41 - missing release is not falsely marked successful
+  ---
+  duration_ms: 0.321855
+  type: 'test'
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 792.839287
