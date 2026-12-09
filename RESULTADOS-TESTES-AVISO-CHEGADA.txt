@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: arrival queues exactly one message with order number; duplicate callbacks do not resend
+ok 1 - arrival queues exactly one message with order number; duplicate callbacks do not resend
+  ---
+  duration_ms: 2.423669
+  type: 'test'
+  ...
+# Subtest: WEB order uses existing same-store conversation with normalized Brazilian number
+ok 2 - WEB order uses existing same-store conversation with normalized Brazilian number
+  ---
+  duration_ms: 0.300612
+  type: 'test'
+  ...
+# Subtest: AI identity is bound to creating conversation, never falls back to unrelated conversation
+ok 3 - AI identity is bound to creating conversation, never falls back to unrelated conversation
+  ---
+  duration_ms: 0.410894
+  type: 'test'
+  ...
+# Subtest: not sent for pickup, cancelled, finished, earlier status, missing event, or old arrival
+ok 4 - not sent for pickup, cancelled, finished, earlier status, missing event, or old arrival
+  ---
+  duration_ms: 0.347766
+  type: 'test'
+  ...
+# Subtest: respects opt-out, expired Meta window, missing conversation and disabled connection
+ok 5 - respects opt-out, expired Meta window, missing conversation and disabled connection
+  ---
+  duration_ms: 0.713019
+  type: 'test'
+  ...
+# Subtest: allows a recently closed bot session and awaiting delivery code, without reopening it
+ok 6 - allows a recently closed bot session and awaiting delivery code, without reopening it
+  ---
+  duration_ms: 0.301282
+  type: 'test'
+  ...
+# Subtest: Brazilian phone normalization refuses invalid or foreign inputs
+ok 7 - Brazilian phone normalization refuses invalid or foreign inputs
+  ---
+  duration_ms: 0.355048
+  type: 'test'
+  ...
+# Subtest: callback stores arrival time and enqueues only after saving; duplicate retries queue safely
+ok 8 - callback stores arrival time and enqueues only after saving; duplicate retries queue safely
+  ---
+  duration_ms: 1.732297
+  type: 'test'
+  ...
+# Subtest: transient queue failure does not lose event: duplicate webhook retries after status commit
+ok 9 - transient queue failure does not lose event: duplicate webhook retries after status commit
+  ---
+  duration_ms: 0.995453
+  type: 'test'
+  ...
+# Subtest: worker sends arrival in a closed bot session and atomic claim prevents duplicate transmission
+ok 10 - worker sends arrival in a closed bot session and atomic claim prevents duplicate transmission
+  ---
+  duration_ms: 2.286612
+  type: 'test'
+  ...
+# Subtest: worker cancels stale, opted-out, disabled or outside-window notifications before Meta call
+ok 11 - worker cancels stale, opted-out, disabled or outside-window notifications before Meta call
+  ---
+  duration_ms: 0.546866
+  type: 'test'
+  ...
+# Subtest: all delivery steps update the same order and publish to staff/customer scope
+ok 12 - all delivery steps update the same order and publish to staff/customer scope
+  ---
+  duration_ms: 5.625086
+  type: 'test'
+  ...
+# Subtest: cancel is reflected in the order and clears release/cancel queue flags
+ok 13 - cancel is reflected in the order and clears release/cancel queue flags
+  ---
+  duration_ms: 1.056106
+  type: 'test'
+  ...
+# Subtest: duplicates and out-of-order statuses do not undo completion
+ok 14 - duplicates and out-of-order statuses do not undo completion
+  ---
+  duration_ms: 0.746724
+  type: 'test'
+  ...
+# Subtest: delivery identity and pickup are protected
+ok 15 - delivery identity and pickup are protected
+  ---
+  duration_ms: 0.679871
+  type: 'test'
+  ...
+# Subtest: release response cannot overwrite a newer callback
+ok 16 - release response cannot overwrite a newer callback
+  ---
+  duration_ms: 0.90237
+  type: 'test'
+  ...
+# Subtest: release response for a free delivery publishes updated status
+ok 17 - release response for a free delivery publishes updated status
+  ---
+  duration_ms: 0.320947
+  type: 'test'
+  ...
+# Subtest: missing release is not falsely marked successful
+ok 18 - missing release is not falsely marked successful
+  ---
+  duration_ms: 0.232711
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1159.909148
