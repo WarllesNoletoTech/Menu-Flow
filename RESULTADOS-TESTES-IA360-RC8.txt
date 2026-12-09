@@ -1,0 +1,41 @@
+RC8 — RESULTADOS REAIS
+
+153 fontes TS transpiladas (verificação sintática, não typecheck)
+  ...
+1..1129
+# tests 1129
+# suites 0
+# pass 1129
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1602.660115
+
+Printer e Rappidex:
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 962.036778
+
+Build:
+
+> build
+> nest build
+
+sh: 1: nest: not found
+npm error Lifecycle script `build` failed with error:
+npm error code 127
+npm error path /tmp/mf_rc8/Menu-Flow-backend
+npm error workspace @menu-flow/backend
+npm error location /tmp/mf_rc8/Menu-Flow-backend
+npm error command failed
+npm error command sh -c nest build
+
+Testes offline selecionados, sem API real ou MongoDB real.

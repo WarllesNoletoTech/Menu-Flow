@@ -1,0 +1,47 @@
+153 fontes TS transpiladas (verificação sintática, não typecheck)
+Suíte ampliada WhatsApp e IA:
+  ...
+1..1219
+# tests 1219
+# suites 0
+# pass 1219
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1537.542146
+Printer e Rappidex:
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 615.34762
+Suíte ampliada original RC8.2:
+  ...
+1..1207
+# tests 1207
+# suites 0
+# pass 1206
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1470.279572
+Build:
+
+> build
+> nest build
+
+sh: 1: nest: not found
+npm error Lifecycle script `build` failed with error:
+npm error code 127
+npm error path /tmp/mf83/Menu-Flow-backend
+npm error workspace @menu-flow/backend
+npm error location /tmp/mf83/Menu-Flow-backend
+npm error command failed
+npm error command sh -c nest build
