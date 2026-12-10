@@ -1,0 +1,15 @@
+RC10.4 — resultados reais
+Base: Menu-Flow-RC10.3-inteligencia-comercial.zip
+
+NODE_PATH=$(npm root -g) node docs/ia360/validar-offline.cjs
+160 fontes TypeScript transpiladas sem erro sintático (não equivale a typecheck).
+1317/1317 testes selecionados aprovados, zero falhas.
+23 novos testes: 8 promessas sociais indevidas; 6 perguntas inseguras; linguagem neutra; plano bloqueado sem nova chamada; teste do serviço com promessa indevida e evento; endereço composto em request/languageHint; falha do provedor sem corpo do erro; 3 testes de redação; 1 teste de diagnóstico seguro.
+Todos os 1294 testes selecionados da RC10.3 preservados.
+
+cd Menu-Flow-backend
+NODE_PATH=$(npm root -g) node --test test/printer-v2.offline.cjs test/rappidex-status-sync.offline.cjs test/rappidex-arrival-notice.offline.cjs
+41/41 aprovados, zero falhas.
+
+TOTAL: 1358/1358 testes offline selecionados, dependências e provedor simulados.
+npm run build: nest: not found (127). Sem build completo, typecheck integral ou homologação em produção.

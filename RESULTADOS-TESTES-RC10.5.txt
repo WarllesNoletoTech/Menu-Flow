@@ -1,0 +1,24 @@
+RC10.5 — resultados executados neste ambiente
+Base: Menu-Flow-RC10.4-seguranca-qualidade.zip
+Node v22.16.0
+
+RC10.4 baseline: 1317/1317 selecionados IA/WhatsApp.
+RC10.5:
+NODE_PATH=$(npm root -g) node scripts/check-rc105.cjs --offline
+- 160 fontes TS transpiladas (verificação sintática, não typecheck).
+- 1392/1392 IA/WhatsApp: 1317 anteriores + 69 casos de suítes existentes reintroduzidas + 6 novos testes RC10.5.
+- 41/41 Printer/Rappidex offline.
+- teste estrito isolado de orçamento: passou (TS7034/TS7005 reproduzidos na variante antiga, zero diagnóstico no método atual).
+- gate offline saiu com código 0.
+
+Frontend:
+O comando npm test padrão parou com TS2580 por ausência de @types/node local. Repetimos a mesma compilação de bibliotecas com --typeRoots $(npm root -g)/ts-node/node_modules/@types, e executamos node --test test/*.test.js na pasta Menu-Flow-frontend: 51/51 passaram. Não equivale a build/typecheck integral.
+
+Total de testes contados: 1392 + 41 + 51 = 1484/1484 nas suítes selecionadas, sem falhas; além de 1 verificação estrita isolada (não incluída no total).
+
+Bloqueios:
+- npm ci --ignore-scripts --offline --no-audit --no-fund: ENOTCACHED para @nestjs/cli 11.0.24.
+- npm run build backend: nest: not found (127).
+- npm run build frontend: next: not found (127).
+- Sem MongoDB descartável ou credenciais de homologação disponíveis neste ambiente. Não executado gate integral, não executados testes reais de API externa ou de múltiplos dynos.
+- Não realizado deploy.

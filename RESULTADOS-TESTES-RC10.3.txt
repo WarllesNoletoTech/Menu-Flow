@@ -1,0 +1,14 @@
+RC10.3 — resultados reais
+Base: Menu-Flow-RC10.2-inteligencia-contextual.zip
+
+NODE_PATH=$(npm root -g) node docs/ia360/validar-offline.cjs
+159 fontes TypeScript transpiladas sem erro sintático; 1294/1294 testes selecionados aprovados, zero falhas.
+13 novos cenários RC10.3: classificação de consultas e proteção de autorização; mínimo SUM/MAX; ranking de combos e exclusões; subtotal com quantidades; orçamento persistido antes do carrinho; comparação durante pagamento; faixa de preço e isolamento por loja; objeção de preço; múltiplos itens; aceite de oferta sem total verificável; aceite de oferta dentro do orçamento cotado; aviso de orçamento no resumo incluindo taxa; distinção de orçamento e troco.
+Todos os 1281 testes selecionados RC10.2 foram mantidos. Dependências e provedor simulados.
+
+cd Menu-Flow-backend
+NODE_PATH=$(npm root -g) node --test test/printer-v2.offline.cjs test/rappidex-status-sync.offline.cjs test/rappidex-arrival-notice.offline.cjs
+41/41 aprovados, zero falhas.
+
+TOTAL: 1335/1335 testes offline selecionados, zero falhas.
+npm run build: nest: not found (127). Não houve build completo nem typecheck integral. Não houve homologação com APIs reais.

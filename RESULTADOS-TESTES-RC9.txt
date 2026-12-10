@@ -1,0 +1,15 @@
+RC9 — testes executados neste ambiente
+Base RC8.3: 718 arquivos.
+
+NODE_PATH=$(npm root -g) node ../docs/ia360/validar-offline.cjs
+154 fontes TS transpiladas (sintaxe, não typecheck integral).
+1230 testes, 1230 aprovados, 0 falhas.
+11 novos cenários: conversa completa; proposta antiga, preservação e expiração; mínimo obrigatório; recuperação de catálogo e provedor; revisão de prompt; histórico indisponível; dois testes worker de confirmação contextual.
+Alguns testes anteriores que verificavam especificamente chamadas semânticas/transferência do modo antigo foram mantidos com WHATSAPP_AI_UNIFIED=false. Novos testes exercitam a rota padrão RC9. A conversa completa, até a criação do pedido, teve zero chamadas ao provedor simulado.
+
+NODE_PATH=$(npm root -g) node --test test/printer-v2.offline.cjs test/rappidex-status-sync.offline.cjs test/rappidex-arrival-notice.offline.cjs
+41 testes, 41 aprovados, 0 falhas.
+
+Total selecionado: 1271/1271. Não representa teste físico ou homologação real.
+
+npm run build (backend): falhou antes da compilação, nest: not found (127).

@@ -1,0 +1,15 @@
+RC10.0 — verificação offline executada
+Base RC9: 721 arquivos.
+
+No backend:
+NODE_PATH=$(npm root -g) node ../docs/ia360/validar-offline.cjs
+156 fontes TypeScript transpiladas (sintaxe, não typecheck).
+1242 testes, 1242 aprovados, 0 falhas.
+12 novos cenários: classificação/prioridade, propostas antigas, reemissão de proposta de edição e adicional, rejeição pré-gravação, gravação incerta, isolamento de estabelecimento/cliente, falha no registro da resposta, erro genérico não marcado, ausência de pergunta numérica, ausência de confirmação enviada, agrupamento em proposta pendente.
+Um teste anterior de áudio/número passou a fornecer uma mensagem anterior enviada (precondição exigida pela nova proteção); o teste separado de ausência de pergunta exige bloqueio.
+
+NODE_PATH=$(npm root -g) node --test test/printer-v2.offline.cjs test/rappidex-status-sync.offline.cjs test/rappidex-arrival-notice.offline.cjs
+41 testes, 41 aprovados, 0 falhas.
+
+Total selecionado: 1283/1283. Ambiente simulado. Não equivale à homologação real.
+npm run build: falhou antes da compilação: nest: not found (127).

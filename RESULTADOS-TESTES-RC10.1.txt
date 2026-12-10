@@ -1,0 +1,15 @@
+RC10.1 — testes offline executados
+
+Backend:
+NODE_PATH=$(npm root -g) node ../docs/ia360/validar-offline.cjs
+157 fontes TypeScript transpiladas sem erro sintático (não é typecheck).
+1262 testes aprovados, 0 reprovados.
+20 novos cenários em whatsapp-rc101-queue.test.js: limites, rotação, concorrência, renovação/reserva (posse e liberação), independência das lojas, independência do envio dentro do lote, ordenação das respostas, comandos de controle, diário/reinício simulado, isolamento, takeover, opt-out, handoff, espera de recuperação, perda de reserva, bloqueio de reexecução, agrupamento e recuperação de pedido pela chave original.
+Os testes usam modelos MongoDB e serviços simulados. Não medem o tempo real nem provam exclusão distribuída com processos reais. A suíte de integração HTTP/MongoDB foi ajustada para injetar timeout antes da nova rodada, que pode enviar a resposta imediatamente; não foi executada, pois não há MongoDB de homologação no ambiente.
+
+NODE_PATH=$(npm root -g) node --test test/printer-v2.offline.cjs test/rappidex-status-sync.offline.cjs test/rappidex-arrival-notice.offline.cjs
+41 aprovados, 0 reprovados.
+
+TOTAL: 1303/1303 testes offline selecionados.
+
+npm run build: não iniciou compilação: nest: not found (127). Dependências NestJS ausentes. Não houve typecheck integral, teste real de carga nem acesso às APIs autenticadas.

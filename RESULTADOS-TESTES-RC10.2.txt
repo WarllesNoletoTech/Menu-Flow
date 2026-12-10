@@ -1,0 +1,14 @@
+RC10.2 — resultados reais
+Base: Menu-Flow-RC10.1-fila-inteligente.zip
+
+NODE_PATH=$(npm root -g) node docs/ia360/validar-offline.cjs
+158 fontes TypeScript transpiladas sem erro sintático; 1281/1281 testes selecionados aprovados, zero falhas.
+19 novos cenários no arquivo whatsapp-rc49-agent.test.js: memória limitada à sessão e sanitizada, orçamento separado de troco, deduplicação de sinais, oito aliases restritos ao contexto (incluindo testes negativos), distinção entre perguntas e compra, conversa de retirada com consulta e Pix, subtotal MAX com quantidade, preservação de proposta, endereço sem acknowledgements, troca de endereço, orçamento projetado para próxima chamada e esquecimento.
+Todos os 1262 testes da RC10.1 foram mantidos. Os resultados usam dependências e provedor simulados.
+
+cd Menu-Flow-backend
+NODE_PATH=$(npm root -g) node --test test/printer-v2.offline.cjs test/rappidex-status-sync.offline.cjs test/rappidex-arrival-notice.offline.cjs
+41/41 aprovados, zero falhas.
+
+TOTAL: 1322/1322 testes offline selecionados, zero falhas.
+npm run build: nest: not found (127). Não houve build completo nem typecheck integral. Não houve homologação com as APIs reais.
