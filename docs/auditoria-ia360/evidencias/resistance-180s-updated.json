@@ -1,0 +1,203 @@
+{
+  "kind": "offline-short-stress-and-soak",
+  "generatedAt": "2026-12-10T17:49:05.058Z",
+  "node": "v22.24.0",
+  "config": {
+    "tenants": 10,
+    "clientConversations": 100,
+    "workers": 1,
+    "configuredTenantSlots": 3,
+    "configuredConversationSlotsPerTenant": 4,
+    "providerDelayMs": 5,
+    "transportDelayMs": 2,
+    "schedulerPollMs": 10,
+    "phaseSeconds": 1,
+    "soakSeconds": 180,
+    "soakRate": 50
+  },
+  "durationMs": 187974.63243,
+  "phases": [
+    {
+      "name": "progressive-20-per-second",
+      "durationMs": 1002.262466,
+      "offeredAtRate": 20,
+      "actualAdmitted": 19,
+      "offeredRatePerSecond": 20,
+      "measuredAdmissionRatePerSecond": 18.956832675953944,
+      "pendingAtEnd": 0,
+      "completedRepliesDuringPhase": 19,
+      "latencyOfRepliesCompletedInPhaseMs": {
+        "count": 19,
+        "mean": 10.704,
+        "median": 9.365,
+        "p95": 25.969,
+        "p99": 25.969,
+        "max": 25.969
+      },
+      "heapBeforeMiB": 35.298744201660156,
+      "heapAfterMiB": 36.81803894042969
+    },
+    {
+      "name": "progressive-60-per-second",
+      "durationMs": 1002.20083,
+      "offeredAtRate": 60,
+      "actualAdmitted": 59,
+      "offeredRatePerSecond": 60,
+      "measuredAdmissionRatePerSecond": 58.870280279328995,
+      "pendingAtEnd": 0,
+      "completedRepliesDuringPhase": 59,
+      "latencyOfRepliesCompletedInPhaseMs": {
+        "count": 59,
+        "mean": 8.968,
+        "median": 8.837,
+        "p95": 10.597,
+        "p99": 11.002,
+        "max": 11.002
+      },
+      "heapBeforeMiB": 36.82440185546875,
+      "heapAfterMiB": 32.270965576171875
+    },
+    {
+      "name": "progressive-120-per-second",
+      "durationMs": 1000.1419650000003,
+      "offeredAtRate": 120,
+      "actualAdmitted": 118,
+      "offeredRatePerSecond": 120,
+      "measuredAdmissionRatePerSecond": 117.98318432867036,
+      "pendingAtEnd": 0,
+      "completedRepliesDuringPhase": 118,
+      "latencyOfRepliesCompletedInPhaseMs": {
+        "count": 118,
+        "mean": 9.155,
+        "median": 8.856,
+        "p95": 10.732,
+        "p99": 18.135,
+        "max": 19.283
+      },
+      "heapBeforeMiB": 32.273414611816406,
+      "heapAfterMiB": 37.53974151611328
+    },
+    {
+      "name": "progressive-240-per-second",
+      "durationMs": 1000.0730989999997,
+      "offeredAtRate": 240,
+      "actualAdmitted": 237,
+      "offeredRatePerSecond": 240,
+      "measuredAdmissionRatePerSecond": 236.98257941058736,
+      "pendingAtEnd": 0,
+      "completedRepliesDuringPhase": 237,
+      "latencyOfRepliesCompletedInPhaseMs": {
+        "count": 237,
+        "mean": 15.191,
+        "median": 11.493,
+        "p95": 27.771,
+        "p99": 35.112,
+        "max": 42.367
+      },
+      "heapBeforeMiB": 37.5533447265625,
+      "heapAfterMiB": 44.728126525878906
+    },
+    {
+      "name": "sudden-spike",
+      "admitted": 300,
+      "durationMs": 35.50289399999929,
+      "pendingAfterAdmission": 300
+    },
+    {
+      "name": "recovery-after-overload",
+      "durationMs": 420.9541399999998,
+      "pendingAtEnd": 0
+    },
+    {
+      "name": "short-soak",
+      "durationMs": 180076.62620700002,
+      "offeredAtRate": 9000,
+      "actualAdmitted": 8991,
+      "offeredRatePerSecond": 50,
+      "measuredAdmissionRatePerSecond": 49.928744862040354,
+      "pendingAtEnd": 107,
+      "completedRepliesDuringPhase": 8884,
+      "latencyOfRepliesCompletedInPhaseMs": {
+        "count": 8884,
+        "mean": 281.03,
+        "median": 72.905,
+        "p95": 1376.19,
+        "p99": 3368.367,
+        "max": 10776.279
+      },
+      "heapBeforeMiB": 41.71198272705078,
+      "heapAfterMiB": 83.38884735107422
+    },
+    {
+      "name": "recovery-after-soak",
+      "durationMs": 3411.8862399999925,
+      "pendingAtEnd": 0
+    }
+  ],
+  "total": {
+    "admittedIncoming": 9724,
+    "persistedIncoming": 9724,
+    "receivedIncoming": 9724,
+    "replies": 9724,
+    "modelCalls": 9724,
+    "missingIncoming": 0,
+    "duplicateExecution": 0,
+    "crossTenantMismatch": 0,
+    "failedOrUnknown": 0,
+    "pending": 0,
+    "latencyMs": {
+      "count": 9724,
+      "mean": 315.137,
+      "median": 71.449,
+      "p95": 1599.034,
+      "p99": 4321.437,
+      "max": 11344.468
+    }
+  },
+  "resources": {
+    "peakHeapMiB": 86.4746322631836,
+    "peakRssMiB": 181.83203125,
+    "peakPending": 300,
+    "oldestPendingAgeMaxMs": 11059,
+    "eventLoopDelayP95Ms": 63.176703,
+    "eventLoopDelayMaxMs": 241.041407,
+    "snapshots": [
+      {
+        "elapsedMs": 1003.4702659999999,
+        "heapMiB": 36.81803894042969,
+        "persistedDocuments": 38
+      },
+      {
+        "elapsedMs": 2005.931317,
+        "heapMiB": 32.270965576171875,
+        "persistedDocuments": 156
+      },
+      {
+        "elapsedMs": 3006.428652,
+        "heapMiB": 37.53974151611328,
+        "persistedDocuments": 392
+      },
+      {
+        "elapsedMs": 4007.0055589999997,
+        "heapMiB": 44.728126525878906,
+        "persistedDocuments": 866
+      },
+      {
+        "elapsedMs": 184552.914768,
+        "heapMiB": 83.38884735107422,
+        "persistedDocuments": 19342
+      }
+    ]
+  },
+  "limitations": [
+    "AI, Meta and database are in-memory simulations; no production capacity claim.",
+    "The scheduler uses accelerated manual polling; default deployment latency is measured separately.",
+    "Short soak only: not a multi-hour leak/reliability certification.",
+    "The test database retains every message, so retained document growth contributes to heap growth.",
+    "Queue latency per phase describes responses completed in that phase; backlog from earlier phases may contribute.",
+    "Offered rate and admitted rate are separate; event-loop saturation can limit the generator itself.",
+    "No actual MongoDB crash, replica failover or provider account quota is exercised."
+  ],
+  "backendBuildSha256": "cd62686eb3db16d640a0f2de3fa2e9f44b7b7e2b1d0016ef15335ff4598f5e47",
+  "backendBuildFingerprintProvenance": "The same unchanged frozen dist as the after matrix and 20-second stress run."
+}

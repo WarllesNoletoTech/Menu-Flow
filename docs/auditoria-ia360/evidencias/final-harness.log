@@ -1,0 +1,62 @@
+(node:14) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:21) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fixture enforces atomic compare-and-set, detached reads and unique keys
+ok 1 - fixture enforces atomic compare-and-set, detached reads and unique keys
+  ---
+  duration_ms: 2.878397
+  type: 'test'
+  ...
+# Subtest: corpus has 336 contextual cases and is explicitly not a real-model score
+ok 2 - corpus has 336 contextual cases and is explicitly not a real-model score
+  ---
+  duration_ms: 6.872618
+  type: 'test'
+  ...
+# Subtest: scorer refuses simulated evidence and never approves an empty or incomplete evaluation
+ok 3 - scorer refuses simulated evidence and never approves an empty or incomplete evaluation
+  ---
+  duration_ms: 27.689425
+  type: 'test'
+  ...
+# Subtest: offline actual handler fails closed on inbox write failure and accepts a retry exactly once
+ok 4 - offline actual handler fails closed on inbox write failure and accepts a retry exactly once
+  ---
+  duration_ms: 16.146255
+  type: 'test'
+  ...
+# Subtest: offline actual handler keeps the newest receive timestamp when webhooks arrive out of order
+ok 5 - offline actual handler keeps the newest receive timestamp when webhooks arrive out of order
+  ---
+  duration_ms: 1.376346
+  type: 'test'
+  ...
+# Subtest: offline crash after reply journaling recovers exact response without a second AI execution
+ok 6 - offline crash after reply journaling recovers exact response without a second AI execution
+  ---
+  duration_ms: 4.581002
+  type: 'test'
+  ...
+# Subtest: offline ambiguous transport failure is retained as unknown and never blindly resent
+ok 7 - offline ambiguous transport failure is retained as unknown and never blindly resent
+  ---
+  duration_ms: 2.574171
+  type: 'test'
+  ...
+# Subtest: offline tenants isolate conversations even when the same WhatsApp customers contact every shop
+ok 8 - offline tenants isolate conversations even when the same WhatsApp customers contact every shop
+  ---
+  duration_ms: 44.115339
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 798.490429

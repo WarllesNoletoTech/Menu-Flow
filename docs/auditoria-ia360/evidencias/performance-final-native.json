@@ -1,0 +1,179 @@
+{
+  "kind": "offline-application-orchestration-benchmark",
+  "generatedAt": "2026-12-10T17:53:34.542Z",
+  "node": "v22.24.0",
+  "platform": "linux x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logicalCpus": 9,
+  "hostname": "omitted",
+  "distLabel": "final-release",
+  "dependencyLockSha256": "efa52d6d4be085a245a70f3e0d9764e77b7e0b86586c5cbcd799e196754aa859",
+  "serviceBuildSha256": "f31a8675f2fd23261aab77565be6cc67c5764fbaae80add8993b3d959e1fea34",
+  "limitations": [
+    "Database is an in-memory test double, without MongoDB networking, journaling, replicas or query planning.",
+    "AI respond and Meta transport are deterministic simulated providers, not language-model quality or paid API latency.",
+    "Except production-poll-cadence and native-scheduler, scheduler is invoked every 10 ms for feasible large-scale local testing; shipped default timer may differ.",
+    "Request admission invokes the application handler directly, not HTTP parsing/signature verification.",
+    "Mock replies contain no real cart/order mutations; duplicate checks refer to input/turn/reply orchestration, not a full payment integration.",
+    "Heap deltas from short runs include garbage-collector scheduling and are not proof of leaks.",
+    "Session-cleanup sweeps are deferred to isolate message scheduling in this fixture.",
+    "AI admission control is not benchmarked here because ai.respond is replaced; it has separate regression tests.",
+    "These results cannot establish how many tenants the production infrastructure supports."
+  ],
+  "results": [
+    {
+      "name": "native-scheduler",
+      "config": {
+        "providerDelayMs": 30,
+        "transportDelayMs": 5,
+        "pollMs": 10,
+        "mixed": false,
+        "name": "native-scheduler",
+        "tenants": 1,
+        "clientsPerTenant": 10,
+        "useNativeScheduler": true
+      },
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 10,
+        "distinctConversations": 10,
+        "uniqueIncoming": 10,
+        "webhookAttempts": 10,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "durationMs": 152.216,
+      "harnessWallDurationMs": 154.228,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 10,
+          "mean": 4.538,
+          "median": 4.44,
+          "p95": 5.227,
+          "p99": 5.227,
+          "max": 5.227
+        },
+        "queueUntilOperation": {
+          "count": 10,
+          "mean": 66.772,
+          "median": 75.787,
+          "p95": 113.137,
+          "p99": 113.137,
+          "max": 113.137
+        },
+        "simulatedAi": {
+          "count": 10,
+          "mean": 31.008,
+          "median": 30.881,
+          "p95": 32.863,
+          "p99": 32.863,
+          "max": 32.863
+        },
+        "simulatedTransport": {
+          "count": 10,
+          "mean": 5.115,
+          "median": 5.036,
+          "p95": 5.837,
+          "p99": 5.837,
+          "max": 5.837
+        },
+        "operation": {
+          "count": 10,
+          "mean": 33.525,
+          "median": 31.569,
+          "p95": 37.957,
+          "p99": 37.957,
+          "max": 37.957
+        },
+        "receiveUntilUsefulReply": {
+          "count": 10,
+          "mean": 106.033,
+          "median": 111.893,
+          "p95": 150.283,
+          "p99": 150.283,
+          "max": 150.283
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 65.696,
+        "repliesAcceptedPerSecond": 65.696
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 10
+        },
+        "outgoingStatuses": {
+          "sent": 10
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 10,
+        "peakRssMiB": 112.215,
+        "peakHeapMiB": 38.834,
+        "heapDeltaMiB": 4.378,
+        "cpuUserMs": 38.613,
+        "cpuSystemMs": 0.768,
+        "eventLoopDelayP95Ms": 11.002,
+        "eventLoopDelayMaxMs": 13.681
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 10,
+            "updateOne": 21,
+            "findOneAndUpdate": 1,
+            "exists": 30
+          },
+          "conversations": {
+            "findOneAndUpdate": 10,
+            "updateOne": 50,
+            "findOne": 60
+          },
+          "messages": {
+            "create": 10,
+            "updateMany": 1,
+            "distinct": 1,
+            "aggregate": 1,
+            "findOne": 90,
+            "updateOne": 70,
+            "exists": 40
+          },
+          "restaurants": {
+            "findOne": 20
+          },
+          "settings": {
+            "findOne": 10
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 7.903,
+        "simulatedAiCalls": 10,
+        "simulatedSends": 10,
+        "warnings": []
+      }
+    }
+  ],
+  "backendBuildSha256": "1167fcfa26b6da11a111ae6fdde0224d4ff360721431c9dbd595bbaa5bd82c1a",
+  "backendBuildFingerprintProvenance": "Fingerprint immediately after final release verification with unchanged dist."
+}

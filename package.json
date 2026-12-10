@@ -25,6 +25,20 @@
     "migrate:integration-contracts": "npm run build --workspace @menu-flow/backend && node Menu-Flow-backend/dist/scripts/migrate-integration-contracts.js --apply",
     "check:delivery-coverage": "npm run build --workspace @menu-flow/backend && node Menu-Flow-backend/dist/scripts/migrate-delivery-coverage.js",
     "migrate:delivery-coverage": "npm run build --workspace @menu-flow/backend && node Menu-Flow-backend/dist/scripts/migrate-delivery-coverage.js --apply",
-    "migrate:order-whatsapp": "npm run build --workspace @menu-flow/backend && node Menu-Flow-backend/dist/scripts/migrate-order-whatsapp.js"
+    "migrate:order-whatsapp": "npm run build --workspace @menu-flow/backend && node Menu-Flow-backend/dist/scripts/migrate-order-whatsapp.js",
+    "check:whatsapp-retention": "npm run build --workspace @menu-flow/backend && node Menu-Flow-backend/dist/scripts/migrate-whatsapp-retention.js",
+    "migrate:whatsapp-retention": "npm run build --workspace @menu-flow/backend && node Menu-Flow-backend/dist/scripts/migrate-whatsapp-retention.js --apply",
+    "test:ia360": "npm run test --workspace @menu-flow/backend && npm run test --workspace @menu-flow/frontend && node --test Menu-Flow-backend/test/*.offline.cjs scripts/ia360/harness.test.cjs",
+    "benchmark:ia360": "npm run build --workspace @menu-flow/backend && node scripts/ia360/load.cjs --dist Menu-Flow-backend/dist --label atualizado --suite full --out docs/auditoria-ia360/evidencias/performance-updated.json",
+    "stress:ia360": "npm run build --workspace @menu-flow/backend && node scripts/ia360/stress.cjs --dist Menu-Flow-backend/dist --phase 2 --soak 20 --rate 250 --out docs/auditoria-ia360/evidencias/stress-updated.json",
+    "corpus:ia360": "node scripts/ia360/conversation-cases.cjs docs/auditoria-ia360/conversational-cases.jsonl --template docs/auditoria-ia360/real-results-BLANK.jsonl"
+  },
+  "overrides": {
+    "mongoose": {
+      "mongodb": "^6.22.0"
+    },
+    "next": {
+      "postcss": "^8.5.28"
+    }
   }
 }

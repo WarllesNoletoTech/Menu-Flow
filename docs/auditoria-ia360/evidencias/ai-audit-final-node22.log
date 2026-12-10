@@ -1,0 +1,602 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: semantic handoff preserves active checkout: me transfere pra alguém que resolva isso
+ok 1 - semantic handoff preserves active checkout: me transfere pra alguém que resolva isso
+  ---
+  duration_ms: 59.401661
+  type: 'test'
+  ...
+# Subtest: semantic handoff preserves active checkout: pode me passar para quem está atendendo agora?
+ok 2 - semantic handoff preserves active checkout: pode me passar para quem está atendendo agora?
+  ---
+  duration_ms: 7.288447
+  type: 'test'
+  ...
+# Subtest: semantic handoff preserves active checkout: preciso de uma pessoa para resolver um problema
+ok 3 - semantic handoff preserves active checkout: preciso de uma pessoa para resolver um problema
+  ---
+  duration_ms: 8.459651
+  type: 'test'
+  ...
+# Subtest: service request is not stored as name
+ok 4 - service request is not stored as name
+  ---
+  duration_ms: 7.409574
+  type: 'test'
+  ...
+# Subtest: service request is not stored as address
+ok 5 - service request is not stored as address
+  ---
+  duration_ms: 7.988341
+  type: 'test'
+  ...
+# Subtest: a model-only handoff for uncertainty does not end an active conversation
+ok 6 - a model-only handoff for uncertainty does not end an active conversation
+  ---
+  duration_ms: 3.927483
+  type: 'test'
+  ...
+# Subtest: field parser leaves a service request to the interpreter: me passa para alguém
+ok 7 - field parser leaves a service request to the interpreter: me passa para alguém
+  ---
+  duration_ms: 0.479182
+  type: 'test'
+  ...
+# Subtest: field parser leaves a service request to the interpreter: consegue chamar uma pessoa
+ok 8 - field parser leaves a service request to the interpreter: consegue chamar uma pessoa
+  ---
+  duration_ms: 0.218711
+  type: 'test'
+  ...
+# Subtest: field parser leaves a service request to the interpreter: preciso falar com a equipe
+ok 9 - field parser leaves a service request to the interpreter: preciso falar com a equipe
+  ---
+  duration_ms: 0.404072
+  type: 'test'
+  ...
+# Subtest: valid names and literal street names remain accepted
+ok 10 - valid names and literal street names remain accepted
+  ---
+  duration_ms: 2.519831
+  type: 'test'
+  ...
+# Subtest: compact catalogue declares the omitted options instead of hiding them
+ok 11 - compact catalogue declares the omitted options instead of hiding them
+  ---
+  duration_ms: 0.426655
+  type: 'test'
+  ...
+# Subtest: option search reaches a real option omitted from the initial prompt
+ok 12 - option search reaches a real option omitted from the initial prompt
+  ---
+  duration_ms: 1.739147
+  type: 'test'
+  ...
+# Subtest: all 120 real options are reachable through bounded pages without duplicates
+ok 13 - all 120 real options are reachable through bounded pages without duplicates
+  ---
+  duration_ms: 2.65599
+  type: 'test'
+  ...
+# Subtest: option pagination does not disclose a foreign product or group
+ok 14 - option pagination does not disclose a foreign product or group
+  ---
+  duration_ms: 23.369622
+  type: 'test'
+  ...
+# Subtest: reject malformed option lookup {"produtoId":"dddddddddddddddddddddddd","pagina":0}
+ok 15 - reject malformed option lookup {"produtoId":"dddddddddddddddddddddddd","pagina":0}
+  ---
+  duration_ms: 0.570225
+  type: 'test'
+  ...
+# Subtest: reject malformed option lookup {"produtoId":"dddddddddddddddddddddddd","pagina":1.5}
+ok 16 - reject malformed option lookup {"produtoId":"dddddddddddddddddddddddd","pagina":1.5}
+  ---
+  duration_ms: 0.189788
+  type: 'test'
+  ...
+# Subtest: reject malformed option lookup {"produtoId":"dddddddddddddddddddddddd","pagina":1001}
+ok 17 - reject malformed option lookup {"produtoId":"dddddddddddddddddddddddd","pagina":1001}
+  ---
+  duration_ms: 0.236967
+  type: 'test'
+  ...
+# Subtest: reject malformed option lookup {"produtoId":"dddddddddddddddddddddddd","grupoId":"invalid"}
+ok 18 - reject malformed option lookup {"produtoId":"dddddddddddddddddddddddd","grupoId":"invalid"}
+  ---
+  duration_ms: 0.121728
+  type: 'test'
+  ...
+# Subtest: reject malformed option lookup {"produtoId":"dddddddddddddddddddddddd","busca":"xxxxxxxxxxxxxxxxxxxxxxxxxx
+ok 19 - reject malformed option lookup {"produtoId":"dddddddddddddddddddddddd","busca":"xxxxxxxxxxxxxxxxxxxxxxxxxx
+  ---
+  duration_ms: 0.106005
+  type: 'test'
+  ...
+# Subtest: reject malformed option lookup {"produtoId":"dddddddddddddddddddddddd","restaurantId":"aaaaaaaaaaaaaaaaaaa
+ok 20 - reject malformed option lookup {"produtoId":"dddddddddddddddddddddddd","restaurantId":"aaaaaaaaaaaaaaaaaaa
+  ---
+  duration_ms: 0.094438
+  type: 'test'
+  ...
+# Subtest: stale worker cannot overwrite a newer draft revision
+ok 21 - stale worker cannot overwrite a newer draft revision
+  ---
+  duration_ms: 5.4614
+  type: 'test'
+  ...
+# Subtest: successive saves by one owner advance the persistent revision
+ok 22 - successive saves by one owner advance the persistent revision
+  ---
+  duration_ms: 0.844588
+  type: 'test'
+  ...
+# Subtest: returning worker cannot write after a human mode round trip
+ok 23 - returning worker cannot write after a human mode round trip
+  ---
+  duration_ms: 0.413296
+  type: 'test'
+  ...
+# Subtest: expired owner cannot clear a draft or claim a confirmation
+ok 24 - expired owner cannot clear a draft or claim a confirmation
+  ---
+  duration_ms: 0.26615
+  type: 'test'
+  ...
+# Subtest: lost ownership while model is running prevents tool lookup and draft effects
+ok 25 - lost ownership while model is running prevents tool lookup and draft effects
+  ---
+  duration_ms: 0.481115
+  type: 'test'
+  ...
+# Subtest: guarded checkout still completes after consecutive state revisions
+ok 26 - guarded checkout still completes after consecutive state revisions
+  ---
+  duration_ms: 10.898164
+  type: 'test'
+  ...
+# Subtest: ownership lost during quote validation prevents order creation
+ok 27 - ownership lost during quote validation prevents order creation
+  ---
+  duration_ms: 3.187549
+  type: 'test'
+  ...
+# Subtest: a draft CAS conflict reaches the worker and cannot become a conventional fallback
+ok 28 - a draft CAS conflict reaches the worker and cannot become a conventional fallback
+  ---
+  duration_ms: 1.120161
+  type: 'test'
+  ...
+# Subtest: new inbound message before_claim defers confirmation without creating or locking the draft
+ok 29 - new inbound message before_claim defers confirmation without creating or locking the draft
+  ---
+  duration_ms: 11.816107
+  type: 'test'
+  ...
+# Subtest: new inbound message after_submitting defers confirmation without creating or locking the draft
+ok 30 - new inbound message after_submitting defers confirmation without creating or locking the draft
+  ---
+  duration_ms: 3.698618
+  type: 'test'
+  ...
+# Subtest: a failed latest-message check before_claim does not authorize a purchase
+ok 31 - a failed latest-message check before_claim does not authorize a purchase
+  ---
+  duration_ms: 2.090582
+  type: 'test'
+  ...
+# Subtest: a failed latest-message check after_submitting does not authorize a purchase
+ok 32 - a failed latest-message check after_submitting does not authorize a purchase
+  ---
+  duration_ms: 3.171255
+  type: 'test'
+  ...
+# Subtest: an ownership loss after create was invoked keeps the uncertain submission for reconciliation
+ok 33 - an ownership loss after create was invoked keeps the uncertain submission for reconciliation
+  ---
+  duration_ms: 2.91532
+  type: 'test'
+  ...
+# Subtest: budget consultation uses actual merchant catalogue: Açaís
+ok 34 - budget consultation uses actual merchant catalogue: Açaís
+  ---
+  duration_ms: 2.368901
+  type: 'test'
+  ...
+# Subtest: budget consultation uses actual merchant catalogue: Sorvetes
+ok 35 - budget consultation uses actual merchant catalogue: Sorvetes
+  ---
+  duration_ms: 1.14035
+  type: 'test'
+  ...
+# Subtest: budget consultation uses actual merchant catalogue: Espetinhos
+ok 36 - budget consultation uses actual merchant catalogue: Espetinhos
+  ---
+  duration_ms: 0.655139
+  type: 'test'
+  ...
+# Subtest: budget consultation uses actual merchant catalogue: Padaria
+ok 37 - budget consultation uses actual merchant catalogue: Padaria
+  ---
+  duration_ms: 0.662821
+  type: 'test'
+  ...
+# Subtest: budget consultation uses actual merchant catalogue: Gelados
+ok 38 - budget consultation uses actual merchant catalogue: Gelados
+  ---
+  duration_ms: 0.754706
+  type: 'test'
+  ...
+# Subtest: commercial catalogue retains excluded products and existing restricted-goods safeguards
+ok 39 - commercial catalogue retains excluded products and existing restricted-goods safeguards
+  ---
+  duration_ms: 0.181085
+  type: 'test'
+  ...
+# (node:13) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a busy tenant filling the wait queue cannot deny a free slot to a quiet tenant
+ok 40 - a busy tenant filling the wait queue cannot deny a free slot to a quiet tenant
+  ---
+  duration_ms: 2.900458
+  type: 'test'
+  ...
+# Subtest: deadline releases admission when a read-only ownership check hangs, without starting HTTP later
+ok 41 - deadline releases admission when a read-only ownership check hangs, without starting HTTP later
+  ---
+  duration_ms: 18.563506
+  type: 'test'
+  ...
+# Subtest: deadline while queued counts a timeout and leaves no waiter or capacity leak
+ok 42 - deadline while queued counts a timeout and leaves no waiter or capacity leak
+  ---
+  duration_ms: 28.469137
+  type: 'test'
+  ...
+# (node:19) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: provider admission caps global/tenant work and rotates to a quiet tenant
+ok 43 - provider admission caps global/tenant work and rotates to a quiet tenant
+  ---
+  duration_ms: 1.605752
+  type: 'test'
+  ...
+# Subtest: provider queue overload and canceled waiters free capacity without executing work
+ok 44 - provider queue overload and canceled waiters free capacity without executing work
+  ---
+  duration_ms: 0.699244
+  type: 'test'
+  ...
+# Subtest: provider control honors Retry-After without hidden retries or leaking keys
+ok 45 - provider control honors Retry-After without hidden retries or leaking keys
+  ---
+  duration_ms: 4.139103
+  type: 'test'
+  ...
+# Subtest: concurrent successful response cannot erase an active 429 cooldown
+ok 46 - concurrent successful response cannot erase an active 429 cooldown
+  ---
+  duration_ms: 6.620868
+  type: 'test'
+  ...
+# Subtest: provider control releases the slot on network failure and obeys external cancellation
+ok 47 - provider control releases the slot on network failure and obeys external cancellation
+  ---
+  duration_ms: 1.272174
+  type: 'test'
+  ...
+# Subtest: Retry-After accepts seconds and HTTP dates, never clamps long valid delays
+ok 48 - Retry-After accepts seconds and HTTP dates, never clamps long valid delays
+  ---
+  duration_ms: 0.323214
+  type: 'test'
+  ...
+# Subtest: diagnostic samples are bounded and ignore invalid samples and arbitrary labels
+ok 49 - diagnostic samples are bounded and ignore invalid samples and arbitrary labels
+  ---
+  duration_ms: 1.05811
+  type: 'test'
+  ...
+# Subtest: configured tariff overrides only that model and incomplete rates remain unknown
+ok 50 - configured tariff overrides only that model and incomplete rates remain unknown
+  ---
+  duration_ms: 0.440756
+  type: 'test'
+  ...
+# (node:20) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: numbered choices are contextual and accept spoken or typed options, not arbitrary numbers
+ok 51 - numbered choices are contextual and accept spoken or typed options, not arbitrary numbers
+  ---
+  duration_ms: 4.88825
+  type: 'test'
+  ...
+# Subtest: voice punctuation, spoken CEP digits, slang and quantity hints
+ok 52 - voice punctuation, spoken CEP digits, slang and quantity hints
+  ---
+  duration_ms: 4.283966
+  type: 'test'
+  ...
+# Subtest: ambiguous product model selection is blocked; a numbered choice builds the exact product and payment without provider
+ok 53 - ambiguous product model selection is blocked; a numbered choice builds the exact product and payment without provider
+  ---
+  duration_ms: 79.438241
+  type: 'test'
+  ...
+# Subtest: price consultation followed by a number does not add to cart until customer agrees
+ok 54 - price consultation followed by a number does not add to cart until customer agrees
+  ---
+  duration_ms: 23.761004
+  type: 'test'
+  ...
+# Subtest: numbered multi-flavor selection respects minimum, optional add-on, quantity and original product
+ok 55 - numbered multi-flavor selection respects minimum, optional add-on, quantity and original product
+  ---
+  duration_ms: 24.203744
+  type: 'test'
+  ...
+# Subtest: multiple distinct items across food and beverage categories reach the model and cart
+ok 56 - multiple distinct items across food and beverage categories reach the model and cart
+  ---
+  duration_ms: 3.771875
+  type: 'test'
+  ...
+# Subtest: a model classifying uncertainty as HUMAN does not silently pause an AI conversation
+ok 57 - a model classifying uncertainty as HUMAN does not silently pause an AI conversation
+  ---
+  duration_ms: 2.302813
+  type: 'test'
+  ...
+# Subtest: download refreshes an expired media URL once and never leaks credentials to an untrusted redirect
+ok 58 - download refreshes an expired media URL once and never leaks credentials to an untrusted redirect
+  ---
+  duration_ms: 6.623452
+  type: 'test'
+  ...
+# Subtest: trusted redirect is followed, forbidden provider response is not retried, safe diagnostics contain no raw error message
+ok 59 - trusted redirect is followed, forbidden provider response is not retried, safe diagnostics contain no raw error message
+  ---
+  duration_ms: 3.360132
+  type: 'test'
+  ...
+# Subtest: audio diagnostic is disabled and never calls a paid API
+ok 60 - audio diagnostic is disabled and never calls a paid API
+  ---
+  duration_ms: 0.647378
+  type: 'test'
+  ...
+# Subtest: session-based usage scope keeps daily and monthly limits independent
+ok 61 - session-based usage scope keeps daily and monthly limits independent
+  ---
+  duration_ms: 0.211029
+  type: 'test'
+  ...
+# Subtest: first audio requests text, no paid AI, next text resets the warning
+ok 62 - first audio requests text, no paid AI, next text resets the warning
+  ---
+  duration_ms: 5.250521
+  type: 'test'
+  ...
+# Subtest: second consecutive audio hands off and subsequent audio stays with staff
+ok 63 - second consecutive audio hands off and subsequent audio stays with staff
+  ---
+  duration_ms: 0.700626
+  type: 'test'
+  ...
+# Subtest: first audio preserves contextual numeric checkout; disabled, opted-out and human modes do not reply
+ok 64 - first audio preserves contextual numeric checkout; disabled, opted-out and human modes do not reply
+  ---
+  duration_ms: 1.844662
+  type: 'test'
+  ...
+# Subtest: different sent prompt cannot authorize prior quote; asks AI service to show new summary
+ok 65 - different sent prompt cannot authorize prior quote; asks AI service to show new summary
+  ---
+  duration_ms: 1.502281
+  type: 'test'
+  ...
+# Subtest: matching sent quote accepts confirmation
+ok 66 - matching sent quote accepts confirmation
+  ---
+  duration_ms: 0.753474
+  type: 'test'
+  ...
+# Subtest: catalog aliases support marmitas, acai, hamburgers, drinks and spelling suggestions
+ok 67 - catalog aliases support marmitas, acai, hamburgers, drinks and spelling suggestions
+  ---
+  duration_ms: 0.648981
+  type: 'test'
+  ...
+# Subtest: numbered options for non-pizza menu select the requested marmita or acai without guessing
+ok 68 - numbered options for non-pizza menu select the requested marmita or acai without guessing
+  ---
+  duration_ms: 11.38042
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Gostaria de fazer um pedido
+ok 69 - RC4.8 starts order naturally: Gostaria de fazer um pedido
+  ---
+  duration_ms: 0.10886
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Queria fazer um pedido
+ok 70 - RC4.8 starts order naturally: Queria fazer um pedido
+  ---
+  duration_ms: 0.044455
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Qro fazer um pedido
+ok 71 - RC4.8 starts order naturally: Qro fazer um pedido
+  ---
+  duration_ms: 0.119816
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Vamos pedir
+ok 72 - RC4.8 starts order naturally: Vamos pedir
+  ---
+  duration_ms: 0.10284
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Oi, boa noite! Gostaria de fazer um pedido
+ok 73 - RC4.8 starts order naturally: Oi, boa noite! Gostaria de fazer um pedido
+  ---
+  duration_ms: 0.11625
+  type: 'test'
+  ...
+# Subtest: RC4.8 order opening must not swallow details: Quero uma pizza
+ok 74 - RC4.8 order opening must not swallow details: Quero uma pizza
+  ---
+  duration_ms: 0.073067
+  type: 'test'
+  ...
+# Subtest: RC4.8 order opening must not swallow details: Gostaria de fazer um pedido de pizza
+ok 75 - RC4.8 order opening must not swallow details: Gostaria de fazer um pedido de pizza
+  ---
+  duration_ms: 0.105645
+  type: 'test'
+  ...
+# Subtest: RC4.8 order opening must not swallow details: Qual o valor do pedido?
+ok 76 - RC4.8 order opening must not swallow details: Qual o valor do pedido?
+  ---
+  duration_ms: 0.127657
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: Vou querer uma de 10 fatias
+ok 77 - RC4.8 slice selection: Vou querer uma de 10 fatias
+  ---
+  duration_ms: 0.531298
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: uma de dez fatias
+ok 78 - RC4.8 slice selection: uma de dez fatias
+  ---
+  duration_ms: 0.253871
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: quero uma pizza de 8 pedaços
+ok 79 - RC4.8 slice selection: quero uma pizza de 8 pedaços
+  ---
+  duration_ms: 0.187004
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: 10 fatias?
+ok 80 - RC4.8 slice selection: 10 fatias?
+  ---
+  duration_ms: 0.15037
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: quero duas pizzas
+ok 81 - RC4.8 slice selection: quero duas pizzas
+  ---
+  duration_ms: 0.149239
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: pizza de 10 fatias e coca
+ok 82 - RC4.8 slice selection: pizza de 10 fatias e coca
+  ---
+  duration_ms: 0.138854
+  type: 'test'
+  ...
+# Subtest: RC4.8 full screenshot conversation: 8 variants grouped, size understood, flavors answered, exact halves kept, no premature order
+ok 83 - RC4.8 full screenshot conversation: 8 variants grouped, size understood, flavors answered, exact halves kept, no premature order
+  ---
+  duration_ms: 35.175164
+  type: 'test'
+  ...
+# Subtest: RC4.8 flavor list can expand and numbered choices remain tied to what was displayed
+ok 84 - RC4.8 flavor list can expand and numbered choices remain tied to what was displayed
+  ---
+  duration_ms: 24.916908
+  type: 'test'
+  ...
+# Subtest: RC4.8 can identify correct pizza type from exact flavors directly after slice choice
+ok 85 - RC4.8 can identify correct pizza type from exact flavors directly after slice choice
+  ---
+  duration_ms: 18.953613
+  type: 'test'
+  ...
+# Subtest: RC4.8 unknown flavor keeps selected size and answers briefly without dumping menu
+ok 86 - RC4.8 unknown flavor keeps selected size and answers briefly without dumping menu
+  ---
+  duration_ms: 9.663014
+  type: 'test'
+  ...
+# Subtest: RC4.8 name selection supports natural halves and refuses unrecognized components
+ok 87 - RC4.8 name selection supports natural halves and refuses unrecognized components
+  ---
+  duration_ms: 0.375571
+  type: 'test'
+  ...
+# Subtest: RC4.8 slices only come from pizza name/description; no fixed size assumption
+ok 88 - RC4.8 slices only come from pizza name/description; no fixed size assumption
+  ---
+  duration_ms: 0.137542
+  type: 'test'
+  ...
+# Subtest: RC4.8 selecting salgada by name preserves 10 slices and starts flavor selection
+ok 89 - RC4.8 selecting salgada by name preserves 10 slices and starts flavor selection
+  ---
+  duration_ms: 5.895746
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice choice does not replace the requested quantity when the reply is just the size
+ok 90 - RC4.8 slice choice does not replace the requested quantity when the reply is just the size
+  ---
+  duration_ms: 5.180868
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 queued next number cannot select a stage whose prompt was not yet sent
+ok 91 - RC4.10.1 queued next number cannot select a stage whose prompt was not yet sent
+  ---
+  duration_ms: 1.076617
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 confirmation cannot authorize an unsent quote
+ok 92 - RC4.10.1 confirmation cannot authorize an unsent quote
+  ---
+  duration_ms: 0.514143
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 sent prompt with earlier timestamp allows contextual numeric selection
+ok 93 - RC4.10.1 sent prompt with earlier timestamp allows contextual numeric selection
+  ---
+  duration_ms: 0.412154
+  type: 'test'
+  ...
+# Subtest: RC9 short double-s cannot authorize a proposal belonging to another prompt
+ok 94 - RC9 short double-s cannot authorize a proposal belonging to another prompt
+  ---
+  duration_ms: 0.508755
+  type: 'test'
+  ...
+# Subtest: RC9 short double-s can reach AI with matching sent proposal
+ok 95 - RC9 short double-s can reach AI with matching sent proposal
+  ---
+  duration_ms: 1.357058
+  type: 'test'
+  ...
+# Subtest: RC10 blocks numerical selection without a persisted outgoing prompt
+ok 96 - RC10 blocks numerical selection without a persisted outgoing prompt
+  ---
+  duration_ms: 0.455998
+  type: 'test'
+  ...
+# Subtest: RC10 missing confirmation prompt reissues review instead of authorizing
+ok 97 - RC10 missing confirmation prompt reissues review instead of authorizing
+  ---
+  duration_ms: 0.363552
+  type: 'test'
+  ...
+1..97
+# tests 97
+# suites 0
+# pass 97
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1461.791435

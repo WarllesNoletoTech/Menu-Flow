@@ -1,0 +1,8 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"progress":{"phase":"progressive-20-per-second","completed":true,"admitted":39,"pending":0,"p95Ms":20.721}}
+{"progress":{"phase":"progressive-60-per-second","completed":true,"admitted":119,"pending":0,"p95Ms":10.371}}
+{"progress":{"phase":"progressive-120-per-second","completed":true,"admitted":239,"pending":0,"p95Ms":21.307}}
+{"progress":{"phase":"progressive-240-per-second","completed":true,"admitted":477,"pending":4,"p95Ms":31.068}}
+{"progress":{"phase":"short-soak","completed":true,"admitted":4980,"pending":1090,"p95Ms":3076.806}}
+{"kind":"offline-short-stress-and-soak","durationMs":36248.597673,"total":{"admittedIncoming":6154,"persistedIncoming":6154,"receivedIncoming":6154,"replies":6154,"modelCalls":6154,"missingIncoming":0,"duplicateExecution":0,"crossTenantMismatch":0,"failedOrUnknown":0,"pending":0,"latencyMs":{"count":6154,"mean":1528.202,"median":112.611,"p95":6838.253,"p99":7803.734,"max":8352.485}},"resources":{"peakHeapMiB":72.21513366699219,"peakRssMiB":167.4765625,"peakPending":1096,"oldestPendingAgeMaxMs":8278,"eventLoopDelayP95Ms":43.155455,"eventLoopDelayMaxMs":163.446783,"snapshots":[{"elapsedMs":2006.5856219999998,"heapMiB":38.61737060546875,"persistedDocuments":78},{"elapsedMs":4017.2132459999993,"heapMiB":35.17432403564453,"persistedDocuments":316},{"elapsedMs":6027.673345,"heapMiB":43.35809326171875,"persistedDocuments":794},{"elapsedMs":8029.618632000001,"heapMiB":45.57465362548828,"persistedDocuments":1748},{"elapsedMs":28554.780807,"heapMiB":68.83587646484375,"persistedDocuments":11218}]}}

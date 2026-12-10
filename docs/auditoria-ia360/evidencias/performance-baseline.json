@@ -1,0 +1,2912 @@
+{
+  "kind": "offline-application-orchestration-benchmark",
+  "generatedAt": "2026-12-10T17:33:54.577Z",
+  "node": "v22.24.0",
+  "platform": "linux x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logicalCpus": 9,
+  "hostname": "omitted",
+  "distLabel": "baseline-original",
+  "limitations": [
+    "Database is an in-memory test double, without MongoDB networking, journaling, replicas or query planning.",
+    "AI respond and Meta transport are deterministic simulated providers, not language-model quality or paid API latency.",
+    "Except production-poll-cadence and native-scheduler, scheduler is invoked every 10 ms for feasible large-scale local testing; shipped default timer may differ.",
+    "Request admission invokes the application handler directly, not HTTP parsing/signature verification.",
+    "Mock replies contain no real cart/order mutations; duplicate checks refer to input/turn/reply orchestration, not a full payment integration.",
+    "Heap deltas from short runs include garbage-collector scheduling and are not proof of leaks.",
+    "Session-cleanup sweeps are deferred to isolate message scheduling in this fixture.",
+    "AI admission control is not benchmarked here because ai.respond is replaced; it has separate regression tests.",
+    "These results cannot establish how many tenants the production infrastructure supports."
+  ],
+  "results": [
+    {
+      "name": "one-tenant-5-clients",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "one-tenant-5-clients",
+        "tenants": 1,
+        "clientsPerTenant": 5
+      },
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 5,
+        "distinctConversations": 5,
+        "uniqueIncoming": 5,
+        "webhookAttempts": 5,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "durationMs": 33.016,
+      "harnessWallDurationMs": 37.715,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 5,
+          "mean": 3.877,
+          "median": 3.77,
+          "p95": 4.336,
+          "p99": 4.336,
+          "max": 4.336
+        },
+        "queueUntilOperation": {
+          "count": 5,
+          "mean": 11.975,
+          "median": 8.429,
+          "p95": 26.619,
+          "p99": 26.619,
+          "max": 26.619
+        },
+        "simulatedAi": {
+          "count": 5,
+          "mean": 4.046,
+          "median": 4.055,
+          "p95": 4.939,
+          "p99": 4.939,
+          "max": 4.939
+        },
+        "simulatedTransport": {
+          "count": 5,
+          "mean": 1.374,
+          "median": 1.248,
+          "p95": 2.044,
+          "p99": 2.044,
+          "max": 2.044
+        },
+        "operation": {
+          "count": 5,
+          "mean": 9.596,
+          "median": 10.63,
+          "p95": 11.963,
+          "p99": 11.963,
+          "max": 11.963
+        },
+        "receiveUntilUsefulReply": {
+          "count": 5,
+          "mean": 23.452,
+          "median": 21.358,
+          "p95": 31.919,
+          "p99": 31.919,
+          "max": 31.919
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 151.442,
+        "repliesAcceptedPerSecond": 151.442
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 5
+        },
+        "outgoingStatuses": {
+          "sent": 5
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 5,
+        "peakRssMiB": 109.391,
+        "peakHeapMiB": 35.912,
+        "heapDeltaMiB": 2.049,
+        "cpuUserMs": 12.035,
+        "cpuSystemMs": 12.32,
+        "eventLoopDelayP95Ms": 10.502,
+        "eventLoopDelayMaxMs": 10.502
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 5,
+            "updateOne": 12,
+            "findOneAndUpdate": 2
+          },
+          "conversations": {
+            "findOneAndUpdate": 5,
+            "updateOne": 15,
+            "findOne": 15
+          },
+          "messages": {
+            "create": 5,
+            "updateMany": 4,
+            "distinct": 4,
+            "aggregate": 2,
+            "findOne": 25,
+            "updateOne": 35,
+            "exists": 5
+          },
+          "restaurants": {
+            "findOne": 10
+          },
+          "settings": {
+            "findOne": 5
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 6.749,
+        "simulatedAiCalls": 5,
+        "simulatedSends": 5,
+        "warnings": []
+      }
+    },
+    {
+      "name": "one-tenant-10-clients",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "one-tenant-10-clients",
+        "tenants": 1,
+        "clientsPerTenant": 10
+      },
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 10,
+        "distinctConversations": 10,
+        "uniqueIncoming": 10,
+        "webhookAttempts": 10,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "durationMs": 47.09,
+      "harnessWallDurationMs": 53.808,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 10,
+          "mean": 2.673,
+          "median": 2.656,
+          "p95": 2.776,
+          "p99": 2.776,
+          "max": 2.776
+        },
+        "queueUntilOperation": {
+          "count": 10,
+          "mean": 17.757,
+          "median": 23.572,
+          "p95": 33.735,
+          "p99": 33.735,
+          "max": 33.735
+        },
+        "simulatedAi": {
+          "count": 9,
+          "mean": 4.487,
+          "median": 3.73,
+          "p95": 9.366,
+          "p99": 9.366,
+          "max": 9.366
+        },
+        "simulatedTransport": {
+          "count": 10,
+          "mean": 1.432,
+          "median": 1.187,
+          "p95": 3.035,
+          "p99": 3.035,
+          "max": 3.035
+        },
+        "operation": {
+          "count": 10,
+          "mean": 5.674,
+          "median": 5.037,
+          "p95": 11.12,
+          "p99": 11.12,
+          "max": 11.12
+        },
+        "receiveUntilUsefulReply": {
+          "count": 10,
+          "mean": 25.213,
+          "median": 29.552,
+          "p95": 46.581,
+          "p99": 46.581,
+          "max": 46.581
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 212.357,
+        "repliesAcceptedPerSecond": 212.357
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 10
+        },
+        "outgoingStatuses": {
+          "sent": 10
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 10,
+        "peakRssMiB": 112.391,
+        "peakHeapMiB": 38.974,
+        "heapDeltaMiB": 2.954,
+        "cpuUserMs": 3.309,
+        "cpuSystemMs": 20.369,
+        "eventLoopDelayP95Ms": 10.994,
+        "eventLoopDelayMaxMs": 10.994
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 10,
+            "updateOne": 23,
+            "findOneAndUpdate": 3
+          },
+          "conversations": {
+            "findOneAndUpdate": 10,
+            "updateOne": 31,
+            "findOne": 30
+          },
+          "messages": {
+            "create": 10,
+            "updateMany": 6,
+            "distinct": 6,
+            "aggregate": 3,
+            "findOne": 50,
+            "updateOne": 71,
+            "exists": 10
+          },
+          "restaurants": {
+            "findOne": 20
+          },
+          "settings": {
+            "findOne": 9
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 9.468,
+        "simulatedAiCalls": 9,
+        "simulatedSends": 10,
+        "warnings": []
+      }
+    },
+    {
+      "name": "one-tenant-25-clients",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "one-tenant-25-clients",
+        "tenants": 1,
+        "clientsPerTenant": 25
+      },
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 25,
+        "distinctConversations": 25,
+        "uniqueIncoming": 25,
+        "webhookAttempts": 25,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "durationMs": 93.812,
+      "harnessWallDurationMs": 99.132,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 25,
+          "mean": 6.82,
+          "median": 6.813,
+          "p95": 6.966,
+          "p99": 6.991,
+          "max": 6.991
+        },
+        "queueUntilOperation": {
+          "count": 25,
+          "mean": 42.106,
+          "median": 48.871,
+          "p95": 78.574,
+          "p99": 88.276,
+          "max": 88.276
+        },
+        "simulatedAi": {
+          "count": 23,
+          "mean": 4.11,
+          "median": 3.676,
+          "p95": 9.547,
+          "p99": 9.61,
+          "max": 9.61
+        },
+        "simulatedTransport": {
+          "count": 25,
+          "mean": 1.191,
+          "median": 1.245,
+          "p95": 1.597,
+          "p99": 1.624,
+          "max": 1.624
+        },
+        "operation": {
+          "count": 25,
+          "mean": 4.306,
+          "median": 4.067,
+          "p95": 9.957,
+          "p99": 10.21,
+          "max": 10.21
+        },
+        "receiveUntilUsefulReply": {
+          "count": 25,
+          "mean": 47.723,
+          "median": 54.539,
+          "p95": 83.889,
+          "p99": 92.938,
+          "max": 92.938
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 266.491,
+        "repliesAcceptedPerSecond": 266.491
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 25
+        },
+        "outgoingStatuses": {
+          "sent": 25
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 25,
+        "peakRssMiB": 116.094,
+        "peakHeapMiB": 40.682,
+        "heapDeltaMiB": -3.007,
+        "cpuUserMs": 27.169,
+        "cpuSystemMs": 23.57,
+        "eventLoopDelayP95Ms": 10.707,
+        "eventLoopDelayMaxMs": 10.707
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 25,
+            "updateOne": 57,
+            "findOneAndUpdate": 7
+          },
+          "conversations": {
+            "findOneAndUpdate": 25,
+            "updateOne": 77,
+            "findOne": 75
+          },
+          "messages": {
+            "create": 25,
+            "updateMany": 10,
+            "distinct": 10,
+            "aggregate": 7,
+            "findOne": 125,
+            "updateOne": 177,
+            "exists": 25
+          },
+          "restaurants": {
+            "findOne": 50
+          },
+          "settings": {
+            "findOne": 23
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 13.019,
+        "simulatedAiCalls": 23,
+        "simulatedSends": 25,
+        "warnings": []
+      }
+    },
+    {
+      "name": "one-tenant-50-clients",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "one-tenant-50-clients",
+        "tenants": 1,
+        "clientsPerTenant": 50
+      },
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 50,
+        "distinctConversations": 50,
+        "uniqueIncoming": 50,
+        "webhookAttempts": 50,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "durationMs": 189.845,
+      "harnessWallDurationMs": 199.39,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 50,
+          "mean": 3.968,
+          "median": 2.59,
+          "p95": 6.516,
+          "p99": 6.551,
+          "max": 6.551
+        },
+        "queueUntilOperation": {
+          "count": 50,
+          "mean": 91.012,
+          "median": 94.919,
+          "p95": 165.301,
+          "p99": 175.469,
+          "max": 175.469
+        },
+        "simulatedAi": {
+          "count": 45,
+          "mean": 4.236,
+          "median": 3.642,
+          "p95": 9.57,
+          "p99": 9.964,
+          "max": 9.964
+        },
+        "simulatedTransport": {
+          "count": 50,
+          "mean": 1.18,
+          "median": 1.255,
+          "p95": 1.656,
+          "p99": 2.872,
+          "max": 2.872
+        },
+        "operation": {
+          "count": 50,
+          "mean": 4.35,
+          "median": 4.01,
+          "p95": 10.095,
+          "p99": 10.493,
+          "max": 10.493
+        },
+        "receiveUntilUsefulReply": {
+          "count": 50,
+          "mean": 96.671,
+          "median": 100.458,
+          "p95": 170.86,
+          "p99": 186.724,
+          "max": 186.724
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 263.373,
+        "repliesAcceptedPerSecond": 263.373
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 50
+        },
+        "outgoingStatuses": {
+          "sent": 50
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 50,
+        "peakRssMiB": 123.535,
+        "peakHeapMiB": 41.217,
+        "heapDeltaMiB": 4.025,
+        "cpuUserMs": 59.004,
+        "cpuSystemMs": 22.431,
+        "eventLoopDelayP95Ms": 12.198,
+        "eventLoopDelayMaxMs": 15.491
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 50,
+            "updateOne": 113,
+            "findOneAndUpdate": 13
+          },
+          "conversations": {
+            "findOneAndUpdate": 50,
+            "updateOne": 155,
+            "findOne": 150
+          },
+          "messages": {
+            "create": 50,
+            "updateMany": 19,
+            "distinct": 19,
+            "aggregate": 13,
+            "findOne": 250,
+            "updateOne": 355,
+            "exists": 50
+          },
+          "restaurants": {
+            "findOne": 100
+          },
+          "settings": {
+            "findOne": 45
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 22.99,
+        "simulatedAiCalls": 45,
+        "simulatedSends": 50,
+        "warnings": []
+      }
+    },
+    {
+      "name": "one-tenant-100-clients",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "one-tenant-100-clients",
+        "tenants": 1,
+        "clientsPerTenant": 100
+      },
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 100,
+        "distinctConversations": 100,
+        "uniqueIncoming": 100,
+        "webhookAttempts": 100,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "durationMs": 367.099,
+      "harnessWallDurationMs": 376.629,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 100,
+          "mean": 4.759,
+          "median": 2.172,
+          "p95": 10.841,
+          "p99": 10.926,
+          "max": 10.932
+        },
+        "queueUntilOperation": {
+          "count": 100,
+          "mean": 182.458,
+          "median": 179.114,
+          "p95": 340.339,
+          "p99": 340.588,
+          "max": 340.592
+        },
+        "simulatedAi": {
+          "count": 90,
+          "mean": 4.022,
+          "median": 3.527,
+          "p95": 9.374,
+          "p99": 9.635,
+          "max": 9.635
+        },
+        "simulatedTransport": {
+          "count": 100,
+          "mean": 1.261,
+          "median": 1.281,
+          "p95": 1.573,
+          "p99": 1.688,
+          "max": 1.794
+        },
+        "operation": {
+          "count": 100,
+          "mean": 3.983,
+          "median": 3.815,
+          "p95": 9.718,
+          "p99": 9.987,
+          "max": 10.153
+        },
+        "receiveUntilUsefulReply": {
+          "count": 100,
+          "mean": 187.823,
+          "median": 183.374,
+          "p95": 344.92,
+          "p99": 345.696,
+          "max": 351.732
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 272.406,
+        "repliesAcceptedPerSecond": 272.406
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 100
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 100,
+        "peakRssMiB": 126.539,
+        "peakHeapMiB": 44.193,
+        "heapDeltaMiB": -0.577,
+        "cpuUserMs": 149.008,
+        "cpuSystemMs": 5.945,
+        "eventLoopDelayP95Ms": 10.641,
+        "eventLoopDelayMaxMs": 11.19
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 100,
+            "updateOne": 225,
+            "findOneAndUpdate": 25
+          },
+          "conversations": {
+            "findOneAndUpdate": 100,
+            "updateOne": 310,
+            "findOne": 300
+          },
+          "messages": {
+            "create": 100,
+            "updateMany": 36,
+            "distinct": 36,
+            "aggregate": 25,
+            "findOne": 500,
+            "updateOne": 710,
+            "exists": 100
+          },
+          "restaurants": {
+            "findOne": 200
+          },
+          "settings": {
+            "findOne": 90
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 38.348,
+        "simulatedAiCalls": 90,
+        "simulatedSends": 100,
+        "warnings": []
+      }
+    },
+    {
+      "name": "one-tenant-200-clients",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "one-tenant-200-clients",
+        "tenants": 1,
+        "clientsPerTenant": 200
+      },
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 200,
+        "distinctConversations": 200,
+        "uniqueIncoming": 200,
+        "webhookAttempts": 200,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "durationMs": 753.189,
+      "harnessWallDurationMs": 762.746,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 200,
+          "mean": 3.595,
+          "median": 3.605,
+          "p95": 5.747,
+          "p99": 5.762,
+          "max": 5.769
+        },
+        "queueUntilOperation": {
+          "count": 200,
+          "mean": 372.894,
+          "median": 362.955,
+          "p95": 693.241,
+          "p99": 719.639,
+          "max": 719.649
+        },
+        "simulatedAi": {
+          "count": 180,
+          "mean": 4.04,
+          "median": 3.536,
+          "p95": 9.528,
+          "p99": 10.015,
+          "max": 10.843
+        },
+        "simulatedTransport": {
+          "count": 200,
+          "mean": 1.204,
+          "median": 1.251,
+          "p95": 1.569,
+          "p99": 1.634,
+          "max": 1.818
+        },
+        "operation": {
+          "count": 200,
+          "mean": 3.992,
+          "median": 3.81,
+          "p95": 9.862,
+          "p99": 10.456,
+          "max": 11.279
+        },
+        "receiveUntilUsefulReply": {
+          "count": 200,
+          "mean": 378.2,
+          "median": 374.206,
+          "p95": 698.896,
+          "p99": 724.443,
+          "max": 730.336
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 265.538,
+        "repliesAcceptedPerSecond": 265.538
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 200
+        },
+        "outgoingStatuses": {
+          "sent": 200
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 200,
+        "peakRssMiB": 131.691,
+        "peakHeapMiB": 42.94,
+        "heapDeltaMiB": -8.094,
+        "cpuUserMs": 209.385,
+        "cpuSystemMs": 44.145,
+        "eventLoopDelayP95Ms": 10.813,
+        "eventLoopDelayMaxMs": 10.985
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 200,
+            "updateOne": 450,
+            "findOneAndUpdate": 50
+          },
+          "conversations": {
+            "findOneAndUpdate": 200,
+            "updateOne": 620,
+            "findOne": 600
+          },
+          "messages": {
+            "create": 200,
+            "updateMany": 71,
+            "distinct": 71,
+            "aggregate": 50,
+            "findOne": 1000,
+            "updateOne": 1420,
+            "exists": 200
+          },
+          "restaurants": {
+            "findOne": 400
+          },
+          "settings": {
+            "findOne": 180
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 78.46,
+        "simulatedAiCalls": 180,
+        "simulatedSends": 200,
+        "warnings": []
+      }
+    },
+    {
+      "name": "multi-10-tenants-2-clients",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "multi-10-tenants-2-clients",
+        "tenants": 10,
+        "clientsPerTenant": 2
+      },
+      "dimensions": {
+        "registeredTenants": 10,
+        "activeTenants": 10,
+        "activeCustomers": 20,
+        "distinctConversations": 20,
+        "uniqueIncoming": 20,
+        "webhookAttempts": 20,
+        "peakAiConversations": 6,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 2,
+        "workers": 1
+      },
+      "durationMs": 45.485,
+      "harnessWallDurationMs": 54.818,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 20,
+          "mean": 0.717,
+          "median": 0.715,
+          "p95": 0.732,
+          "p99": 0.742,
+          "max": 0.742
+        },
+        "queueUntilOperation": {
+          "count": 20,
+          "mean": 15.329,
+          "median": 13.249,
+          "p95": 34.223,
+          "p99": 34.229,
+          "max": 34.229
+        },
+        "simulatedAi": {
+          "count": 18,
+          "mean": 4.039,
+          "median": 3.581,
+          "p95": 9.541,
+          "p99": 9.541,
+          "max": 9.541
+        },
+        "simulatedTransport": {
+          "count": 20,
+          "mean": 1.386,
+          "median": 1.366,
+          "p95": 1.636,
+          "p99": 1.642,
+          "max": 1.642
+        },
+        "operation": {
+          "count": 20,
+          "mean": 3.968,
+          "median": 3.852,
+          "p95": 9.625,
+          "p99": 9.789,
+          "max": 9.789
+        },
+        "receiveUntilUsefulReply": {
+          "count": 20,
+          "mean": 20.762,
+          "median": 18.692,
+          "p95": 35.649,
+          "p99": 45.332,
+          "max": 45.332
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 439.701,
+        "repliesAcceptedPerSecond": 439.701
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 20
+        },
+        "outgoingStatuses": {
+          "sent": 20
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 20,
+        "peakRssMiB": 131.633,
+        "peakHeapMiB": 36.437,
+        "heapDeltaMiB": 4.075,
+        "cpuUserMs": 8.856,
+        "cpuSystemMs": 0,
+        "eventLoopDelayP95Ms": 10.756,
+        "eventLoopDelayMaxMs": 10.756
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 20,
+            "updateOne": 50,
+            "findOneAndUpdate": 10
+          },
+          "conversations": {
+            "findOneAndUpdate": 20,
+            "updateOne": 62,
+            "findOne": 60
+          },
+          "messages": {
+            "create": 20,
+            "updateMany": 6,
+            "distinct": 6,
+            "aggregate": 10,
+            "findOne": 100,
+            "updateOne": 142,
+            "exists": 20
+          },
+          "restaurants": {
+            "findOne": 40
+          },
+          "settings": {
+            "findOne": 18
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 2.675,
+        "simulatedAiCalls": 18,
+        "simulatedSends": 20,
+        "warnings": []
+      }
+    },
+    {
+      "name": "multi-25-tenants-2-clients",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "multi-25-tenants-2-clients",
+        "tenants": 25,
+        "clientsPerTenant": 2
+      },
+      "dimensions": {
+        "registeredTenants": 25,
+        "activeTenants": 25,
+        "activeCustomers": 50,
+        "distinctConversations": 50,
+        "uniqueIncoming": 50,
+        "webhookAttempts": 50,
+        "peakAiConversations": 6,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 2,
+        "workers": 1
+      },
+      "durationMs": 99.97,
+      "harnessWallDurationMs": 105.297,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 50,
+          "mean": 0.991,
+          "median": 1.133,
+          "p95": 1.165,
+          "p99": 1.178,
+          "max": 1.178
+        },
+        "queueUntilOperation": {
+          "count": 50,
+          "mean": 44.295,
+          "median": 41.298,
+          "p95": 93.826,
+          "p99": 94.976,
+          "max": 94.976
+        },
+        "simulatedAi": {
+          "count": 45,
+          "mean": 4.129,
+          "median": 3.663,
+          "p95": 9.89,
+          "p99": 10.563,
+          "max": 10.563
+        },
+        "simulatedTransport": {
+          "count": 50,
+          "mean": 1.298,
+          "median": 1.289,
+          "p95": 1.917,
+          "p99": 2.321,
+          "max": 2.321
+        },
+        "operation": {
+          "count": 50,
+          "mean": 4.103,
+          "median": 3.923,
+          "p95": 10.356,
+          "p99": 10.995,
+          "max": 10.995
+        },
+        "receiveUntilUsefulReply": {
+          "count": 50,
+          "mean": 49.801,
+          "median": 46.887,
+          "p95": 97.463,
+          "p99": 99.769,
+          "max": 99.769
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 500.149,
+        "repliesAcceptedPerSecond": 500.149
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 50
+        },
+        "outgoingStatuses": {
+          "sent": 50
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 50,
+        "peakRssMiB": 131.883,
+        "peakHeapMiB": 42.734,
+        "heapDeltaMiB": -0.865,
+        "cpuUserMs": 23.726,
+        "cpuSystemMs": 2.523,
+        "eventLoopDelayP95Ms": 10.6,
+        "eventLoopDelayMaxMs": 10.6
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 50,
+            "updateOne": 125,
+            "findOneAndUpdate": 25
+          },
+          "conversations": {
+            "findOneAndUpdate": 50,
+            "updateOne": 155,
+            "findOne": 150
+          },
+          "messages": {
+            "create": 50,
+            "updateMany": 11,
+            "distinct": 11,
+            "aggregate": 25,
+            "findOne": 250,
+            "updateOne": 355,
+            "exists": 50
+          },
+          "restaurants": {
+            "findOne": 100
+          },
+          "settings": {
+            "findOne": 45
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 8.644,
+        "simulatedAiCalls": 45,
+        "simulatedSends": 50,
+        "warnings": []
+      }
+    },
+    {
+      "name": "multi-50-tenants-2-clients",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "multi-50-tenants-2-clients",
+        "tenants": 50,
+        "clientsPerTenant": 2
+      },
+      "dimensions": {
+        "registeredTenants": 50,
+        "activeTenants": 50,
+        "activeCustomers": 100,
+        "distinctConversations": 100,
+        "uniqueIncoming": 100,
+        "webhookAttempts": 100,
+        "peakAiConversations": 6,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 2,
+        "workers": 1
+      },
+      "durationMs": 212.489,
+      "harnessWallDurationMs": 216.926,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 100,
+          "mean": 1.901,
+          "median": 1.222,
+          "p95": 3.518,
+          "p99": 3.524,
+          "max": 3.528
+        },
+        "queueUntilOperation": {
+          "count": 100,
+          "mean": 100.764,
+          "median": 93.583,
+          "p95": 201.568,
+          "p99": 202.817,
+          "max": 202.822
+        },
+        "simulatedAi": {
+          "count": 90,
+          "mean": 4.188,
+          "median": 3.691,
+          "p95": 9.912,
+          "p99": 10.642,
+          "max": 10.642
+        },
+        "simulatedTransport": {
+          "count": 100,
+          "mean": 1.402,
+          "median": 1.369,
+          "p95": 1.981,
+          "p99": 2.21,
+          "max": 2.327
+        },
+        "operation": {
+          "count": 100,
+          "mean": 4.212,
+          "median": 3.951,
+          "p95": 9.638,
+          "p99": 10.996,
+          "max": 11.092
+        },
+        "receiveUntilUsefulReply": {
+          "count": 100,
+          "mean": 106.5,
+          "median": 99.581,
+          "p95": 207.282,
+          "p99": 208.614,
+          "max": 208.64
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 470.612,
+        "repliesAcceptedPerSecond": 470.612
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 100
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 100,
+        "peakRssMiB": 132.133,
+        "peakHeapMiB": 43.438,
+        "heapDeltaMiB": 2.314,
+        "cpuUserMs": 64.549,
+        "cpuSystemMs": 5.198,
+        "eventLoopDelayP95Ms": 12.829,
+        "eventLoopDelayMaxMs": 13.206
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 100,
+            "updateOne": 250,
+            "findOneAndUpdate": 50
+          },
+          "conversations": {
+            "findOneAndUpdate": 100,
+            "updateOne": 310,
+            "findOne": 300
+          },
+          "messages": {
+            "create": 100,
+            "updateMany": 21,
+            "distinct": 21,
+            "aggregate": 50,
+            "findOne": 500,
+            "updateOne": 710,
+            "exists": 100
+          },
+          "restaurants": {
+            "findOne": 200
+          },
+          "settings": {
+            "findOne": 90
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 22.606,
+        "simulatedAiCalls": 90,
+        "simulatedSends": 100,
+        "warnings": []
+      }
+    },
+    {
+      "name": "multi-100-tenants-2-clients",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "multi-100-tenants-2-clients",
+        "tenants": 100,
+        "clientsPerTenant": 2
+      },
+      "dimensions": {
+        "registeredTenants": 100,
+        "activeTenants": 100,
+        "activeCustomers": 200,
+        "distinctConversations": 200,
+        "uniqueIncoming": 200,
+        "webhookAttempts": 200,
+        "peakAiConversations": 6,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 2,
+        "workers": 1
+      },
+      "durationMs": 439.745,
+      "harnessWallDurationMs": 449.342,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 200,
+          "mean": 2.078,
+          "median": 1.56,
+          "p95": 4.047,
+          "p99": 4.061,
+          "max": 4.071
+        },
+        "queueUntilOperation": {
+          "count": 200,
+          "mean": 215.233,
+          "median": 204.924,
+          "p95": 397.34,
+          "p99": 417.746,
+          "max": 421.821
+        },
+        "simulatedAi": {
+          "count": 180,
+          "mean": 4.056,
+          "median": 3.571,
+          "p95": 9.905,
+          "p99": 10.697,
+          "max": 10.785
+        },
+        "simulatedTransport": {
+          "count": 200,
+          "mean": 1.319,
+          "median": 1.335,
+          "p95": 1.93,
+          "p99": 2.246,
+          "max": 2.645
+        },
+        "operation": {
+          "count": 200,
+          "mean": 4.09,
+          "median": 3.757,
+          "p95": 10.307,
+          "p99": 11.097,
+          "max": 11.489
+        },
+        "receiveUntilUsefulReply": {
+          "count": 200,
+          "mean": 220.752,
+          "median": 209.121,
+          "p95": 402.297,
+          "p99": 421.934,
+          "max": 433.054
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 454.809,
+        "repliesAcceptedPerSecond": 454.809
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 200
+        },
+        "outgoingStatuses": {
+          "sent": 200
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 200,
+        "peakRssMiB": 133.758,
+        "peakHeapMiB": 45.952,
+        "heapDeltaMiB": 4.899,
+        "cpuUserMs": 102.968,
+        "cpuSystemMs": 30.601,
+        "eventLoopDelayP95Ms": 11.338,
+        "eventLoopDelayMaxMs": 11.583
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 200,
+            "updateOne": 500,
+            "findOneAndUpdate": 100
+          },
+          "conversations": {
+            "findOneAndUpdate": 200,
+            "updateOne": 620,
+            "findOne": 600
+          },
+          "messages": {
+            "create": 200,
+            "updateMany": 42,
+            "distinct": 42,
+            "aggregate": 100,
+            "findOne": 1000,
+            "updateOne": 1420,
+            "exists": 200
+          },
+          "restaurants": {
+            "findOne": 400
+          },
+          "settings": {
+            "findOne": 180
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 50.012,
+        "simulatedAiCalls": 180,
+        "simulatedSends": 200,
+        "warnings": []
+      }
+    },
+    {
+      "name": "multi-250-tenants-2-clients",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "multi-250-tenants-2-clients",
+        "tenants": 250,
+        "clientsPerTenant": 2
+      },
+      "dimensions": {
+        "registeredTenants": 250,
+        "activeTenants": 250,
+        "activeCustomers": 500,
+        "distinctConversations": 500,
+        "uniqueIncoming": 500,
+        "webhookAttempts": 500,
+        "peakAiConversations": 6,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 2,
+        "workers": 1
+      },
+      "durationMs": 1124.592,
+      "harnessWallDurationMs": 1135.761,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 500,
+          "mean": 2.19,
+          "median": 1.95,
+          "p95": 5.249,
+          "p99": 5.466,
+          "max": 5.491
+        },
+        "queueUntilOperation": {
+          "count": 500,
+          "mean": 552.876,
+          "median": 526.996,
+          "p95": 1051.304,
+          "p99": 1088.992,
+          "max": 1090.56
+        },
+        "simulatedAi": {
+          "count": 450,
+          "mean": 4.227,
+          "median": 3.557,
+          "p95": 10.525,
+          "p99": 11.334,
+          "max": 12.556
+        },
+        "simulatedTransport": {
+          "count": 500,
+          "mean": 1.294,
+          "median": 1.331,
+          "p95": 1.956,
+          "p99": 2.556,
+          "max": 3.42
+        },
+        "operation": {
+          "count": 500,
+          "mean": 4.265,
+          "median": 3.835,
+          "p95": 10.946,
+          "p99": 12.314,
+          "max": 14.431
+        },
+        "receiveUntilUsefulReply": {
+          "count": 500,
+          "mean": 558.56,
+          "median": 531.603,
+          "p95": 1055.689,
+          "p99": 1093.856,
+          "max": 1101.396
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 444.606,
+        "repliesAcceptedPerSecond": 444.606
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 500
+        },
+        "outgoingStatuses": {
+          "sent": 500
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 500,
+        "peakRssMiB": 141.406,
+        "peakHeapMiB": 51.168,
+        "heapDeltaMiB": 3.637,
+        "cpuUserMs": 429.639,
+        "cpuSystemMs": 70.874,
+        "eventLoopDelayP95Ms": 11.96,
+        "eventLoopDelayMaxMs": 13.943
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 500,
+            "updateOne": 1250,
+            "findOneAndUpdate": 250
+          },
+          "conversations": {
+            "findOneAndUpdate": 500,
+            "updateOne": 1550,
+            "findOne": 1500
+          },
+          "messages": {
+            "create": 500,
+            "updateMany": 102,
+            "distinct": 102,
+            "aggregate": 250,
+            "findOne": 2500,
+            "updateOne": 3550,
+            "exists": 500
+          },
+          "restaurants": {
+            "findOne": 1000
+          },
+          "settings": {
+            "findOne": 450
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 182.071,
+        "simulatedAiCalls": 450,
+        "simulatedSends": 500,
+        "warnings": []
+      }
+    },
+    {
+      "name": "multi-500-tenants-2-clients",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "multi-500-tenants-2-clients",
+        "tenants": 500,
+        "clientsPerTenant": 2
+      },
+      "dimensions": {
+        "registeredTenants": 500,
+        "activeTenants": 500,
+        "activeCustomers": 1000,
+        "distinctConversations": 1000,
+        "uniqueIncoming": 1000,
+        "webhookAttempts": 1000,
+        "peakAiConversations": 6,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 2,
+        "workers": 1
+      },
+      "durationMs": 2359.379,
+      "harnessWallDurationMs": 2370.069,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 1000,
+          "mean": 2.81,
+          "median": 2.717,
+          "p95": 5.028,
+          "p99": 5.24,
+          "max": 5.254
+        },
+        "queueUntilOperation": {
+          "count": 1000,
+          "mean": 1171.169,
+          "median": 1115.472,
+          "p95": 2201.646,
+          "p99": 2270.592,
+          "max": 2321.098
+        },
+        "simulatedAi": {
+          "count": 900,
+          "mean": 4.242,
+          "median": 3.425,
+          "p95": 11.113,
+          "p99": 11.808,
+          "max": 12.413
+        },
+        "simulatedTransport": {
+          "count": 1000,
+          "mean": 1.371,
+          "median": 1.472,
+          "p95": 1.874,
+          "p99": 2.166,
+          "max": 2.523
+        },
+        "operation": {
+          "count": 1000,
+          "mean": 4.289,
+          "median": 3.79,
+          "p95": 11.62,
+          "p99": 12.373,
+          "max": 12.913
+        },
+        "receiveUntilUsefulReply": {
+          "count": 1000,
+          "mean": 1176.983,
+          "median": 1121.858,
+          "p95": 2207.743,
+          "p99": 2281.426,
+          "max": 2327.557
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 423.84,
+        "repliesAcceptedPerSecond": 423.84
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 1000
+        },
+        "outgoingStatuses": {
+          "sent": 1000
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 1000,
+        "peakRssMiB": 146.828,
+        "peakHeapMiB": 55.512,
+        "heapDeltaMiB": -1.696,
+        "cpuUserMs": 1105.904,
+        "cpuSystemMs": 40.354,
+        "eventLoopDelayP95Ms": 12.583,
+        "eventLoopDelayMaxMs": 14.287
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 1000,
+            "updateOne": 2500,
+            "findOneAndUpdate": 500
+          },
+          "conversations": {
+            "findOneAndUpdate": 1000,
+            "updateOne": 3100,
+            "findOne": 3000
+          },
+          "messages": {
+            "create": 1000,
+            "updateMany": 202,
+            "distinct": 202,
+            "aggregate": 500,
+            "findOne": 5000,
+            "updateOne": 7100,
+            "exists": 1000
+          },
+          "restaurants": {
+            "findOne": 2000
+          },
+          "settings": {
+            "findOne": 900
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 558.103,
+        "simulatedAiCalls": 900,
+        "simulatedSends": 1000,
+        "warnings": []
+      }
+    },
+    {
+      "name": "multi-1000-tenants-2-clients",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "multi-1000-tenants-2-clients",
+        "tenants": 1000,
+        "clientsPerTenant": 2
+      },
+      "dimensions": {
+        "registeredTenants": 1000,
+        "activeTenants": 1000,
+        "activeCustomers": 2000,
+        "distinctConversations": 2000,
+        "uniqueIncoming": 2000,
+        "webhookAttempts": 2000,
+        "peakAiConversations": 6,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 2,
+        "workers": 1
+      },
+      "durationMs": 5363.376,
+      "harnessWallDurationMs": 5374.444,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 2000,
+          "mean": 3.951,
+          "median": 3.974,
+          "p95": 5.979,
+          "p99": 7.459,
+          "max": 7.565
+        },
+        "queueUntilOperation": {
+          "count": 2000,
+          "mean": 2713.423,
+          "median": 2576.617,
+          "p95": 5013.954,
+          "p99": 5196.901,
+          "max": 5293.389
+        },
+        "simulatedAi": {
+          "count": 1800,
+          "mean": 4.503,
+          "median": 3.57,
+          "p95": 11.974,
+          "p99": 13.477,
+          "max": 49.733
+        },
+        "simulatedTransport": {
+          "count": 2000,
+          "mean": 1.558,
+          "median": 1.532,
+          "p95": 2.123,
+          "p99": 3.328,
+          "max": 45.077
+        },
+        "operation": {
+          "count": 2000,
+          "mean": 4.599,
+          "median": 3.946,
+          "p95": 12.508,
+          "p99": 14.234,
+          "max": 50.567
+        },
+        "receiveUntilUsefulReply": {
+          "count": 2000,
+          "mean": 2719.752,
+          "median": 2581.96,
+          "p95": 5028.09,
+          "p99": 5203.868,
+          "max": 5307.842
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 372.899,
+        "repliesAcceptedPerSecond": 372.899
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 2000
+        },
+        "outgoingStatuses": {
+          "sent": 2000
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 2000,
+        "peakRssMiB": 165.031,
+        "peakHeapMiB": 71.116,
+        "heapDeltaMiB": 0.456,
+        "cpuUserMs": 3210.593,
+        "cpuSystemMs": 163.279,
+        "eventLoopDelayP95Ms": 14.533,
+        "eventLoopDelayMaxMs": 65.929
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 2000,
+            "updateOne": 5000,
+            "findOneAndUpdate": 1000
+          },
+          "conversations": {
+            "findOneAndUpdate": 2000,
+            "updateOne": 6200,
+            "findOne": 6000
+          },
+          "messages": {
+            "create": 2000,
+            "updateMany": 407,
+            "distinct": 407,
+            "aggregate": 1000,
+            "findOne": 10000,
+            "updateOne": 14200,
+            "exists": 2000
+          },
+          "restaurants": {
+            "findOne": 4000
+          },
+          "settings": {
+            "findOne": 1800
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 2040.897,
+        "simulatedAiCalls": 1800,
+        "simulatedSends": 2000,
+        "warnings": []
+      }
+    },
+    {
+      "name": "noisy-neighbor",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "noisy-neighbor",
+        "tenants": 21,
+        "clientCounts": [
+          200,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "noisy": true
+      },
+      "dimensions": {
+        "registeredTenants": 21,
+        "activeTenants": 21,
+        "activeCustomers": 240,
+        "distinctConversations": 240,
+        "uniqueIncoming": 240,
+        "webhookAttempts": 240,
+        "peakAiConversations": 8,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "durationMs": 835.699,
+      "harnessWallDurationMs": 844.337,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 240,
+          "mean": 3.525,
+          "median": 3.032,
+          "p95": 8.89,
+          "p99": 8.907,
+          "max": 8.912
+        },
+        "queueUntilOperation": {
+          "count": 240,
+          "mean": 381.654,
+          "median": 370.261,
+          "p95": 763.745,
+          "p99": 801.851,
+          "max": 801.86
+        },
+        "simulatedAi": {
+          "count": 216,
+          "mean": 4.026,
+          "median": 3.488,
+          "p95": 9.474,
+          "p99": 10.401,
+          "max": 19.165
+        },
+        "simulatedTransport": {
+          "count": 240,
+          "mean": 1.267,
+          "median": 1.285,
+          "p95": 1.753,
+          "p99": 2.336,
+          "max": 3.947
+        },
+        "operation": {
+          "count": 240,
+          "mean": 3.979,
+          "median": 3.749,
+          "p95": 9.719,
+          "p99": 10.827,
+          "max": 19.676
+        },
+        "receiveUntilUsefulReply": {
+          "count": 240,
+          "mean": 387.035,
+          "median": 381.335,
+          "p95": 769.353,
+          "p99": 806.152,
+          "max": 813.235
+        },
+        "healthyTenantUsefulReply": {
+          "count": 40,
+          "mean": 50.616,
+          "median": 45.881,
+          "p95": 89.581,
+          "p99": 96.335,
+          "max": 96.335
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 287.185,
+        "repliesAcceptedPerSecond": 287.185
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 240
+        },
+        "outgoingStatuses": {
+          "sent": 240
+        },
+        "failureReasons": []
+      },
+      "fairness": {
+        "healthyTenantServedBeforeNoisyTenantFinished": true
+      },
+      "resource": {
+        "peakPendingMessages": 240,
+        "peakRssMiB": 166.965,
+        "peakHeapMiB": 60.771,
+        "heapDeltaMiB": 1.9,
+        "cpuUserMs": 250.396,
+        "cpuSystemMs": 16.612,
+        "eventLoopDelayP95Ms": 10.945,
+        "eventLoopDelayMaxMs": 18.989
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 240,
+            "updateOne": 550,
+            "findOneAndUpdate": 70
+          },
+          "conversations": {
+            "findOneAndUpdate": 240,
+            "updateOne": 744,
+            "findOne": 720
+          },
+          "messages": {
+            "create": 240,
+            "updateMany": 77,
+            "distinct": 77,
+            "aggregate": 70,
+            "findOne": 1200,
+            "updateOne": 1704,
+            "exists": 240
+          },
+          "restaurants": {
+            "findOne": 480
+          },
+          "settings": {
+            "findOne": 216
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 111.99,
+        "simulatedAiCalls": 216,
+        "simulatedSends": 240,
+        "warnings": []
+      }
+    },
+    {
+      "name": "slow-conversation",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "slow-conversation",
+        "tenants": 1,
+        "clientsPerTenant": 25,
+        "slowFirst": 300
+      },
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 25,
+        "distinctConversations": 25,
+        "uniqueIncoming": 25,
+        "webhookAttempts": 25,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "durationMs": 392.168,
+      "harnessWallDurationMs": 397.859,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 25,
+          "mean": 0.913,
+          "median": 0.912,
+          "p95": 0.926,
+          "p99": 0.935,
+          "max": 0.935
+        },
+        "queueUntilOperation": {
+          "count": 25,
+          "mean": 290.045,
+          "median": 345.288,
+          "p95": 375.758,
+          "p99": 386.951,
+          "max": 386.951
+        },
+        "simulatedAi": {
+          "count": 23,
+          "mean": 16.688,
+          "median": 3.418,
+          "p95": 9.148,
+          "p99": 300.689,
+          "max": 300.689
+        },
+        "simulatedTransport": {
+          "count": 25,
+          "mean": 1.264,
+          "median": 1.276,
+          "p95": 1.432,
+          "p99": 1.432,
+          "max": 1.432
+        },
+        "operation": {
+          "count": 25,
+          "mean": 15.678,
+          "median": 3.704,
+          "p95": 9.446,
+          "p99": 301.189,
+          "max": 301.189
+        },
+        "receiveUntilUsefulReply": {
+          "count": 25,
+          "mean": 307.085,
+          "median": 350.308,
+          "p95": 380.945,
+          "p99": 391.823,
+          "max": 391.823
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 63.748,
+        "repliesAcceptedPerSecond": 63.748
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 25
+        },
+        "outgoingStatuses": {
+          "sent": 25
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 25,
+        "peakRssMiB": 163.391,
+        "peakHeapMiB": 60.217,
+        "heapDeltaMiB": 6.448,
+        "cpuUserMs": 24.273,
+        "cpuSystemMs": 0.133,
+        "eventLoopDelayP95Ms": 10.494,
+        "eventLoopDelayMaxMs": 10.895
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 25,
+            "updateOne": 57,
+            "findOneAndUpdate": 7
+          },
+          "conversations": {
+            "findOneAndUpdate": 25,
+            "updateOne": 77,
+            "findOne": 75
+          },
+          "messages": {
+            "create": 25,
+            "updateMany": 39,
+            "distinct": 39,
+            "aggregate": 7,
+            "findOne": 125,
+            "updateOne": 177,
+            "exists": 25
+          },
+          "restaurants": {
+            "findOne": 50
+          },
+          "settings": {
+            "findOne": 23
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 6.512,
+        "simulatedAiCalls": 23,
+        "simulatedSends": 25,
+        "warnings": []
+      }
+    },
+    {
+      "name": "two-workers-duplicates",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": true,
+        "name": "two-workers-duplicates",
+        "tenants": 25,
+        "clientsPerTenant": 4,
+        "workers": 2,
+        "duplicates": true
+      },
+      "dimensions": {
+        "registeredTenants": 25,
+        "activeTenants": 25,
+        "activeCustomers": 100,
+        "distinctConversations": 100,
+        "uniqueIncoming": 100,
+        "webhookAttempts": 150,
+        "peakAiConversations": 16,
+        "peakScheduledTenants": 6,
+        "peakAiPerTenant": 4,
+        "workers": 2
+      },
+      "durationMs": 115.984,
+      "harnessWallDurationMs": 124.503,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 150,
+          "mean": 1.515,
+          "median": 1.554,
+          "p95": 3.167,
+          "p99": 3.175,
+          "max": 3.178
+        },
+        "queueUntilOperation": {
+          "count": 100,
+          "mean": 50.12,
+          "median": 48.58,
+          "p95": 100.258,
+          "p99": 105.034,
+          "max": 105.037
+        },
+        "simulatedAi": {
+          "count": 90,
+          "mean": 5.582,
+          "median": 3.989,
+          "p95": 10.855,
+          "p99": 25.784,
+          "max": 25.784
+        },
+        "simulatedTransport": {
+          "count": 100,
+          "mean": 2.199,
+          "median": 1.71,
+          "p95": 3.792,
+          "p99": 8.516,
+          "max": 17.291
+        },
+        "operation": {
+          "count": 100,
+          "mean": 7.324,
+          "median": 5.353,
+          "p95": 15.833,
+          "p99": 21.061,
+          "max": 26.492
+        },
+        "receiveUntilUsefulReply": {
+          "count": 100,
+          "mean": 59.723,
+          "median": 62.286,
+          "p95": 107.919,
+          "p99": 110.731,
+          "max": 110.749
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 862.186,
+        "repliesAcceptedPerSecond": 862.186
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 100
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 100,
+        "peakRssMiB": 164.016,
+        "peakHeapMiB": 60.757,
+        "heapDeltaMiB": -1.17,
+        "cpuUserMs": 68.707,
+        "cpuSystemMs": 1.574,
+        "eventLoopDelayP95Ms": 18.678,
+        "eventLoopDelayMaxMs": 18.678
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 150,
+            "updateOne": 225,
+            "findOneAndUpdate": 40
+          },
+          "conversations": {
+            "findOneAndUpdate": 150,
+            "updateOne": 360,
+            "findOne": 300
+          },
+          "messages": {
+            "create": 150,
+            "updateMany": 22,
+            "distinct": 22,
+            "aggregate": 25,
+            "findOne": 500,
+            "updateOne": 710,
+            "exists": 100
+          },
+          "restaurants": {
+            "findOne": 200
+          },
+          "settings": {
+            "findOne": 90
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 23.974,
+        "simulatedAiCalls": 90,
+        "simulatedSends": 100,
+        "warnings": []
+      }
+    },
+    {
+      "name": "fragment-bursts",
+      "config": {
+        "providerDelayMs": 3,
+        "transportDelayMs": 1,
+        "pollMs": 10,
+        "mixed": false,
+        "name": "fragment-bursts",
+        "tenants": 5,
+        "clientsPerTenant": 5,
+        "fragments": true,
+        "burstMs": 50,
+        "outOfOrder": true
+      },
+      "dimensions": {
+        "registeredTenants": 5,
+        "activeTenants": 5,
+        "activeCustomers": 25,
+        "distinctConversations": 25,
+        "uniqueIncoming": 100,
+        "webhookAttempts": 25,
+        "peakAiConversations": 12,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "durationMs": 108.393,
+      "harnessWallDurationMs": 114.412,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 25,
+          "mean": 4.129,
+          "median": 4.114,
+          "p95": 4.23,
+          "p99": 4.244,
+          "max": 4.244
+        },
+        "queueUntilOperation": {
+          "count": 25,
+          "mean": 70.245,
+          "median": 71.117,
+          "p95": 92.099,
+          "p99": 102.633,
+          "max": 102.633
+        },
+        "simulatedAi": {
+          "count": 25,
+          "mean": 4.26,
+          "median": 4.201,
+          "p95": 5.531,
+          "p99": 5.629,
+          "max": 5.629
+        },
+        "simulatedTransport": {
+          "count": 25,
+          "mean": 2.001,
+          "median": 2.117,
+          "p95": 2.577,
+          "p99": 2.579,
+          "max": 2.579
+        },
+        "operation": {
+          "count": 25,
+          "mean": 5.79,
+          "median": 5.319,
+          "p95": 8.569,
+          "p99": 8.695,
+          "max": 8.695
+        },
+        "receiveUntilUsefulReply": {
+          "count": 100,
+          "mean": 78.164,
+          "median": 78.997,
+          "p95": 97.542,
+          "p99": 108.111,
+          "max": 108.111
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 922.568,
+        "repliesAcceptedPerSecond": 230.642
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 25
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 100,
+        "peakRssMiB": 164.141,
+        "peakHeapMiB": 63.139,
+        "heapDeltaMiB": -8.116,
+        "cpuUserMs": 52.619,
+        "cpuSystemMs": 0.218,
+        "eventLoopDelayP95Ms": 11.854,
+        "eventLoopDelayMaxMs": 11.854
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 25,
+            "updateOne": 150,
+            "findOneAndUpdate": 25
+          },
+          "conversations": {
+            "findOneAndUpdate": 100,
+            "updateOne": 150,
+            "findOne": 160
+          },
+          "messages": {
+            "create": 100,
+            "updateMany": 11,
+            "distinct": 11,
+            "aggregate": 25,
+            "findOne": 245,
+            "find": 110,
+            "updateOne": 275,
+            "exists": 25
+          },
+          "restaurants": {
+            "findOne": 50
+          },
+          "settings": {
+            "findOne": 25
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 13.879,
+        "simulatedAiCalls": 25,
+        "simulatedSends": 25,
+        "warnings": []
+      }
+    },
+    {
+      "name": "production-poll-cadence",
+      "config": {
+        "providerDelayMs": 30,
+        "transportDelayMs": 5,
+        "pollMs": 2000,
+        "mixed": false,
+        "name": "production-poll-cadence",
+        "tenants": 1,
+        "clientsPerTenant": 10
+      },
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 10,
+        "distinctConversations": 10,
+        "uniqueIncoming": 10,
+        "webhookAttempts": 10,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "durationMs": 4044.633,
+      "harnessWallDurationMs": 6009.045,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 10,
+          "mean": 5.813,
+          "median": 5.804,
+          "p95": 5.882,
+          "p99": 5.882,
+          "max": 5.882
+        },
+        "queueUntilOperation": {
+          "count": 10,
+          "mean": 1607.116,
+          "median": 2007.203,
+          "p95": 4008.422,
+          "p99": 4008.422,
+          "max": 4008.422
+        },
+        "simulatedAi": {
+          "count": 10,
+          "mean": 30.447,
+          "median": 30.203,
+          "p95": 31.479,
+          "p99": 31.479,
+          "max": 31.479
+        },
+        "simulatedTransport": {
+          "count": 10,
+          "mean": 5.055,
+          "median": 4.981,
+          "p95": 5.91,
+          "p99": 5.91,
+          "max": 5.91
+        },
+        "operation": {
+          "count": 10,
+          "mean": 30.879,
+          "median": 30.644,
+          "p95": 32,
+          "p99": 32,
+          "max": 32
+        },
+        "receiveUntilUsefulReply": {
+          "count": 10,
+          "mean": 1643.207,
+          "median": 2042.959,
+          "p95": 4044.302,
+          "p99": 4044.302,
+          "max": 4044.302
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 2.472,
+        "repliesAcceptedPerSecond": 2.472
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 10
+        },
+        "outgoingStatuses": {
+          "sent": 10
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 10,
+        "peakRssMiB": 163.953,
+        "peakHeapMiB": 53.955,
+        "heapDeltaMiB": 2.023,
+        "cpuUserMs": 58.657,
+        "cpuSystemMs": 6.131,
+        "eventLoopDelayP95Ms": 10.306,
+        "eventLoopDelayMaxMs": 14.688
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 10,
+            "updateOne": 23,
+            "findOneAndUpdate": 3
+          },
+          "conversations": {
+            "findOneAndUpdate": 10,
+            "updateOne": 30,
+            "findOne": 30
+          },
+          "messages": {
+            "create": 10,
+            "updateMany": 4,
+            "distinct": 4,
+            "aggregate": 3,
+            "findOne": 50,
+            "updateOne": 70,
+            "exists": 10
+          },
+          "restaurants": {
+            "findOne": 20
+          },
+          "settings": {
+            "findOne": 10
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 8.129,
+        "simulatedAiCalls": 10,
+        "simulatedSends": 10,
+        "warnings": []
+      }
+    },
+    {
+      "name": "native-scheduler",
+      "config": {
+        "providerDelayMs": 30,
+        "transportDelayMs": 5,
+        "pollMs": 10,
+        "mixed": false,
+        "name": "native-scheduler",
+        "tenants": 1,
+        "clientsPerTenant": 10,
+        "useNativeScheduler": true
+      },
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 10,
+        "distinctConversations": 10,
+        "uniqueIncoming": 10,
+        "webhookAttempts": 10,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "durationMs": 6038.463,
+      "harnessWallDurationMs": 6040.711,
+      "metricsMs": {
+        "webhookHandler": {
+          "count": 10,
+          "mean": 0.708,
+          "median": 0.705,
+          "p95": 0.734,
+          "p99": 0.734,
+          "max": 0.734
+        },
+        "queueUntilOperation": {
+          "count": 10,
+          "mean": 3606.339,
+          "median": 4013.331,
+          "p95": 6001.573,
+          "p99": 6001.573,
+          "max": 6001.573
+        },
+        "simulatedAi": {
+          "count": 10,
+          "mean": 31.056,
+          "median": 30.446,
+          "p95": 34.036,
+          "p99": 34.036,
+          "max": 34.036
+        },
+        "simulatedTransport": {
+          "count": 10,
+          "mean": 5.289,
+          "median": 5.224,
+          "p95": 5.697,
+          "p99": 5.697,
+          "max": 5.697
+        },
+        "operation": {
+          "count": 10,
+          "mean": 32.534,
+          "median": 30.924,
+          "p95": 36.716,
+          "p99": 36.716,
+          "max": 36.716
+        },
+        "receiveUntilUsefulReply": {
+          "count": 10,
+          "mean": 3644.632,
+          "median": 4054.093,
+          "p95": 6037.594,
+          "p99": 6037.594,
+          "max": 6037.594
+        },
+        "healthyTenantUsefulReply": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "throughput": {
+        "incomingProcessedPerSecond": 1.656,
+        "repliesAcceptedPerSecond": 1.656
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 10
+        },
+        "outgoingStatuses": {
+          "sent": 10
+        },
+        "failureReasons": []
+      },
+      "resource": {
+        "peakPendingMessages": 10,
+        "peakRssMiB": 164.078,
+        "peakHeapMiB": 57.168,
+        "heapDeltaMiB": 3,
+        "cpuUserMs": 154.611,
+        "cpuSystemMs": 28.721,
+        "eventLoopDelayP95Ms": 10.412,
+        "eventLoopDelayMaxMs": 39.453
+      },
+      "testDouble": {
+        "databaseCalls": {
+          "connections": {
+            "findOne": 10,
+            "updateOne": 23,
+            "findOneAndUpdate": 3
+          },
+          "conversations": {
+            "findOneAndUpdate": 10,
+            "updateOne": 30,
+            "findOne": 30
+          },
+          "messages": {
+            "create": 10,
+            "updateMany": 3,
+            "distinct": 3,
+            "aggregate": 3,
+            "findOne": 50,
+            "updateOne": 70,
+            "exists": 10
+          },
+          "restaurants": {
+            "findOne": 20
+          },
+          "settings": {
+            "findOne": 10
+          },
+          "orders": {}
+        },
+        "databaseSynchronousWorkMs": 7.379,
+        "simulatedAiCalls": 10,
+        "simulatedSends": 10,
+        "warnings": []
+      }
+    }
+  ],
+  "dependencyLockSha256": "54298a6626287c716366e526b5c437d1e1235263d1c68615af71730a068e0b29",
+  "dependencyLockProvenance": "Recorded after run from original input manifest; baseline was executed before dependency security patching.",
+  "serviceBuildSha256": "8332466bba58be5946fc81698d135d2c7caaa4a7895cf3dfbf0e57dab0b485a8",
+  "backendBuildSha256": "159f737222727c9f154d2e4ece248689efbf8005baed19f367b96c3fe66892f2",
+  "backendBuildFingerprintProvenance": "Compiled JS files fingerprinted after measurement; the measured dist was frozen and unchanged."
+}

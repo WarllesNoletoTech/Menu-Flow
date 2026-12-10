@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-10",
+  "timezone": "America/Sao_Paulo",
+  "node": "v22.24.0",
+  "baseline": {
+    "backend": {
+      "tests": 1596,
+      "pass": 1586,
+      "fail": 0,
+      "skipped": 10,
+      "durationMs": 7032.023212
+    },
+    "frontend": {
+      "tests": 57,
+      "pass": 57,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 455.256127
+    },
+    "offline": {
+      "tests": 43,
+      "pass": 43,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 821.040896
+    }
+  },
+  "final": {
+    "backend": {
+      "tests": 1680,
+      "pass": 1669,
+      "fail": 0,
+      "skipped": 11,
+      "durationMs": 8293.931001
+    },
+    "frontend": {
+      "tests": 57,
+      "pass": 57,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 349.737663
+    },
+    "offline": {
+      "tests": 43,
+      "pass": 43,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 959.764809
+    },
+    "harness": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 798.490429
+    }
+  },
+  "gates": {
+    "npmCi": "passed",
+    "backendBuild": "passed (part of final backend test command)",
+    "frontendBuild": "passed",
+    "typecheckFrontendAndBackend": "passed",
+    "mongodbRealIntegration": "not executed: mongod startup exit 100 / open: Operation not permitted",
+    "realModelEvaluation": "not executed: no authorized external paid calls or credentials used",
+    "deployment": "not performed"
+  },
+  "productionDependencyAudit": {
+    "before": {
+      "info": 0,
+      "low": 0,
+      "moderate": 3,
+      "high": 9,
+      "critical": 4,
+      "total": 16
+    },
+    "after": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 2,
+      "total": 2
+    }
+  },
+  "totalFinal": {
+    "tests": 1788,
+    "pass": 1777,
+    "fail": 0,
+    "skipped": 11
+  },
+  "evidenceSha256": {
+    "baseline-backend.log": "b7c8f08fb2afb966dc7e9ab75dda2d38c37054b2294d04f7d7f3f87994ee72bd",
+    "baseline-frontend.log": "93c2a105786a1f8f746a56f6d1e18dc8653a33ce595fe0cf2233836e758f0ffa",
+    "baseline-offline.log": "c8abbb3356d6d5ebea96a02930b1ed1a256f20bc8b91559c96c71939f0c72931",
+    "baseline-frontend-build.log": "6d71bf249d5a027ce9c635b51584179d0ba55f8d4b731699667d4eb8f3e11a92",
+    "final-backend.log": "5fc7ca575147e841e944f693e220506d90ee22f37509eed1a22b73e3192a9183",
+    "final-frontend.log": "257555810817c36aa95fa6566ec0f7a7bc69de0e0a2db58b9bb42422f6d4861e",
+    "final-offline.log": "3aff95e4bb9cbfd69d1e785f10def53c805cb92db80630992054c2d418e49ff9",
+    "final-harness.log": "1f6e2b5f905be0831beca07977876c63a298af351d9ea036387fa1eeae34c2f0",
+    "final-frontend-build.log": "ba1c569d2ec01392dd216210948c38c43d4c12e57658f659f5f5d8d8ec2f8945",
+    "final-typecheck.log": "e76cf1ff8aa2cc7fe1a29cadc6d615a90b943df7cfa363852312969615336850",
+    "final-npm-ci.log": "b0d28884870eab211ff7c4a19e086c6eaf972a5f25c9cfec454f508391bc2d6d",
+    "dependency-audit-production.json": "dacc7fe6104c138677231a28479274bfe24bb9c2568a1818b271b30682a1ba48",
+    "dependency-audit-production-final.json": "403909706a11eb8b512dbfbeb8904a7f460dd556e65b4d181dd2af8122fa74fa",
+    "dependency-audit-all-final.json": "96870d616ba60c4ef6b25112eabbd362b2e9f1d6ce02c2dbfad84f8ab52c0f5c",
+    "mongo-local.log": "58489a959a05eb67845d112f26661cff04bef6c52a5dabbbde134425ab7e015a",
+    "mongo-local-debug.log": "fafeadc324b3b517dd536923e0509bfa0c3012fa9f91058a0a0f38271c311129",
+    "queue-final-build.log": "f0c99beddddc925e6bf83f50e7c8b606629ded81c066d36bbf97b762337c715f",
+    "queue-new-tests.log": "9ffe24bdd6c735cb08850e79ea7948cf653159df76c1bdeab679235831d1be98",
+    "queue-whatsapp-regression-final.log": "8ebcdc18ed481e57910aee72e396101e9161227af8cb6a1855582ba3adfa8079",
+    "ai-audit-final-node22.log": "7ae2672a5f098541b3c9c653780c519d5070b8033350f6b79414ca7b9c1cc042",
+    "offline-before-fixture-update.log": "263f8c74bc9995ee18f7b57b4f6bf1db0ad9f22af503ff069bd778d862d6969a"
+  },
+  "corpusStructure": {
+    "cases": 336,
+    "segments": 8,
+    "behaviorFamilies": 42,
+    "distinctConversations": 336,
+    "userTurns": 360,
+    "concurrencySchedules": 8,
+    "realModelEvaluations": 0,
+    "status": "CORPUS_STRUCTURE_VALIDATED_ONLY",
+    "sha256": "02874e070e454c157b9804f5f42688052a6422157c4bfe84f1e77f0428eb08c1",
+    "blankResultsTemplateCases": 336
+  }
+}

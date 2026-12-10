@@ -1,0 +1,19 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Downloading MongoDB "7.0.24": 0% (0mb / 81.8mb)
+Downloading MongoDB "7.0.24": 100% (81.8mb / 81.8mb)
+Downloading MongoDB "7.0.24": 100% (0mb / 0mb)
+Downloading MongoDB "7.0.24": 100% (0mb / 0mb)
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "100" and signal "null"
+    at MongoInstance.closeHandler (/workspace/scratch/5b77187890bb/mongo-harness/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:519:28)
+    at maybeClose (node:internal/child_process:1101:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:304:5)
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "100" and signal "null"
+    at MongoInstance.closeHandler (/workspace/scratch/5b77187890bb/mongo-harness/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:519:28)
+    at maybeClose (node:internal/child_process:1101:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:304:5)
+Error: Instance closed unexpectedly with code "100" and signal "null"

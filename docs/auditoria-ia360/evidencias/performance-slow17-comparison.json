@@ -1,0 +1,99 @@
+{
+  "kind": "offline-application-before-after-comparison",
+  "generatedAt": "2026-12-10T17:44:54.597Z",
+  "baselineAt": "2026-12-10T17:44:53.141Z",
+  "updatedAt": "2026-12-10T17:44:54.135Z",
+  "beforeNode": "v22.24.0",
+  "afterNode": "v22.24.0",
+  "hardwareReportedEqual": true,
+  "dependencyLockEqual": true,
+  "beforeDependencyLock": "efa52d6d4be085a245a70f3e0d9764e77b7e0b86586c5cbcd799e196754aa859",
+  "afterDependencyLock": "efa52d6d4be085a245a70f3e0d9764e77b7e0b86586c5cbcd799e196754aa859",
+  "missingInUpdated": [],
+  "results": [
+    {
+      "name": "slow-17-bounded-snapshot",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 1,
+      "conversations": 17,
+      "p95Ms": {
+        "before": 397.021,
+        "after": 332.88,
+        "changePercent": -16.16
+      },
+      "p99Ms": {
+        "before": 397.021,
+        "after": 332.88
+      },
+      "meanMs": {
+        "before": 308.184,
+        "after": 71.23
+      },
+      "throughputIncomingPerSecond": {
+        "before": 42.639,
+        "after": 50.787,
+        "changePercent": 19.11
+      },
+      "peakAiPerTenant": {
+        "before": 4,
+        "after": 4
+      },
+      "peakAiConversations": {
+        "before": 4,
+        "after": 4
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 17
+        },
+        "outgoingStatuses": {
+          "sent": 17
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 17
+        },
+        "outgoingStatuses": {
+          "sent": 17
+        },
+        "failureReasons": []
+      }
+    }
+  ],
+  "limitations": [
+    "Database is an in-memory test double, without MongoDB networking, journaling, replicas or query planning.",
+    "AI respond and Meta transport are deterministic simulated providers, not language-model quality or paid API latency.",
+    "Except production-poll-cadence and native-scheduler, scheduler is invoked every 10 ms for feasible large-scale local testing; shipped default timer may differ.",
+    "Request admission invokes the application handler directly, not HTTP parsing/signature verification.",
+    "Mock replies contain no real cart/order mutations; duplicate checks refer to input/turn/reply orchestration, not a full payment integration.",
+    "Heap deltas from short runs include garbage-collector scheduling and are not proof of leaks.",
+    "Session-cleanup sweeps are deferred to isolate message scheduling in this fixture.",
+    "AI admission control is not benchmarked here because ai.respond is replaced; it has separate regression tests.",
+    "These results cannot establish how many tenants the production infrastructure supports.",
+    "Updated runs may include compatible dependency security patches; changed lock hashes prevent attributing all timing differences to application code alone.",
+    "Single measured run per version/configuration; small differences may reflect host scheduling and garbage collection.",
+    "Fairness, duplicate and isolation checks apply to this test-double harness and tested scenarios.",
+    "Use native-scheduler to assess the shipped timer/wake behavior; accelerated cases are controlled application comparisons."
+  ]
+}

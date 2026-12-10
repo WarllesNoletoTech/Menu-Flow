@@ -1,0 +1,66 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-10T17:27:18.642Z MongoMS:MongoInstance create: Called .create() method
+2026-12-10T17:27:18.642Z MongoMS:MongoInstance Mongo[34321]: start
+2026-12-10T17:27:18.645Z MongoMS:MongoInstance Mongo[34321]: start: Starting Processes
+2026-12-10T17:27:18.645Z MongoMS:MongoInstance Mongo[34321]: _launchMongod: Launching Mongod Process
+2026-12-10T17:27:18.645Z MongoMS:MongoInstance Mongo[34321]: prepareCommandArgs
+2026-12-10T17:27:18.645Z MongoMS:MongoInstance Mongo[34321]: prepareCommandArgs: final argument array:["--port","34321","--dbpath","/tmp/mongo-mem-kA5Lxc","--replSet","testset","--storageEngine","wiredTiger","--bind_ip","127.0.0.1","--noauth","--setParameter","ttlMonitorSleepSecs=1"]
+2026-12-10T17:27:18.653Z MongoMS:MongoInstance Mongo[34321]: _launchKiller: Launching Killer Process (parent: 5, child: 17)
+2026-12-10T17:27:18.702Z MongoMS:MongoInstance Mongo[34321]: stdoutHandler: ""{"t":{"$date":"2026-12-10T17:27:18.701Z"},"s":"I",  "c":"CONTROL",  "id":5760901, "ctx":"main","msg":"Applied --setParameter options","attr":{"serverParameters":{"ttlMonitorSleepSecs":{"default":60,"value":1}}}}""
+2026-12-10T17:27:18.704Z MongoMS:MongoInstance Mongo[34321]: stdoutHandler: ""{"t":{"$date":"2026-12-10T14:27:18.704-03:00"},"s":"I",  "c":"CONTROL",  "id":23285,   "ctx":"main","msg":"Automatically disabling TLS 1.0, to force-enable TLS 1.0 specify --sslDisabledProtocols 'none'"}""
+2026-12-10T17:27:18.704Z MongoMS:MongoInstance Mongo[34321]: stdoutHandler: ""{"t":{"$date":"2026-12-10T14:27:18.704-03:00"},"s":"I",  "c":"NETWORK",  "id":4915701, "ctx":"main","msg":"Initialized wire specification","attr":{"spec":{"incomingExternalClient":{"minWireVersion":0,"maxWireVersion":21},"incomingInternalClient":{"minWireVersion":0,"maxWireVersion":21},"outgoing":{"minWireVersion":6,"maxWireVersion":21},"isInternalClient":true}}}
+{"t":{"$date":"2026-12-10T14:27:18.704-03:00"},"s":"I",  "c":"NETWORK",  "id":4648601, "ctx":"main","msg":"Implicit TCP FastOpen unavailable. If TCP FastOpen is required, set tcpFastOpenServer, tcpFastOpenClient, and tcpFastOpenQueueSize."}""
+2026-12-10T17:27:18.706Z MongoMS:MongoInstance Mongo[34321]: stdoutHandler: ""{"t":{"$date":"2026-12-10T14:27:18.706-03:00"},"s":"I",  "c":"REPL",     "id":5123008, "ctx":"main","msg":"Successfully registered PrimaryOnlyService","attr":{"service":"TenantMigrationDonorService","namespace":"config.tenantMigrationDonors"}}
+{"t":{"$date":"2026-12-10T14:27:18.706-03:00"},"s":"I",  "c":"REPL",     "id":5123008, "ctx":"main","msg":"Successfully registered PrimaryOnlyService","attr":{"service":"TenantMigrationRecipientService","namespace":"config.tenantMigrationRecipients"}}""
+2026-12-10T17:27:18.706Z MongoMS:MongoInstance Mongo[34321]: stdoutHandler: ""{"t":{"$date":"2026-12-10T14:27:18.706-03:00"},"s":"I",  "c":"CONTROL",  "id":5945603, "ctx":"main","msg":"Multi threading initialized"}
+{"t":{"$date":"2026-12-10T14:27:18.706-03:00"},"s":"I",  "c":"TENANT_M", "id":7091600, "ctx":"main","msg":"Starting TenantMigrationAccessBlockerRegistry"}
+{"t":{"$date":"2026-12-10T14:27:18.706-03:00"},"s":"I",  "c":"CONTROL",  "id":4615611, "ctx":"initandlisten","msg":"MongoDB starting","attr":{"pid":17,"port":34321,"dbPath":"/tmp/mongo-mem-kA5Lxc","architecture":"64-bit","host":"2b42bf22419c"}}
+{"t":{"$date":"2026-12-10T14:27:18.706-03:00"},"s":"I",  "c":"CONTROL",  "id":23403,   "ctx":"initandlisten","msg":"Build Info","attr":{"buildInfo":{"version":"7.0.24","gitVersion":"332b0e6c30fdc41a0228dc55657e2e0784b0fe24","openSSLVersion":"OpenSSL 3.5.10 1 Dec 2026","modules":[],"allocator":"tcmalloc","environment":{"distmod":"debian12","distarch":"x86_64","target_arch":"x86_64"}}}}
+{"t":{"$date":"2026-12-10T14:27:18.706-03:00"},"s":"I",  "c":"CONTROL",  "id":51765,   "ctx":"initandlisten","msg":"Operating System","attr":{"os":{"name":"PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"","version":"Kernel 6.18.64"}}}
+{"t":{"$date":"2026-12-10T14:27:18.706-03:00"},"s":"I",  "c":"CONTROL",  "id":21951,   "ctx":"initandlisten","msg":"Options set by command line","attr":{"options":{"net":{"bindIp":"127.0.0.1","port":34321},"replication":{"replSet":"testset"},"security":{"authorization":"disabled"},"setParameter":{"ttlMonitorSleepSecs":"1"},"storage":{"dbPath":"/tmp/mongo-mem-kA5Lxc","engine":"wiredTiger"}}}}""
+2026-12-10T17:27:18.707Z MongoMS:MongoInstance Mongo[34321]: stdoutHandler: ""{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"E",  "c":"CONTROL",  "id":20558,   "ctx":"initandlisten","msg":"std::exception in initAndListen, terminating","attr":{"error":"open: Operation not permitted"}}""
+2026-12-10T17:27:18.707Z MongoMS:MongoInstance Mongo[34321]: stdoutHandler: ""{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"REPL",     "id":4784900, "ctx":"initandlisten","msg":"Stepping down the ReplicationCoordinator for shutdown","attr":{"waitTimeMillis":15000}}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"REPL",     "id":4794602, "ctx":"initandlisten","msg":"Attempting to enter quiesce mode"}""
+2026-12-10T17:27:18.707Z MongoMS:MongoInstance Mongo[34321]: stdoutHandler: ""{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"-",        "id":6371601, "ctx":"initandlisten","msg":"Shutting down the FLE Crud thread pool"}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"COMMAND",  "id":4784901, "ctx":"initandlisten","msg":"Shutting down the MirrorMaestro"}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"SHARDING", "id":4784902, "ctx":"initandlisten","msg":"Shutting down the WaitForMajorityService"}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"-",        "id":7350601, "ctx":"initandlisten","msg":"Shutting down the QueryAnalysisSampler"}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"NETWORK",  "id":4784905, "ctx":"initandlisten","msg":"Shutting down the global connection pool"}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"REPL",     "id":4784907, "ctx":"initandlisten","msg":"Shutting down the replica set node executor"}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"NETWORK",  "id":4784918, "ctx":"initandlisten","msg":"Shutting down the ReplicaSetMonitor"}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"SHARDING", "id":4784921, "ctx":"initandlisten","msg":"Shutting down the MigrationUtilExecutor"}""
+2026-12-10T17:27:18.707Z MongoMS:MongoInstance Mongo[34321]: stdoutHandler: ""{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"ASIO",     "id":22582,   "ctx":"MigrationUtil-TaskExecutor","msg":"Killing all outstanding egress activity."}""
+2026-12-10T17:27:18.708Z MongoMS:MongoInstance Mongo[34321]: stdoutHandler: ""{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"COMMAND",  "id":4784923, "ctx":"initandlisten","msg":"Shutting down the ServiceEntryPoint"}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"CONTROL",  "id":4784928, "ctx":"initandlisten","msg":"Shutting down the TTL monitor"}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"CONTROL",  "id":6278511, "ctx":"initandlisten","msg":"Shutting down the Change Stream Expired Pre-images Remover"}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"CONTROL",  "id":4784929, "ctx":"initandlisten","msg":"Acquiring the global lock for shutdown"}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"-",        "id":4784931, "ctx":"initandlisten","msg":"Dropping the scope cache for shutdown"}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"CONTROL",  "id":20565,   "ctx":"initandlisten","msg":"Now exiting"}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"CONTROL",  "id":8423404, "ctx":"initandlisten","msg":"mongod shutdown complete","attr":{"Summary of time elapsed":{"Statistics":{"Enter terminal shutdown":"0 ms","Step down the replication coordinator for shutdown":"0 ms","Time spent in quiesce mode":"0 ms","Shut down FLE Crud subsystem":"0 ms","Shut down MirrorMaestro":"0 ms","Shut down WaitForMajorityService":"0 ms","Shut down the Query Analysis Sampler":"0 ms","Shut down the global connection pool":"0 ms","Shut down the replica set node executor":"0 ms","Shut down the replica set monitor":"0 ms","Shut down the migration util executor":"0 ms","Shut down the TTL monitor":"0 ms","Shut down expired pre-images and documents removers":"0 ms","Wait for the oplog cap maintainer thread to stop":"0 ms","Shut down full-time data capture":"0 ms","shutdownTask total elapsed time":"0 ms"}}}}
+{"t":{"$date":"2026-12-10T14:27:18.707-03:00"},"s":"I",  "c":"CONTROL",  "id":23138,   "ctx":"initandlisten","msg":"Shutting down","attr":{"exitCode":100}}""
+2026-12-10T17:27:18.709Z MongoMS:MongoInstance Mongo[34321]: closeHandler: Mongod instance closed with an non-0 (or non 12 on windows) code!
+2026-12-10T17:27:18.709Z MongoMS:MongoInstance Mongo[34321]: constructor: Instance has thrown an Error: Error: Instance closed unexpectedly with code "100" and signal "null"
+2026-12-10T17:27:18.709Z MongoMS:MongoInstance Mongo[34321]: stop
+2026-12-10T17:27:18.710Z MongoMS:MongoInstance Mongo[34321]: stop: mongodProcess: nothing to shutdown, skipping
+2026-12-10T17:27:18.710Z MongoMS:MongoInstance Mongo[34321]: closeHandler: code: "100", signal: "null"
+2026-12-10T17:27:18.710Z MongoMS:MongoInstance Mongo[34321]: stop
+2026-12-10T17:27:18.710Z MongoMS:MongoInstance Mongo[34321]: stop: stopPromise is already set, using that
+2026-12-10T17:27:18.711Z MongoMS:MongoInstance Mongo[34321]: stop: Instance Finished Shutdown
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "100" and signal "null"
+    at MongoInstance.closeHandler (/workspace/scratch/5b77187890bb/mongo-harness/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:519:28)
+    at maybeClose (node:internal/child_process:1101:16)
+    at Socket.<anonymous> (node:internal/child_process:456:11)
+    at Socket.emit (node:events:519:28)
+    at Pipe.<anonymous> (node:net:347:12)
+Starting the MongoMemoryReplSet Instance failed, enable debug log for more information. Error:
+ UnexpectedCloseError: Instance closed unexpectedly with code "100" and signal "null"
+    at MongoInstance.closeHandler (/workspace/scratch/5b77187890bb/mongo-harness/node_modules/mongodb-memory-server-core/lib/util/MongoInstance.js:376:58)
+    at ChildProcess.emit (node:events:519:28)
+    at maybeClose (node:internal/child_process:1101:16)
+    at Socket.<anonymous> (node:internal/child_process:456:11)
+    at Socket.emit (node:events:519:28)
+    at Pipe.<anonymous> (node:net:347:12)
+Error: Instance closed unexpectedly with code "100" and signal "null"

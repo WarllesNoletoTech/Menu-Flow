@@ -1,0 +1,12 @@
+{
+  "cases": 336,
+  "segments": 8,
+  "behaviorFamilies": 42,
+  "distinctConversations": 336,
+  "userTurns": 360,
+  "concurrencySchedules": 8,
+  "realModelEvaluations": 0,
+  "status": "CORPUS_STRUCTURE_VALIDATED_ONLY",
+  "sha256": "02874e070e454c157b9804f5f42688052a6422157c4bfe84f1e77f0428eb08c1",
+  "blankResultsTemplateCases": 336
+}

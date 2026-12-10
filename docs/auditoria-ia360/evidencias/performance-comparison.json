@@ -1,0 +1,1341 @@
+{
+  "kind": "offline-application-before-after-comparison",
+  "generatedAt": "2026-12-10T17:44:54.542Z",
+  "baselineAt": "2026-12-10T17:33:54.577Z",
+  "updatedAt": "2026-12-10T17:44:07.968Z",
+  "beforeNode": "v22.24.0",
+  "afterNode": "v22.24.0",
+  "hardwareReportedEqual": true,
+  "dependencyLockEqual": false,
+  "beforeDependencyLock": "54298a6626287c716366e526b5c437d1e1235263d1c68615af71730a068e0b29",
+  "afterDependencyLock": "efa52d6d4be085a245a70f3e0d9764e77b7e0b86586c5cbcd799e196754aa859",
+  "missingInUpdated": [],
+  "results": [
+    {
+      "name": "one-tenant-5-clients",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 1,
+      "conversations": 5,
+      "p95Ms": {
+        "before": 31.919,
+        "after": 126.124,
+        "changePercent": 295.14
+      },
+      "p99Ms": {
+        "before": 31.919,
+        "after": 126.124
+      },
+      "meanMs": {
+        "before": 23.452,
+        "after": 122.105
+      },
+      "throughputIncomingPerSecond": {
+        "before": 151.442,
+        "after": 37.885,
+        "changePercent": -74.98
+      },
+      "peakAiPerTenant": {
+        "before": 4,
+        "after": 4
+      },
+      "peakAiConversations": {
+        "before": 4,
+        "after": 4
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 5
+        },
+        "outgoingStatuses": {
+          "sent": 5
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 5
+        },
+        "outgoingStatuses": {
+          "sent": 5
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "one-tenant-10-clients",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 1,
+      "conversations": 10,
+      "p95Ms": {
+        "before": 46.581,
+        "after": 46.412,
+        "changePercent": -0.36
+      },
+      "p99Ms": {
+        "before": 46.581,
+        "after": 46.412
+      },
+      "meanMs": {
+        "before": 25.213,
+        "after": 31.523
+      },
+      "throughputIncomingPerSecond": {
+        "before": 212.357,
+        "after": 213.518,
+        "changePercent": 0.55
+      },
+      "peakAiPerTenant": {
+        "before": 4,
+        "after": 4
+      },
+      "peakAiConversations": {
+        "before": 4,
+        "after": 4
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 10
+        },
+        "outgoingStatuses": {
+          "sent": 10
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 10
+        },
+        "outgoingStatuses": {
+          "sent": 10
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "one-tenant-25-clients",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 1,
+      "conversations": 25,
+      "p95Ms": {
+        "before": 83.889,
+        "after": 52.734,
+        "changePercent": -37.14
+      },
+      "p99Ms": {
+        "before": 92.938,
+        "after": 56.801
+      },
+      "meanMs": {
+        "before": 47.723,
+        "after": 31.717
+      },
+      "throughputIncomingPerSecond": {
+        "before": 266.491,
+        "after": 436.731,
+        "changePercent": 63.88
+      },
+      "peakAiPerTenant": {
+        "before": 4,
+        "after": 4
+      },
+      "peakAiConversations": {
+        "before": 4,
+        "after": 4
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 25
+        },
+        "outgoingStatuses": {
+          "sent": 25
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 25
+        },
+        "outgoingStatuses": {
+          "sent": 25
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "one-tenant-50-clients",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 1,
+      "conversations": 50,
+      "p95Ms": {
+        "before": 170.86,
+        "after": 104.829,
+        "changePercent": -38.65
+      },
+      "p99Ms": {
+        "before": 186.724,
+        "after": 121.203
+      },
+      "meanMs": {
+        "before": 96.671,
+        "after": 69.03
+      },
+      "throughputIncomingPerSecond": {
+        "before": 263.373,
+        "after": 386.758,
+        "changePercent": 46.85
+      },
+      "peakAiPerTenant": {
+        "before": 4,
+        "after": 4
+      },
+      "peakAiConversations": {
+        "before": 4,
+        "after": 4
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 50
+        },
+        "outgoingStatuses": {
+          "sent": 50
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 50
+        },
+        "outgoingStatuses": {
+          "sent": 50
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "one-tenant-100-clients",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 1,
+      "conversations": 100,
+      "p95Ms": {
+        "before": 344.92,
+        "after": 187.763,
+        "changePercent": -45.56
+      },
+      "p99Ms": {
+        "before": 345.696,
+        "after": 197.643
+      },
+      "meanMs": {
+        "before": 187.823,
+        "after": 104.737
+      },
+      "throughputIncomingPerSecond": {
+        "before": 272.406,
+        "after": 469.87,
+        "changePercent": 72.49
+      },
+      "peakAiPerTenant": {
+        "before": 4,
+        "after": 4
+      },
+      "peakAiConversations": {
+        "before": 4,
+        "after": 4
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 100
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 100
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "one-tenant-200-clients",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 1,
+      "conversations": 200,
+      "p95Ms": {
+        "before": 698.896,
+        "after": 412.162,
+        "changePercent": -41.03
+      },
+      "p99Ms": {
+        "before": 724.443,
+        "after": 425.572
+      },
+      "meanMs": {
+        "before": 378.2,
+        "after": 232.365
+      },
+      "throughputIncomingPerSecond": {
+        "before": 265.538,
+        "after": 431.122,
+        "changePercent": 62.36
+      },
+      "peakAiPerTenant": {
+        "before": 4,
+        "after": 4
+      },
+      "peakAiConversations": {
+        "before": 4,
+        "after": 4
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 200
+        },
+        "outgoingStatuses": {
+          "sent": 200
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 200
+        },
+        "outgoingStatuses": {
+          "sent": 200
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "multi-10-tenants-2-clients",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 10,
+      "conversations": 20,
+      "p95Ms": {
+        "before": 35.649,
+        "after": 37.077,
+        "changePercent": 4.01
+      },
+      "p99Ms": {
+        "before": 45.332,
+        "after": 47.254
+      },
+      "meanMs": {
+        "before": 20.762,
+        "after": 22.749
+      },
+      "throughputIncomingPerSecond": {
+        "before": 439.701,
+        "after": 421.224,
+        "changePercent": -4.2
+      },
+      "peakAiPerTenant": {
+        "before": 2,
+        "after": 2
+      },
+      "peakAiConversations": {
+        "before": 6,
+        "after": 6
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 20
+        },
+        "outgoingStatuses": {
+          "sent": 20
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 20
+        },
+        "outgoingStatuses": {
+          "sent": 20
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "multi-25-tenants-2-clients",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 25,
+      "conversations": 50,
+      "p95Ms": {
+        "before": 97.463,
+        "after": 102.045,
+        "changePercent": 4.7
+      },
+      "p99Ms": {
+        "before": 99.769,
+        "after": 103.422
+      },
+      "meanMs": {
+        "before": 49.801,
+        "after": 53.09
+      },
+      "throughputIncomingPerSecond": {
+        "before": 500.149,
+        "after": 481.601,
+        "changePercent": -3.71
+      },
+      "peakAiPerTenant": {
+        "before": 2,
+        "after": 2
+      },
+      "peakAiConversations": {
+        "before": 6,
+        "after": 6
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 50
+        },
+        "outgoingStatuses": {
+          "sent": 50
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 50
+        },
+        "outgoingStatuses": {
+          "sent": 50
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "multi-50-tenants-2-clients",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 50,
+      "conversations": 100,
+      "p95Ms": {
+        "before": 207.282,
+        "after": 205.434,
+        "changePercent": -0.89
+      },
+      "p99Ms": {
+        "before": 208.614,
+        "after": 215.647
+      },
+      "meanMs": {
+        "before": 106.5,
+        "after": 109.29
+      },
+      "throughputIncomingPerSecond": {
+        "before": 470.612,
+        "after": 459.092,
+        "changePercent": -2.45
+      },
+      "peakAiPerTenant": {
+        "before": 2,
+        "after": 2
+      },
+      "peakAiConversations": {
+        "before": 6,
+        "after": 6
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 100
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 100
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "multi-100-tenants-2-clients",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 100,
+      "conversations": 200,
+      "p95Ms": {
+        "before": 402.297,
+        "after": 407.817,
+        "changePercent": 1.37
+      },
+      "p99Ms": {
+        "before": 421.934,
+        "after": 423.307
+      },
+      "meanMs": {
+        "before": 220.752,
+        "after": 222.701
+      },
+      "throughputIncomingPerSecond": {
+        "before": 454.809,
+        "after": 452.28,
+        "changePercent": -0.56
+      },
+      "peakAiPerTenant": {
+        "before": 2,
+        "after": 2
+      },
+      "peakAiConversations": {
+        "before": 6,
+        "after": 6
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 200
+        },
+        "outgoingStatuses": {
+          "sent": 200
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 200
+        },
+        "outgoingStatuses": {
+          "sent": 200
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "multi-250-tenants-2-clients",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 250,
+      "conversations": 500,
+      "p95Ms": {
+        "before": 1055.689,
+        "after": 1237.754,
+        "changePercent": 17.25
+      },
+      "p99Ms": {
+        "before": 1093.856,
+        "after": 1317.71
+      },
+      "meanMs": {
+        "before": 558.56,
+        "after": 765.148
+      },
+      "throughputIncomingPerSecond": {
+        "before": 444.606,
+        "after": 367.184,
+        "changePercent": -17.41
+      },
+      "peakAiPerTenant": {
+        "before": 2,
+        "after": 2
+      },
+      "peakAiConversations": {
+        "before": 6,
+        "after": 6
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 500
+        },
+        "outgoingStatuses": {
+          "sent": 500
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 500
+        },
+        "outgoingStatuses": {
+          "sent": 500
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "multi-500-tenants-2-clients",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 500,
+      "conversations": 1000,
+      "p95Ms": {
+        "before": 2207.743,
+        "after": 2302.407,
+        "changePercent": 4.29
+      },
+      "p99Ms": {
+        "before": 2281.426,
+        "after": 2377.402
+      },
+      "meanMs": {
+        "before": 1176.983,
+        "after": 1238.332
+      },
+      "throughputIncomingPerSecond": {
+        "before": 423.84,
+        "after": 407.23,
+        "changePercent": -3.92
+      },
+      "peakAiPerTenant": {
+        "before": 2,
+        "after": 2
+      },
+      "peakAiConversations": {
+        "before": 6,
+        "after": 6
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 1000
+        },
+        "outgoingStatuses": {
+          "sent": 1000
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 1000
+        },
+        "outgoingStatuses": {
+          "sent": 1000
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "multi-1000-tenants-2-clients",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 1000,
+      "conversations": 2000,
+      "p95Ms": {
+        "before": 5028.09,
+        "after": 5416.184,
+        "changePercent": 7.72
+      },
+      "p99Ms": {
+        "before": 5203.868,
+        "after": 5610.398
+      },
+      "meanMs": {
+        "before": 2719.752,
+        "after": 2831.234
+      },
+      "throughputIncomingPerSecond": {
+        "before": 372.899,
+        "after": 346.584,
+        "changePercent": -7.06
+      },
+      "peakAiPerTenant": {
+        "before": 2,
+        "after": 2
+      },
+      "peakAiConversations": {
+        "before": 6,
+        "after": 6
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 2000
+        },
+        "outgoingStatuses": {
+          "sent": 2000
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 2000
+        },
+        "outgoingStatuses": {
+          "sent": 2000
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "noisy-neighbor",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 21,
+      "conversations": 240,
+      "p95Ms": {
+        "before": 769.353,
+        "after": 406.156,
+        "changePercent": -47.21
+      },
+      "p99Ms": {
+        "before": 806.152,
+        "after": 424.616
+      },
+      "meanMs": {
+        "before": 387.035,
+        "after": 208.774
+      },
+      "throughputIncomingPerSecond": {
+        "before": 287.185,
+        "after": 533.552,
+        "changePercent": 85.79
+      },
+      "peakAiPerTenant": {
+        "before": 4,
+        "after": 4
+      },
+      "peakAiConversations": {
+        "before": 8,
+        "after": 8
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 240
+        },
+        "outgoingStatuses": {
+          "sent": 240
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 240
+        },
+        "outgoingStatuses": {
+          "sent": 240
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "slow-conversation",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 1,
+      "conversations": 25,
+      "p95Ms": {
+        "before": 380.945,
+        "after": 413.047,
+        "changePercent": 8.43
+      },
+      "p99Ms": {
+        "before": 391.823,
+        "after": 414.22
+      },
+      "meanMs": {
+        "before": 307.085,
+        "after": 165.602
+      },
+      "throughputIncomingPerSecond": {
+        "before": 63.748,
+        "after": 60.318,
+        "changePercent": -5.38
+      },
+      "peakAiPerTenant": {
+        "before": 4,
+        "after": 4
+      },
+      "peakAiConversations": {
+        "before": 4,
+        "after": 4
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 25
+        },
+        "outgoingStatuses": {
+          "sent": 25
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 25
+        },
+        "outgoingStatuses": {
+          "sent": 25
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "two-workers-duplicates",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 25,
+      "conversations": 100,
+      "p95Ms": {
+        "before": 107.919,
+        "after": 93.646,
+        "changePercent": -13.23
+      },
+      "p99Ms": {
+        "before": 110.731,
+        "after": 107.502
+      },
+      "meanMs": {
+        "before": 59.723,
+        "after": 60.026
+      },
+      "throughputIncomingPerSecond": {
+        "before": 862.186,
+        "after": 851.13,
+        "changePercent": -1.28
+      },
+      "peakAiPerTenant": {
+        "before": 4,
+        "after": 4
+      },
+      "peakAiConversations": {
+        "before": 16,
+        "after": 15
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 100
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 100
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "fragment-bursts",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 5,
+      "conversations": 25,
+      "p95Ms": {
+        "before": 97.542,
+        "after": 106.339,
+        "changePercent": 9.02
+      },
+      "p99Ms": {
+        "before": 108.111,
+        "after": 106.509
+      },
+      "meanMs": {
+        "before": 78.164,
+        "after": 87.831
+      },
+      "throughputIncomingPerSecond": {
+        "before": 922.568,
+        "after": 936.949,
+        "changePercent": 1.56
+      },
+      "peakAiPerTenant": {
+        "before": 4,
+        "after": 4
+      },
+      "peakAiConversations": {
+        "before": 12,
+        "after": 12
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 25
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 25
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "production-poll-cadence",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 1,
+      "conversations": 10,
+      "p95Ms": {
+        "before": 4044.302,
+        "after": 111.176,
+        "changePercent": -97.25
+      },
+      "p99Ms": {
+        "before": 4044.302,
+        "after": 111.176
+      },
+      "meanMs": {
+        "before": 1643.207,
+        "after": 67.94
+      },
+      "throughputIncomingPerSecond": {
+        "before": 2.472,
+        "after": 89.729,
+        "changePercent": 3529.81
+      },
+      "peakAiPerTenant": {
+        "before": 4,
+        "after": 4
+      },
+      "peakAiConversations": {
+        "before": 4,
+        "after": 4
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 10
+        },
+        "outgoingStatuses": {
+          "sent": 10
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 10
+        },
+        "outgoingStatuses": {
+          "sent": 10
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "native-scheduler",
+      "comparable": true,
+      "reason": null,
+      "activeTenants": 1,
+      "conversations": 10,
+      "p95Ms": {
+        "before": 6037.594,
+        "after": 140.429,
+        "changePercent": -97.67
+      },
+      "p99Ms": {
+        "before": 6037.594,
+        "after": 140.429
+      },
+      "meanMs": {
+        "before": 3644.632,
+        "after": 96.038
+      },
+      "throughputIncomingPerSecond": {
+        "before": 1.656,
+        "after": 70.528,
+        "changePercent": 4158.94
+      },
+      "peakAiPerTenant": {
+        "before": 4,
+        "after": 4
+      },
+      "peakAiConversations": {
+        "before": 4,
+        "after": 4
+      },
+      "beforeIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 10
+        },
+        "outgoingStatuses": {
+          "sent": 10
+        },
+        "failureReasons": []
+      },
+      "afterIntegrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 10
+        },
+        "outgoingStatuses": {
+          "sent": 10
+        },
+        "failureReasons": []
+      }
+    }
+  ],
+  "limitations": [
+    "Database is an in-memory test double, without MongoDB networking, journaling, replicas or query planning.",
+    "AI respond and Meta transport are deterministic simulated providers, not language-model quality or paid API latency.",
+    "Except production-poll-cadence and native-scheduler, scheduler is invoked every 10 ms for feasible large-scale local testing; shipped default timer may differ.",
+    "Request admission invokes the application handler directly, not HTTP parsing/signature verification.",
+    "Mock replies contain no real cart/order mutations; duplicate checks refer to input/turn/reply orchestration, not a full payment integration.",
+    "Heap deltas from short runs include garbage-collector scheduling and are not proof of leaks.",
+    "Session-cleanup sweeps are deferred to isolate message scheduling in this fixture.",
+    "AI admission control is not benchmarked here because ai.respond is replaced; it has separate regression tests.",
+    "These results cannot establish how many tenants the production infrastructure supports.",
+    "Updated runs may include compatible dependency security patches; changed lock hashes prevent attributing all timing differences to application code alone.",
+    "Single measured run per version/configuration; small differences may reflect host scheduling and garbage collection.",
+    "Fairness, duplicate and isolation checks apply to this test-double harness and tested scenarios.",
+    "Use native-scheduler to assess the shipped timer/wake behavior; accelerated cases are controlled application comparisons."
+  ]
+}

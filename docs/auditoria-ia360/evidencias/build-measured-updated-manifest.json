@@ -1,0 +1,691 @@
+{
+  "kind": "compiled-backend-javascript-manifest",
+  "fileCount": 171,
+  "sha256": "cd62686eb3db16d640a0f2de3fa2e9f44b7b7e2b1d0016ef15335ff4598f5e47",
+  "files": [
+    {
+      "path": "admin-analytics/admin-analytics.controller.js",
+      "sha256": "9c615aee6a3a02fce1bbac847f91be88534294e8b37df92fc3efd3858bde5e92"
+    },
+    {
+      "path": "admin-analytics/admin-analytics.module.js",
+      "sha256": "5e3af7815ecd06a8f70693809f04bb6b5d9dc82682cf02a0a45e516e409df4f4"
+    },
+    {
+      "path": "admin-analytics/admin-analytics.service.js",
+      "sha256": "ee8939e91354e09167237718094859319c9a2ac4a6c2adff5633380b556b9583"
+    },
+    {
+      "path": "app.module.js",
+      "sha256": "e61549c6e4765413ede813844e206dd5e95286a07b08b1ea4a9b1d7aea3274b3"
+    },
+    {
+      "path": "auth/auth.controller.js",
+      "sha256": "8c1d105fac48ce731840f3459e866e158e64dbcdcac5572511e87fc18cc81764"
+    },
+    {
+      "path": "auth/auth.module.js",
+      "sha256": "633d6410cf0aa0cc2f6c45965da100ffb623685a7b1fc1cb4c00f90e54e7a815"
+    },
+    {
+      "path": "auth/auth.service.js",
+      "sha256": "5de44b7311c038fbf1476b9ad5d6358f435f2089fdde0f2e80ef75bc4b7b1c12"
+    },
+    {
+      "path": "auth/jwt.guard.js",
+      "sha256": "eff7cea8dbdff73eae423b8a12d2c4a23ab3ebbd813df623d05f0a4bba015cc2"
+    },
+    {
+      "path": "auth/optional-jwt.guard.js",
+      "sha256": "d453f0229173b1c19d61a813aa202b8396806f6dab6b828cca90a5443c106db2"
+    },
+    {
+      "path": "billing/billing-pdf.js",
+      "sha256": "5c33a3dc29be6fbc77877c2c7d99ab355c957add1d0245b98ca17fb7db450dac"
+    },
+    {
+      "path": "billing/billing-plan-selection.js",
+      "sha256": "3755275d1dc087e91c845aa50d04bb20fca6d32863f707cb39df5144d4f0b9a9"
+    },
+    {
+      "path": "billing/billing-rules.js",
+      "sha256": "62b7a94af6a83a3e3d32beda41973df9d419e7bdd95d719a3261d323bf0f8cb9"
+    },
+    {
+      "path": "billing/billing.controller.js",
+      "sha256": "e0b59fb7292047818755c5a7f7703669c3e45bae13d94f554222fdbd3c1cfaa3"
+    },
+    {
+      "path": "billing/billing.module.js",
+      "sha256": "62a599ab95e074dbe3e02b04f779c9fb0dc53ca396e5e9e0481b076977a2cf2a"
+    },
+    {
+      "path": "billing/billing.service.js",
+      "sha256": "f85f1d855d020215a3558141a97ac90a062cbe78616486e65e2886d7576334b9"
+    },
+    {
+      "path": "billing/monthly-reconciliation.js",
+      "sha256": "3bd972e402d43a4aee52558fb83683698b1df93b2b7d5fb9ea6fda9ce2cc6860"
+    },
+    {
+      "path": "billing/public-billing.controller.js",
+      "sha256": "bce80b526cefff129e8fc31475a441fed01ebb162e79ded7acee7fb9bc03e290"
+    },
+    {
+      "path": "cash-register/cash-register.controller.js",
+      "sha256": "2d8a14bc8bcf660bd86c25f6078d115b1514640d2cd5817af3f644462fbd0a08"
+    },
+    {
+      "path": "cash-register/cash-register.module.js",
+      "sha256": "9dfc30f08dd0cd07299f1a7744e1b04ab826958afdee7770cc405c05bfb84477"
+    },
+    {
+      "path": "cash-register/cash-register.service.js",
+      "sha256": "e99c3be0e2861a8a9109df16e75b9f385ecc9b003870e412ba756b983b396e6b"
+    },
+    {
+      "path": "catalog/catalog.controller.js",
+      "sha256": "8edf79fe832bedf5f134abd44799d307b0e07286207e7ce3521a2d9e6711ec4d"
+    },
+    {
+      "path": "catalog/catalog.module.js",
+      "sha256": "7ecd5ec04b928780b9b398668aa353444745b674e1f054963e5fcc7a3d87e91d"
+    },
+    {
+      "path": "catalog/catalog.service.js",
+      "sha256": "7504fdabadc99145beb2b50ec679958d7d241e324f1a06ffec4d132010a5e57d"
+    },
+    {
+      "path": "common/cors.js",
+      "sha256": "4450b4d5091b25112b3540b6b9e53137c0a6980568f33a06f69c0c1b975a29a4"
+    },
+    {
+      "path": "common/date-range.js",
+      "sha256": "0237d5765bc96f030e80de73d09e1891a01d525059a5469032022423bb8c3280"
+    },
+    {
+      "path": "common/delivery-map.js",
+      "sha256": "ab25b3e995c1e3704fd04a5d84e09ebf855406691ad194822c29cad263eccc43"
+    },
+    {
+      "path": "common/financial-operation-key.js",
+      "sha256": "4ea971046d3c2516ec9afbbce0fe3ce087ce07c3c08b50cffaa7c678de3692a3"
+    },
+    {
+      "path": "common/keyed-serial.js",
+      "sha256": "45cd2cfce096d5af6d7a23c67a063ab359b2f2ce822ea166b241bf9421d4ee3b"
+    },
+    {
+      "path": "common/roles.guard.js",
+      "sha256": "9ff3b064cb3aa439248b508ec13619c64ce66a719a045a15087d0686bd28825d"
+    },
+    {
+      "path": "common/roles.js",
+      "sha256": "e47cc41d0e98e45393be7c6b0f0204346911c7c7886994990a12bc691bd9534b"
+    },
+    {
+      "path": "common/schemas.js",
+      "sha256": "067bfdccd5b4cd648e51b92a2a254269743c060b7b0208a8b005a16803487c2e"
+    },
+    {
+      "path": "common/table-totals.js",
+      "sha256": "c57f5eee2f2b1f546c350326e8c46fbb2c9b982731fb731f6fbe8330c5f00947"
+    },
+    {
+      "path": "common/tenant.guard.js",
+      "sha256": "6e68e26eb0c061b18101e8cb1dd384f582e8c324cb0b7e8b4e25a714ab1cbdde"
+    },
+    {
+      "path": "customers/customers.controller.js",
+      "sha256": "03921f3eccefea7cf566c8821d73a4e4bddecb10bba0fd2b8c8f580c86bfaef7"
+    },
+    {
+      "path": "customers/customers.module.js",
+      "sha256": "5253d5c4fa731dbb26d1eb79d00cb2ba0409551558a5a8f61dd1f97fb6d9a03b"
+    },
+    {
+      "path": "customers/customers.service.js",
+      "sha256": "4180a98cf14aaef2d13d2ceb287c44c5007d977798e884d0c9d8bc74188f2428"
+    },
+    {
+      "path": "development-fee/development-fee.controller.js",
+      "sha256": "1aa8d93f24a13e95cfde56dc91d75d89f7f71fa5a56e7a6ec33370aa1e014917"
+    },
+    {
+      "path": "development-fee/development-fee.module.js",
+      "sha256": "2b54e21a3e3045bfc60a5889fd209ffd44a2f9d8d4339eae8a8862944eb940d6"
+    },
+    {
+      "path": "development-fee/development-fee.schema.js",
+      "sha256": "17daa35b15abad5b2654af0a4d04e15bc7f2fd33e0c6e045d2a424b05cfdec59"
+    },
+    {
+      "path": "development-fee/development-fee.service.js",
+      "sha256": "1d623e83796485b44e7df864b81e98ec8b1e6fdff0c633c98af6ed5047963635"
+    },
+    {
+      "path": "development-fee/weekly-fee.controller.js",
+      "sha256": "96cf24cb79fdaf88ce08b364db6eaa2ef6cb475a79f4f386af8230397270a10a"
+    },
+    {
+      "path": "development-fee/weekly-fee.logic.js",
+      "sha256": "fd638d9581d4477e5b1e6c512d2c374b589dba96073c1863046995ccf4a12bef"
+    },
+    {
+      "path": "development-fee/weekly-fee.schema.js",
+      "sha256": "91f45b369a694bf7fc1980be8fdff8d440b5b295d34bd5e9e3bf59e604400ead"
+    },
+    {
+      "path": "development-fee/weekly-fee.service.js",
+      "sha256": "45feffe66d6a80d39a32e3978fb7b6bf4b68599f4900a65eb68743dddf47a0ff"
+    },
+    {
+      "path": "establishment-types/establishment-type-links.js",
+      "sha256": "47276b719e4b53fa09ba80f81ae85bf7512cb7a599a2f19f2e4b8f775845f61b"
+    },
+    {
+      "path": "establishment-types/establishment-types.controller.js",
+      "sha256": "06d1bc1fc3a1cd14bd4ba8e19ef3166d732ea8c5169d871e8da491c781c667a2"
+    },
+    {
+      "path": "establishment-types/establishment-types.module.js",
+      "sha256": "3a12379a0ded8afcf1960e17162d794bd7f22469e57c9a5ce72d914a7a52d71d"
+    },
+    {
+      "path": "establishment-types/establishment-types.service.js",
+      "sha256": "a4ee7e8e14e54b9c1ceb2a9394926d88e93f5071bbbaa39764743999dbd763b4"
+    },
+    {
+      "path": "home-banners/home-banner-image.js",
+      "sha256": "b064f9698df47f5c08dba2bffec62503c9c2e921dfbff122e9e8f5fa9b400841"
+    },
+    {
+      "path": "home-banners/home-banners.controller.js",
+      "sha256": "b496940bda70e1c43db207c3ef59a7f43d3d001c90a045345d5508353f55d24e"
+    },
+    {
+      "path": "home-banners/home-banners.module.js",
+      "sha256": "c23263249ac371c236d7b08c810d2ea375657b70b75226949a699a210e980541"
+    },
+    {
+      "path": "home-banners/home-banners.service.js",
+      "sha256": "e5203456a9571e056dc283199b10a04dfd5040a5f96c6dfa6d568381d2a2851e"
+    },
+    {
+      "path": "integrations/delivery-provider.js",
+      "sha256": "c36aeb8329181ef3c329eb7ea64cbe069514386fdb6d49d2da33e0bd37b7ae2b"
+    },
+    {
+      "path": "integrations/integrations.module.js",
+      "sha256": "38c1a658332eb6d9cdaf50618ae2599bb0662cb341b5c6ee2df9cdd9666e8e7e"
+    },
+    {
+      "path": "integrations/rappidex-arrival-notice.service.js",
+      "sha256": "9baadd4b2f68a5cccc8b705ae3b762d5f2dc59c5c2f1f158febb951a3d323443"
+    },
+    {
+      "path": "integrations/rappidex.controller.js",
+      "sha256": "8a47041344dd349614231b3cb856df683ba5664d9eac3778d7c2ae4d6cbe2efc"
+    },
+    {
+      "path": "integrations/rappidex.guard.js",
+      "sha256": "d30d2ef8dc846332fe224da1d5b72cbe8587da25128266b9689564930d137353"
+    },
+    {
+      "path": "integrations/rappidex.service.js",
+      "sha256": "88fcbbb5f7fd2412104322aff54a1801a30dae3ba697508f94ee580c4701db92"
+    },
+    {
+      "path": "locations/brazil-states.js",
+      "sha256": "6782a53ede028af5010db021aa868257c6bacabc594ef5014a441c5d30ee7f16"
+    },
+    {
+      "path": "locations/location-validation.js",
+      "sha256": "9ffcaa203103d1d9ec81fd2a62c0f4b46fa16b3bbb712502f33195aac5f2d8da"
+    },
+    {
+      "path": "locations/locations.controller.js",
+      "sha256": "e0e3010bf9e2fe34d9b91b6c5ed1b34c9f0e8b79983084c9a339bac90d667555"
+    },
+    {
+      "path": "locations/locations.module.js",
+      "sha256": "09d577369a5ae4a0d39875daa7caafce7c66b95ff6ff4d5c2127f57a4fd5acc1"
+    },
+    {
+      "path": "locations/locations.service.js",
+      "sha256": "fac0a8e16324b8f857e591303d1721e330437d19b85d0b93d8b22ea7d583687a"
+    },
+    {
+      "path": "locations/para-cities.js",
+      "sha256": "7c433e2d2efa089f48cc636904a5dc6691cb3772eb3591b48176cf3e9b1ebff2"
+    },
+    {
+      "path": "main.js",
+      "sha256": "cee7c942a3c32d09ff68a69ae4972fb468dfec5cc04e0d0b9061b4e25a9ccd8f"
+    },
+    {
+      "path": "merchant-tools/merchant-loyalty-logic.js",
+      "sha256": "37a5826b111acc9444d2acc00f7bbefa437e8d58b9e003e101dc15a30d851eea"
+    },
+    {
+      "path": "merchant-tools/merchant-loyalty.controller.js",
+      "sha256": "ee7a0783ba022c271fc435d12fec1a1a0d6132a0b0c1f6f4e2776cd69c8149da"
+    },
+    {
+      "path": "merchant-tools/merchant-loyalty.schemas.js",
+      "sha256": "97695b86745280f1e2d062c2ba3e62610db53adbd49a2d43ef802f74886af733"
+    },
+    {
+      "path": "merchant-tools/merchant-operations-logic.js",
+      "sha256": "536e2e2a0390dfd868ff810504a48163029f0fa3057fd2b4d1acc24f94a8462c"
+    },
+    {
+      "path": "merchant-tools/merchant-operations.controller.js",
+      "sha256": "7f2d89faafb369ad7a88be362fa5dca8d66381d3d858c3f0d05e5b59517decfe"
+    },
+    {
+      "path": "merchant-tools/merchant-operations.schemas.js",
+      "sha256": "1575c386571be6ad261c38ad3ce2c2afb770f2970e8ecc97b49525fdf70243a6"
+    },
+    {
+      "path": "merchant-tools/merchant-operations.service.js",
+      "sha256": "13fdc36a838ad079106613cd43c6544332d1b4ac962a8815947258092c6955cd"
+    },
+    {
+      "path": "merchant-tools/merchant-tools-logic.js",
+      "sha256": "c512d04b36819ea93b0db94ab698a8c052227dcb911d247944067bb9d35868cf"
+    },
+    {
+      "path": "merchant-tools/merchant-tools.controller.js",
+      "sha256": "76ff82979d814ee8e0619f89bf524c8af27258992e5b919f63f3c7f9afe97a98"
+    },
+    {
+      "path": "merchant-tools/merchant-tools.module.js",
+      "sha256": "d271e11e1556ffd1d2ff71e369384f4ff5b5479072b4712338cb599f3644dfa7"
+    },
+    {
+      "path": "merchant-tools/merchant-tools.schemas.js",
+      "sha256": "f7abb41d83e6da817721fc1cab650422bb63eec65afbc484379475aca60b5280"
+    },
+    {
+      "path": "merchant-tools/stock-movement-ledger.js",
+      "sha256": "31b20d0ba2c1cb31d32a3b30469c26373821f61aa426a57d4fe184a8d899535a"
+    },
+    {
+      "path": "notifications/notifications-push.controller.js",
+      "sha256": "0657e5c4982d01718641ea1eb23d0e9e3a4b3a928c8b9ef3209731edcecf2b57"
+    },
+    {
+      "path": "notifications/notifications.controller.js",
+      "sha256": "35100ed2d91ceb977a0ccb6f06c879ba47258f04087b7bcb4ec534419cfd81f0"
+    },
+    {
+      "path": "notifications/notifications.module.js",
+      "sha256": "fc5d0c001ea026080f9a734df89ca265ee05e4c6d7f571921f0793d513b250a3"
+    },
+    {
+      "path": "notifications/notifications.service.js",
+      "sha256": "544875ecd57720eda6f41efc1d59250360a115654871813cc5f8c576aa83e867"
+    },
+    {
+      "path": "notifications/web-push-native.js",
+      "sha256": "b1a19bf4edc3bd46455c5b7db4e82ff75435a9abee264eecc0e30db40ac87141"
+    },
+    {
+      "path": "orders/addon-pricing.js",
+      "sha256": "d293593a6ce27346f979c0f7083f62f1825a2b8e9684b83d2b3c60a65b38187a"
+    },
+    {
+      "path": "orders/checkout-prewrite.js",
+      "sha256": "25b8d30611ff543a8cfcb89edb260614591ac84db71c48577c1ab4b08cd4819e"
+    },
+    {
+      "path": "orders/merchant-crm-query.js",
+      "sha256": "ec86cb7667371e3f979665e4fe781036cf751a73292f3ce878b2cd584ccf7d82"
+    },
+    {
+      "path": "orders/merchant-crm.controller.js",
+      "sha256": "3b2a64549102a687beb1464dc9e508ac7564806b382bda63bc7f1c5ec3a0a8e2"
+    },
+    {
+      "path": "orders/order-metrics.service.js",
+      "sha256": "687bd1f2063dc5885e82116ff8249dab2be5f9980d141c5e597cd7192f813ef7"
+    },
+    {
+      "path": "orders/order-number.js",
+      "sha256": "0b522a76114900b8917b1134285a329311a3b30bcbb72bf5165c19ad857e49bd"
+    },
+    {
+      "path": "orders/order-whatsapp.js",
+      "sha256": "8d989e09d539b4934062913c52d77fd8ed9dafd9aeb8c1c85a29a293bc89520a"
+    },
+    {
+      "path": "orders/orders-realtime.module.js",
+      "sha256": "9613726a21be7d53e468a46bf47ea850dc3143e2e26c7460ceacb4ba737f6bf4"
+    },
+    {
+      "path": "orders/orders.controller.js",
+      "sha256": "5c72bc77d747eba71ff695c6e0a8498ef78836bc7a77073446b688c269ca49a6"
+    },
+    {
+      "path": "orders/orders.gateway.js",
+      "sha256": "969d74a31c994d4eeb3b4c95aa4df063a2fdf7dc35f1a08c55d7f63c45ae5b55"
+    },
+    {
+      "path": "orders/orders.module.js",
+      "sha256": "dd51e882eb6d30457af753fa2a16d188359d025f337ed9d44cf9e032c2d386b5"
+    },
+    {
+      "path": "orders/orders.service.js",
+      "sha256": "cc6c0faf888d09372673fa1c3701140dfa9bca93df2a04e00acd5d2d67020cc6"
+    },
+    {
+      "path": "orders/socket-session.js",
+      "sha256": "1f70d1efaf09fba48f9eccb91f9a63c2d86e2bc51a9bc63af68920d7a22de2f8"
+    },
+    {
+      "path": "printer/printer.controller.js",
+      "sha256": "a6e354dae862ff9a6edfad4c4ff95b64eb976b10c93506cac113218c33808e3a"
+    },
+    {
+      "path": "printer/printer.module.js",
+      "sha256": "3f4951c41f078b842380037c1a8934e6a47d279f16627c8e8b91e17818becaff"
+    },
+    {
+      "path": "printer/printer.service.js",
+      "sha256": "73954b464581f8a8db71c92a1a01b86b79ca8d640be9ae9af602d0c3e77917ca"
+    },
+    {
+      "path": "printer/thermal-layout.js",
+      "sha256": "2b34767944e63b21e7eea271269d250a76bfef2a74715e43d859ed3a10bdd38d"
+    },
+    {
+      "path": "restaurants/business-hours.js",
+      "sha256": "e23fedf8fb3133c1f17725d97c73c54714dfa82426ba33ed4323a86b51dc302c"
+    },
+    {
+      "path": "restaurants/merchant-overview.js",
+      "sha256": "42b85f40b155ab76983dd9c19452207f0a39da524b3831fb0dda8964e01ff5ae"
+    },
+    {
+      "path": "restaurants/public-restaurants.controller.js",
+      "sha256": "53b913153fb3c12c8d7f03919e54c427550dd2de256e79e7528550f812c47b8f"
+    },
+    {
+      "path": "restaurants/restaurant-development-settings.schema.js",
+      "sha256": "745da9cdf46490844988871be80c3e7af261511af3ff107ee47093f70849df86"
+    },
+    {
+      "path": "restaurants/restaurants.controller.js",
+      "sha256": "7d722eaf0d49e2eb708f287fc74a61c3e703aaca3f3ee5c225357ec6f16ccb4d"
+    },
+    {
+      "path": "restaurants/restaurants.module.js",
+      "sha256": "92e77e5e9615d91850fe4fd4b030d0888bec613c6da617173191082f1239468a"
+    },
+    {
+      "path": "restaurants/restaurants.service.js",
+      "sha256": "175e48a306e517f831316477274b26135b273888f6b2b6055ed10bf5561d0333"
+    },
+    {
+      "path": "scripts/check-legacy-user-links.js",
+      "sha256": "87ae201e59bd501069d2770bd473b08a2705a51de89dad9819299d009c53a2dd"
+    },
+    {
+      "path": "scripts/create-super-admin.js",
+      "sha256": "ef22dc02c2a4be4984c096a465a6917249008e5c0e0a41f16f75ada7df230ffd"
+    },
+    {
+      "path": "scripts/legacy-restaurant-links.js",
+      "sha256": "39027bd418dd597771354c217b24655c857ae99909f39bed8977080360a26267"
+    },
+    {
+      "path": "scripts/migrate-business-hours.js",
+      "sha256": "d34775fdaa4253920ce00e60686ca240888fa3803d342b5c91ef0e04c57235d2"
+    },
+    {
+      "path": "scripts/migrate-delivery-coverage.js",
+      "sha256": "94074377bf8a0ade03f5b7f4d5a0253ce5a833489dd58dddbeed47e15a136976"
+    },
+    {
+      "path": "scripts/migrate-establishment-types.js",
+      "sha256": "75f366a9f3556ae187fbef2dbd6989a0a3d1ef4eecb49b31dfac60b20c2d77d0"
+    },
+    {
+      "path": "scripts/migrate-integration-contracts.js",
+      "sha256": "1f7dc1e8aad7916c9adff109b7a39c8c4a3fc3e883249d95b89c6bea62287a02"
+    },
+    {
+      "path": "scripts/migrate-legacy-restaurant-links.js",
+      "sha256": "693b78cfc8b5b3ce5e0c11bdac008e50c7768dff413c486d7ffe5ff0a4a0e0a3"
+    },
+    {
+      "path": "scripts/migrate-order-links.js",
+      "sha256": "65aa84ad65c8543c6ab6ef6c4b8497f5f2bc15e868a1f4fd537bc6b41b1f3d06"
+    },
+    {
+      "path": "scripts/migrate-order-money-addons.js",
+      "sha256": "4cc909da382852e1fbf929131139485114cb530dfa865d9d6c2c6d2404a7d51d"
+    },
+    {
+      "path": "scripts/migrate-order-whatsapp.js",
+      "sha256": "368c767708136c2ba155c104fce25b73845a7035316ab0128b502b5f16ba9884"
+    },
+    {
+      "path": "scripts/migrate-whatsapp-retention.js",
+      "sha256": "f6c33b88817a6f856db9e451046639d060b6faf8a60a338a059b44e6310d9538"
+    },
+    {
+      "path": "support/support.module.js",
+      "sha256": "46cd794f60d24a418521852c43d7259bef0d3568959fa33b93ad56635a3a74ad"
+    },
+    {
+      "path": "tables/table-permissions.js",
+      "sha256": "e96b2aa8e0ebade07dd03f22783df5bcf1f7b58f199123c8ac1a8fa0dedbb3b0"
+    },
+    {
+      "path": "tables/tables.controller.js",
+      "sha256": "a8a818544c2c3d2a9242e34069f0ee07946a94981719a8f781b07f56d358d95a"
+    },
+    {
+      "path": "tables/tables.module.js",
+      "sha256": "0ea425a557aea4ab00df7af5460e487330df1b5ff707caa6470b3df406616d96"
+    },
+    {
+      "path": "tables/tables.service.js",
+      "sha256": "ebf3bb7b0e54128074b55647f00a7a0f6fdebf87f3eb6fa2325188ef79fc5ebd"
+    },
+    {
+      "path": "users/report-whatsapp.js",
+      "sha256": "0da18c741900f2797d342f04cd80a69e351eeb751e7430374b5d185a320aeadd"
+    },
+    {
+      "path": "users/users.controller.js",
+      "sha256": "cb7c24b56b84dfcfd55cda5d8c24b13b3cf352c021823e110c2d0634fabf5416"
+    },
+    {
+      "path": "users/users.module.js",
+      "sha256": "2eaf5a7f818aecf57fd1c601126a07125c96e591cd83f30e55db4c0da732c4da"
+    },
+    {
+      "path": "whatsapp/whatsapp-adaptive.js",
+      "sha256": "ffef0b70cd30820c895494e6639f5fe123acbf8666982f4b573fe12b412e9c56"
+    },
+    {
+      "path": "whatsapp/whatsapp-address.js",
+      "sha256": "c1d31db0818193c4452493144d26356213183815bd8b65917aea586496f7d97b"
+    },
+    {
+      "path": "whatsapp/whatsapp-agent-catalog.js",
+      "sha256": "1cbcd031cd79b23eaedb72feb62f7b80c705c7121cbfa30f00ae98de45087ed3"
+    },
+    {
+      "path": "whatsapp/whatsapp-agent.js",
+      "sha256": "b6a9812ca2c951c39319477a60605c1f86f6f001a7e4ba55274eea93676b4ace"
+    },
+    {
+      "path": "whatsapp/whatsapp-ai-budget.js",
+      "sha256": "2bf5aa9fbcb3ce16d7a50b7ef1e121dee4e666b84f1d28b6e16aa0dd2b50381f"
+    },
+    {
+      "path": "whatsapp/whatsapp-ai-routing.js",
+      "sha256": "cad1cad3cdc69a818c6d51f72dc43fdb06f035cd07161226eb02dd5b7f560811"
+    },
+    {
+      "path": "whatsapp/whatsapp-ai-turn-guard.js",
+      "sha256": "8419daf9992375149ff24ae9a3808742225067d1bf052aeadfc4d3433cde47d8"
+    },
+    {
+      "path": "whatsapp/whatsapp-ai.logic.js",
+      "sha256": "6861f1254edeae8dd367a81e4295c158fabc2adbb8b705de1fde626872532a95"
+    },
+    {
+      "path": "whatsapp/whatsapp-ai.provider.js",
+      "sha256": "aaf59bf8947aa31441fdba177b6bd0105f444422cff9a65118a9efe027eae1a8"
+    },
+    {
+      "path": "whatsapp/whatsapp-ai.schema.js",
+      "sha256": "f04175a64c20a662ac2bdc40d200688d7861dce38f9582b59ae1fafa9148d945"
+    },
+    {
+      "path": "whatsapp/whatsapp-ai.service.js",
+      "sha256": "c20fad5a4003cb4e51395ec3801bd9373d5643754de0a5615a3f9cca1e3b8694"
+    },
+    {
+      "path": "whatsapp/whatsapp-audio-sample.js",
+      "sha256": "650817686391cd0b79718b22d678e0fb7ddd35a33f41755ad3b8a90907c9f1be"
+    },
+    {
+      "path": "whatsapp/whatsapp-audio.js",
+      "sha256": "b6cd1aed49ce766b372298c31b80b46c3d8529b27564b0532fc3f11a55501128"
+    },
+    {
+      "path": "whatsapp/whatsapp-cart-edit.js",
+      "sha256": "301953d95609f33132be231cf0b3cad8e600d78043e38006324bffb38ddc5bd7"
+    },
+    {
+      "path": "whatsapp/whatsapp-catalog-grounding.js",
+      "sha256": "f9731fd54c39c6b879b9b11e2196202744ce9b7983e7b70895b28db260a294ab"
+    },
+    {
+      "path": "whatsapp/whatsapp-checkout-context.js",
+      "sha256": "f2ff1b2e4c701ad9f40016de1dd0d115deff9496ef0715f5b2a6cac416f4d776"
+    },
+    {
+      "path": "whatsapp/whatsapp-choice.js",
+      "sha256": "6480dfff296871b2a41e3e5e4d823f63f1a3287e7afc86bf07d97748334dea84"
+    },
+    {
+      "path": "whatsapp/whatsapp-commercial.js",
+      "sha256": "59618b1464f82937d09dc492797c066fe63cf824819672b5868795da34011aea"
+    },
+    {
+      "path": "whatsapp/whatsapp-conversation.js",
+      "sha256": "641973f44f89ff393ed99c433eb840dfaedeab687f63f82a13d574898a0a29a1"
+    },
+    {
+      "path": "whatsapp/whatsapp-diagnostics.js",
+      "sha256": "a62f5b2131254ebf854379de1e7d4d84a1d02b5e0aab4af94f0c1788bbc5127b"
+    },
+    {
+      "path": "whatsapp/whatsapp-dialogue-context.js",
+      "sha256": "2f5015e349ec229a4b7bcedc49d59b3990eeeeeb289d9617b01033239e00a730"
+    },
+    {
+      "path": "whatsapp/whatsapp-greeting-menu.js",
+      "sha256": "54700015c472f3a9fad54bc36e243264eefc629044fdf2c44c894187d5cc6afe"
+    },
+    {
+      "path": "whatsapp/whatsapp-history.js",
+      "sha256": "0625c121362292e90ad3e7195f2ddac0d9a71e170580a8bfd399600a366e3c9e"
+    },
+    {
+      "path": "whatsapp/whatsapp-intelligence.js",
+      "sha256": "bdaf630ecbb0702c4f5e4ce25788b31d727e3af88ae81fb1609a897b0b658167"
+    },
+    {
+      "path": "whatsapp/whatsapp-language.js",
+      "sha256": "0b9533fe89337709c2116a9cf964e784e02fee982284c88138da287923ad052a"
+    },
+    {
+      "path": "whatsapp/whatsapp-location.js",
+      "sha256": "c9218d26a283f8f953f0ff58f46197f722f591c1d39de1236338625642a7cf82"
+    },
+    {
+      "path": "whatsapp/whatsapp-observability.js",
+      "sha256": "ed7256ad656e969e566a2120ed83b33635f49fef22431002a6a79c029dcbe6e1"
+    },
+    {
+      "path": "whatsapp/whatsapp-operational-checkout.js",
+      "sha256": "4878893df88ae39eb3e0ffb712fba5a4f77fe47743163c425f97b3e1bdde056f"
+    },
+    {
+      "path": "whatsapp/whatsapp-operational-state.js",
+      "sha256": "057d55a9bd4a84ff48533644582b3bf303bd6499a5241fca5eb87e576296b675"
+    },
+    {
+      "path": "whatsapp/whatsapp-orchestrator.js",
+      "sha256": "f6b16d920207c95db1ca0e973972adc89a51265612bbebed5597e051917e2f14"
+    },
+    {
+      "path": "whatsapp/whatsapp-personalization.js",
+      "sha256": "3089655867c1d9604d397ec04693ceae3e980a16865d9e94c24d261e2510309f"
+    },
+    {
+      "path": "whatsapp/whatsapp-provider-control.js",
+      "sha256": "a6f34396d864d5a64331a4ab501ccde570150f90429ae1d2ca02a0cd2bae7177"
+    },
+    {
+      "path": "whatsapp/whatsapp-quality.js",
+      "sha256": "f12c53726345fd23fb2814fc4b08a9c5cf79f7eb77d548681d7902899a76cccf"
+    },
+    {
+      "path": "whatsapp/whatsapp-queue.js",
+      "sha256": "146d9f207df300824e47154e11693005c613b303e79b7baf55316acf1c047796"
+    },
+    {
+      "path": "whatsapp/whatsapp-response-safety.js",
+      "sha256": "25018619f159e15832ff1fad3ccd849368cff16f3548c3fc3ddb7903c9b8ff6c"
+    },
+    {
+      "path": "whatsapp/whatsapp-session.js",
+      "sha256": "78d9682b1da1a15908d3ed6f31b2a387a0534e3a95f3a9e554db40ae84314efc"
+    },
+    {
+      "path": "whatsapp/whatsapp-text.js",
+      "sha256": "16f7ac078dc9060f9daf8bc2ad979f2cbbb3249e2ad66d1512781badde138a5b"
+    },
+    {
+      "path": "whatsapp/whatsapp-turn-context.js",
+      "sha256": "96b12aca85e3ba3e20a49fec212118a87476c681b6fb54d98e9f70896d2fd7db"
+    },
+    {
+      "path": "whatsapp/whatsapp.controller.js",
+      "sha256": "486d01c6150da903b404ad60866654e57acf656c4b282bfc22f8c83c80a9538b"
+    },
+    {
+      "path": "whatsapp/whatsapp.logic.js",
+      "sha256": "c6cf96b0193d6e2e242c324b1fcaf167607f3b77f91c67bf58a5066d2ea3f53f"
+    },
+    {
+      "path": "whatsapp/whatsapp.module.js",
+      "sha256": "4997927a05cc907e04b3f121b52c289a4000491dbd7496918023efc566142bd3"
+    },
+    {
+      "path": "whatsapp/whatsapp.recipient.js",
+      "sha256": "024f94466a1aaa164897dd0e9d75adb5715d6abe59c9e451d994b48b044dd68c"
+    },
+    {
+      "path": "whatsapp/whatsapp.schemas.js",
+      "sha256": "5ce90afb901a954aa031be3011dc3253ef22cc45b9bff674a156245aeb1af7e3"
+    },
+    {
+      "path": "whatsapp/whatsapp.service.js",
+      "sha256": "f31a8675f2fd23261aab77565be6cc67c5764fbaae80add8993b3d959e1fea34"
+    },
+    {
+      "path": "whatsapp/whatsapp.signup.js",
+      "sha256": "789d36add43bb62c02afb3cda3d50f7ffa08da0bc9e08395be382b9692535dbc"
+    }
+  ]
+}

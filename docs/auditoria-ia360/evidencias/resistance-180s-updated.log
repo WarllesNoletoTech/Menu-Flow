@@ -1,0 +1,13 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"progress":{"phase":"progressive-20-per-second","completed":true,"admitted":19,"pending":0,"p95Ms":25.969}}
+{"progress":{"phase":"progressive-60-per-second","completed":true,"admitted":59,"pending":0,"p95Ms":10.597}}
+{"progress":{"phase":"progressive-120-per-second","completed":true,"admitted":118,"pending":0,"p95Ms":10.732}}
+{"progress":{"phase":"progressive-240-per-second","completed":true,"admitted":237,"pending":0,"p95Ms":27.771}}
+{"progress":{"phase":"short-soak","elapsedMs":30014.814351,"admitted":1499,"pending":1,"heapMiB":53.31041717529297}}
+{"progress":{"phase":"short-soak","elapsedMs":60034.122212,"admitted":3000,"pending":2,"heapMiB":49.49676513671875}}
+{"progress":{"phase":"short-soak","elapsedMs":90043.393637,"admitted":4500,"pending":2,"heapMiB":60.87385559082031}}
+{"progress":{"phase":"short-soak","elapsedMs":120070.92508799999,"admitted":5999,"pending":11,"heapMiB":63.558860778808594}}
+{"progress":{"phase":"short-soak","elapsedMs":150100.04446,"admitted":7502,"pending":6,"heapMiB":65.34972381591797}}
+{"progress":{"phase":"short-soak","completed":true,"admitted":8991,"pending":107,"p95Ms":1376.19}}
+{"kind":"offline-short-stress-and-soak","durationMs":187974.63243,"total":{"admittedIncoming":9724,"persistedIncoming":9724,"receivedIncoming":9724,"replies":9724,"modelCalls":9724,"missingIncoming":0,"duplicateExecution":0,"crossTenantMismatch":0,"failedOrUnknown":0,"pending":0,"latencyMs":{"count":9724,"mean":315.137,"median":71.449,"p95":1599.034,"p99":4321.437,"max":11344.468}},"resources":{"peakHeapMiB":86.4746322631836,"peakRssMiB":181.83203125,"peakPending":300,"oldestPendingAgeMaxMs":11059,"eventLoopDelayP95Ms":63.176703,"eventLoopDelayMaxMs":241.041407,"snapshots":[{"elapsedMs":1003.4702659999999,"heapMiB":36.81803894042969,"persistedDocuments":38},{"elapsedMs":2005.931317,"heapMiB":32.270965576171875,"persistedDocuments":156},{"elapsedMs":3006.428652,"heapMiB":37.53974151611328,"persistedDocuments":392},{"elapsedMs":4007.0055589999997,"heapMiB":44.728126525878906,"persistedDocuments":866},{"elapsedMs":184552.914768,"heapMiB":83.38884735107422,"persistedDocuments":19342}]}}

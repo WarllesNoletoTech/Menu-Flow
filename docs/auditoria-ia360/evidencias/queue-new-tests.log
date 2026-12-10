@@ -1,0 +1,146 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: audit retries use exponential jitter and preserve a provider Retry-After longer than two minutes
+ok 1 - audit retries use exponential jitter and preserve a provider Retry-After longer than two minutes
+  ---
+  duration_ms: 1.395094
+  type: 'test'
+  ...
+# Subtest: audit TTL has an explicit terminal expiry; pending/unknown/failed rows receive none
+ok 2 - audit TTL has an explicit terminal expiry; pending/unknown/failed rows receive none
+  ---
+  duration_ms: 1.129334
+  type: 'test'
+  ...
+# Subtest: audit fast conversations refill available slots while the first customer is slow
+ok 3 - audit fast conversations refill available slots while the first customer is slow
+  ---
+  duration_ms: 56.283737
+  type: 'test'
+  ...
+# Subtest: audit two workers sharing the durable store do not process one conversation twice
+ok 4 - audit two workers sharing the durable store do not process one conversation twice
+  ---
+  duration_ms: 27.759975
+  type: 'test'
+  ...
+# Subtest: audit taking over and then returning to bot still invalidates the old model result
+ok 5 - audit taking over and then returning to bot still invalidates the old model result
+  ---
+  duration_ms: 3.850741
+  type: 'test'
+  ...
+# Subtest: audit explicit human request received while the model waits suppresses its old response
+ok 6 - audit explicit human request received while the model waits suppresses its old response
+  ---
+  duration_ms: 3.664307
+  type: 'test'
+  ...
+# Subtest: audit an old webhook keeps the current conversation preview and cannot overwrite a newer decision
+ok 7 - audit an old webhook keeps the current conversation preview and cannot overwrite a newer decision
+  ---
+  duration_ms: 1.671308
+  type: 'test'
+  ...
+# Subtest: audit duplicate webhook is durably deduplicated and never invokes AI twice
+ok 8 - audit duplicate webhook is durably deduplicated and never invokes AI twice
+  ---
+  duration_ms: 1.797924
+  type: 'test'
+  ...
+# Subtest: audit an explicit WhatsApp 429 is retried after Retry-After and never before
+ok 9 - audit an explicit WhatsApp 429 is retried after Retry-After and never before
+  ---
+  duration_ms: 5.376336
+  type: 'test'
+  ...
+# Subtest: audit transport uncertainty remains visible and is never blindly resent
+ok 10 - audit transport uncertainty remains visible and is never blindly resent
+  ---
+  duration_ms: 1.572313
+  type: 'test'
+  ...
+# Subtest: audit a sixth quota rejection is kept for review instead of retrying forever
+ok 11 - audit a sixth quota rejection is kept for review instead of retrying forever
+  ---
+  duration_ms: 1.369936
+  type: 'test'
+  ...
+# Subtest: audit STOP overtakes another pending reply in a long provider backoff
+ok 12 - audit STOP overtakes another pending reply in a long provider backoff
+  ---
+  duration_ms: 1.599753
+  type: 'test'
+  ...
+# Subtest: audit owner replacement invalidates both a stale guard and its late reply
+ok 13 - audit owner replacement invalidates both a stale guard and its late reply
+  ---
+  duration_ms: 2.609633
+  type: 'test'
+  ...
+# Subtest: audit a new free-text input blocks the final checkout guard without discarding contextual interpretation
+ok 14 - audit a new free-text input blocks the final checkout guard without discarding contextual interpretation
+  ---
+  duration_ms: 4.445582
+  type: 'test'
+  ...
+# Subtest: audit an old recovered handoff cannot undo the operator returning the conversation to automatic mode
+ok 15 - audit an old recovered handoff cannot undo the operator returning the conversation to automatic mode
+  ---
+  duration_ms: 1.256691
+  type: 'test'
+  ...
+# Subtest: audit an already queued old handoff stays cancelled after the operator resumes the bot
+ok 16 - audit an already queued old handoff stays cancelled after the operator resumes the bot
+  ---
+  duration_ms: 2.663992
+  type: 'test'
+  ...
+# Subtest: audit end-to-end origin stays attached to the outbound journal and final message
+ok 17 - audit end-to-end origin stays attached to the outbound journal and final message
+  ---
+  duration_ms: 2.667607
+  type: 'test'
+  ...
+# Subtest: audit serial compatibility flag keeps durable fences and never exceeds one active model request
+ok 18 - audit serial compatibility flag keeps durable fences and never exceeds one active model request
+  ---
+  duration_ms: 6.345956
+  type: 'test'
+  ...
+# Subtest: audit earlier wakeup replaces another conversation debounce and shutdown prevents new work
+ok 19 - audit earlier wakeup replaces another conversation debounce and shutdown prevents new work
+  ---
+  duration_ms: 25.953928
+  type: 'test'
+  ...
+# Subtest: audit echo redelivery repairs a crash between durable echo and human takeover exactly once
+ok 20 - audit echo redelivery repairs a crash between durable echo and human takeover exactly once
+  ---
+  duration_ms: 1.444016
+  type: 'test'
+  ...
+# Subtest: audit an echo checkpoint crash and later operator resume cannot reapply the old takeover
+ok 21 - audit an echo checkpoint crash and later operator resume cannot reapply the old takeover
+  ---
+  duration_ms: 0.998713
+  type: 'test'
+  ...
+# Subtest: audit a previously unseen old echo cannot undo a later explicit operator resume
+ok 22 - audit a previously unseen old echo cannot undo a later explicit operator resume
+  ---
+  duration_ms: 0.511139
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 717.02982
