@@ -84,7 +84,9 @@ Os pedidos existentes continuam compatíveis. Novos campos em `Order`, `User` e 
 
 ## QR por mesa
 
-A base para QR foi preparada (token por mesa e flags de configuração), mas o autoatendimento público por QR **não foi ativado nesta entrega**. Isso evita abrir um novo endpoint público de pedidos sem definir antes regras de aprovação, segurança e experiência do cliente.
+Com o controle de mesas ativo, habilite **Pedidos pelo QR da mesa** nas configurações da loja. Na tela **Mesas**, use **QR da mesa** para baixar o código de cada mesa ativa. A equipe abre a comanda antes de o cliente enviar pedidos.
+
+Com **Exigir aprovação do garçom** ligado, os pedidos aparecem para aprovação na comanda. Depois da aprovação, entram na conta e seguem para produção e impressão automática conforme a configuração da loja. Com a opção desligada, entram diretamente na comanda. O QR utiliza transações do MongoDB, disponíveis no Atlas ou em um replica set.
 
 ## Antes do deploy
 

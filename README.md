@@ -24,7 +24,7 @@ Os modelos Mongoose contemplam `User`, `Restaurant`, `Category`, `Product`, `Add
 
 ## Configuração local
 
-1. Tenha Node.js 20+ e uma instância MongoDB (local ou Atlas).
+1. Tenha Node.js 20+ e MongoDB Atlas ou um MongoDB local em replica set (pode ter um único nó). O caixa, os pagamentos de comanda e o checkout com cupom usam transações do MongoDB.
 2. Copie o exemplo: `cp .env.example Menu-Flow-backend/.env` e configure `MONGODB_URI` e um `JWT_SECRET` longo e aleatório.
 3. Crie `Menu-Flow-frontend/.env.local` com `NEXT_PUBLIC_API_URL=http://localhost:3001`.
 4. Instale dependências na raiz: `npm install`.
