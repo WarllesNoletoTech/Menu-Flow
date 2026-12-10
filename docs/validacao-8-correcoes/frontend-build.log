@@ -1,0 +1,12 @@
+
+> build
+> next build
+
+sh: 1: next: not found
+npm error Lifecycle script `build` failed with error:
+npm error code 127
+npm error path /mnt/data/work/Menu-Flow-main/Menu-Flow-frontend
+npm error workspace @menu-flow/frontend
+npm error location /mnt/data/work/Menu-Flow-main/Menu-Flow-frontend
+npm error command failed
+npm error command sh -c next build
