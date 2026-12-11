@@ -1,0 +1,145 @@
+(node:60) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> build
+> npm run build --workspace @menu-flow/frontend && npm run build --workspace @menu-flow/backend
+
+(node:73) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> build
+> next build
+
+(node:86) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+   ▲ Next.js 15.5.29
+
+   Creating an optimized production build ...
+(node:108) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:130) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:152) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ Compiled successfully in 4.9s
+   Linting and checking validity of types ...
+(node:175) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:174) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+   Collecting page data ...
+(node:198) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:199) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:205) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:211) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:217) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:230) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:223) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:243) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+   Generating static pages (0/55) ...
+(node:262) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:263) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:269) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:275) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:288) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:282) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:295) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:302) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+   Generating static pages (13/55) 
+   Generating static pages (27/55) 
+   Generating static pages (41/55) 
+ ✓ Generating static pages (55/55)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    11.1 kB         131 kB
+├ ○ /_not-found                            140 B         103 kB
+├ ƒ /[slug]                                141 B         140 kB
+├ ƒ /[slug]/login                          140 B         103 kB
+├ ƒ /[slug]/mesa/[token]                   141 B         140 kB
+├ ƒ /acompanhar/[orderNumber]            10.1 kB         122 kB
+├ ○ /admin                               7.68 kB         120 kB
+├ ○ /admin/banners                       11.1 kB         114 kB
+├ ○ /admin/cobrancas                       140 B         103 kB
+├ ○ /admin/cobrancas/mensalidades        7.24 kB         120 kB
+├ ○ /admin/cobrancas/planos              8.53 kB         118 kB
+├ ○ /admin/conta                           132 B         114 kB
+├ ○ /admin/integracoes                   6.26 kB         119 kB
+├ ○ /admin/notificacoes                    416 B         115 kB
+├ ○ /admin/pedidos                         185 B         130 kB
+├ ○ /admin/restaurantes                  10.4 kB         127 kB
+├ ƒ /admin/restaurantes/[id]             11.7 kB         148 kB
+├ ○ /admin/suporte                         123 B         107 kB
+├ ○ /admin/taxa-de-desenvolvimento        6.2 kB         125 kB
+├ ○ /admin/tipos-estabelecimento         7.88 kB         114 kB
+├ ○ /admin/usuarios                      8.58 kB         114 kB
+├ ○ /admin/whatsapp                      11.6 kB         124 kB
+├ ○ /cliente                             4.22 kB         115 kB
+├ ○ /cliente/conta                         131 B         114 kB
+├ ○ /cliente/enderecos                   8.83 kB         112 kB
+├ ○ /cliente/login                       1.79 kB         122 kB
+├ ○ /cliente/pedidos                     9.45 kB         116 kB
+├ ○ /empresa                               11 kB         125 kB
+├ ○ /empresa/alertas                       133 B         127 kB
+├ ○ /empresa/assinatura                  4.89 kB         128 kB
+├ ƒ /empresa/cardapio                    4.47 kB         138 kB
+├ ○ /empresa/categorias                    140 B         103 kB
+├ ○ /empresa/clientes                    7.89 kB         118 kB
+├ ○ /empresa/configuracoes               9.86 kB         120 kB
+├ ○ /empresa/conta                         132 B         114 kB
+├ ○ /empresa/dados                       8.96 kB         124 kB
+├ ○ /empresa/despesas                      133 B         127 kB
+├ ○ /empresa/estoque                       133 B         127 kB
+├ ○ /empresa/faturamento                 13.2 kB         130 kB
+├ ○ /empresa/funcionarios                8.16 kB         122 kB
+├ ○ /empresa/horarios                    7.76 kB         115 kB
+├ ○ /empresa/instalar-app                6.74 kB         110 kB
+├ ○ /empresa/marketing                     133 B         127 kB
+├ ○ /empresa/mesas                         135 B         135 kB
+├ ○ /empresa/notificacoes                  401 B         115 kB
+├ ○ /empresa/pedidos                       543 B         131 kB
+├ ○ /empresa/suporte                       124 B         107 kB
+├ ○ /empresa/whatsapp                    12.9 kB         127 kB
+├ ○ /exclusao-de-dados                   1.58 kB         113 kB
+├ ○ /funcionario                         6.19 kB         117 kB
+├ ○ /funcionario/conta                     131 B         114 kB
+├ ○ /funcionario/instalar-app            6.88 kB         115 kB
+├ ○ /funcionario/mesas                     136 B         135 kB
+├ ○ /funcionario/pedidos                   185 B         130 kB
+├ ○ /login                               2.95 kB         124 kB
+├ ○ /politica-de-privacidade             1.58 kB         113 kB
+└ ○ /termos-de-uso                       1.58 kB         113 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/3131-f39191a0ea3dcbc0.js      46.8 kB
+  ├ chunks/c7879cf7-fabe25011515220e.js  54.2 kB
+  └ other shared chunks (total)          1.97 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+(node:338) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> build
+> nest build
+
+(node:351) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)

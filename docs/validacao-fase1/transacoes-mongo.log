@@ -1,0 +1,80 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"t":{"$date":"2026-12-11T03:03:43.163Z"},"s":"I",  "c":"CONTROL",  "id":5760901, "ctx":"main","msg":"Applied --setParameter options","attr":{"serverParameters":{"diagnosticDataCollectionEnabled":{"default":true,"value":false}}}}
+PHASE1: isolated MongoDB 7.0.16, replica set phase1rs, Node v22.24.0.
+(node:97) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:104) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: phase 1 high priority fixes with real MongoDB transactions
+    # Subtest: a transfer rolls back session, orders and target table when the event write fails
+    ok 1 - a transfer rolls back session, orders and target table when the event write fails
+      ---
+      duration_ms: 65.173866
+      type: 'test'
+      ...
+    # Subtest: a waiter change rolls back the session and live orders together on failure
+    ok 2 - a waiter change rolls back the session and live orders together on failure
+      ---
+      duration_ms: 30.841135
+      type: 'test'
+      ...
+    # Subtest: concurrent transfers from two sessions can occupy the same target only once
+    ok 3 - concurrent transfers from two sessions can occupy the same target only once
+      ---
+      duration_ms: 63.339616
+      type: 'test'
+      ...
+    # Subtest: merged table IDs remain unique and an internal transfer is refused without losing a table
+    ok 4 - merged table IDs remain unique and an internal transfer is refused without losing a table
+      ---
+      duration_ms: 34.268198
+      type: 'test'
+      ...
+    # Subtest: a payment and transfer commit without losing either balance or table membership
+    ok 5 - a payment and transfer commit without losing either balance or table membership
+      ---
+      duration_ms: 58.429454
+      type: 'test'
+      ...
+    # Subtest: closing and transferring concurrently never leave an open session or mismatched orders
+    ok 6 - closing and transferring concurrently never leave an open session or mismatched orders
+      ---
+      duration_ms: 71.392609
+      type: 'test'
+      ...
+    # Subtest: opening and disabling the same table cannot both succeed
+    ok 7 - opening and disabling the same table cannot both succeed
+      ---
+      duration_ms: 25.584713
+      type: 'test'
+      ...
+    # Subtest: password reset revokes a real legacy JWT in required, optional and socket-profile checks
+    ok 8 - password reset revokes a real legacy JWT in required, optional and socket-profile checks
+      ---
+      duration_ms: 712.861788
+      type: 'test'
+      ...
+    # Subtest: merchant password updates persist the hash and session version together
+    ok 9 - merchant password updates persist the hash and session version together
+      ---
+      duration_ms: 461.280511
+      type: 'test'
+      ...
+    1..9
+ok 1 - phase 1 high priority fixes with real MongoDB transactions
+  ---
+  duration_ms: 1801.135187
+  type: 'suite'
+  ...
+1..1
+# tests 9
+# suites 1
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2551.553505
+PHASE1: validation exited with code 0, signal none.

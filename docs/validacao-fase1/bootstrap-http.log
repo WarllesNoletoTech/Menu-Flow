@@ -1,0 +1,62 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"t":{"$date":"2026-12-11T03:05:22.183Z"},"s":"I",  "c":"CONTROL",  "id":5760901, "ctx":"main","msg":"Applied --setParameter options","attr":{"serverParameters":{"diagnosticDataCollectionEnabled":{"default":true,"value":false}}}}
+PHASE1: isolated MongoDB 7.0.16, replica set phase1rs, Node v22.24.0.
+(node:97) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:104) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: phase 1 production API bootstrap and HTTP boundaries
+    # Subtest: the real production entrypoint serves its API schema and enforces authentication
+    ok 1 - the real production entrypoint serves its API schema and enforces authentication
+      ---
+      duration_ms: 14.275881
+      type: 'test'
+      ...
+    # Subtest: a password reset through HTTP invalidates the old JWT and accepts a new login
+    ok 2 - a password reset through HTTP invalidates the old JWT and accepts a new login
+      ---
+      duration_ms: 728.453425
+      type: 'test'
+      ...
+    # Subtest: CORS grants the configured origin and omits access permission for other origins
+    ok 3 - CORS grants the configured origin and omits access permission for other origins
+      ---
+      duration_ms: 7.872591
+      type: 'test'
+      ...
+    # Subtest: employee HTTP listing keeps the old active order and paginates more than 200 historical orders
+    ok 4 - employee HTTP listing keeps the old active order and paginates more than 200 historical orders
+      ---
+      duration_ms: 41.895383
+      type: 'test'
+      ...
+    # Subtest: employees cannot read another restaurant through the general orders endpoint
+    ok 5 - employees cannot read another restaurant through the general orders endpoint
+      ---
+      duration_ms: 11.410265
+      type: 'test'
+      ...
+    # Subtest: administrative bootstrap is disabled in production
+    ok 6 - administrative bootstrap is disabled in production
+      ---
+      duration_ms: 5.583351
+      type: 'test'
+      ...
+    1..6
+ok 1 - phase 1 production API bootstrap and HTTP boundaries
+  ---
+  duration_ms: 2497.950479
+  type: 'suite'
+  ...
+1..1
+# tests 6
+# suites 1
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2981.109037
+PHASE1: validation exited with code 0, signal none.

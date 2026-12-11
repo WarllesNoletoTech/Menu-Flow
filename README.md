@@ -24,10 +24,10 @@ Os modelos Mongoose contemplam `User`, `Restaurant`, `Category`, `Product`, `Add
 
 ## Configuração local
 
-1. Tenha Node.js 20+ e MongoDB Atlas ou um MongoDB local em replica set (pode ter um único nó). O caixa, as comandas e a confirmação de pedidos do cardápio e do WhatsApp usam transações do MongoDB.
-2. Copie o exemplo: `cp .env.example Menu-Flow-backend/.env` e configure `MONGODB_URI` e um `JWT_SECRET` longo e aleatório.
+1. Tenha Node.js 22.x e MongoDB Atlas ou um MongoDB local em replica set (pode ter um único nó). O caixa, as comandas e a confirmação de pedidos do cardápio e do WhatsApp usam transações do MongoDB.
+2. Copie o exemplo: `cp .env.example Menu-Flow-backend/.env` e configure `MONGODB_URI` e um `JWT_SECRET` longo e aleatório. Esta versão exige uma URI padrão `mongodb://` com os hosts explícitos fornecidos pelo provedor; a API rejeita `mongodb+srv://`. Não basta trocar o prefixo: preserve TLS, `replicaSet`, `authSource` e as demais opções aplicáveis. Consulte [HOTFIX-PRIORIDADE-ALTA.md](HOTFIX-PRIORIDADE-ALTA.md) para os requisitos da atualização.
 3. Crie `Menu-Flow-frontend/.env.local` com `NEXT_PUBLIC_API_URL=http://localhost:3001`.
-4. Instale dependências na raiz: `npm install`.
+4. Instale as versões registradas no lockfile, na raiz: `npm ci`.
 5. Execute a API: `npm run dev:api`.
 6. Em outro terminal, execute a vitrine: `npm run dev`.
 7. Abra `http://localhost:3000` para entrar no sistema; o cardápio continua público em `http://localhost:3000/<slug-do-restaurante>`.
@@ -108,7 +108,7 @@ npm run typecheck
 ## Deploy
 
 - Faça deploy de `frontend` na Vercel e informe `NEXT_PUBLIC_API_URL`.
-- Faça deploy de `backend` no Railway/Heroku com `MONGODB_URI` e `JWT_SECRET`; configure também `FRONTEND_URL` quando quiser restringir o CORS ao frontend publicado. No Heroku, **não** defina uma porta fixa: a plataforma fornece `PORT` automaticamente. No Heroku, conecte o repositório pela raiz deste monorepo: o `package.json` raiz, o `Procfile` e o `app.json` selecionam o buildpack Node.js, compilam somente a API e iniciam `@menu-flow/backend`. Se configurar `Menu-Flow-backend` como diretório raiz do deploy, use o `package.json` e o `Procfile` existentes nessa pasta.
+- Faça deploy de `backend` no Railway/Heroku com Node.js 22.x, `MONGODB_URI` e `JWT_SECRET`. `FRONTEND_URL` é obrigatória em produção e deve conter as origens autorizadas do frontend, separadas por vírgula quando houver mais de uma. Antes de publicar, configure e valide a URI padrão `mongodb://` com hosts explícitos; esta versão não inicializa com `mongodb+srv://`. Siga [HOTFIX-PRIORIDADE-ALTA.md](HOTFIX-PRIORIDADE-ALTA.md). No Heroku, **não** defina uma porta fixa: a plataforma fornece `PORT` automaticamente. No Heroku, conecte o repositório pela raiz deste monorepo: o `package.json` raiz, o `Procfile` e o `app.json` selecionam o buildpack Node.js, compilam somente a API e iniciam `@menu-flow/backend`. Se configurar `Menu-Flow-backend` como diretório raiz do deploy, use o `package.json` e o `Procfile` existentes nessa pasta.
 - Use MongoDB Atlas com usuário de menor privilégio e whitelist de rede apropriada.
 
 ## Fluxos já implementados

@@ -1,0 +1,59 @@
+{
+  "phase": "1",
+  "status": "local_validation_passed_external_homologation_pending",
+  "input_sha256": "6747c3a77f196a9e85ff76ae259ecc52313ea99298c8654c242c7f2fa39991a1",
+  "node": "22.24.0",
+  "npm": "10.9.9",
+  "mongodb_test_server": "7.0.16",
+  "topology": "single-node isolated replica set",
+  "typecheck": "passed",
+  "frontend_build": "passed",
+  "backend_build": "passed",
+  "final_suite": [
+    {
+      "tests": 2090,
+      "suites": 5,
+      "pass": 2090,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 11849.689835
+    },
+    {
+      "tests": 57,
+      "suites": 0,
+      "pass": 57,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 252.678258
+    },
+    {
+      "tests": 88,
+      "suites": 0,
+      "pass": 88,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 943.598147
+    }
+  ],
+  "total_pass": 2235,
+  "total_fail": 0,
+  "total_skipped": 0,
+  "npm_audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 3,
+    "high": 0,
+    "critical": 2,
+    "total": 5
+  },
+  "dependencies_changed": false,
+  "production_deployed": false,
+  "external_providers_live_tested": false,
+  "production_whatsapp_exception_root_cause": "pending_production_logs"
+}

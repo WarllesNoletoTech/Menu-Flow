@@ -1,0 +1,44 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: an unprefixed street followed by a registered neighborhood keeps both supplied fields
+ok 1 - an unprefixed street followed by a registered neighborhood keeps both supplied fields
+  ---
+  duration_ms: 7.908757
+  type: 'test'
+  ...
+# Subtest: the longest registered suffix is matched without inventing a neighborhood
+ok 2 - the longest registered suffix is matched without inventing a neighborhood
+  ---
+  duration_ms: 0.423219
+  type: 'test'
+  ...
+# Subtest: short or ambiguous street names are not split only because they mention a neighborhood
+ok 3 - short or ambiguous street names are not split only because they mention a neighborhood
+  ---
+  duration_ms: 1.854622
+  type: 'test'
+  ...
+# Subtest: a later address field does not replace a known street or conflicting neighborhood
+ok 4 - a later address field does not replace a known street or conflicting neighborhood
+  ---
+  duration_ms: 0.770444
+  type: 'test'
+  ...
+# Subtest: new address, house number and payment continue with the cart intact and no paid calls before confirmation
+ok 5 - new address, house number and payment continue with the cart intact and no paid calls before confirmation
+  ---
+  duration_ms: 48.692747
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 750.28322

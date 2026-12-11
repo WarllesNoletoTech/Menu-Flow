@@ -1,5 +1,7 @@
 # Menu Flow IA 360 — estabilização de prioridade alta
 
+> Validação posterior: consulte `RELATORIO-FASE1-MENU-FLOW.md` e `docs/validacao-fase1/`. Os resultados abaixo registram a execução histórica do hotfix; esta entrega inclui validação integral local e ajustes adicionais.
+
 Base: Menu-Flow-IA-360-atualizado-623569d8475846a0803ba3eb68438c25.zip.
 Escopo: sete ocorrências de prioridade alta da auditoria. Sem redesign, alterações intencionais de tarifas, meios de pagamento, modelos de IA ou remoção de módulos. Código original e produção não foram alterados.
 

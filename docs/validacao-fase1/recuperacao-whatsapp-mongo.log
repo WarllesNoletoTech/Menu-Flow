@@ -1,0 +1,56 @@
+(node:26) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"t":{"$date":"2026-12-11T03:11:19.688Z"},"s":"I",  "c":"CONTROL",  "id":5760901, "ctx":"main","msg":"Applied --setParameter options","attr":{"serverParameters":{"diagnosticDataCollectionEnabled":{"default":true,"value":false}}}}
+PHASE1: isolated MongoDB 7.0.16, replica set phase1rs, Node v22.24.0.
+(node:118) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:125) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: phase 1 interrupted checkout recovery on isolated MongoDB
+    # Subtest: resumes persisted address field after interruption (write committed=false)
+    ok 1 - resumes persisted address field after interruption (write committed=false)
+      ---
+      duration_ms: 174.800776
+      type: 'test'
+      ...
+    # Subtest: resumes persisted address field after interruption (write committed=true)
+    ok 2 - resumes persisted address field after interruption (write committed=true)
+      ---
+      duration_ms: 108.178679
+      type: 'test'
+      ...
+    # Subtest: recovery is read-only for the remaining checkout stages and suppresses human/opt-out
+    ok 3 - recovery is read-only for the remaining checkout stages and suppresses human/opt-out
+      ---
+      duration_ms: 45.530363
+      type: 'test'
+      ...
+    # Subtest: pending checkout reconciliation acknowledges the existing order once without creating another
+    ok 4 - pending checkout reconciliation acknowledges the existing order once without creating another
+      ---
+      duration_ms: 101.477932
+      type: 'test'
+      ...
+    # Subtest: STOP overtakes interrupted checkout recovery and prevents an automatic address prompt
+    ok 5 - STOP overtakes interrupted checkout recovery and prevents an automatic address prompt
+      ---
+      duration_ms: 88.21278
+      type: 'test'
+      ...
+    1..5
+ok 1 - phase 1 interrupted checkout recovery on isolated MongoDB
+  ---
+  duration_ms: 769.841493
+  type: 'suite'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1390.440571
+PHASE1: validation exited with code 0, signal none.

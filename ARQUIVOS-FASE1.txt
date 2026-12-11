@@ -1,0 +1,34 @@
+Arquivos alterados em relação ao ZIP de entrada:
+HOTFIX-PRIORIDADE-ALTA.md
+Menu-Flow-backend/src/integrations/rappidex.service.ts
+Menu-Flow-backend/src/orders/checkout-fingerprint.ts
+Menu-Flow-backend/src/orders/orders.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-address.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.service.ts
+Menu-Flow-backend/test/order-identity.test.js
+README.md
+MANIFESTO-SHA256.txt
+
+Arquivos adicionados:
+ARQUIVOS-FASE1.txt
+Menu-Flow-backend/test/phase1-bootstrap.integration.test.js
+Menu-Flow-backend/test/phase1-checkout-fingerprint.test.js
+Menu-Flow-backend/test/phase1-config.offline.cjs
+Menu-Flow-backend/test/phase1-critical-mongo.integration.test.js
+Menu-Flow-backend/test/phase1-rappidex-races.offline.cjs
+Menu-Flow-backend/test/phase1-rappidex.integration.test.js
+Menu-Flow-backend/test/phase1-whatsapp-address.test.js
+Menu-Flow-backend/test/phase1-whatsapp-recovery.integration.test.js
+RELATORIO-FASE1-MENU-FLOW.md
+docs/validacao-fase1/RESULTADOS-FASE1.json
+docs/validacao-fase1/bootstrap-http.log
+docs/validacao-fase1/build.log
+docs/validacao-fase1/endereco-whatsapp.log
+docs/validacao-fase1/npm-audit.json
+docs/validacao-fase1/npm-ci-node22.log
+docs/validacao-fase1/recuperacao-whatsapp-mongo.log
+docs/validacao-fase1/test-ia360.log
+docs/validacao-fase1/transacoes-mongo.log
+docs/validacao-fase1/typecheck.log
+scripts/phase1/with-local-mongo.cjs
