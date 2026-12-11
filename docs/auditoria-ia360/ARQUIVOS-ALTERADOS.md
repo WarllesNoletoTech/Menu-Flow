@@ -1,3 +1,50 @@
+# Arquivos da revisão sobre o ZIP (7)
+
+Base com 848 arquivos. O pacote mantém os arquivos da base e atualiza o manifesto SHA-256.
+
+## Alterados
+
+- `AUDITORIA-IA-360.md`
+- `DESEMPENHO-ESCALABILIDADE.md`
+- `MANIFESTO-SHA256.txt`
+- `Menu-Flow-backend/src/whatsapp/whatsapp-ai.schema.ts`
+- `Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts`
+- `Menu-Flow-backend/src/whatsapp/whatsapp-cart-edit.ts`
+- `Menu-Flow-backend/src/whatsapp/whatsapp-catalog-grounding.ts`
+- `Menu-Flow-backend/src/whatsapp/whatsapp-conversation.ts`
+- `Menu-Flow-backend/src/whatsapp/whatsapp-language.ts`
+- `Menu-Flow-backend/src/whatsapp/whatsapp-provider-control.ts`
+- `Menu-Flow-backend/src/whatsapp/whatsapp.module.ts`
+- `Menu-Flow-backend/src/whatsapp/whatsapp.service.ts`
+- `Menu-Flow-backend/test/whatsapp-attendance.integration.test.js`
+- `Menu-Flow-backend/test/whatsapp-queue-audit.test.js`
+- `Menu-Flow-backend/test/whatsapp.integration.test.js`
+- `docs/auditoria-ia360/ARQUIVOS-ALTERADOS.md`
+
+## Acrescentados
+
+- `Menu-Flow-backend/test/support/medir-checkout.cjs`
+- `Menu-Flow-backend/test/support/worker-local.cjs`
+- `Menu-Flow-backend/test/whatsapp-audit-catalog.test.js`
+- `Menu-Flow-backend/test/whatsapp-audit-language.test.js`
+- `Menu-Flow-backend/test/whatsapp-workers.integration.test.js`
+- `docs/auditoria-ia360/historico/AUDITORIA-IA-360.md`
+- `docs/auditoria-ia360/historico/DESEMPENHO-ESCALABILIDADE.md`
+- `docs/auditoria-ia360/mongo/agendador-antes.json`
+- `docs/auditoria-ia360/mongo/agendador-depois.json`
+- `docs/auditoria-ia360/mongo/antes.jsonl`
+- `docs/auditoria-ia360/mongo/checkout.jsonl`
+- `docs/auditoria-ia360/mongo/depois-final.jsonl`
+- `docs/auditoria-ia360/mongo/http.jsonl`
+- `docs/auditoria-ia360/mongo/loja-final.jsonl`
+- `docs/auditoria-ia360/mongo/resistencia.jsonl`
+- `docs/auditoria-ia360/mongo/suite-final.log`
+- `docs/auditoria-ia360/mongo/taxa-aberta.jsonl`
+- `docs/auditoria-ia360/mongo/validacao.json`
+- `scripts/carga-atendimento.cjs`
+
+## Inventário recebido com a base (7)
+
 # Inventário de alterações — IA 360
 
 Base oficial: 763 arquivos. Nenhum arquivo original foi removido.

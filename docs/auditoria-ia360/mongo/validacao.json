@@ -1,0 +1,125 @@
+{
+  "baseZipSHA256": "1bffab9e30885b02d9f8b0b514e1010932fab7a314af4dd87ca0dbca88f6d180",
+  "baseBackend": [
+    {
+      "tests": 1733,
+      "pass": 1732,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1
+    }
+  ],
+  "baseMongoAudit": [
+    {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "baseFront": [
+    {
+      "tests": 57,
+      "pass": 57,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "baseOfflineAndHarness": [
+    {
+      "tests": 51,
+      "pass": 51,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "base313": [
+    {
+      "tests": 313,
+      "pass": 276,
+      "fail": 37,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "final": [
+    {
+      "tests": 2056,
+      "pass": 2056,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "tests": 57,
+      "pass": 57,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "tests": 51,
+      "pass": 51,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "testesHTTPcheckout": [
+    {
+      "tests": 25,
+      "pass": 25,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "repeticoesProcessos": [
+    {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "builds": [
+    "Nest e Next aprovados",
+    "typecheck dos dois workspaces aprovado"
+  ],
+  "avaliacoesModeloReal": 0,
+  "distWhatsAppSHA256": "4fafbfea98fd8666b3363fc66a1ac42f8a18a9ea418263afd9bf0896224d70eb",
+  "mongoDB": "8.0.20 replica set local de um nó",
+  "node": "22.24.0"
+}
