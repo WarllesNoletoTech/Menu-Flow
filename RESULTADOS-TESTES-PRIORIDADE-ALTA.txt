@@ -1,0 +1,380 @@
+Execucao local; sem dependencias npm completas.
+
+Transpilacao isolada: 320 TS/TSX, 0 diagnosticos sintaticos.
+
+Backend tradicional:
+# tests 851
+# suites 0
+# pass 785
+# fail 61
+# cancelled 0
+# skipped 5
+# todo 0
+# duration_ms 3318.399314
+
+Offline (inclui 14 novos testes):
+TAP version 13
+# Subtest: checkout fingerprint is deterministic and includes customer, address, price, coupon, payment, products and addons
+ok 1 - checkout fingerprint is deterministic and includes customer, address, price, coupon, payment, products and addons
+  ---
+  duration_ms: 2.620686
+  type: 'test'
+  ...
+# Subtest: successful retry uses stored snapshot, selects private fingerprint and never returns it
+ok 2 - successful retry uses stored snapshot, selects private fingerprint and never returns it
+  ---
+  duration_ms: 1.032886
+  type: 'test'
+  ...
+# Subtest: required and optional JWT revoke old version while allowing the newly issued version
+ok 3 - required and optional JWT revoke old version while allowing the newly issued version
+  ---
+  duration_ms: 2.524592
+  type: 'test'
+  ...
+# Subtest: socket profile rejects revoked claims and preserves normal profile retrieval
+ok 4 - socket profile rejects revoked claims and preserves normal profile retrieval
+  ---
+  duration_ms: 0.344098
+  type: 'test'
+  ...
+# Subtest: administrative password changes update password and version in the same write
+ok 5 - administrative password changes update password and version in the same write
+  ---
+  duration_ms: 126.403579
+  type: 'test'
+  ...
+# Subtest: table transfer rejects identical or already-merged destination, no order update
+ok 6 - table transfer rejects identical or already-merged destination, no order update
+  ---
+  duration_ms: 0.759704
+  type: 'test'
+  ...
+# Subtest: table transfer, merge and waiter changes share transaction lock with closing and payment
+ok 7 - table transfer, merge and waiter changes share transaction lock with closing and payment
+  ---
+  duration_ms: 7.798372
+  type: 'test'
+  ...
+# Subtest: closed sessions cannot be modified after the lock
+ok 8 - closed sessions cannot be modified after the lock
+  ---
+  duration_ms: 0.512072
+  type: 'test'
+  ...
+# Subtest: employee default keeps older active orders and group pagination reaches old history
+ok 9 - employee default keeps older active orders and group pagination reaches old history
+  ---
+  duration_ms: 16.49751
+  type: 'test'
+  ...
+# Subtest: Rappidex accept saves durable intent before printer or notifications; ready saves release intent
+ok 10 - Rappidex accept saves durable intent before printer or notifications; ready saves release intent
+  ---
+  duration_ms: 0.840735
+  type: 'test'
+  ...
+# Subtest: Rappidex creation is leased atomically across workers; retries stay scheduled after failure
+ok 11 - Rappidex creation is leased atomically across workers; retries stay scheduled after failure
+  ---
+  duration_ms: 5.576086
+  type: 'test'
+  ...
+# Subtest: Rappidex poisoned old jobs do not starve a new delivery; only explicitly waiting historical orders are recovered
+ok 12 - Rappidex poisoned old jobs do not starve a new delivery; only explicitly waiting historical orders are recovered
+  ---
+  duration_ms: 1.467871
+  type: 'test'
+  ...
+# Subtest: Rappidex release has a separate multi-worker lease; backoff is capped with slow recovery after 8 attempts
+ok 13 - Rappidex release has a separate multi-worker lease; backoff is capped with slow recovery after 8 attempts
+  ---
+  duration_ms: 0.500824
+  type: 'test'
+  ...
+# Subtest: MongoDB SRV mitigation rejects vulnerable URI without exposing credentials; allows standard replica-set string
+ok 14 - MongoDB SRV mitigation rejects vulnerable URI without exposing credentials; allows standard replica-set string
+  ---
+  duration_ms: 0.167322
+  type: 'test'
+  ...
+# Subtest: 58 mm: width and ESC/POS Font A fit typical 203 dpi print area
+ok 15 - 58 mm: width and ESC/POS Font A fit typical 203 dpi print area
+  ---
+  duration_ms: 1.276843
+  type: 'test'
+  ...
+# Subtest: 58 mm: long words and URLs not truncated
+ok 16 - 58 mm: long words and URLs not truncated
+  ---
+  duration_ms: 0.705753
+  type: 'test'
+  ...
+# Subtest: 58 mm: preserving text, blank lines and financial alignment
+ok 17 - 58 mm: preserving text, blank lines and financial alignment
+  ---
+  duration_ms: 4.464132
+  type: 'test'
+  ...
+# Subtest: 58 mm: complete receipt preserves flavors, observations, address and totals
+ok 18 - 58 mm: complete receipt preserves flavors, observations, address and totals
+  ---
+  duration_ms: 2.247975
+  type: 'test'
+  ...
+# Subtest: 80 mm: width and ESC/POS Font A fit typical 203 dpi print area
+ok 19 - 80 mm: width and ESC/POS Font A fit typical 203 dpi print area
+  ---
+  duration_ms: 0.134923
+  type: 'test'
+  ...
+# Subtest: 80 mm: long words and URLs not truncated
+ok 20 - 80 mm: long words and URLs not truncated
+  ---
+  duration_ms: 0.122444
+  type: 'test'
+  ...
+# Subtest: 80 mm: preserving text, blank lines and financial alignment
+ok 21 - 80 mm: preserving text, blank lines and financial alignment
+  ---
+  duration_ms: 0.213291
+  type: 'test'
+  ...
+# Subtest: 80 mm: complete receipt preserves flavors, observations, address and totals
+ok 22 - 80 mm: complete receipt preserves flavors, observations, address and totals
+  ---
+  duration_ms: 5.770068
+  type: 'test'
+  ...
+# Subtest: print command injection removed; decomposed accents normalized
+ok 23 - print command injection removed; decomposed accents normalized
+  ---
+  duration_ms: 0.676919
+  type: 'test'
+  ...
+# Subtest: automatic WhatsApp routes to cashier, kitchen and bar once each
+ok 24 - automatic WhatsApp routes to cashier, kitchen and bar once each
+  ---
+  duration_ms: 23.257324
+  type: 'test'
+  ...
+# Subtest: automatic web honors independent flag and correct origin
+ok 25 - automatic web honors independent flag and correct origin
+  ---
+  duration_ms: 1.216532
+  type: 'test'
+  ...
+# Subtest: digital automatic defaults off when not configured
+ok 26 - digital automatic defaults off when not configured
+  ---
+  duration_ms: 0.17206
+  type: 'test'
+  ...
+# Subtest: unaccepted or cancelled digital orders never auto print
+ok 27 - unaccepted or cancelled digital orders never auto print
+  ---
+  duration_ms: 0.65762
+  type: 'test'
+  ...
+# Subtest: production switches and NONE sector preserved
+ok 28 - production switches and NONE sector preserved
+  ---
+  duration_ms: 0.545241
+  type: 'test'
+  ...
+# Subtest: failed queue write leaves persistent outbox flag; retry recovers without duplicated cashier
+ok 29 - failed queue write leaves persistent outbox flag; retry recovers without duplicated cashier
+  ---
+  duration_ms: 6.618015
+  type: 'test'
+  ...
+# Subtest: reservation query never reclaims already started job
+ok 30 - reservation query never reclaims already started job
+  ---
+  duration_ms: 3.34043
+  type: 'test'
+  ...
+# Subtest: start requires same tenant, device, attempt and unexpired reservation
+ok 31 - start requires same tenant, device, attempt and unexpired reservation
+  ---
+  duration_ms: 0.508175
+  type: 'test'
+  ...
+# Subtest: expired or repeated start refuses print
+ok 32 - expired or repeated start refuses print
+  ---
+  duration_ms: 0.568626
+  type: 'test'
+  ...
+# Subtest: failed spooler send after start is not automatically retried
+ok 33 - failed spooler send after start is not automatically retried
+  ---
+  duration_ms: 0.443308
+  type: 'test'
+  ...
+# Subtest: old attempt and other device cannot acknowledge
+ok 34 - old attempt and other device cannot acknowledge
+  ---
+  duration_ms: 0.291619
+  type: 'test'
+  ...
+# Subtest: ack replay is idempotent; spooler success recorded without further print
+ok 35 - ack replay is idempotent; spooler success recorded without further print
+  ---
+  duration_ms: 0.160271
+  type: 'test'
+  ...
+# Subtest: explicit failed-job reprint is owner only and creates one labeled copy
+ok 36 - explicit failed-job reprint is owner only and creates one labeled copy
+  ---
+  duration_ms: 0.476788
+  type: 'test'
+  ...
+# Subtest: cancelled digital order is refused before spooler start
+ok 37 - cancelled digital order is refused before spooler start
+  ---
+  duration_ms: 0.324458
+  type: 'test'
+  ...
+# Subtest: arrival queues exactly one message with order number; duplicate callbacks do not resend
+ok 38 - arrival queues exactly one message with order number; duplicate callbacks do not resend
+  ---
+  duration_ms: 2.5239
+  type: 'test'
+  ...
+# Subtest: WEB order uses existing same-store conversation with normalized Brazilian number
+ok 39 - WEB order uses existing same-store conversation with normalized Brazilian number
+  ---
+  duration_ms: 0.358089
+  type: 'test'
+  ...
+# Subtest: AI identity is bound to creating conversation, never falls back to unrelated conversation
+ok 40 - AI identity is bound to creating conversation, never falls back to unrelated conversation
+  ---
+  duration_ms: 10.517917
+  type: 'test'
+  ...
+# Subtest: not sent for pickup, cancelled, finished, earlier status, missing event, or old arrival
+ok 41 - not sent for pickup, cancelled, finished, earlier status, missing event, or old arrival
+  ---
+  duration_ms: 0.459262
+  type: 'test'
+  ...
+# Subtest: respects opt-out, expired Meta window, missing conversation and disabled connection
+ok 42 - respects opt-out, expired Meta window, missing conversation and disabled connection
+  ---
+  duration_ms: 0.296577
+  type: 'test'
+  ...
+# Subtest: allows a recently closed bot session and awaiting delivery code, without reopening it
+ok 43 - allows a recently closed bot session and awaiting delivery code, without reopening it
+  ---
+  duration_ms: 0.266552
+  type: 'test'
+  ...
+# Subtest: Brazilian phone normalization refuses invalid or foreign inputs
+ok 44 - Brazilian phone normalization refuses invalid or foreign inputs
+  ---
+  duration_ms: 0.424258
+  type: 'test'
+  ...
+# Subtest: callback stores arrival time and enqueues only after saving; duplicate retries queue safely
+ok 45 - callback stores arrival time and enqueues only after saving; duplicate retries queue safely
+  ---
+  duration_ms: 1.256873
+  type: 'test'
+  ...
+# Subtest: transient queue failure does not lose event: duplicate webhook retries after status commit
+ok 46 - transient queue failure does not lose event: duplicate webhook retries after status commit
+  ---
+  duration_ms: 0.951963
+  type: 'test'
+  ...
+# Subtest: worker sends arrival in a closed bot session and atomic claim prevents duplicate transmission
+ok 47 - worker sends arrival in a closed bot session and atomic claim prevents duplicate transmission
+  ---
+  duration_ms: 22.525918
+  type: 'test'
+  ...
+# Subtest: worker cancels stale, opted-out, disabled or outside-window notifications before Meta call
+ok 48 - worker cancels stale, opted-out, disabled or outside-window notifications before Meta call
+  ---
+  duration_ms: 2.494766
+  type: 'test'
+  ...
+# Subtest: all delivery steps update the same order and publish to staff/customer scope
+ok 49 - all delivery steps update the same order and publish to staff/customer scope
+  ---
+  duration_ms: 2.554386
+  type: 'test'
+  ...
+# Subtest: cancel is reflected in the order and clears release/cancel queue flags
+ok 50 - cancel is reflected in the order and clears release/cancel queue flags
+  ---
+  duration_ms: 0.309796
+  type: 'test'
+  ...
+# Subtest: duplicates and out-of-order statuses do not undo completion
+ok 51 - duplicates and out-of-order statuses do not undo completion
+  ---
+  duration_ms: 0.506473
+  type: 'test'
+  ...
+# Subtest: delivery identity and pickup are protected
+ok 52 - delivery identity and pickup are protected
+  ---
+  duration_ms: 0.59788
+  type: 'test'
+  ...
+# Subtest: release response cannot overwrite a newer callback
+ok 53 - release response cannot overwrite a newer callback
+  ---
+  duration_ms: 0.748136
+  type: 'test'
+  ...
+# Subtest: release response for a free delivery publishes updated status
+ok 54 - release response for a free delivery publishes updated status
+  ---
+  duration_ms: 0.468826
+  type: 'test'
+  ...
+# Subtest: missing release is not falsely marked successful
+ok 55 - missing release is not falsely marked successful
+  ---
+  duration_ms: 0.355496
+  type: 'test'
+  ...
+# Subtest: a cancelled order reconciles a delivery whose create request is still in flight
+ok 56 - a cancelled order reconciles a delivery whose create request is still in flight
+  ---
+  duration_ms: 1.884828
+  type: 'test'
+  ...
+# Subtest: cancel queue can find a delivery by order ID after the create response was lost
+ok 57 - cancel queue can find a delivery by order ID after the create response was lost
+  ---
+  duration_ms: 0.754797
+  type: 'test'
+  ...
+1..57
+# tests 57
+# suites 0
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2041.331108
+
+Frontend:
+# tests 57
+# suites 0
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1111.413879
+
+61 falhas de inicializacao/execucao por MODULE_NOT_FOUND: 50 @nestjs/common, 1 @nestjs/jwt, 10 mongoose.
+Sem build oficial, typecheck integral, MongoDB real ou integracoes externas.
