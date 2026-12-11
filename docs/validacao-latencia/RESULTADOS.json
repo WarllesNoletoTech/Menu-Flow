@@ -1,0 +1,88 @@
+{
+  "date_local": "2026-12-11",
+  "timezone": "America/Sao_Paulo",
+  "status": "local_validation_passed_production_deployment_pending",
+  "input_sha256": "f814d8f6140a4d7fbbce130667ad0717eeee2f67eefbb9148c02593c89e3b79f",
+  "node": "22.24.0",
+  "npm": "10.9.9",
+  "mongodb_test_server": "7.0.16",
+  "mongodb_topology": "isolated single-node replica set",
+  "frontend_build": "passed",
+  "backend_build": "passed",
+  "typecheck": "passed",
+  "final_suite": [
+    {
+      "tests": 2111,
+      "suites": 6,
+      "pass": 2111,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 12979.048463
+    },
+    {
+      "tests": 57,
+      "suites": 0,
+      "pass": 57,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 243.024383
+    },
+    {
+      "tests": 88,
+      "suites": 0,
+      "pass": 88,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 1071.31427
+    }
+  ],
+  "total_pass": 2256,
+  "total_fail": 0,
+  "total_skipped": 0,
+  "new_regression_tests": 21,
+  "dependencies_changed": false,
+  "production_deployed_by_assistant": false,
+  "live_providers_tested": false,
+  "confirmed_reproduction": {
+    "flow": "outro -> persisted addressPartial null -> oi/address/recovery",
+    "exception": "TypeError: Cannot read properties of null (reading 'street')",
+    "diagnostic_stage": "SOCIAL_RESUME",
+    "draft_stage": "address",
+    "existing_null_drafts_supported": true,
+    "database_migration_required": false
+  },
+  "queue_benchmark": {
+    "kind": "real_local_mongo_native_timers_simulated_ai_and_meta",
+    "configuration": {
+      "tenants": 3,
+      "conversationsPerTenant": 4,
+      "burstMs": 1800,
+      "slowAiMs": 5000,
+      "fastAiMs": 25,
+      "metaMs": 10,
+      "scheduler": "native wake + 2000ms interval"
+    },
+    "before_worker_sha256": "bbb4f715805679af36c37f10c7cd92cbf12238df369c0ec06a1a7d8477b8b0a5",
+    "after_worker_sha256": "32f48b7832e9f01e0f6a40bed4dde393056ed43d35db12775fedec18f772cb9c",
+    "scenarios_per_version": 7,
+    "comparison_is_production_latency": false,
+    "mongo_command_counts_include_observer_queries": true
+  },
+  "provider_fairness": {
+    "quiet_tenant_position_before": 17,
+    "quiet_tenant_position_after": 3,
+    "pending_a": 8,
+    "pending_b": 8,
+    "pending_quiet": 1
+  },
+  "remaining_validation": [
+    "Publish the backend and verify the real test conversation and unique order.",
+    "Measure live Heroku, MongoDB, OpenAI and Meta latency after deployment."
+  ]
+}

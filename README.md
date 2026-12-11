@@ -2,6 +2,10 @@
 
 Plataforma SaaS de cardápio digital multi-tenant para restaurantes. O monorepo separa uma vitrine **Next.js/PWA** (`Menu-Flow-frontend`) de uma API **NestJS + MongoDB/Mongoose** (`Menu-Flow-backend`). Os nomes dessas pastas são mantidos intencionalmente.
 
+## Atualização do atendimento WhatsApp — 11/12/2026
+
+Esta versão corrige a interrupção ao trocar de endereço, o comando curto `carrinho` e esperas evitáveis na fila de mensagens. Inclui as correções da fase 1. Consulte [RELATORIO-CORRECAO-WHATSAPP-LATENCIA.md](RELATORIO-CORRECAO-WHATSAPP-LATENCIA.md) para o diagnóstico reproduzido, os resultados e a retomada das conversas existentes após publicar o backend.
+
 ## Decisões de arquitetura e riscos tratados
 
 - **Mongoose, não TypeORM:** o catálogo possui estruturas variáveis (grupos de adicionais e snapshots do pedido), que se encaixam naturalmente em documentos MongoDB.

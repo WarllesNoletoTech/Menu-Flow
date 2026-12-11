@@ -1,0 +1,292 @@
+[
+  {
+    "scenario": "greeting",
+    "injectedRepositoryDelayMs": 0,
+    "ms": 22.4,
+    "operations": 4,
+    "modelCalls": 0,
+    "creates": 0,
+    "replySource": "RULE",
+    "reply": "Oi! Sou a IA de atendimento de Loja Teste. Como posso ajudar?\nCardápio digital: https://example.test/loja\nSe preferir, é só pedir um atendente.",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "orders.findOne:_id items customerName address paymentMethod fulfillment completedAt": 1,
+      "messages.updateOne": 1
+    }
+  },
+  {
+    "scenario": "new_address",
+    "injectedRepositoryDelayMs": 0,
+    "ms": 2.4,
+    "operations": 4,
+    "modelCalls": 0,
+    "creates": 0,
+    "replySource": "RULE",
+    "reply": "Claro! Qual é a rua da entrega?",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "conversations.updateOne": 1,
+      "messages.updateOne": 1
+    }
+  },
+  {
+    "scenario": "street",
+    "injectedRepositoryDelayMs": 0,
+    "ms": 6,
+    "operations": 5,
+    "modelCalls": 0,
+    "creates": 0,
+    "replySource": "RULE",
+    "reply": "Qual é o número da casa? Se não tiver, pode dizer “sem número”.",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "zones.find:name coverageType": 1,
+      "conversations.updateOne": 1,
+      "messages.updateOne": 1
+    }
+  },
+  {
+    "scenario": "number",
+    "injectedRepositoryDelayMs": 0,
+    "ms": 2,
+    "operations": 5,
+    "modelCalls": 0,
+    "creates": 0,
+    "replySource": "RULE",
+    "reply": "Pode me enviar a localização da entrega pelo WhatsApp? 📍 Toque em anexar (+ ou clipe), depois em Localização e em Enviar sua localização atual. Não precisa com",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "zones.find:name coverageType": 1,
+      "conversations.updateOne": 1,
+      "messages.updateOne": 1
+    }
+  },
+  {
+    "scenario": "payment",
+    "injectedRepositoryDelayMs": 0,
+    "ms": 7.9,
+    "operations": 9,
+    "modelCalls": 0,
+    "creates": 0,
+    "reply": "Confere seu pedido? 😊\n1× Monte sua Pizza - Gigante (12 fatias) (Sabores: Frango ao Creme, Carne de Sol Cremosa)\n1× Coca-Cola 1 Litro\nEntrega: Graciliano Ramos,",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "payments.exists": 1,
+      "conversations.updateOne": 2,
+      "categories.find:_id name": 1,
+      "products.find:categoryId name description price priceCents promotionalPrice promotionalPriceCents addonGroups": 1,
+      "checkout.quote": 1,
+      "messages.updateOne": 1
+    }
+  },
+  {
+    "scenario": "confirmation",
+    "injectedRepositoryDelayMs": 0,
+    "ms": 1.4,
+    "operations": 13,
+    "modelCalls": 0,
+    "creates": 1,
+    "replySource": "RULE",
+    "reply": "Prontinho! 😊 Pedido #TEST enviado à loja. Total: R$ 114,99. Aguarde o aceite da equipe.",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "categories.find:_id name": 1,
+      "products.find:categoryId name description price priceCents promotionalPrice promotionalPriceCents addonGroups": 1,
+      "checkout.quote": 1,
+      "conversations.updateOne": 4,
+      "settings.findById:aiEnabled": 1,
+      "checkout.create": 1,
+      "messages.updateOne": 2
+    }
+  },
+  {
+    "scenario": "offer_yes",
+    "injectedRepositoryDelayMs": 0,
+    "ms": 3.2,
+    "operations": 12,
+    "modelCalls": 0,
+    "creates": 0,
+    "replySource": "RULE",
+    "reply": "1× Monte sua Pizza - Gigante (12 fatias) (Sabores: Frango ao Creme, Carne de Sol Cremosa)\n1× Coca-Cola 1 Litro\n\nVai ser para entrega ou retirada?",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "conversations.updateOne": 3,
+      "categories.find:_id name": 2,
+      "products.find:categoryId name description price priceCents promotionalPrice promotionalPriceCents addonGroups": 3,
+      "messages.updateOne": 2
+    }
+  },
+  {
+    "scenario": "semantic_clarify",
+    "injectedRepositoryDelayMs": 0,
+    "ms": 16.2,
+    "operations": 24,
+    "modelCalls": 1,
+    "creates": 0,
+    "replySource": "AI",
+    "reply": "Me conta o que você precisa? 😊",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "categories.find:_id name": 6,
+      "products.find:categoryId name description price priceCents promotionalPrice promotionalPriceCents addonGroups": 8,
+      "settings.findById:aiEnabled aiBudget aiModelMode": 1,
+      "usage.countDocuments": 3,
+      "usage.create": 1,
+      "usage.updateOne": 1,
+      "messages.updateOne": 2
+    }
+  },
+  {
+    "scenario": "greeting",
+    "injectedRepositoryDelayMs": 25,
+    "ms": 101.3,
+    "operations": 4,
+    "modelCalls": 0,
+    "creates": 0,
+    "replySource": "RULE",
+    "reply": "Oi! Sou a IA de atendimento de Loja Teste. Como posso ajudar?\nCardápio digital: https://example.test/loja\nSe preferir, é só pedir um atendente.",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "orders.findOne:_id items customerName address paymentMethod fulfillment completedAt": 1,
+      "messages.updateOne": 1
+    }
+  },
+  {
+    "scenario": "new_address",
+    "injectedRepositoryDelayMs": 25,
+    "ms": 102.2,
+    "operations": 4,
+    "modelCalls": 0,
+    "creates": 0,
+    "replySource": "RULE",
+    "reply": "Claro! Qual é a rua da entrega?",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "conversations.updateOne": 1,
+      "messages.updateOne": 1
+    }
+  },
+  {
+    "scenario": "street",
+    "injectedRepositoryDelayMs": 25,
+    "ms": 130.7,
+    "operations": 5,
+    "modelCalls": 0,
+    "creates": 0,
+    "replySource": "RULE",
+    "reply": "Qual é o número da casa? Se não tiver, pode dizer “sem número”.",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "zones.find:name coverageType": 1,
+      "conversations.updateOne": 1,
+      "messages.updateOne": 1
+    }
+  },
+  {
+    "scenario": "number",
+    "injectedRepositoryDelayMs": 25,
+    "ms": 127.7,
+    "operations": 5,
+    "modelCalls": 0,
+    "creates": 0,
+    "replySource": "RULE",
+    "reply": "Pode me enviar a localização da entrega pelo WhatsApp? 📍 Toque em anexar (+ ou clipe), depois em Localização e em Enviar sua localização atual. Não precisa com",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "zones.find:name coverageType": 1,
+      "conversations.updateOne": 1,
+      "messages.updateOne": 1
+    }
+  },
+  {
+    "scenario": "payment",
+    "injectedRepositoryDelayMs": 25,
+    "ms": 229.3,
+    "operations": 9,
+    "modelCalls": 0,
+    "creates": 0,
+    "reply": "Confere seu pedido? 😊\n1× Monte sua Pizza - Gigante (12 fatias) (Sabores: Frango ao Creme, Carne de Sol Cremosa)\n1× Coca-Cola 1 Litro\nEntrega: Graciliano Ramos,",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "payments.exists": 1,
+      "conversations.updateOne": 2,
+      "categories.find:_id name": 1,
+      "products.find:categoryId name description price priceCents promotionalPrice promotionalPriceCents addonGroups": 1,
+      "checkout.quote": 1,
+      "messages.updateOne": 1
+    }
+  },
+  {
+    "scenario": "confirmation",
+    "injectedRepositoryDelayMs": 25,
+    "ms": 329.6,
+    "operations": 13,
+    "modelCalls": 0,
+    "creates": 1,
+    "replySource": "RULE",
+    "reply": "Prontinho! 😊 Pedido #TEST enviado à loja. Total: R$ 114,99. Aguarde o aceite da equipe.",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "categories.find:_id name": 1,
+      "products.find:categoryId name description price priceCents promotionalPrice promotionalPriceCents addonGroups": 1,
+      "checkout.quote": 1,
+      "conversations.updateOne": 4,
+      "settings.findById:aiEnabled": 1,
+      "checkout.create": 1,
+      "messages.updateOne": 2
+    }
+  },
+  {
+    "scenario": "offer_yes",
+    "injectedRepositoryDelayMs": 25,
+    "ms": 332.6,
+    "operations": 12,
+    "modelCalls": 0,
+    "creates": 0,
+    "replySource": "RULE",
+    "reply": "1× Monte sua Pizza - Gigante (12 fatias) (Sabores: Frango ao Creme, Carne de Sol Cremosa)\n1× Coca-Cola 1 Litro\n\nVai ser para entrega ou retirada?",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "conversations.updateOne": 3,
+      "categories.find:_id name": 2,
+      "products.find:categoryId name description price priceCents promotionalPrice promotionalPriceCents addonGroups": 3,
+      "messages.updateOne": 2
+    }
+  },
+  {
+    "scenario": "semantic_clarify",
+    "injectedRepositoryDelayMs": 25,
+    "ms": 571.4,
+    "operations": 24,
+    "modelCalls": 1,
+    "creates": 0,
+    "replySource": "AI",
+    "reply": "Me conta o que você precisa? 😊",
+    "counts": {
+      "settings.findById:aiEnabled aiFeatures aiPersonalization": 1,
+      "conversations.findOne:+aiDraft +memoryAllowedAt +memoryForgotAt +aiTurnMemory +aiCheckoutRetryKey +aiStateRevision": 1,
+      "categories.find:_id name": 6,
+      "products.find:categoryId name description price priceCents promotionalPrice promotionalPriceCents addonGroups": 8,
+      "settings.findById:aiEnabled aiBudget aiModelMode": 1,
+      "usage.countDocuments": 3,
+      "usage.create": 1,
+      "usage.updateOne": 1,
+      "messages.updateOne": 2
+    }
+  }
+]

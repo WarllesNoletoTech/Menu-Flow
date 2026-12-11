@@ -1,0 +1,35 @@
+Base: Menu-Flow-IA-360-fase1-validacao-e-correcoes.zip
+
+Arquivos alterados:
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.logic.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-cart-edit.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-provider-control.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.service.ts
+README.md
+scripts/ia360/memory-model.cjs
+MANIFESTO-SHA256.txt
+
+Arquivos adicionados:
+ARQUIVOS-CORRECAO-WHATSAPP.txt
+Menu-Flow-backend/test/latency-address-null.integration.test.js
+Menu-Flow-backend/test/latency-settings-reservation.test.js
+Menu-Flow-backend/test/whatsapp-provider-fairness.test.js
+Menu-Flow-backend/test/whatsapp-queue-latency.test.js
+RELATORIO-CORRECAO-WHATSAPP-LATENCIA.md
+docs/validacao-latencia/RESULTADOS.json
+docs/validacao-latencia/build-final.log
+docs/validacao-latencia/consultas-servico-antes.json
+docs/validacao-latencia/consultas-servico-depois.json
+docs/validacao-latencia/provider-fairness-after.json
+docs/validacao-latencia/provider-fairness-before.json
+docs/validacao-latencia/queue-mongo-after.json
+docs/validacao-latencia/queue-mongo-after.log
+docs/validacao-latencia/queue-mongo-before.json
+docs/validacao-latencia/queue-mongo-before.log
+docs/validacao-latencia/reproducao-carrinho-antes.log
+docs/validacao-latencia/reproducao-null-antes.log
+docs/validacao-latencia/test-ia360-final.log
+docs/validacao-latencia/typecheck-final.log
+scripts/latency/README.md
+scripts/latency/queue-mongo.cjs

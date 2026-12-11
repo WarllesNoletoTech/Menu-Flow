@@ -53,6 +53,18 @@ function apply(row, update, inserted) {
   for(const key of Object.keys(update))if(!['$setOnInsert','$set','$unset','$inc','$max','$min','$push','$addToSet','$pull'].includes(key))throw new Error(`Unsupported test-double update: ${key}`);
 }
 function sortRows(rows,sort) { return rows.sort((a,b)=>{for(const [key,direction]of Object.entries(sort||{})){const av=scalar(pathValue(a,key)),bv=scalar(pathValue(b,key));const c=av===bv?0:av==null?-1:bv==null?1:av<bv?-1:1;if(c)return c*direction;}return 0;}); }
+// Only expression operators used by the application queue's eligibility aggregate.
+function aggregateValue(row, expression) {
+ if(typeof expression === 'string' && expression.startsWith('$'))return pathValue(row,expression.slice(1));
+ if(expression && typeof expression === 'object' && !(expression instanceof Date)){
+  if(expression.$cond){const [condition,yes,no]=expression.$cond;return aggregateValue(row,aggregateValue(row,condition)?yes:no);}
+  if(expression.$and)return expression.$and.every(value=>aggregateValue(row,value));
+  if(expression.$eq){const [left,right]=expression.$eq;return eq(aggregateValue(row,left),aggregateValue(row,right));}
+  if(expression.$lte){const [left,right]=expression.$lte;return scalar(aggregateValue(row,left))<=scalar(aggregateValue(row,right));}
+  if(expression.$ifNull){const [value,fallback]=expression.$ifNull;return aggregateValue(row,value)??aggregateValue(row,fallback);}
+ }
+ return expression;
+}
 class Query {
  constructor(run){this.run=run;this.order=null;this.cap=null;this.offset=0;}
  select(){return this;}
@@ -84,7 +96,7 @@ class MemoryModel {
  findOneAndUpdate(filter,update,options={}){return new Query(()=>this.record('findOneAndUpdate',()=>this.update(filter,update,options,true)));}
  async updateMany(filter,update,options={}){return this.record('updateMany',()=>{const rows=this.candidates(filter).filter(r=>matches(r,filter));for(const row of rows){const before={...row};apply(row,update,false);if(options.timestamps!==false)row.updatedAt=new Date();this.refreshIndex(row,before);}return{matchedCount:rows.length,modifiedCount:rows.length};});}
  async deleteMany(filter){return this.record('deleteMany',()=>{const before=this.rows.length;this.rows=this.rows.filter(r=>!matches(r,filter));this.rebuild();return{deletedCount:before-this.rows.length};});}
- aggregate(pipeline){return new Query(()=>this.record('aggregate',()=>{let rows=this.rows;for(const stage of pipeline){if(stage.$match)rows=rows.filter(r=>matches(r,stage.$match));else if(stage.$sort)rows=sortRows([...rows],stage.$sort);else if(stage.$limit!=null)rows=rows.slice(0,stage.$limit);else if(stage.$group){const grouped=new Map();for(const row of rows){const id=pathValue(row,stage.$group._id.slice(1));let group=grouped.get(String(id));if(!group){group={_id:id};grouped.set(String(id),group);}for(const [key,spec]of Object.entries(stage.$group)){if(key==='_id')continue;if(spec.$first!==undefined&&!(key in group))group[key]=pathValue(row,spec.$first.slice(1))??null;else if(spec.$min!==undefined){const value=pathValue(row,spec.$min.slice(1));if(group[key]==null||value<group[key])group[key]=value;}else if(spec.$max!==undefined){const value=pathValue(row,spec.$max.slice(1));if(group[key]==null||value>group[key])group[key]=value;}else if(spec.$sum!==undefined)group[key]=(group[key]||0)+(typeof spec.$sum==='number'?spec.$sum:pathValue(row,spec.$sum.slice(1))||0);else if(!('$first'in spec)&&!('$min'in spec)&&!('$sum'in spec)&&!('$max'in spec))throw Error('Unsupported aggregate accumulator');}}rows=[...grouped.values()];}else throw new Error(`Unsupported aggregation stage ${Object.keys(stage)[0]}`);}return rows;}));}
+ aggregate(pipeline){return new Query(()=>this.record('aggregate',()=>{let rows=this.rows;for(const stage of pipeline){if(stage.$match)rows=rows.filter(r=>matches(r,stage.$match));else if(stage.$sort)rows=sortRows([...rows],stage.$sort);else if(stage.$limit!=null)rows=rows.slice(0,stage.$limit);else if(stage.$group){const grouped=new Map();for(const row of rows){const id=pathValue(row,stage.$group._id.slice(1));let group=grouped.get(String(id));if(!group){group={_id:id};grouped.set(String(id),group);}for(const [key,spec]of Object.entries(stage.$group)){if(key==='_id')continue;if(spec.$first!==undefined&&!(key in group))group[key]=pathValue(row,spec.$first.slice(1))??null;else if(spec.$min!==undefined){const value=pathValue(row,spec.$min.slice(1));if(group[key]==null||value<group[key])group[key]=value;}else if(spec.$max!==undefined){const value=aggregateValue(row,spec.$max);if(group[key]==null||value>group[key])group[key]=value;}else if(spec.$sum!==undefined)group[key]=(group[key]||0)+(typeof spec.$sum==='number'?spec.$sum:pathValue(row,spec.$sum.slice(1))||0);else if(!('$first'in spec)&&!('$min'in spec)&&!('$sum'in spec)&&!('$max'in spec))throw Error('Unsupported aggregate accumulator');}}rows=[...grouped.values()];}else throw new Error(`Unsupported aggregation stage ${Object.keys(stage)[0]}`);}return rows;}));}
  async init(){return this;}
 }
 module.exports={MemoryModel,matches,matchValue,pathValue,copy};

@@ -1,0 +1,25 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"t":{"$date":"2026-12-11T03:23:25.561Z"},"s":"I",  "c":"CONTROL",  "id":5760901, "ctx":"main","msg":"Applied --setParameter options","attr":{"serverParameters":{"diagnosticDataCollectionEnabled":{"default":true,"value":false}}}}
+PHASE1: isolated MongoDB 7.0.16, replica set phase1rs, Node v22.24.0.
+(node:97) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+outro { text: 'Claro! Qual é a rua da entrega?', source: 'RULE' }
+persisted_addressPartial null isNull true
+WARN IA RC9: falha operacional loja=aaaaaaaaaaaaaaaaaaaaaaaa etapa=semantic tipo=TypeError
+THROWN graciliano ramos aripuana TypeError Cannot read properties of null (reading 'street') [
+  "TypeError: Cannot read properties of null (reading 'street')",
+  '    at /workspace/scratch/20eb59c96152/phase1/Menu-Flow-main/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.logic.js:137:105',
+  '    at Array.find (<anonymous>)',
+  '    at nextAddressField (/workspace/scratch/20eb59c96152/phase1/Menu-Flow-main/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.logic.js:137:87)',
+  '    at resumeQuestion (/workspace/scratch/20eb59c96152/phase1/Menu-Flow-main/Menu-Flow-backend/dist/whatsapp/whatsapp-conversation.js:24:109)'
+]
+WARN IA RC9: falha operacional loja=aaaaaaaaaaaaaaaaaaaaaaaa etapa=SOCIAL_RESUME tipo=TypeError
+THROWN oi TypeError Cannot read properties of null (reading 'street') [
+  "TypeError: Cannot read properties of null (reading 'street')",
+  '    at /workspace/scratch/20eb59c96152/phase1/Menu-Flow-main/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.logic.js:137:105',
+  '    at Array.find (<anonymous>)',
+  '    at nextAddressField (/workspace/scratch/20eb59c96152/phase1/Menu-Flow-main/Menu-Flow-backend/dist/whatsapp/whatsapp-ai.logic.js:137:87)',
+  '    at resumeQuestion (/workspace/scratch/20eb59c96152/phase1/Menu-Flow-main/Menu-Flow-backend/dist/whatsapp/whatsapp-conversation.js:24:109)'
+]
+PHASE1: validation exited with code 0, signal none.

@@ -1,0 +1,235 @@
+{
+  "label": "corrected",
+  "node": "v22.24.0",
+  "generatedAt": "2026-12-11T03:30:25.658Z",
+  "serviceSha256": "32f48b7832e9f01e0f6a40bed4dde393056ed43d35db12775fedec18f772cb9c",
+  "configuration": {
+    "tenants": 3,
+    "conversationsPerTenant": 4,
+    "burstMs": 1800,
+    "slowAiMs": 5000,
+    "fastAiMs": 25,
+    "metaMs": 10,
+    "scheduler": "native wake + 2000ms interval"
+  },
+  "limitations": [
+    "MongoDB is real and local, in a disposable replica set; remote network and production load are not measured.",
+    "AI respond and Meta transport are injected doubles; no real model calls or WhatsApp sends occur.",
+    "The real receive, scheduling, leases, turn journal, grouping and outbox are exercised.",
+    "Session maintenance is deferred to isolate scheduling. Command duration sum is not wall time.",
+    "Each scenario is one controlled sample, not a production percentile or a capacity estimate."
+  ],
+  "results": [
+    {
+      "name": "late-arrival-same-store",
+      "lateReplyMs": 1899.34,
+      "repliedBeforeSlow": true,
+      "elapsedMs": 6916.66,
+      "integrity": {
+        "incoming": 3,
+        "outgoing": 3,
+        "pending": 0,
+        "failedOrUnknown": 0,
+        "duplicateExecution": 0,
+        "duplicateKeys": 0,
+        "maxConcurrentConversations": 2
+      },
+      "mongo": {
+        "commands": {
+          "find": 370,
+          "findAndModify": 5,
+          "insert": 3,
+          "update": 58,
+          "distinct": 7,
+          "aggregate": 14,
+          "dropDatabase": 1,
+          "endSessions": 1
+        },
+        "commandDurationSumMs": 475
+      },
+      "warnings": 0
+    },
+    {
+      "name": "follow-up-same-store",
+      "followUpReplyMs": 1890.4,
+      "repliedBeforeSlow": true,
+      "elapsedMs": 6890.87,
+      "integrity": {
+        "incoming": 3,
+        "outgoing": 3,
+        "pending": 0,
+        "failedOrUnknown": 0,
+        "duplicateExecution": 0,
+        "duplicateKeys": 0,
+        "maxConcurrentConversations": 2
+      },
+      "mongo": {
+        "commands": {
+          "find": 370,
+          "findAndModify": 5,
+          "insert": 3,
+          "update": 57,
+          "distinct": 7,
+          "aggregate": 14,
+          "dropDatabase": 1,
+          "endSessions": 1
+        },
+        "commandDurationSumMs": 441
+      },
+      "warnings": 0
+    },
+    {
+      "name": "sixty-five-conversations",
+      "lastFastFromBatchStartMs": 3737.2,
+      "repliedBeforeSlow": true,
+      "elapsedMs": 6889.66,
+      "integrity": {
+        "incoming": 65,
+        "outgoing": 65,
+        "pending": 0,
+        "failedOrUnknown": 0,
+        "duplicateExecution": 0,
+        "duplicateKeys": 0,
+        "maxConcurrentConversations": 4
+      },
+      "mongo": {
+        "commands": {
+          "find": 2211,
+          "findAndModify": 67,
+          "insert": 65,
+          "update": 1017,
+          "distinct": 5,
+          "aggregate": 12,
+          "getMore": 1,
+          "dropDatabase": 1,
+          "endSessions": 1
+        },
+        "commandDurationSumMs": 3640
+      },
+      "warnings": 0
+    },
+    {
+      "name": "manual-output-behind-retry",
+      "manualReplyMs": 56.55,
+      "repliedBeforeRetryDeadline": true,
+      "automaticInterpretations": 0,
+      "elapsedMs": 4041.47,
+      "integrity": {
+        "incoming": 1,
+        "outgoing": 1,
+        "pending": 0,
+        "failedOrUnknown": 0,
+        "duplicateExecution": 0,
+        "duplicateKeys": 0,
+        "maxConcurrentConversations": 0
+      },
+      "mongo": {
+        "commands": {
+          "find": 381,
+          "findAndModify": 5,
+          "insert": 1,
+          "update": 18,
+          "distinct": 4,
+          "aggregate": 6,
+          "dropDatabase": 1,
+          "endSessions": 1
+        },
+        "commandDurationSumMs": 282
+      },
+      "warnings": 0
+    },
+    {
+      "name": "greeting-default-grouping",
+      "replyFromFirstFragmentMs": 1883.3,
+      "replyFromLastFragmentMs": 1883.3,
+      "interpretations": 1,
+      "interpretedText": "oi",
+      "elapsedMs": 1892.01,
+      "integrity": {
+        "incoming": 1,
+        "outgoing": 1,
+        "pending": 0,
+        "failedOrUnknown": 0,
+        "duplicateExecution": 0,
+        "duplicateKeys": 0,
+        "maxConcurrentConversations": 1
+      },
+      "mongo": {
+        "commands": {
+          "find": 37,
+          "findAndModify": 3,
+          "insert": 1,
+          "update": 20,
+          "distinct": 2,
+          "aggregate": 4,
+          "dropDatabase": 1,
+          "endSessions": 1
+        },
+        "commandDurationSumMs": 55
+      },
+      "warnings": 0
+    },
+    {
+      "name": "question-without-grouping",
+      "replyFromFirstFragmentMs": 94.03,
+      "replyFromLastFragmentMs": 94.03,
+      "interpretations": 1,
+      "interpretedText": "Qual o preço?",
+      "elapsedMs": 101.75,
+      "integrity": {
+        "incoming": 1,
+        "outgoing": 1,
+        "pending": 0,
+        "failedOrUnknown": 0,
+        "duplicateExecution": 0,
+        "duplicateKeys": 0,
+        "maxConcurrentConversations": 1
+      },
+      "mongo": {
+        "commands": {
+          "find": 28,
+          "findAndModify": 2,
+          "insert": 1,
+          "update": 17,
+          "distinct": 1,
+          "aggregate": 2,
+          "dropDatabase": 1,
+          "endSessions": 1
+        },
+        "commandDurationSumMs": 36
+      },
+      "warnings": 0
+    },
+    {
+      "name": "two-fragments-default-grouping",
+      "replyFromFirstFragmentMs": 2089.09,
+      "replyFromLastFragmentMs": 1881.97,
+      "interpretations": 1,
+      "interpretedText": "quero uma pizza\ngrande",
+      "elapsedMs": 2100.94,
+      "integrity": {
+        "incoming": 2,
+        "outgoing": 1,
+        "pending": 0,
+        "failedOrUnknown": 0,
+        "duplicateExecution": 0,
+        "duplicateKeys": 0,
+        "maxConcurrentConversations": 1
+      },
+      "mongo": {
+        "commands": {
+          "find": 44,
+          "findAndModify": 5,
+          "insert": 2,
+          "update": 28,
+          "distinct": 4,
+          "aggregate": 7,
+          "dropDatabase": 1,
+          "endSessions": 1
+        },
+        "commandDurationSumMs": 91
+      },
+      "warnings": 0
+    }
+  ]
+}
