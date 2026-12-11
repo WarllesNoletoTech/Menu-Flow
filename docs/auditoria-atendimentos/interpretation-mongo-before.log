@@ -1,0 +1,932 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"t":{"$date":"2026-12-11T03:48:29.004Z"},"s":"I",  "c":"CONTROL",  "id":5760901, "ctx":"main","msg":"Applied --setParameter options","attr":{"serverParameters":{"diagnosticDataCollectionEnabled":{"default":true,"value":false}}}}
+PHASE1: isolated MongoDB 7.0.16, replica set phase1rs, Node v22.24.0.
+(node:97) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:104) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: interrogative language cannot mutate persisted commerce state or history consent
+    # Subtest: interrogative confirmation preserves the exact cart edit proposal
+    not ok 1 - interrogative confirmation preserves the exact cart edit proposal
+      ---
+      duration_ms: 295.810114
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:95:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        sim?
+        + actual - expected
+        
+        + undefined
+        - {
+        -   cartEditProposal: {
+        -     base: '724bb62188008e4f91618332f89d211eb0f667162dc5e79f704a98ccdb0ed8b4',
+        -     edit: {
+        -       index: 0,
+        -       replacement: null
+        -     },
+        -     promptKey: 'bot:audit-edit'
+        -   },
+        -   checkoutChoices: [
+        -     'entrega',
+        -     'retirada'
+        -   ],
+        -   items: [
+        -     {
+        -       addons: [],
+        -       productId: '6b1b728f539972689d71f4d2',
+        -       quantity: 1
+        -     }
+        -   ],
+        -   stage: 'fulfillment',
+        -   suggestionDone: true,
+        -   updatedAt: 1796960911375
+        - }
+        
+        sim？
+        + actual - expected
+        ... Skipped lines
+        
+          {
+        +   cartEditProposal: null,
+        -   cartEditProposal: {
+        -     base: '724bb62188008e4f91618332f89d211eb0f667162dc5e79f704a98ccdb0ed8b4',
+        -     edit: {
+        -       index: 0,
+        -       replacement: null
+        -     },
+        -     promptKey: 'bot:audit-edit'
+        -   },
+            checkoutChoices: [
+              'entrega',
+              'retirada'
+            ],
+            items: [
+        ...
+            suggestionDone: true,
+        +   updatedAt: 1796960911621
+        -   updatedAt: 1796960911561
+          }
+        
+      code: 'ERR_TEST_FAILURE'
+      name: 'AggregateError'
+      stack: |-
+        each (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:92:34)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:96:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:95:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: questions about fulfillment and payment preserve prior choices
+    not ok 2 - questions about fulfillment and payment preserve prior choices
+      ---
+      duration_ms: 279.944419
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:102:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        1?
+        + actual - expected
+        
+          {
+        +   address: null,
+        +   addressPartial: null,
+        +   agentProposal: null,
+        +   cartEditProposal: null,
+        +   checkoutChoices: null,
+        +   choicePurpose: null,
+        +   fulfillment: 'DELIVERY',
+        +   invalidCart: null,
+        -   checkoutChoices: [
+        -     'entrega',
+        -     'retirada'
+        -   ],
+            items: [
+              {
+                addons: [],
+                productId: '6b1b728f539972689d71f4d2',
+                quantity: 1
+              }
+            ],
+        +   locationAsked: null,
+        +   memoryAddressAsked: true,
+        +   pendingLine: null,
+        +   pendingOfferId: null,
+        +   pendingQuestion: 'Qual é a rua da entrega?',
+        +   pendingRequest: null,
+        +   pendingVariant: null,
+        +   quote: null,
+        +   reviewingCart: null,
+        +   selectedChoiceId: null,
+        +   shownChoices: null,
+        +   stage: 'address',
+        -   stage: 'fulfillment',
+            suggestionDone: true,
+        +   updatedAt: 1796960911730
+        -   updatedAt: 1796960911671
+          }
+        
+        entrega?
+        + actual - expected
+        
+          {
+        +   address: null,
+        +   addressPartial: null,
+        +   agentProposal: null,
+        +   cartEditProposal: null,
+        +   checkoutChoices: null,
+        +   choicePurpose: null,
+        +   fulfillment: 'DELIVERY',
+        +   invalidCart: null,
+        -   checkoutChoices: [
+        -     'entrega',
+        -     'retirada'
+        -   ],
+            items: [
+              {
+                addons: [],
+                productId: '6b1b728f539972689d71f4d2',
+                quantity: 1
+              }
+            ],
+        +   locationAsked: null,
+        +   memoryAddressAsked: true,
+        +   pendingLine: null,
+        +   pendingOfferId: null,
+        +   pendingQuestion: 'Qual é a rua da entrega?',
+        +   pendingRequest: null,
+        +   pendingVariant: null,
+        +   quote: null,
+        +   reviewingCart: null,
+        +   selectedChoiceId: null,
+        +   shownChoices: null,
+        +   stage: 'address',
+        -   stage: 'fulfillment',
+            suggestionDone: true,
+        +   updatedAt: 1796960911773
+        -   updatedAt: 1796960911734
+          }
+        
+        retirada?
+        + actual - expected
+        
+          {
+        +   address: null,
+        +   addressPartial: null,
+        +   agentProposal: null,
+        +   cartEditProposal: null,
+            checkoutChoices: [
+        +     'pagamento CASH',
+        +     'pagamento PIX'
+        -     'entrega',
+        -     'retirada'
+            ],
+        +   choicePurpose: null,
+        +   fulfillment: 'PICKUP',
+        +   invalidCart: null,
+            items: [
+              {
+                addons: [],
+                productId: '6b1b728f539972689d71f4d2',
+                quantity: 1
+              }
+            ],
+        +   locationAsked: null,
+        +   memoryAddressAsked: null,
+        +   pendingLine: null,
+        +   pendingOfferId: null,
+        +   pendingQuestion: 'Como prefere pagar?',
+        +   pendingRequest: null,
+        +   pendingVariant: null,
+        +   quote: null,
+        +   reviewingCart: null,
+        +   selectedChoiceId: null,
+        +   shownChoices: null,
+        +   stage: 'payment',
+        -   stage: 'fulfillment',
+            suggestionDone: true,
+        +   updatedAt: 1796960911820
+        -   updatedAt: 1796960911776
+          }
+        
+        1?
+        + actual - expected
+        
+          {
+        +   cartEditProposal: null,
+        +   changeForCents: null,
+        +   checkoutChoices: null,
+        -   checkoutChoices: [
+        -     'pagamento PIX',
+        -     'pagamento CASH'
+        -   ],
+            fulfillment: 'PICKUP',
+        +   invalidCart: null,
+            items: [
+              {
+                addons: [],
+                productId: '6b1b728f539972689d71f4d2',
+                quantity: 1
+              }
+            ],
+        +   needsChange: false,
+        +   paymentMethod: 'PIX',
+        +   pendingQuestion: 'Posso enviar o pedido para a loja?',
+        +   pendingRequest: null,
+        +   pendingVariant: null,
+        +   quote: {
+        +     code: '654004E0',
+        +     expires: 1796961511854,
+        +     fingerprint: 'c6e34fae4126f020b8d930dc143a6e6413dc00c603cfad1588bde16371b0046b',
+        +     pricing: {
+        +       developmentFeeCents: 0,
+        +       totalCents: 800
+        +     },
+        +     promptKey: 'bot:offline-audit:8affcc21-cfb6-4b1e-92b7-7b144b6fac67'
+        +   },
+        +   reviewingCart: null,
+        +   stage: 'confirm',
+        -   stage: 'payment',
+            suggestionDone: true,
+        +   updatedAt: 1796960911854
+        -   updatedAt: 1796960911824
+          }
+        
+        pix?
+        + actual - expected
+        
+          {
+        +   cartEditProposal: null,
+        +   changeForCents: null,
+        +   checkoutChoices: null,
+        -   checkoutChoices: [
+        -     'pagamento PIX',
+        -     'pagamento CASH'
+        -   ],
+            fulfillment: 'PICKUP',
+        +   invalidCart: null,
+            items: [
+              {
+                addons: [],
+                productId: '6b1b728f539972689d71f4d2',
+                quantity: 1
+              }
+            ],
+        +   needsChange: false,
+        +   paymentMethod: 'PIX',
+        +   pendingQuestion: 'Posso enviar o pedido para a loja?',
+        +   pendingRequest: null,
+        +   pendingVariant: null,
+        +   quote: {
+        +     code: '0EAF3A7A',
+        +     expires: 1796961511916,
+        +     fingerprint: '4fba0dc9684fbc0cbff725f2ff7b952bd8a01c6c29a22c63dbf7ba41c8eb0410',
+        +     pricing: {
+        +       developmentFeeCents: 0,
+        +       totalCents: 800
+        +     },
+        +     promptKey: 'bot:offline-audit:4dd07379-c220-4823-b40e-6a145bd3235a'
+        +   },
+        +   reviewingCart: null,
+        +   stage: 'confirm',
+        -   stage: 'payment',
+            suggestionDone: true,
+        +   updatedAt: 1796960911916
+        -   updatedAt: 1796960911863
+          }
+        
+        dinheiro?
+        + actual - expected
+        
+          {
+        +   agentProposal: null,
+        +   cartEditProposal: null,
+        +   changeForCents: null,
+        +   checkoutChoices: null,
+        +   choicePurpose: null,
+        -   checkoutChoices: [
+        -     'pagamento PIX',
+        -     'pagamento CASH'
+        -   ],
+            fulfillment: 'PICKUP',
+        +   invalidCart: null,
+            items: [
+              {
+                addons: [],
+                productId: '6b1b728f539972689d71f4d2',
+                quantity: 1
+              }
+            ],
+        +   needsChange: null,
+        +   paymentMethod: 'CASH',
+        +   pendingLine: null,
+        +   pendingOfferId: null,
+        +   pendingQuestion: 'Vai precisar de troco?',
+        +   pendingRequest: null,
+        +   pendingVariant: null,
+        +   quote: null,
+        +   reviewingCart: null,
+        +   selectedChoiceId: null,
+        +   shownChoices: null,
+        +   stage: 'change',
+        -   stage: 'payment',
+            suggestionDone: true,
+        +   updatedAt: 1796960911948
+        -   updatedAt: 1796960911920
+          }
+        
+      code: 'ERR_TEST_FAILURE'
+      name: 'AggregateError'
+      stack: |-
+        each (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:92:34)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:103:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:102:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: questions about a named flavor and optional border do not complete a line
+    not ok 3 - questions about a named flavor and optional border do not complete a line
+      ---
+      duration_ms: 71.573475
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:107:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Calabresa?
+        + actual - expected
+        
+          {
+        +   agentProposal: null,
+            candidateIds: [
+              '6b1b728f539972689d71f4d4'
+            ],
+            choicePurpose: 'purchase',
+            items: [],
+            pendingLine: {
+        +     addonPage: null,
+        +     addons: [
+        +       {
+        +         addonId: '6b1b728f539972689d71f4d6',
+        +         groupId: '6b1b728f539972689d71f4d5'
+        +       }
+        +     ],
+        +     doneGroups: [
+        +       '6b1b728f539972689d71f4d5'
+        +     ],
+        +     groupId: '6b1b728f539972689d71f4d7',
+        -     addons: [],
+        -     doneGroups: [],
+        -     groupId: '6b1b728f539972689d71f4d5',
+              productId: '6b1b728f539972689d71f4d4',
+              quantity: 1
+            },
+        +   pendingQuestion: 'Perfeito! Calabresa.\n' +
+        +     'Quer acrescentar borda?\n' +
+        +     '1. Catupiry (+R$ 10,00)\n' +
+        +     'Se não quiser, é só dizer não.',
+        -   pendingQuestion: 'Qual sabor?',
+            pendingRequest: 'pizza grande',
+        +   quote: null,
+        +   selectedChoiceId: '6b1b728f539972689d71f4d4',
+        +   shownChoices: [
+        +     {
+        +       addonId: '6b1b728f539972689d71f4d8',
+        +       groupId: '6b1b728f539972689d71f4d7',
+        +       label: 'Catupiry',
+        +       productId: '6b1b728f539972689d71f4d4'
+        +     }
+        +   ],
+            stage: 'choice',
+        +   updatedAt: 1796960911988
+        -   updatedAt: 1796960911952
+          }
+        
+        sem borda?
+        + actual - expected
+        
+          {
+        +   agentProposal: null,
+            candidateIds: [
+              '6b1b728f539972689d71f4d4'
+            ],
+        +   cartEditProposal: null,
+        +   checkoutChoices: [
+        +     'entrega',
+        +     'retirada'
+        +   ],
+        +   choicePurpose: null,
+        +   invalidCart: null,
+        +   items: [
+        +     {
+        +       addons: [
+        +         {
+        +           addonId: '6b1b728f539972689d71f4d6',
+        +           groupId: '6b1b728f539972689d71f4d5'
+        +         }
+        +       ],
+        +       observation: '',
+        +       productId: '6b1b728f539972689d71f4d4',
+        +       quantity: 1
+        +     }
+        +   ],
+        +   pendingLine: null,
+        +   pendingOfferId: null,
+        +   pendingQuestion: 'Vai ser para entrega ou retirada?',
+        +   pendingRequest: null,
+        +   pendingVariant: null,
+        +   quote: null,
+        +   reviewingCart: null,
+        +   selectedChoiceId: null,
+        +   shownChoices: null,
+        +   stage: 'fulfillment',
+        +   updatedAt: 1796960912019
+        -   choicePurpose: 'purchase',
+        -   items: [],
+        -   pendingLine: {
+        -     addons: [
+        -       {
+        -         addonId: '6b1b728f539972689d71f4d6',
+        -         groupId: '6b1b728f539972689d71f4d5'
+        -       }
+        -     ],
+        -     doneGroups: [
+        -       '6b1b728f539972689d71f4d5'
+        -     ],
+        -     groupId: '6b1b728f539972689d71f4d7',
+        -     productId: '6b1b728f539972689d71f4d4',
+        -     quantity: 1
+        -   },
+        -   pendingQuestion: 'Qual borda?',
+        -   pendingRequest: 'pizza grande',
+        -   stage: 'choice',
+        -   updatedAt: 1796960911952
+          }
+        
+      code: 'ERR_TEST_FAILURE'
+      name: 'AggregateError'
+      stack: |-
+        each (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:92:34)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:108:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:107:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: interrogative product offer acceptance cannot add the product
+    not ok 4 - interrogative product offer acceptance cannot add the product
+      ---
+      duration_ms: 36.228203
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:110:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        sim?
+        + actual - expected
+        
+          {
+        +   agentProposal: null,
+        +   candidateIds: [
+        +     '6b1b728f539972689d71f4d2'
+        +   ],
+        +   cartEditProposal: null,
+        +   checkoutChoices: [
+        +     'entrega',
+        +     'retirada'
+        +   ],
+        +   choicePurpose: null,
+        +   invalidCart: null,
+        +   items: [
+        +     {
+        +       addons: [],
+        +       observation: '',
+        +       productId: '6b1b728f539972689d71f4d2',
+        +       quantity: 1
+        +     }
+        +   ],
+        +   pendingLine: null,
+        +   pendingOfferId: null,
+        +   pendingQuestion: 'Vai ser para entrega ou retirada?',
+        +   pendingRequest: null,
+        +   pendingVariant: null,
+        +   quote: null,
+        +   reviewingCart: null,
+        +   selectedChoiceId: null,
+        +   shownChoices: null,
+        +   stage: 'fulfillment',
+        +   updatedAt: 1796960912056
+        -   items: [],
+        -   pendingOfferId: '6b1b728f539972689d71f4d2',
+        -   selectedChoiceId: '6b1b728f539972689d71f4d2',
+        -   stage: 'choice',
+        -   updatedAt: 1796960912023
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        items:
+        stage: 'choice'
+        pendingOfferId: '6b1b728f539972689d71f4d2'
+        selectedChoiceId: '6b1b728f539972689d71f4d2'
+        updatedAt: 1796960912023
+      actual:
+        items:
+          0:
+            productId: '6b1b728f539972689d71f4d2'
+            quantity: 1
+            addons:
+            observation: ''
+        stage: 'fulfillment'
+        pendingOfferId: ~
+        selectedChoiceId: ~
+        updatedAt: 1796960912056
+        choicePurpose: ~
+        pendingLine: ~
+        agentProposal: ~
+        shownChoices: ~
+        pendingRequest: ~
+        pendingQuestion: 'Vai ser para entrega ou retirada?'
+        pendingVariant: ~
+        candidateIds:
+          0: '6b1b728f539972689d71f4d2'
+        quote: ~
+        reviewingCart: ~
+        cartEditProposal: ~
+        invalidCart: ~
+        checkoutChoices:
+          0: 'entrega'
+          1: 'retirada'
+      operator: 'deepStrictEqual'
+      stack: |-
+        unchanged (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:85:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:111:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:110:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: questions about cancellation or a new order do not erase the cart
+    not ok 5 - questions about cancellation or a new order do not erase the cart
+      ---
+      duration_ms: 76.958276
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:113:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        cancelar o pedido?
+        + actual - expected
+        
+        + undefined
+        - {
+        -   checkoutChoices: [
+        -     'entrega',
+        -     'retirada'
+        -   ],
+        -   items: [
+        -     {
+        -       addons: [],
+        -       productId: '6b1b728f539972689d71f4d2',
+        -       quantity: 1
+        -     }
+        -   ],
+        -   stage: 'fulfillment',
+        -   suggestionDone: true,
+        -   updatedAt: 1796960912059
+        - }
+        
+        desistir?
+        + actual - expected
+        
+        + undefined
+        - {
+        -   checkoutChoices: [
+        -     'entrega',
+        -     'retirada'
+        -   ],
+        -   items: [
+        -     {
+        -       addons: [],
+        -       productId: '6b1b728f539972689d71f4d2',
+        -       quantity: 1
+        -     }
+        -   ],
+        -   stage: 'fulfillment',
+        -   suggestionDone: true,
+        -   updatedAt: 1796960912090
+        - }
+        
+        novo pedido?
+        + actual - expected
+        
+        + undefined
+        - {
+        -   checkoutChoices: [
+        -     'entrega',
+        -     'retirada'
+        -   ],
+        -   items: [
+        -     {
+        -       addons: [],
+        -       productId: '6b1b728f539972689d71f4d2',
+        -       quantity: 1
+        -     }
+        -   ],
+        -   stage: 'fulfillment',
+        -   suggestionDone: true,
+        -   updatedAt: 1796960912113
+        - }
+        
+      code: 'ERR_TEST_FAILURE'
+      name: 'AggregateError'
+      stack: |-
+        each (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:92:34)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:114:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:113:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: question about reusing an address does not apply historical personal data
+    not ok 6 - question about reusing an address does not apply historical personal data
+      ---
+      duration_ms: 69.125693
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:116:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        sim?
+        + actual - expected
+        ... Skipped lines
+        
+          {
+        +   address: {
+        +     city: 'Redenção',
+        +     complement: '',
+        +     neighborhood: 'Centro',
+        +     number: '42',
+        +     state: 'PA',
+        +     street: 'Rua de teste',
+        +     zipCode: ''
+        +   },
+        +   agentProposal: null,
+        +   cartEditProposal: null,
+        +   checkoutChoices: null,
+        +   choicePurpose: null,
+        -   checkoutChoices: [
+        -     'entrega',
+        -     'retirada'
+        -   ],
+            fulfillment: 'DELIVERY',
+        +   invalidCart: null,
+            items: [
+              {
+                addons: [],
+                productId: '6b1b728f539972689d71f4d2',
+                quantity: 1
+        ...
+            memoryAddressAsked: true,
+        +   memoryDerivedAddress: true,
+        +   memoryOrderId: null,
+        +   pendingLine: null,
+        +   pendingOfferId: null,
+        +   pendingQuestion: 'Pode me enviar a localização da entrega pelo WhatsApp? 📍 Toque em anexar (+ ou clipe), depois em Localização e em Enviar sua localização atual. Não precisa compartilhar em tempo real. Se não conseguir, diga “sem localização”.',
+        +   quote: null,
+        +   reviewingCart: null,
+        +   selectedChoiceId: null,
+        +   shownChoices: null,
+        +   stage: 'location',
+        -   memoryOrderId: '6b1b7290539972689d71f660',
+        -   stage: 'memoryAddress',
+            suggestionDone: true,
+        +   updatedAt: 1796960912165
+        -   updatedAt: 1796960912137
+          }
+        
+        mesmo endereço?
+        + actual - expected
+        ... Skipped lines
+        
+          {
+        +   address: {
+        +     city: 'Redenção',
+        +     complement: '',
+        +     neighborhood: 'Centro',
+        +     number: '42',
+        +     state: 'PA',
+        +     street: 'Rua de teste',
+        +     zipCode: ''
+        +   },
+        +   agentProposal: null,
+        +   cartEditProposal: null,
+        +   checkoutChoices: null,
+        +   choicePurpose: null,
+        -   checkoutChoices: [
+        -     'entrega',
+        -     'retirada'
+        -   ],
+            fulfillment: 'DELIVERY',
+        +   invalidCart: null,
+            items: [
+              {
+                addons: [],
+                productId: '6b1b728f539972689d71f4d2',
+                quantity: 1
+        ...
+            memoryAddressAsked: true,
+        +   memoryDerivedAddress: true,
+        +   memoryOrderId: null,
+        +   pendingLine: null,
+        +   pendingOfferId: null,
+        +   pendingQuestion: 'Pode me enviar a localização da entrega pelo WhatsApp? 📍 Toque em anexar (+ ou clipe), depois em Localização e em Enviar sua localização atual. Não precisa compartilhar em tempo real. Se não conseguir, diga “sem localização”.',
+        +   quote: null,
+        +   reviewingCart: null,
+        +   selectedChoiceId: null,
+        +   shownChoices: null,
+        +   stage: 'location',
+        -   memoryOrderId: '6b1b7290539972689d71f67e',
+        -   stage: 'memoryAddress',
+            suggestionDone: true,
+        +   updatedAt: 1796960912202
+        -   updatedAt: 1796960912168
+          }
+        
+      code: 'ERR_TEST_FAILURE'
+      name: 'AggregateError'
+      stack: |-
+        each (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:92:34)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:117:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:116:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: interrogative memory enablement does not override the persisted objection
+    not ok 7 - interrogative memory enablement does not override the persisted objection
+      ---
+      duration_ms: 10.165851
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:124:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 2026-12-11T03:48:32.213Z
+        - undefined
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      actual: 2026-12-11T03:48:32.213Z
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:128:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:124:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: interrogative history reference cannot silently restore a cart
+    not ok 8 - interrogative history reference cannot silently restore a cart
+      ---
+      duration_ms: 132.051033
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:134:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        repete o de sempre?
+        + actual - expected
+        
+          {
+        +   historyChoices: [
+        +     '6b1b7290539972689d71f6aa',
+        +     '6b1b7290539972689d71f6ab'
+        +   ],
+            items: [],
+        +   quote: null,
+        +   stage: 'historyChoice',
+        +   updatedAt: 1796960912250
+        -   updatedAt: 1796960912216
+          }
+        
+        penúltimo?
+        + actual - expected
+        
+          {
+        +   agentProposal: null,
+        +   cartEditProposal: null,
+        +   checkoutChoices: [
+        +     'entrega',
+        +     'retirada'
+        +   ],
+        +   choicePurpose: null,
+        +   invalidCart: null,
+        +   items: [
+        +     {
+        +       addons: [],
+        +       observation: null,
+        +       productId: '6b1b728f539972689d71f4d2',
+        +       quantity: 1
+        +     }
+        +   ],
+        +   pendingLine: null,
+        +   pendingOfferId: null,
+        +   pendingQuestion: 'Vai ser para entrega ou retirada?',
+        +   quote: null,
+        +   reviewingCart: null,
+        +   selectedChoiceId: null,
+        +   shownChoices: null,
+        +   stage: 'fulfillment',
+        +   suggestionDone: false,
+        +   updatedAt: 1796960912284
+        -   items: [],
+        -   updatedAt: 1796960912253
+          }
+        
+        repete meu último pedido?
+        + actual - expected
+        
+          {
+        +   agentProposal: null,
+        +   cartEditProposal: null,
+        +   checkoutChoices: [
+        +     'entrega',
+        +     'retirada'
+        +   ],
+        +   choicePurpose: null,
+        +   invalidCart: null,
+        +   items: [
+        +     {
+        +       addons: [],
+        +       observation: null,
+        +       productId: '6b1b728f539972689d71f4d2',
+        +       quantity: 1
+        +     }
+        +   ],
+        +   pendingLine: null,
+        +   pendingOfferId: null,
+        +   pendingQuestion: 'Vai ser para entrega ou retirada?',
+        +   quote: null,
+        +   reviewingCart: null,
+        +   selectedChoiceId: null,
+        +   shownChoices: null,
+        +   stage: 'fulfillment',
+        +   suggestionDone: false,
+        +   updatedAt: 1796960912339
+        -   items: [],
+        -   updatedAt: 1796960912287
+          }
+        
+      code: 'ERR_TEST_FAILURE'
+      name: 'AggregateError'
+      stack: |-
+        each (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:92:34)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:135:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:134:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: clear non-interrogative choices still advance their intended stages
+    ok 9 - clear non-interrogative choices still advance their intended stages
+      ---
+      duration_ms: 342.973198
+      type: 'test'
+      ...
+    # Subtest: polite add/edit requests with question marks produce reviewable proposals
+    ok 10 - polite add/edit requests with question marks produce reviewable proposals
+      ---
+      duration_ms: 70.948131
+      type: 'test'
+      ...
+    1..10
+not ok 1 - interrogative language cannot mutate persisted commerce state or history consent
+  ---
+  duration_ms: 2035.288919
+  type: 'test'
+  location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js:17:1'
+  failureType: 'subtestsFailed'
+  error: '8 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 2
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2887.809361
+PHASE1: validation exited with code 1, signal none.

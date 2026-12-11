@@ -1,0 +1,53 @@
+[
+  {
+    "text": "Calabresa?",
+    "eligible": false,
+    "early": {
+      "keys": [
+        "question"
+      ],
+      "wait": false
+    },
+    "afterWindow": {
+      "keys": [
+        "question"
+      ],
+      "wait": false,
+      "merged": "Calabresa?"
+    }
+  },
+  {
+    "text": "Calabresa？",
+    "eligible": false,
+    "early": {
+      "keys": [
+        "question"
+      ],
+      "wait": false
+    },
+    "afterWindow": {
+      "keys": [
+        "question"
+      ],
+      "wait": false,
+      "merged": "Calabresa？"
+    }
+  },
+  {
+    "text": "sim？",
+    "eligible": false,
+    "early": {
+      "keys": [
+        "question"
+      ],
+      "wait": false
+    },
+    "afterWindow": {
+      "keys": [
+        "question"
+      ],
+      "wait": false,
+      "merged": "sim？"
+    }
+  }
+]

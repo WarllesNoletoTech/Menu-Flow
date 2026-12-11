@@ -2,7 +2,11 @@
 
 Plataforma SaaS de cardápio digital multi-tenant para restaurantes. O monorepo separa uma vitrine **Next.js/PWA** (`Menu-Flow-frontend`) de uma API **NestJS + MongoDB/Mongoose** (`Menu-Flow-backend`). Os nomes dessas pastas são mantidos intencionalmente.
 
-## Atualização do atendimento WhatsApp — 11/12/2026
+## Auditoria da IA e dos atendimentos — 11/12/2026
+
+Esta revisão reforça a confirmação de troco, separa perguntas de autorizações para alterar o pedido, preserva a decisão do operador durante retomadas e torna o envio manual idempotente e transacional. Também corrige a espera de respostas manuais atrás de mensagens automáticas antigas, o tratamento de limites do provedor e consultas desatualizadas no painel. Consulte [RELATORIO-AUDITORIA-IA-ATENDIMENTOS.md](RELATORIO-AUDITORIA-IA-ATENDIMENTOS.md) para os defeitos reproduzidos, testes executados e limites da validação local. As atualizações anteriores abaixo continuam incluídas.
+
+## Atualização anterior do atendimento WhatsApp — 11/12/2026
 
 Esta versão corrige a interrupção ao trocar de endereço, o comando curto `carrinho` e esperas evitáveis na fila de mensagens. Inclui as correções da fase 1. Consulte [RELATORIO-CORRECAO-WHATSAPP-LATENCIA.md](RELATORIO-CORRECAO-WHATSAPP-LATENCIA.md) para o diagnóstico reproduzido, os resultados e a retomada das conversas existentes após publicar o backend.
 
@@ -13,7 +17,7 @@ Esta versão corrige a interrupção ao trocar de endereço, o comando curto `ca
 - **Pedidos imutáveis:** preço, nome e adicionais são gravados como snapshot no pedido. No checkout a API ignora qualquer preço vindo do cliente, busca os produtos do restaurante e recalcula subtotal e entrega.
 - **Domínio público separado:** cardápio usa o `slug` apenas para resolver a loja. Escritas de gestão exigem JWT e papel apropriado.
 - **Tempo real extensível:** `OrdersGateway` publica eventos por sala `restaurant:<id>`. A autenticação/entrada de sockets do painel deve sempre validar o JWT antes de permitir a associação à sala.
-- **Rappidex:** `backend/src/integrations/delivery-provider.ts` é somente o contrato para uma integração futura; não há simulação de entrega.
+- **Rappidex:** a integração implementada em `Menu-Flow-backend/src/integrations/rappidex.service.ts` usa fila persistente, consulta de status e processamento de atualizações do provedor. Os testes locais substituem o transporte externo; não acionam entregas reais.
 
 > Antes de produção, configure backup/retention no Atlas, restrinja `FRONTEND_URL`, faça upload de mídia com armazenamento externo e acrescente auditoria, testes de integração e paginação nas listagens administrativas.
 
@@ -28,7 +32,7 @@ Os modelos Mongoose contemplam `User`, `Restaurant`, `Category`, `Product`, `Add
 
 ## Configuração local
 
-1. Tenha Node.js 22.x e MongoDB Atlas ou um MongoDB local em replica set (pode ter um único nó). O caixa, as comandas e a confirmação de pedidos do cardápio e do WhatsApp usam transações do MongoDB.
+1. Tenha Node.js 22.x e MongoDB Atlas ou um MongoDB local em replica set (pode ter um único nó). O caixa, as comandas, a confirmação de pedidos do cardápio e do WhatsApp e o registro de respostas manuais com a pausa da automação usam transações do MongoDB.
 2. Copie o exemplo: `cp .env.example Menu-Flow-backend/.env` e configure `MONGODB_URI` e um `JWT_SECRET` longo e aleatório. Esta versão exige uma URI padrão `mongodb://` com os hosts explícitos fornecidos pelo provedor; a API rejeita `mongodb+srv://`. Não basta trocar o prefixo: preserve TLS, `replicaSet`, `authSource` e as demais opções aplicáveis. Consulte [HOTFIX-PRIORIDADE-ALTA.md](HOTFIX-PRIORIDADE-ALTA.md) para os requisitos da atualização.
 3. Crie `Menu-Flow-frontend/.env.local` com `NEXT_PUBLIC_API_URL=http://localhost:3001`.
 4. Instale as versões registradas no lockfile, na raiz: `npm ci`.

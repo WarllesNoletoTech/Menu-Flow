@@ -1,0 +1,169 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"t":{"$date":"2026-12-11T03:45:36.069Z"},"s":"I",  "c":"CONTROL",  "id":5760901, "ctx":"main","msg":"Applied --setParameter options","attr":{"serverParameters":{"diagnosticDataCollectionEnabled":{"default":true,"value":false}}}}
+{"t":{"$date":"2026-12-11T03:45:36.070Z"},"s":"I",  "c":"CONTROL",  "id":20697,   "ctx":"main","msg":"Renamed existing log file","attr":{"oldLogPath":"/workspace/scratch/20eb59c96152/audit-ia-evidence/mongo-manual-baseline.log","newLogPath":"/workspace/scratch/20eb59c96152/audit-ia-evidence/mongo-manual-baseline.log.2026-12-11T03-45-36"}}
+PHASE1: isolated MongoDB 7.0.16, replica set phase1rs, Node v22.24.0.
+(node:97) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:104) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: manual attendance retries preserve operator intent and message identity
+    # Subtest: replaying an accepted manual request does not undo a later return to automatic attendance
+    not ok 1 - replaying an accepted manual request does not undo a later return to automatic attendance
+      ---
+      duration_ms: 50.686701
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/audit-ia-manual-replay.integration.test.js:48:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        A retry must not reapply the old takeover after the operator resumed automation
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/audit-ia-manual-replay.integration.test.js:56:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: reusing the key with another conversation returns conflict before altering that conversation
+    not ok 2 - reusing the key with another conversation returns conflict before altering that conversation
+      ---
+      duration_ms: 25.641676
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/audit-ia-manual-replay.integration.test.js:61:3'
+      failureType: 'testCodeFailure'
+      error: 'Missing expected rejection.'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      stack: |-
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/audit-ia-manual-replay.integration.test.js:65:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: reusing the key with changed text returns conflict without silently discarding the new text
+    not ok 3 - reusing the key with changed text returns conflict without silently discarding the new text
+      ---
+      duration_ms: 36.559888
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/audit-ia-manual-replay.integration.test.js:72:3'
+      failureType: 'testCodeFailure'
+      error: 'Missing expected rejection.'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      stack: |-
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/audit-ia-manual-replay.integration.test.js:77:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: concurrent duplicate manual requests create one output and apply takeover once
+    not ok 4 - concurrent duplicate manual requests create one output and apply takeover once
+      ---
+      duration_ms: 23.771966
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/audit-ia-manual-replay.integration.test.js:86:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        2 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 2
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/audit-ia-manual-replay.integration.test.js:93:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: a genuinely new manual request can take over again after automation resumes
+    ok 5 - a genuinely new manual request can take over again after automation resumes
+      ---
+      duration_ms: 28.844694
+      type: 'test'
+      ...
+    # Subtest: concurrent conflicting payloads commit only the winning message and its conversation takeover
+    not ok 6 - concurrent conflicting payloads commit only the winning message and its conversation takeover
+      ---
+      duration_ms: 21.382537
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/audit-ia-manual-replay.integration.test.js:106:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        2 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 2
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/audit-ia-manual-replay.integration.test.js:112:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: an outbox persistence error cannot pause automation without recording the manual message
+    not ok 7 - an outbox persistence error cannot pause automation without recording the manual message
+      ---
+      duration_ms: 14.664825
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/audit-ia-manual-replay.integration.test.js:124:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/audit-ia-manual-replay.integration.test.js:143:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: a failed takeover rolls back the message inserted earlier in the same transaction
+    ok 8 - a failed takeover rolls back the message inserted earlier in the same transaction
+      ---
+      duration_ms: 21.430911
+      type: 'test'
+      ...
+    1..8
+not ok 1 - manual attendance retries preserve operator intent and message identity
+  ---
+  duration_ms: 465.7687
+  type: 'suite'
+  location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/audit-ia-manual-replay.integration.test.js:14:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 8
+# suites 1
+# pass 2
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1125.711032
+PHASE1: validation exited with code 1, signal none.

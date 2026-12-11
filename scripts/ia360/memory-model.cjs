@@ -68,6 +68,7 @@ function aggregateValue(row, expression) {
 class Query {
  constructor(run){this.run=run;this.order=null;this.cap=null;this.offset=0;}
  select(){return this;}
+ session(){return this;}
  sort(order){this.order=order;return this;}
  limit(cap){this.cap=cap;return this;}
  skip(offset){this.offset=offset;return this;}
@@ -76,7 +77,18 @@ class Query {
  then(yes,no){return this.exec().then(yes,no);}
 }
 class MemoryModel {
- constructor(name, rows=[], options={}){this.name=name;this.rows=rows.map(copy);this.options=options;this.next=options.start||1;this.calls={};this.workMs=0;this.rebuild();}
+ constructor(name, rows=[], options={}){this.name=name;this.rows=rows.map(copy);this.options=options;this.next=options.start||1;this.calls={};this.workMs=0;this.rebuild();
+  // Offline support for transaction callers. Real isolation/concurrency is verified with MongoDB.
+  let tail=Promise.resolve();
+  this.db={transaction:async work=>{
+   const previous=tail;let release;tail=new Promise(resolve=>{release=resolve;});await previous;
+   const snapshots=new Map();
+   const session={remember:model=>{if(!snapshots.has(model))snapshots.set(model,{rows:copy(model.rows),next:model.next});}};
+   try{return await work(session);}
+   catch(error){for(const [model,snapshot]of snapshots){model.rows=snapshot.rows;model.next=snapshot.next;model.rebuild();}throw error;}
+   finally{release();}
+  }};
+ }
  rebuild(){this.maps={};for(const key of ['_id','key','restaurantId','conversationId','phoneNumberId']){const index=new Map();for(const row of this.rows){const value=String(scalar(row[key]));if(!index.has(value))index.set(value,new Set());index.get(value).add(row);}this.maps[key]=index;}}
  record(operation,work){const start=performance.now();try{this.calls[operation]=(this.calls[operation]||0)+1;return work();}finally{this.workMs+=performance.now()-start;}}
  candidates(filter){let best=this.rows;for(const key of Object.keys(this.maps)){const value=filter?.[key];if(value==null||typeof value==='object'&&!value.toHexString)continue;const subset=this.maps[key].get(String(scalar(value)));if(!subset)return [];if(subset.size<best.length)best=[...subset];}return best;}
@@ -86,11 +98,11 @@ class MemoryModel {
  async exists(filter={}){return this.record('exists',()=>this.candidates(filter).some(r=>matches(r,filter)));}
  async countDocuments(filter={}){return this.record('countDocuments',()=>this.candidates(filter).filter(r=>matches(r,filter)).length);}
  async distinct(key,filter={}){return this.record('distinct',()=>[...new Set(this.candidates(filter).filter(r=>matches(r,filter)).map(r=>pathValue(r,key)))]);}
- create(value){return Promise.resolve(this.record('create',()=>this.insert(value)));}
+ create(value,options={}){options.session?.remember?.(this);return Promise.resolve(this.record('create',()=>Array.isArray(value)?value.map(row=>this.insert(row)):this.insert(value)));}
  insert(value){const row={...copy(this.options.defaults||{}),...copy(value)};if(!row._id)row._id=(this.next++).toString(16).padStart(24,'0');if(!row.createdAt)row.createdAt=new Date();if(!row.updatedAt)row.updatedAt=new Date();for(const keys of this.options.unique||[]){if(this.rows.some(r=>keys.every(k=>eq(r[k],row[k]))))throw Object.assign(new Error('duplicate fixture key'),{code:11000});}this.rows.push(row);this.indexInsert(row);return copy(row);}
  indexInsert(row){for(const [key,index]of Object.entries(this.maps)){const value=String(scalar(row[key]));if(!index.has(value))index.set(value,new Set());index.get(value).add(row);}}
  refreshIndex(row,before){for(const [key,index]of Object.entries(this.maps)){const value=String(scalar(row[key]));const prior=String(scalar(before[key]));if(value!==prior){index.get(prior)?.delete(row);if(!index.has(value))index.set(value,new Set());index.get(value).add(row);}}}
- updateOne(filter,update,options={}){return Promise.resolve(this.record('updateOne',()=>this.update(filter,update,options)));}
+ updateOne(filter,update,options={}){options.session?.remember?.(this);return Promise.resolve(this.record('updateOne',()=>this.update(filter,update,options)));}
  update(filter,update,options={},returnRow=false){let row=this.candidates(filter).find(r=>matches(r,filter));let inserted=false;if(!row&&options.upsert){const seed=Object.fromEntries(Object.entries(filter).filter(([k,v])=>!k.startsWith('$')&&(v==null||typeof v!=='object'||v.toHexString)));apply(seed,update,true);const insertedRow=this.insert(seed);row=this.maps._id.get(String(insertedRow._id)).values().next().value;inserted=true;}
  if(!row)return returnRow?null:{matchedCount:0,modifiedCount:0,upsertedCount:0};const before={...row};if(!inserted)apply(row,update,false);if(options.timestamps!==false)row.updatedAt=new Date();this.refreshIndex(row,before);return returnRow?row:{matchedCount:inserted?0:1,modifiedCount:inserted?0:1,upsertedCount:inserted?1:0,upsertedId:inserted?row._id:undefined};}
  findOneAndUpdate(filter,update,options={}){return new Query(()=>this.record('findOneAndUpdate',()=>this.update(filter,update,options,true)));}

@@ -1,0 +1,26 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC4.10.1 replace Coke with Fanta, collect address and native map, calculate corrected total and accept S exactly once
+ok 1 - RC4.10.1 replace Coke with Fanta, collect address and native map, calculate corrected total and accept S exactly once
+  ---
+  duration_ms: 62.919761
+  type: 'test'
+  ...
+# Subtest: RC5 Emtrega is contextual, not a delivery-information response; private address/map/name are local and confirmation creates once
+ok 2 - RC5 Emtrega is contextual, not a delivery-information response; private address/map/name are local and confirmation creates once
+  ---
+  duration_ms: 47.912285
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2022.14421

@@ -1,0 +1,824 @@
+{
+  "realMongo": true,
+  "realMongooseSchemas": true,
+  "simulatedProvider": true,
+  "simulatedCheckoutBoundary": true,
+  "cases": [
+    {
+      "label": "cart_edit",
+      "text": "sim?",
+      "before": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092214,
+        "suggestionDone": true,
+        "cartEditProposal": {
+          "edit": {
+            "index": 0,
+            "replacement": null
+          },
+          "base": "9be6340c39d5bee5ad8e319ba5ce3622d887aef5672f7166042fd7a9e366b99b",
+          "promptKey": "bot:audit-edit"
+        }
+      },
+      "after": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092214,
+        "suggestionDone": true,
+        "cartEditProposal": {
+          "edit": {
+            "index": 0,
+            "replacement": null
+          },
+          "base": "9be6340c39d5bee5ad8e319ba5ce3622d887aef5672f7166042fd7a9e366b99b",
+          "promptKey": "bot:audit-edit"
+        }
+      },
+      "reply": {
+        "text": "A alteração ainda não foi aplicada. Posso retirar 1× Suco de laranja do pedido?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "cart_edit",
+      "text": "sim？",
+      "before": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092347,
+        "suggestionDone": true,
+        "cartEditProposal": {
+          "edit": {
+            "index": 0,
+            "replacement": null
+          },
+          "base": "9be6340c39d5bee5ad8e319ba5ce3622d887aef5672f7166042fd7a9e366b99b",
+          "promptKey": "bot:audit-edit"
+        }
+      },
+      "after": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092347,
+        "suggestionDone": true,
+        "cartEditProposal": {
+          "edit": {
+            "index": 0,
+            "replacement": null
+          },
+          "base": "9be6340c39d5bee5ad8e319ba5ce3622d887aef5672f7166042fd7a9e366b99b",
+          "promptKey": "bot:audit-edit"
+        }
+      },
+      "reply": {
+        "text": "A alteração ainda não foi aplicada. Posso retirar 1× Suco de laranja do pedido?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "fulfillment",
+      "text": "1?",
+      "before": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092394,
+        "suggestionDone": true
+      },
+      "after": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092394,
+        "suggestionDone": true
+      },
+      "reply": {
+        "text": "As opções disponíveis são entrega ou retirada. Qual você prefere?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "fulfillment",
+      "text": "entrega?",
+      "before": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092421,
+        "suggestionDone": true
+      },
+      "after": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092421,
+        "suggestionDone": true
+      },
+      "reply": {
+        "text": "As opções disponíveis são entrega ou retirada. Qual você prefere?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "fulfillment",
+      "text": "retirada?",
+      "before": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092449,
+        "suggestionDone": true
+      },
+      "after": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092449,
+        "suggestionDone": true
+      },
+      "reply": {
+        "text": "As opções disponíveis são entrega ou retirada. Qual você prefere?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "payment",
+      "text": "1?",
+      "before": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "payment",
+        "checkoutChoices": [
+          "pagamento PIX",
+          "pagamento CASH"
+        ],
+        "updatedAt": 1796961092479,
+        "suggestionDone": true,
+        "fulfillment": "PICKUP"
+      },
+      "after": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "payment",
+        "checkoutChoices": [
+          "pagamento PIX",
+          "pagamento CASH"
+        ],
+        "updatedAt": 1796961092479,
+        "suggestionDone": true,
+        "fulfillment": "PICKUP"
+      },
+      "reply": {
+        "text": "Aceitamos Dinheiro, Pix. Como prefere pagar?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "payment",
+      "text": "pix?",
+      "before": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "payment",
+        "checkoutChoices": [
+          "pagamento PIX",
+          "pagamento CASH"
+        ],
+        "updatedAt": 1796961092523,
+        "suggestionDone": true,
+        "fulfillment": "PICKUP"
+      },
+      "after": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "payment",
+        "checkoutChoices": [
+          "pagamento PIX",
+          "pagamento CASH"
+        ],
+        "updatedAt": 1796961092523,
+        "suggestionDone": true,
+        "fulfillment": "PICKUP"
+      },
+      "reply": {
+        "text": "Aceitamos Dinheiro, Pix. Como prefere pagar?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "payment",
+      "text": "dinheiro?",
+      "before": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "payment",
+        "checkoutChoices": [
+          "pagamento PIX",
+          "pagamento CASH"
+        ],
+        "updatedAt": 1796961092556,
+        "suggestionDone": true,
+        "fulfillment": "PICKUP"
+      },
+      "after": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "payment",
+        "checkoutChoices": [
+          "pagamento PIX",
+          "pagamento CASH"
+        ],
+        "updatedAt": 1796961092556,
+        "suggestionDone": true,
+        "fulfillment": "PICKUP"
+      },
+      "reply": {
+        "text": "Aceitamos Dinheiro, Pix. Como prefere pagar?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "flavor",
+      "text": "Calabresa?",
+      "before": {
+        "items": [],
+        "stage": "choice",
+        "choicePurpose": "purchase",
+        "pendingLine": {
+          "productId": "6b1b7344ef3cf6f9d8c7748a",
+          "quantity": 1,
+          "addons": [],
+          "doneGroups": [],
+          "groupId": "6b1b7344ef3cf6f9d8c7748b"
+        },
+        "candidateIds": [
+          "6b1b7344ef3cf6f9d8c7748a"
+        ],
+        "pendingRequest": "pizza grande",
+        "pendingQuestion": "Qual sabor?",
+        "updatedAt": 1796961092585
+      },
+      "after": {
+        "items": [],
+        "stage": "choice",
+        "choicePurpose": "purchase",
+        "pendingLine": {
+          "productId": "6b1b7344ef3cf6f9d8c7748a",
+          "quantity": 1,
+          "addons": [],
+          "doneGroups": [],
+          "groupId": "6b1b7344ef3cf6f9d8c7748b"
+        },
+        "candidateIds": [
+          "6b1b7344ef3cf6f9d8c7748a"
+        ],
+        "pendingRequest": "pizza grande",
+        "pendingQuestion": "Qual sabor?",
+        "updatedAt": 1796961092585
+      },
+      "reply": {
+        "text": "Monte sua Pizza - Grande\nSabores:\n1. Calabresa\nQual opção você prefere?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "border",
+      "text": "sem borda?",
+      "before": {
+        "items": [],
+        "stage": "choice",
+        "choicePurpose": "purchase",
+        "pendingLine": {
+          "productId": "6b1b7344ef3cf6f9d8c7748a",
+          "quantity": 1,
+          "addons": [
+            {
+              "groupId": "6b1b7344ef3cf6f9d8c7748b",
+              "addonId": "6b1b7344ef3cf6f9d8c7748c"
+            }
+          ],
+          "doneGroups": [
+            "6b1b7344ef3cf6f9d8c7748b"
+          ],
+          "groupId": "6b1b7344ef3cf6f9d8c7748d"
+        },
+        "candidateIds": [
+          "6b1b7344ef3cf6f9d8c7748a"
+        ],
+        "pendingRequest": "pizza grande",
+        "pendingQuestion": "Qual borda?",
+        "updatedAt": 1796961092585
+      },
+      "after": {
+        "items": [],
+        "stage": "choice",
+        "choicePurpose": "purchase",
+        "pendingLine": {
+          "productId": "6b1b7344ef3cf6f9d8c7748a",
+          "quantity": 1,
+          "addons": [
+            {
+              "groupId": "6b1b7344ef3cf6f9d8c7748b",
+              "addonId": "6b1b7344ef3cf6f9d8c7748c"
+            }
+          ],
+          "doneGroups": [
+            "6b1b7344ef3cf6f9d8c7748b"
+          ],
+          "groupId": "6b1b7344ef3cf6f9d8c7748d"
+        },
+        "candidateIds": [
+          "6b1b7344ef3cf6f9d8c7748a"
+        ],
+        "pendingRequest": "pizza grande",
+        "pendingQuestion": "Qual borda?",
+        "updatedAt": 1796961092585
+      },
+      "reply": {
+        "text": "Monte sua Pizza - Grande\nBorda:\n1. Catupiry (+R$ 10,00)\nQuer acrescentar alguma opção ou prefere seguir sem esse adicional?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "product_offer",
+      "text": "sim?",
+      "before": {
+        "items": [],
+        "stage": "choice",
+        "pendingOfferId": "6b1b7344ef3cf6f9d8c77488",
+        "selectedChoiceId": "6b1b7344ef3cf6f9d8c77488",
+        "updatedAt": 1796961092666
+      },
+      "after": {
+        "items": [],
+        "stage": "choice",
+        "pendingOfferId": "6b1b7344ef3cf6f9d8c77488",
+        "selectedChoiceId": "6b1b7344ef3cf6f9d8c77488",
+        "updatedAt": 1796961092666
+      },
+      "reply": {
+        "text": "Suco de laranja — R$ 8,00. Quer incluir no pedido?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "cart_reset",
+      "text": "cancelar o pedido?",
+      "before": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092697,
+        "suggestionDone": true
+      },
+      "after": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092697,
+        "suggestionDone": true
+      },
+      "reply": {
+        "text": "As opções disponíveis são entrega ou retirada. Qual você prefere?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "cart_reset",
+      "text": "desistir?",
+      "before": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092730,
+        "suggestionDone": true
+      },
+      "after": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092730,
+        "suggestionDone": true
+      },
+      "reply": {
+        "text": "As opções disponíveis são entrega ou retirada. Qual você prefere?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "cart_reset",
+      "text": "novo pedido?",
+      "before": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092775,
+        "suggestionDone": true
+      },
+      "after": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "fulfillment",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092775,
+        "suggestionDone": true
+      },
+      "reply": {
+        "text": "As opções disponíveis são entrega ou retirada. Qual você prefere?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "memory_address",
+      "text": "sim?",
+      "before": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "memoryAddress",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092805,
+        "suggestionDone": true,
+        "fulfillment": "DELIVERY",
+        "memoryOrderId": "6b1b7344ef3cf6f9d8c775e6",
+        "memoryAddressAsked": true
+      },
+      "after": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "memoryAddress",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092805,
+        "suggestionDone": true,
+        "fulfillment": "DELIVERY",
+        "memoryOrderId": "6b1b7344ef3cf6f9d8c775e6",
+        "memoryAddressAsked": true
+      },
+      "reply": {
+        "text": "Prefere usar o endereço anterior ou informar outro?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "memory_address",
+      "text": "mesmo endereço?",
+      "before": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "memoryAddress",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092833,
+        "suggestionDone": true,
+        "fulfillment": "DELIVERY",
+        "memoryOrderId": "6b1b7344ef3cf6f9d8c775fe",
+        "memoryAddressAsked": true
+      },
+      "after": {
+        "items": [
+          {
+            "productId": "6b1b7344ef3cf6f9d8c77488",
+            "quantity": 1,
+            "addons": []
+          }
+        ],
+        "stage": "memoryAddress",
+        "checkoutChoices": [
+          "entrega",
+          "retirada"
+        ],
+        "updatedAt": 1796961092833,
+        "suggestionDone": true,
+        "fulfillment": "DELIVERY",
+        "memoryOrderId": "6b1b7344ef3cf6f9d8c775fe",
+        "memoryAddressAsked": true
+      },
+      "reply": {
+        "text": "Prefere usar o endereço anterior ou informar outro?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "memory_permission",
+      "text": "ativar memória?",
+      "before": {
+        "allowed": null,
+        "forgotten": "2026-12-11T03:51:31.860Z"
+      },
+      "after": {
+        "allowed": null,
+        "forgotten": "2026-12-11T03:51:31.860Z"
+      },
+      "reply": {
+        "text": "As opções disponíveis são entrega ou retirada. Qual você prefere?",
+        "source": "AI",
+        "sendGreetingMenu": false
+      }
+    },
+    {
+      "label": "history_repeat",
+      "text": "repete o de sempre?",
+      "before": {
+        "items": [],
+        "updatedAt": 1796961092891
+      },
+      "after": {
+        "items": [],
+        "updatedAt": 1796961092891
+      },
+      "reply": {
+        "text": "Posso ajudar a repetir um pedido. Primeiro escolha o pedido anterior; depois podemos alterar os itens.",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "history_repeat",
+      "text": "penúltimo?",
+      "before": {
+        "items": [],
+        "updatedAt": 1796961092931
+      },
+      "after": {
+        "items": [],
+        "updatedAt": 1796961092931
+      },
+      "reply": {
+        "text": "Me conta o que você precisa? 😊",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    },
+    {
+      "label": "history_repeat",
+      "text": "repete meu último pedido?",
+      "before": {
+        "items": [],
+        "updatedAt": 1796961092974
+      },
+      "after": {
+        "items": [],
+        "updatedAt": 1796961092974
+      },
+      "reply": {
+        "text": "Me conta o que você precisa? 😊",
+        "source": "AI",
+        "sendGreetingMenu": false
+      },
+      "modelRequests": 1,
+      "ordersCreated": 0
+    }
+  ]
+}

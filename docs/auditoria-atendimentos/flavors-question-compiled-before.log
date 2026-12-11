@@ -1,0 +1,46 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC4.8 full screenshot conversation: 8 variants grouped, size understood, flavors answered, exact halves kept, no premature order
+not ok 1 - RC4.8 full screenshot conversation: 8 variants grouped, size understood, flavors answered, exact halves kept, no premature order
+  ---
+  duration_ms: 75.695742
+  type: 'test'
+  location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-resilience.test.js:59:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Calabresa/. Input:
+    
+    'Para 10 fatias, temos:\n' +
+      '1. Monte sua Pizza - Grande (10 fatias) — R$ 70,00\n' +
+      '2. Monte sua Pizza Doce - Grande (10 fatias) — R$ 75,00\n' +
+      'Prefere a tradicional ou a doce?'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    Para 10 fatias, temos:
+    1. Monte sua Pizza - Grande (10 fatias) — R$ 70,00
+    2. Monte sua Pizza Doce - Grande (10 fatias) — R$ 75,00
+    Prefere a tradicional ou a doce?
+  operator: 'match'
+  stack: |-
+    /workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-resilience.test.js:65:100
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withEnv (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-resilience.test.js:26:349)
+    async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-resilience.test.js:59:212)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 707.782882

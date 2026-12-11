@@ -1,0 +1,59 @@
+[
+  {
+    "text": "Calabresa?",
+    "eligible": true,
+    "early": {
+      "keys": [
+        "question",
+        "choice"
+      ],
+      "wait": true
+    },
+    "afterWindow": {
+      "keys": [
+        "question",
+        "choice"
+      ],
+      "wait": false,
+      "merged": "Calabresa?\nquero frango"
+    }
+  },
+  {
+    "text": "Calabresa？",
+    "eligible": true,
+    "early": {
+      "keys": [
+        "question",
+        "choice"
+      ],
+      "wait": true
+    },
+    "afterWindow": {
+      "keys": [
+        "question",
+        "choice"
+      ],
+      "wait": false,
+      "merged": "Calabresa？\nquero frango"
+    }
+  },
+  {
+    "text": "sim？",
+    "eligible": true,
+    "early": {
+      "keys": [
+        "question",
+        "choice"
+      ],
+      "wait": true
+    },
+    "afterWindow": {
+      "keys": [
+        "question",
+        "choice"
+      ],
+      "wait": false,
+      "merged": "sim？\nquero frango"
+    }
+  }
+]

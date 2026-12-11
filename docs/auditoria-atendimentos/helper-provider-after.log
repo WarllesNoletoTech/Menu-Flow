@@ -1,0 +1,116 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: an interrogative acknowledgement never authorizes an existing proposal
+ok 1 - an interrogative acknowledgement never authorizes an existing proposal
+  ---
+  duration_ms: 2.372875
+  type: 'test'
+  ...
+# Subtest: a question about a numbered option or flavor is not a selection
+ok 2 - a question about a numbered option or flavor is not a selection
+  ---
+  duration_ms: 2.754471
+  type: 'test'
+  ...
+# Subtest: destructive exact cart edits treat both supported question marks consistently
+ok 3 - destructive exact cart edits treat both supported question marks consistently
+  ---
+  duration_ms: 1.315196
+  type: 'test'
+  ...
+# Subtest: questions cannot grant or revoke history permission
+ok 4 - questions cannot grant or revoke history permission
+  ---
+  duration_ms: 1.215105
+  type: 'test'
+  ...
+# (node:13) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a busy tenant filling the wait queue cannot deny a free slot to a quiet tenant
+ok 5 - a busy tenant filling the wait queue cannot deny a free slot to a quiet tenant
+  ---
+  duration_ms: 1.358061
+  type: 'test'
+  ...
+# Subtest: deadline releases admission when a read-only ownership check hangs, without starting HTTP later
+ok 6 - deadline releases admission when a read-only ownership check hangs, without starting HTTP later
+  ---
+  duration_ms: 17.806727
+  type: 'test'
+  ...
+# Subtest: deadline while queued counts a timeout and leaves no waiter or capacity leak
+ok 7 - deadline while queued counts a timeout and leaves no waiter or capacity leak
+  ---
+  duration_ms: 30.070742
+  type: 'test'
+  ...
+# (node:19) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: two busy tenants cannot alternate ahead of a quiet third tenant
+ok 8 - two busy tenants cannot alternate ahead of a quiet third tenant
+  ---
+  duration_ms: 2.916936
+  type: 'test'
+  ...
+# Subtest: all eligible tenants receive a turn while older tenant requests remain FIFO
+ok 9 - all eligible tenants receive a turn while older tenant requests remain FIFO
+  ---
+  duration_ms: 0.461798
+  type: 'test'
+  ...
+# Subtest: aborting a tenant last waiter frees its queue place and cannot strand another tenant
+ok 10 - aborting a tenant last waiter frees its queue place and cannot strand another tenant
+  ---
+  duration_ms: 0.742642
+  type: 'test'
+  ...
+# Subtest: canceling the first request keeps a tenant remaining requests in FIFO order
+ok 11 - canceling the first request keeps a tenant remaining requests in FIFO order
+  ---
+  duration_ms: 0.519404
+  type: 'test'
+  ...
+# Subtest: an already-cancelled caller never enters admission or consumes queue capacity
+ok 12 - an already-cancelled caller never enters admission or consumes queue capacity
+  ---
+  duration_ms: 0.224619
+  type: 'test'
+  ...
+# Subtest: cancellation immediately after admission releases the slot before any HTTP attempt
+ok 13 - cancellation immediately after admission releases the slot before any HTTP attempt
+  ---
+  duration_ms: 1.480807
+  type: 'test'
+  ...
+# (node:20) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 429 headers persist cooldown even when the body times out; the next request makes no HTTP attempt
+ok 14 - 429 headers persist cooldown even when the body times out; the next request makes no HTTP attempt
+  ---
+  duration_ms: 32.211394
+  type: 'test'
+  ...
+# Subtest: caller cancellation after 503 headers preserves the observed cooldown and releases capacity
+ok 15 - caller cancellation after 503 headers preserves the observed cooldown and releases capacity
+  ---
+  duration_ms: 1.25815
+  type: 'test'
+  ...
+# Subtest: a broken 429 JSON body retains status and cooldown without an automatic retry
+ok 16 - a broken 429 JSON body retains status and cooldown without an automatic retry
+  ---
+  duration_ms: 0.626036
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 442.21497

@@ -1,0 +1,137 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"t":{"$date":"2026-12-11T03:50:43.962Z"},"s":"I",  "c":"CONTROL",  "id":5760901, "ctx":"main","msg":"Applied --setParameter options","attr":{"serverParameters":{"diagnosticDataCollectionEnabled":{"default":true,"value":false}}}}
+PHASE1: isolated MongoDB 7.0.16, replica set phase1rs, Node v22.24.0.
+(node:97) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:104) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: manual attendance retries preserve operator intent and message identity
+    # Subtest: replaying an accepted manual request does not undo a later return to automatic attendance
+    ok 1 - replaying an accepted manual request does not undo a later return to automatic attendance
+      ---
+      duration_ms: 60.283305
+      type: 'test'
+      ...
+    # Subtest: reusing the key with another conversation returns conflict before altering that conversation
+    ok 2 - reusing the key with another conversation returns conflict before altering that conversation
+      ---
+      duration_ms: 28.538111
+      type: 'test'
+      ...
+    # Subtest: reusing the key with changed text returns conflict without silently discarding the new text
+    ok 3 - reusing the key with changed text returns conflict without silently discarding the new text
+      ---
+      duration_ms: 31.212365
+      type: 'test'
+      ...
+    # Subtest: concurrent duplicate manual requests create one output and apply takeover once
+    ok 4 - concurrent duplicate manual requests create one output and apply takeover once
+      ---
+      duration_ms: 36.98944
+      type: 'test'
+      ...
+    # Subtest: a genuinely new manual request can take over again after automation resumes
+    ok 5 - a genuinely new manual request can take over again after automation resumes
+      ---
+      duration_ms: 27.324583
+      type: 'test'
+      ...
+    # Subtest: concurrent conflicting payloads commit only the winning message and its conversation takeover
+    ok 6 - concurrent conflicting payloads commit only the winning message and its conversation takeover
+      ---
+      duration_ms: 22.885533
+      type: 'test'
+      ...
+    # Subtest: an outbox persistence error cannot pause automation without recording the manual message
+    ok 7 - an outbox persistence error cannot pause automation without recording the manual message
+      ---
+      duration_ms: 29.77598
+      type: 'test'
+      ...
+    # Subtest: a failed takeover rolls back the message inserted earlier in the same transaction
+    ok 8 - a failed takeover rolls back the message inserted earlier in the same transaction
+      ---
+      duration_ms: 24.078326
+      type: 'test'
+      ...
+    1..8
+ok 1 - manual attendance retries preserve operator intent and message identity
+  ---
+  duration_ms: 462.643635
+  type: 'suite'
+  ...
+# (node:105) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: attendance controls and recovery preserve later operator decisions
+    # Subtest: two workers recover an explicit handoff without an outbound journal once and without invoking AI
+    ok 1 - two workers recover an explicit handoff without an outbound journal once and without invoking AI
+      ---
+      duration_ms: 127.100183
+      type: 'test'
+      ...
+    # Subtest: legacy interrupted handoff cannot undo an operator resume after its arrival
+    ok 2 - legacy interrupted handoff cannot undo an operator resume after its arrival
+      ---
+      duration_ms: 65.409387
+      type: 'test'
+      ...
+    # Subtest: operator resume during handoff journal is preserved (recovery=false)
+    ok 3 - operator resume during handoff journal is preserved (recovery=false)
+      ---
+      duration_ms: 75.789925
+      type: 'test'
+      ...
+    # Subtest: operator resume during handoff journal is preserved (recovery=true)
+    ok 4 - operator resume during handoff journal is preserved (recovery=true)
+      ---
+      duration_ms: 48.521567
+      type: 'test'
+      ...
+    # Subtest: a manual response bypasses an obsolete automatic outbound backoff, with two workers and no duplicate send
+    ok 5 - a manual response bypasses an obsolete automatic outbound backoff, with two workers and no duplicate send
+      ---
+      duration_ms: 85.290604
+      type: 'test'
+      ...
+    # Subtest: manual priority preserves its own FIFO/backoff and STOP still cancels manual delivery
+    ok 6 - manual priority preserves its own FIFO/backoff and STOP still cancels manual delivery
+      ---
+      duration_ms: 94.075301
+      type: 'test'
+      ...
+    # Subtest: exhausted recovery fences the handoff and journal (race=none)
+    ok 7 - exhausted recovery fences the handoff and journal (race=none)
+      ---
+      duration_ms: 57.729504
+      type: 'test'
+      ...
+    # Subtest: exhausted recovery fences the handoff and journal (race=resume)
+    ok 8 - exhausted recovery fences the handoff and journal (race=resume)
+      ---
+      duration_ms: 49.161308
+      type: 'test'
+      ...
+    # Subtest: exhausted recovery fences the handoff and journal (race=replacement-owner)
+    ok 9 - exhausted recovery fences the handoff and journal (race=replacement-owner)
+      ---
+      duration_ms: 37.422219
+      type: 'test'
+      ...
+    1..9
+ok 2 - attendance controls and recovery preserve later operator decisions
+  ---
+  duration_ms: 931.317654
+  type: 'suite'
+  ...
+1..2
+# tests 17
+# suites 2
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2101.681429
+PHASE1: validation exited with code 0, signal none.

@@ -1,0 +1,302 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: numbered choices are contextual and accept spoken or typed options, not arbitrary numbers
+ok 1 - numbered choices are contextual and accept spoken or typed options, not arbitrary numbers
+  ---
+  duration_ms: 4.137963
+  type: 'test'
+  ...
+# Subtest: voice punctuation, spoken CEP digits, slang and quantity hints
+ok 2 - voice punctuation, spoken CEP digits, slang and quantity hints
+  ---
+  duration_ms: 3.277112
+  type: 'test'
+  ...
+# Subtest: ambiguous product model selection is blocked; a numbered choice builds the exact product and payment without provider
+ok 3 - ambiguous product model selection is blocked; a numbered choice builds the exact product and payment without provider
+  ---
+  duration_ms: 56.421512
+  type: 'test'
+  ...
+# Subtest: price consultation followed by a number does not add to cart until customer agrees
+ok 4 - price consultation followed by a number does not add to cart until customer agrees
+  ---
+  duration_ms: 9.06001
+  type: 'test'
+  ...
+# Subtest: numbered multi-flavor selection respects minimum, optional add-on, quantity and original product
+ok 5 - numbered multi-flavor selection respects minimum, optional add-on, quantity and original product
+  ---
+  duration_ms: 10.071399
+  type: 'test'
+  ...
+# Subtest: multiple distinct items across food and beverage categories reach the model and cart
+ok 6 - multiple distinct items across food and beverage categories reach the model and cart
+  ---
+  duration_ms: 3.855706
+  type: 'test'
+  ...
+# Subtest: a model classifying uncertainty as HUMAN does not silently pause an AI conversation
+ok 7 - a model classifying uncertainty as HUMAN does not silently pause an AI conversation
+  ---
+  duration_ms: 2.777106
+  type: 'test'
+  ...
+# Subtest: download refreshes an expired media URL once and never leaks credentials to an untrusted redirect
+ok 8 - download refreshes an expired media URL once and never leaks credentials to an untrusted redirect
+  ---
+  duration_ms: 7.483988
+  type: 'test'
+  ...
+# Subtest: trusted redirect is followed, forbidden provider response is not retried, safe diagnostics contain no raw error message
+ok 9 - trusted redirect is followed, forbidden provider response is not retried, safe diagnostics contain no raw error message
+  ---
+  duration_ms: 2.453617
+  type: 'test'
+  ...
+# Subtest: audio diagnostic is disabled and never calls a paid API
+ok 10 - audio diagnostic is disabled and never calls a paid API
+  ---
+  duration_ms: 0.630222
+  type: 'test'
+  ...
+# Subtest: session-based usage scope keeps daily and monthly limits independent
+ok 11 - session-based usage scope keeps daily and monthly limits independent
+  ---
+  duration_ms: 0.209617
+  type: 'test'
+  ...
+# Subtest: first audio requests text, no paid AI, next text resets the warning
+ok 12 - first audio requests text, no paid AI, next text resets the warning
+  ---
+  duration_ms: 3.682474
+  type: 'test'
+  ...
+# Subtest: second consecutive audio hands off and subsequent audio stays with staff
+ok 13 - second consecutive audio hands off and subsequent audio stays with staff
+  ---
+  duration_ms: 0.930206
+  type: 'test'
+  ...
+# Subtest: first audio preserves contextual numeric checkout; disabled, opted-out and human modes do not reply
+ok 14 - first audio preserves contextual numeric checkout; disabled, opted-out and human modes do not reply
+  ---
+  duration_ms: 1.519966
+  type: 'test'
+  ...
+# Subtest: different sent prompt cannot authorize prior quote; asks AI service to show new summary
+ok 15 - different sent prompt cannot authorize prior quote; asks AI service to show new summary
+  ---
+  duration_ms: 1.250459
+  type: 'test'
+  ...
+# Subtest: matching sent quote accepts confirmation
+ok 16 - matching sent quote accepts confirmation
+  ---
+  duration_ms: 0.558113
+  type: 'test'
+  ...
+# Subtest: catalog aliases support marmitas, acai, hamburgers, drinks and spelling suggestions
+ok 17 - catalog aliases support marmitas, acai, hamburgers, drinks and spelling suggestions
+  ---
+  duration_ms: 0.525053
+  type: 'test'
+  ...
+# Subtest: numbered options for non-pizza menu select the requested marmita or acai without guessing
+ok 18 - numbered options for non-pizza menu select the requested marmita or acai without guessing
+  ---
+  duration_ms: 9.369066
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Gostaria de fazer um pedido
+ok 19 - RC4.8 starts order naturally: Gostaria de fazer um pedido
+  ---
+  duration_ms: 0.107903
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Queria fazer um pedido
+ok 20 - RC4.8 starts order naturally: Queria fazer um pedido
+  ---
+  duration_ms: 0.043496
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Qro fazer um pedido
+ok 21 - RC4.8 starts order naturally: Qro fazer um pedido
+  ---
+  duration_ms: 0.05271
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Vamos pedir
+ok 22 - RC4.8 starts order naturally: Vamos pedir
+  ---
+  duration_ms: 0.070416
+  type: 'test'
+  ...
+# Subtest: RC4.8 starts order naturally: Oi, boa noite! Gostaria de fazer um pedido
+ok 23 - RC4.8 starts order naturally: Oi, boa noite! Gostaria de fazer um pedido
+  ---
+  duration_ms: 0.042965
+  type: 'test'
+  ...
+# Subtest: RC4.8 order opening must not swallow details: Quero uma pizza
+ok 24 - RC4.8 order opening must not swallow details: Quero uma pizza
+  ---
+  duration_ms: 0.102585
+  type: 'test'
+  ...
+# Subtest: RC4.8 order opening must not swallow details: Gostaria de fazer um pedido de pizza
+ok 25 - RC4.8 order opening must not swallow details: Gostaria de fazer um pedido de pizza
+  ---
+  duration_ms: 0.03925
+  type: 'test'
+  ...
+# Subtest: RC4.8 order opening must not swallow details: Qual o valor do pedido?
+ok 26 - RC4.8 order opening must not swallow details: Qual o valor do pedido?
+  ---
+  duration_ms: 0.030916
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: Vou querer uma de 10 fatias
+ok 27 - RC4.8 slice selection: Vou querer uma de 10 fatias
+  ---
+  duration_ms: 0.206362
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: uma de dez fatias
+ok 28 - RC4.8 slice selection: uma de dez fatias
+  ---
+  duration_ms: 0.062014
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: quero uma pizza de 8 pedaços
+ok 29 - RC4.8 slice selection: quero uma pizza de 8 pedaços
+  ---
+  duration_ms: 0.121353
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: 10 fatias?
+ok 30 - RC4.8 slice selection: 10 fatias?
+  ---
+  duration_ms: 0.035143
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: quero duas pizzas
+ok 31 - RC4.8 slice selection: quero duas pizzas
+  ---
+  duration_ms: 0.035754
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice selection: pizza de 10 fatias e coca
+ok 32 - RC4.8 slice selection: pizza de 10 fatias e coca
+  ---
+  duration_ms: 0.031247
+  type: 'test'
+  ...
+# Subtest: RC4.8 full screenshot conversation: 8 variants grouped, size understood, flavors answered, exact halves kept, no premature order
+ok 33 - RC4.8 full screenshot conversation: 8 variants grouped, size understood, flavors answered, exact halves kept, no premature order
+  ---
+  duration_ms: 18.58423
+  type: 'test'
+  ...
+# Subtest: Audit flavor questions preserve the whole draft and use only live products of the selected size
+ok 34 - Audit flavor questions preserve the whole draft and use only live products of the selected size
+  ---
+  duration_ms: 11.751296
+  type: 'test'
+  ...
+# Subtest: RC4.8 flavor list can expand and numbered choices remain tied to what was displayed
+ok 35 - RC4.8 flavor list can expand and numbered choices remain tied to what was displayed
+  ---
+  duration_ms: 8.853517
+  type: 'test'
+  ...
+# Subtest: RC4.8 can identify correct pizza type from exact flavors directly after slice choice
+ok 36 - RC4.8 can identify correct pizza type from exact flavors directly after slice choice
+  ---
+  duration_ms: 6.496987
+  type: 'test'
+  ...
+# Subtest: RC4.8 unknown flavor keeps selected size and answers briefly without dumping menu
+ok 37 - RC4.8 unknown flavor keeps selected size and answers briefly without dumping menu
+  ---
+  duration_ms: 10.402579
+  type: 'test'
+  ...
+# Subtest: RC4.8 name selection supports natural halves and refuses unrecognized components
+ok 38 - RC4.8 name selection supports natural halves and refuses unrecognized components
+  ---
+  duration_ms: 0.256538
+  type: 'test'
+  ...
+# Subtest: RC4.8 slices only come from pizza name/description; no fixed size assumption
+ok 39 - RC4.8 slices only come from pizza name/description; no fixed size assumption
+  ---
+  duration_ms: 0.093792
+  type: 'test'
+  ...
+# Subtest: RC4.8 selecting salgada by name preserves 10 slices and starts flavor selection
+ok 40 - RC4.8 selecting salgada by name preserves 10 slices and starts flavor selection
+  ---
+  duration_ms: 11.362984
+  type: 'test'
+  ...
+# Subtest: RC4.8 slice choice does not replace the requested quantity when the reply is just the size
+ok 41 - RC4.8 slice choice does not replace the requested quantity when the reply is just the size
+  ---
+  duration_ms: 6.701406
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 queued next number cannot select a stage whose prompt was not yet sent
+ok 42 - RC4.10.1 queued next number cannot select a stage whose prompt was not yet sent
+  ---
+  duration_ms: 1.268858
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 confirmation cannot authorize an unsent quote
+ok 43 - RC4.10.1 confirmation cannot authorize an unsent quote
+  ---
+  duration_ms: 0.620558
+  type: 'test'
+  ...
+# Subtest: RC4.10.1 sent prompt with earlier timestamp allows contextual numeric selection
+ok 44 - RC4.10.1 sent prompt with earlier timestamp allows contextual numeric selection
+  ---
+  duration_ms: 0.496019
+  type: 'test'
+  ...
+# Subtest: RC9 short double-s cannot authorize a proposal belonging to another prompt
+ok 45 - RC9 short double-s cannot authorize a proposal belonging to another prompt
+  ---
+  duration_ms: 0.61547
+  type: 'test'
+  ...
+# Subtest: RC9 short double-s can reach AI with matching sent proposal
+ok 46 - RC9 short double-s can reach AI with matching sent proposal
+  ---
+  duration_ms: 0.535479
+  type: 'test'
+  ...
+# Subtest: RC10 blocks numerical selection without a persisted outgoing prompt
+ok 47 - RC10 blocks numerical selection without a persisted outgoing prompt
+  ---
+  duration_ms: 0.453145
+  type: 'test'
+  ...
+# Subtest: RC10 missing confirmation prompt reissues review instead of authorizing
+ok 48 - RC10 missing confirmation prompt reissues review instead of authorizing
+  ---
+  duration_ms: 0.373404
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2142.84288

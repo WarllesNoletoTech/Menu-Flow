@@ -1,0 +1,206 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a new conversation and a follow-up reuse free lanes under the same tenant lease
+ok 1 - a new conversation and a follow-up reuse free lanes under the same tenant lease
+  ---
+  duration_ms: 29.549408
+  type: 'test'
+  ...
+# Subtest: the 65th ready conversation replies while the original slow conversation is still active
+ok 2 - the 65th ready conversation replies while the original slow conversation is still active
+  ---
+  duration_ms: 75.335113
+  type: 'test'
+  ...
+# Subtest: new arrivals cannot extend the original cohort after it closes; active supplemental work settles before lease release
+ok 3 - new arrivals cannot extend the original cohort after it closes; active supplemental work settles before lease release
+  ---
+  duration_ms: 5.210498
+  type: 'test'
+  ...
+# Subtest: no-progress heads finish the cohort and do not keep the tenant lease alive
+ok 4 - no-progress heads finish the cohort and do not keep the tenant lease alive
+  ---
+  duration_ms: 0.654629
+  type: 'test'
+  ...
+# Subtest: manual takeover replies ahead of an interrupted input with future retry, without replaying AI
+ok 5 - manual takeover replies ahead of an interrupted input with future retry, without replaying AI
+  ---
+  duration_ms: 2.127433
+  type: 'test'
+  ...
+# Subtest: manual FIFO still obeys the first manual reply own retry after takeover
+ok 6 - manual FIFO still obeys the first manual reply own retry after takeover
+  ---
+  duration_ms: 2.308647
+  type: 'test'
+  ...
+# Subtest: stop stays ahead of manual replies during interrupted input retry
+ok 7 - stop stays ahead of manual replies during interrupted input retry
+  ---
+  duration_ms: 2.11846
+  type: 'test'
+  ...
+# Subtest: handoff stays ahead of manual replies during interrupted input retry
+ok 8 - handoff stays ahead of manual replies during interrupted input retry
+  ---
+  duration_ms: 1.360685
+  type: 'test'
+  ...
+# Subtest: RC10.1 limits config to safe range and rotates tenants
+ok 9 - RC10.1 limits config to safe range and rotates tenants
+  ---
+  duration_ms: 0.331461
+  type: 'test'
+  ...
+# Subtest: RC10.1 parallel queue bounds active tasks, handles rejection and waits for all
+ok 10 - RC10.1 parallel queue bounds active tasks, handles rejection and waits for all
+  ---
+  duration_ms: 1.507436
+  type: 'test'
+  ...
+# Subtest: RC10.1 timer can schedule a fast tenant again while a slow one is still active
+ok 11 - RC10.1 timer can schedule a fast tenant again while a slow one is still active
+  ---
+  duration_ms: 1.493405
+  type: 'test'
+  ...
+# Subtest: RC10.1 tenant reservation is held until all conversation tasks settle
+ok 12 - RC10.1 tenant reservation is held until all conversation tasks settle
+  ---
+  duration_ms: 0.749793
+  type: 'test'
+  ...
+# Subtest: RC10.1 unavailable tenant lease never starts conversation processing
+ok 13 - RC10.1 unavailable tenant lease never starts conversation processing
+  ---
+  duration_ms: 0.166912
+  type: 'test'
+  ...
+# Subtest: RC10.1 queued reply is processed before a later customer choice
+ok 14 - RC10.1 queued reply is processed before a later customer choice
+  ---
+  duration_ms: 0.785296
+  type: 'test'
+  ...
+# Subtest: RC10.1 STOP retains priority over a queued bot reply
+ok 15 - RC10.1 STOP retains priority over a queued bot reply
+  ---
+  duration_ms: 0.232441
+  type: 'test'
+  ...
+# Subtest: RC10.1 interruption before processing uses recovery message, never reinterprets input
+ok 16 - RC10.1 interruption before processing uses recovery message, never reinterprets input
+  ---
+  duration_ms: 0.686897
+  type: 'test'
+  ...
+# Subtest: RC10.1 writes journal before outbound insert; restarts recover exact reply
+ok 17 - RC10.1 writes journal before outbound insert; restarts recover exact reply
+  ---
+  duration_ms: 0.5368
+  type: 'test'
+  ...
+# Subtest: RC10.1 existing durable outbound is never duplicated after crash
+ok 18 - RC10.1 existing durable outbound is never duplicated after crash
+  ---
+  duration_ms: 0.254795
+  type: 'test'
+  ...
+# Subtest: RC10.1 recovery honors a human takeover, no stale bot reply
+ok 19 - RC10.1 recovery honors a human takeover, no stale bot reply
+  ---
+  duration_ms: 0.175666
+  type: 'test'
+  ...
+# Subtest: RC10.1 forged cross-tenant journal cannot be materialized
+ok 20 - RC10.1 forged cross-tenant journal cannot be materialized
+  ---
+  duration_ms: 0.167974
+  type: 'test'
+  ...
+# Subtest: RC10.1 recovery respects interrupted opt-out
+ok 21 - RC10.1 recovery respects interrupted opt-out
+  ---
+  duration_ms: 0.224589
+  type: 'test'
+  ...
+# Subtest: RC10.1 durable handoff intent is restored after crash
+ok 22 - RC10.1 durable handoff intent is restored after crash
+  ---
+  duration_ms: 0.493545
+  type: 'test'
+  ...
+# Subtest: RC10.1 retry backoff blocks a later turn and does not call AI
+ok 23 - RC10.1 retry backoff blocks a later turn and does not call AI
+  ---
+  duration_ms: 0.142796
+  type: 'test'
+  ...
+# Subtest: RC10.1 lost lease stops turn before processing
+ok 24 - RC10.1 lost lease stops turn before processing
+  ---
+  duration_ms: 0.15928
+  type: 'test'
+  ...
+# Subtest: RC10.1 interruption after execution starts backoffs and does not execute twice
+ok 25 - RC10.1 interruption after execution starts backoffs and does not execute twice
+  ---
+  duration_ms: 0.419072
+  type: 'test'
+  ...
+# Subtest: RC10.1 journaled messages are excluded from new bursts
+ok 26 - RC10.1 journaled messages are excluded from new bursts
+  ---
+  duration_ms: 1.845507
+  type: 'test'
+  ...
+# Subtest: RC10.1 recovery-only AI entry point uses original draft, never calls checkout creation
+ok 27 - RC10.1 recovery-only AI entry point uses original draft, never calls checkout creation
+  ---
+  duration_ms: 0.353464
+  type: 'test'
+  ...
+# Subtest: RC10.1 fast conversation sends its queued reply without waiting for slow sibling
+ok 28 - RC10.1 fast conversation sends its queued reply without waiting for slow sibling
+  ---
+  duration_ms: 3.610072
+  type: 'test'
+  ...
+# Subtest: RC10.5 interrupted MENU resumes opted-out automatic conversation without replay
+ok 29 - RC10.5 interrupted MENU resumes opted-out automatic conversation without replay
+  ---
+  duration_ms: 0.550021
+  type: 'test'
+  ...
+# Subtest: RC10.5 interrupted MENU never overrides a human takeover
+ok 30 - RC10.5 interrupted MENU never overrides a human takeover
+  ---
+  duration_ms: 0.169836
+  type: 'test'
+  ...
+# Subtest: RC10.5 interrupted MENU never re-enables a disabled connection
+ok 31 - RC10.5 interrupted MENU never re-enables a disabled connection
+  ---
+  duration_ms: 0.192821
+  type: 'test'
+  ...
+# Subtest: RC10.5 interrupted MENU with stored reply preserves exact reply and resumes
+ok 32 - RC10.5 interrupted MENU with stored reply preserves exact reply and resumes
+  ---
+  duration_ms: 0.179731
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1342.945276

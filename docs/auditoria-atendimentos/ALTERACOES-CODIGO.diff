@@ -1,0 +1,599 @@
+--- base/Menu-Flow-backend/src/whatsapp/whatsapp-ai.logic.ts
++++ corrigido/Menu-Flow-backend/src/whatsapp/whatsapp-ai.logic.ts
+@@ -71,7 +71,7 @@
+ }
+ 
+ // A natural confirmation is only interpreted by the checkout state machine.
+-export function affirmative(text:string){return /^(sim|sim pode|sim por favor|pode|pode sim|pode confirmar|pode finalizar|pode fazer|pode mandar|confirmo|confirmado|confirmar|fechado|isso|isso mesmo|tudo certo|esta certo|ta certo|correto|ok|okay|beleza|combinado|manda ver|pode enviar|sim pode enviar|pode enviar o pedido|pode fechar|sim pode fechar|pode mandar o pedido|sim pode mandar|sim pode confirmar|blz|bora|pode fechar sim|pode mandar sim|sim obrigado|sim obrigada)$/.test(checkoutCommand(text).replace(/[,;]+\s*/g,' ').replace(/\s+/g,' '));}
++export function affirmative(text:string){return !/[?？]/u.test(text)&&/^(sim|sim pode|sim por favor|pode|pode sim|pode confirmar|pode finalizar|pode fazer|pode mandar|confirmo|confirmado|confirmar|fechado|isso|isso mesmo|tudo certo|esta certo|ta certo|correto|ok|okay|beleza|combinado|manda ver|pode enviar|sim pode enviar|pode enviar o pedido|pode fechar|sim pode fechar|pode mandar o pedido|sim pode mandar|sim pode confirmar|blz|bora|pode fechar sim|pode mandar sim|sim obrigado|sim obrigada)$/.test(checkoutCommand(text).replace(/[,;]+\s*/g,' ').replace(/\s+/g,' '));}
+ // A sentence asking the service to act is not a name or an unlabelled address field.
+ // Leave it to the semantic turn instead of silently saving the request as personal data.
+ const requestsServiceAction=(text:string)=>/^(?:me |pode |podem |poderia |consegue |conseguem |tem como |gostaria |preciso |queria |quero |nao |por favor |alguem |sera |voce |voces |vcs |chama |chame |transfere |transfira |passa |passe )/.test(checkoutCommand(text));
+--- base/Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
++++ corrigido/Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts
+@@ -494,6 +494,54 @@
+   };
+  }
+  private async cartProducts(c:any,d:Draft){return this.catalog(c.restaurantId,'',d.items);}
++ private explicitCartQuestion(text:string){
++  return /[?？]/u.test(text)&&(isCartEdit(text)||/^(?:(?:voce|voces) )?(?:pode|podem|poderia|poderiam|consegue|conseguem) (?:me )?(?:adicionar|acrescentar|incluir|colocar|trocar|substituir|remover|tirar|retirar)\b/.test(commerceLanguage(text)));
++ }
++ /** Read-only answer to a question during checkout. Never save/prepare or consume
++  * an option just because checkoutCommand removed the question punctuation. */
++ private async checkoutQuestion(c:any,d:Draft,bot:Parameters<typeof botReply>[1],text:string,plan?:AgentPlan){
++  const reply=(value:string)=>({text:value,source:'RULE' as const,relatedConfirmation:this.readOnlyConfirmation(d)});
++  if(wantsHuman(text))return {...botReply('atendente',bot),source:'RULE' as const};
++  const command=checkoutCommand(text);
++  const info=operationalQuestion(text)||(command.startsWith('pagamento ')?'PAYMENT_INFO':undefined);
++  if(info){const answer=await this.informationalReply(info,c,d,bot,text,'RULE');if(answer)return answer;}
++  if(plan&&['HOURS','DELIVERY','PAYMENT_INFO','TRACK'].includes(plan.intent)){const answer=await this.informationalReply(plan.intent,c,d,bot,text,'AI');if(answer)return answer;}
++  if(plan?.intent==='MENU')return {...botReply('1',bot),source:'RULE' as const,sendRequestedMenu:true,relatedConfirmation:this.readOnlyConfirmation(d)};
++  const mentions=catalogMentions(text).filter(m=>m.purpose==='information');
++  if(mentions.length){const found=await this.namedProducts(c.restaurantId,mentions);if(found.length){const products=[...new Map(found.map(x=>[x.product.id,x.product])).values()];return reply(products.slice(0,4).map(p=>`${p.name} — ${aiMoney(p.priceCents)} por unidade.`).join('\n')+'\n'+resumeQuestion(d));}}
++  if(d.cartEditProposal){
++   const proposal=d.cartEditProposal;const old=d.items[proposal.edit.index];
++   const products=await this.catalog(c.restaurantId,'',d.items,proposal.edit.replacement?[proposal.edit.replacement.productId]:[]);
++   if(old){const before=this.summary([old],products);return reply('A alteração ainda não foi aplicada. '+(proposal.edit.replacement?`Posso trocar ${before} por ${this.summary([proposal.edit.replacement],products)}?`:`Posso retirar ${before} do pedido?`));}
++   return reply('A alteração ainda não foi aplicada. Qual item deseja revisar?');
++  }
++  if(d.agentProposal)return reply('A opção ainda não foi aplicada. '+(d.pendingQuestion||'Confirma a opção proposta?'));
++  // A flavor question still belongs to the products/size already shown. Read
++  // their live flavor groups without selecting a product or changing the draft.
++  if(d.stage==='choice'&&!d.pendingOfferId&&flavorQuestion(text.replace(/？/gu,'?'))){
++   const ids=d.pendingLine?[d.pendingLine.productId]:d.candidateIds||[];
++   if(ids.length){
++    const live=(await this.catalog(c.restaurantId,'',d.items,ids)).filter(p=>ids.includes(p.id)&&(!d.pendingVariant||!!d.pendingLine||productVariant(p)===d.pendingVariant));
++    const seen=new Set<string>();const lines:string[]=[];
++    for(const p of live){for(const g of p.groups.filter(g=>/sabor/i.test(g.name))){const key=g.addons.map(a=>a.name).join('|');if(!key||seen.has(key))continue;seen.add(key);lines.push(`${p.name}: ${g.addons.slice(0,6).map(a=>a.name).join(', ')}${g.addons.length>6?' e outros':''}.`);if(lines.length>=3)break;}if(lines.length>=3)break;}
++    if(lines.length)return reply(lines.join('\n')+'\nQual sabor você gostaria? Posso mostrar mais opções depois de escolher a pizza.');
++   }
++  }
++  if(d.pendingLine){
++   const line=d.pendingLine;const product=(await this.catalog(c.restaurantId,'',d.items,[line.productId])).find(p=>p.id===line.productId);
++   const group=product?.groups.find(g=>g.id===line.groupId);
++   if(group)return reply(`${product!.name}\n${group.name}:\n${compactAddonText(group,true,line.addonPage??0)}\n${group.min===0?'Quer acrescentar alguma opção ou prefere seguir sem esse adicional?':'Qual opção você prefere?'}`);
++   return reply(d.pendingQuestion||'Qual opção você quer escolher para esse produto?');
++  }
++  const offerId=d.pendingOfferId||d.offerId;
++  if(offerId){const product=(await this.catalog(c.restaurantId,'',d.items,[offerId])).find(p=>p.id===offerId);return reply(product?`${product.name} — ${aiMoney(product.priceCents)}. Quer incluir no pedido?`:'Essa opção precisa ser conferida no cardápio. Qual produto você gostaria?');}
++  if(d.stage==='fulfillment'){const modes=[bot.deliveryEnabled?'entrega':'',bot.pickupEnabled?'retirada':''].filter(Boolean);return reply(modes.length?`As opções disponíveis são ${modes.join(' ou ')}. Qual você prefere?`:'Não há modalidade disponível agora. Podemos consultar um atendente.');}
++  if(d.stage==='payment'){const answer=await this.informationalReply('PAYMENT_INFO',c,d,bot,text,'RULE');if(answer)return answer;}
++  if(d.stage==='change')return reply(d.needsChange===true?'Para quanto precisa de troco?':'Vai precisar de troco? Se sim, para quanto?');
++  if(d.stage==='confirm'&&d.quote)return reply('Seu resumo continua aguardando confirmação. Se quiser enviar o pedido como está, responda sim; se precisar, podemos revisar.');
++  if(plan?.intent==='SEARCH'&&plan.productIds.length){const products=(await this.catalog(c.restaurantId,text,d.items,plan.productIds)).filter(p=>plan.productIds.includes(p.id));if(products.length)return reply(compactProductChoices(products)+'\n'+resumeQuestion(d));}
++  return reply(d.pendingQuestion||resumeQuestion(d));
++ }
+  /** Read-only interruption: no save/prepare, no quote mutation, no implicit confirmation. */
+  private async contextualPrice(c:any,d:Draft):Promise<string>{
+   const continuation=d.operationProposal||d.cartEditProposal||d.agentProposal?' A alteração proposta ainda está pendente.':d.stage==='confirm'?' Para enviar, confira a revisão do pedido.':` ${resumeQuestion(d)}`;
+@@ -586,10 +634,12 @@
+   if(d.fulfillment==='DELIVERY'&&!d.address){const field=nextAddressField(d.addressPartial);return this.ask(c,d,'address',addressQuestions[field||'street']);}
+   if(d.fulfillment==='DELIVERY'&&d.address&&!d.address.mapUrl&&!d.locationAsked)return this.ask(c,d,'location',locationQuestion);
+   if(!d.paymentMethod){const pay=await this.payments.find({restaurantId:c.restaurantId,active:true}).select('method').lean();const methods:string[]=pay.map(p=>p.method).filter(m=>typeof m==='string'&&Object.hasOwn(paymentLabel,m));let preferred:string|undefined;if(config.memory&&historyAllowed(store.establishmentType)){try{const live=await this.conversations.findOne({_id:c._id,restaurantId:c.restaurantId}).select('+memoryAllowedAt +memoryForgotAt').lean();const prior=await this.previousOrder({...c,memoryAllowedAt:live?.memoryAllowedAt,memoryForgotAt:live?.memoryForgotAt},pref.retentionDays);if(prior&&methods.includes(prior.paymentMethod))preferred=prior.paymentMethod;}catch(e){if(!unifiedEnabled())throw e;this.logger.warn('IA RC9: preferência de pagamento indisponível; exibindo formas atuais');}}return this.ask(c,d,'payment',`Como prefere pagar?\n${methods.map((m,i)=>`${i+1}. ${paymentLabel[m]}${m===preferred?' (última compra)':''}`).join('\n')||'Nenhuma forma de pagamento disponível. Consulte o cardápio ou peça um atendente.'}`,methods.map(m=>'pagamento '+m));}
+-  if(d.paymentMethod==='CASH'&&d.needsChange===undefined)return this.ask(c,d,'change','Vai precisar de troco? Se sim, para quanto?');
++  // Mixed snapshots may persist an unanswered optional boolean as null.
++  // Only an explicit boolean records the customer's choice about cash change.
++  if(d.paymentMethod==='CASH'&&typeof d.needsChange!=='boolean')return this.ask(c,d,'change','Vai precisar de troco? Se sim, para quanto?');
+   if(!this.customerName(c,d))return this.ask(c,d,'name','Qual nome coloco no pedido? 😊');
+   try{
+-   const input=this.checkoutInput(c,d);const p=await this.validatedQuote(String(c.restaurantId),input,'AI');if(d.needsChange&&(!d.changeForCents||d.changeForCents<p.totalCents)){d.needsChange=undefined;return this.ask(c,d,'change',`O total é ${aiMoney(p.totalCents)}. Para quanto precisa de troco?`);}
++   const input=this.checkoutInput(c,d);const p=await this.validatedQuote(String(c.restaurantId),input,'AI');if(d.needsChange&&(!Number.isSafeInteger(d.changeForCents)||d.changeForCents!<p.totalCents)){d.needsChange=undefined;return this.ask(c,d,'change',`O total é ${aiMoney(p.totalCents)}. Para quanto precisa de troco?`);}
+    const code=randomBytes(4).toString('hex').toUpperCase();d.stage='confirm';d.pendingQuestion='Posso enviar o pedido para a loja?';d.checkoutChoices=undefined;d.quote={code,pricing:{developmentFeeCents:p.developmentFeeCents,totalCents:p.totalCents},fingerprint:this.quoteFingerprint(c,d,products,p),expires:Date.now()+10*60000,...(c.aiMessageKey?{promptKey:`bot:${c.aiMessageKey}`}:{})};await this.save(c,d);
+    const budget= commercialEnabled()&&config.sales?c.aiDialogue?.budgetCents:undefined;
+    const budgetWarning=budget!==undefined&&p.totalCents>budget?`\nO total ficou ${aiMoney(p.totalCents-budget)} acima do orçamento informado. Se quiser, podemos ajustar o pedido antes de enviar.`:'';
+@@ -895,6 +945,10 @@
+    return {text:await this.ask(c,d,'address','Claro! '+addressQuestions.street),source:'RULE'};
+   }
+   if(adaptiveEnabled()&&pilot&&!message.aiSafetyReview&&!historyTurn&&!cartOperation&&!purchaseNotice&&!d.pendingKey&&!d.pendingLine&&!d.cartEditProposal&&!d.agentProposal&&!d.operationProposal&&!d.reviewingCart&&!d.repeatActiveId&&d.items.length&&!['historyChoice','memoryAddress','offer'].includes(d.stage||'')){
++   if(d.paymentMethod==='CASH'&&d.stage==='change'&&contextualYes(text)){
++    d.needsChange=true;d.changeForCents=undefined;
++    return {text:await this.ask(c,d,'change','Para quanto precisa de troco?'),source:'RULE'};
++   }
+    const cash=d.paymentMethod==='CASH'?cashAnswer(text,d.stage):undefined;
+    if(cash){d.needsChange=cash.needsChange;d.changeForCents=cash.changeForCents;d.quote=undefined;await this.save(c,d);return {text:await this.prepare(c,d,store),source:'RULE'};}
+    if(d.fulfillment==='DELIVERY'&&(!d.memoryDerivedAddress||memory&&canRememberHistory(consent))){
+@@ -1083,7 +1137,7 @@
+     next.quote=undefined;next.checkoutChoices=undefined;next.stage=undefined;
+     await this.save(c,next);return {text:await this.prepare(c,next,store),source:'AI'};
+    }
+-   if(operationalPlan.intent==='APPLY_DRAFT'&&Array.isArray(operationalPlan.stagedItems)&&!message.aiSafetyReview&&!operationalQuestion(text)&&!conversationalQuestion(text)&&!isProductQuestion(text)&&!casualGreeting(text)&&!casualThanks(text)&&!explicitWait(text)&&!affirmative(text)&&!incomingMap(text)&&!explicitAddressFragment(text)&&!['name','address','location','change'].includes(d.stage||'')){
++   if(operationalPlan.intent==='APPLY_DRAFT'&&Array.isArray(operationalPlan.stagedItems)&&!message.aiSafetyReview&&!operationalQuestion(text)&&!conversationalQuestion(text)&&!isProductQuestion(text)&&!casualGreeting(text)&&!casualThanks(text)&&!explicitWait(text)&&!affirmative(text)&&(!/[?？]/u.test(text)||this.explicitCartQuestion(text))&&!incomingMap(text)&&!explicitAddressFragment(text)&&!['name','address','location','change'].includes(d.stage||'')){
+     if(operationalPlan.checkoutProposal?.useAddress)return {text:'Vamos conferir os itens e o endereço separadamente para não perder nenhuma informação.',source:'AI'};
+     const proposed=operationalPlan.stagedItems as CheckoutItem[];
+     const live=await this.catalog(c.restaurantId,'',proposed);
+@@ -1124,6 +1178,35 @@
+    }
+    // A model-only destructive interpretation cannot erase a draft without explicit evidence.
+    if(!cartOperation&&semanticCart==='CLEAR_CART')return {text:'Você quer esvaziar todo o carrinho em montagem? Se sim, diga “limpar carrinho”.',source:'AI'};
++  }
++  // Questions can consult an active checkout or request a reviewable cart change.
++  // They cannot authorize the legacy setters/cancellations below after punctuation
++  // normalization. Preserve the durable draft and every pending confirmation.
++  // A validated map URL uses '?' as URL syntax, not as a customer's question.
++  if(pilot&&!d.pendingKey&&/[?？]/u.test(text)&&!incomingMap(text)&&(d.stage||d.items.length||d.pendingLine||d.cartEditProposal||d.agentProposal)){
++   if(this.explicitCartQuestion(text)&&d.stage==='choice'&&d.pendingLine?.groupId&&!d.cartEditProposal&&!d.agentProposal&&operationalPlan?.intent==='SELECT_ADDONS'){
++    const line=d.pendingLine;const product=(await this.catalog(c.restaurantId,'',d.items,[line.productId])).find(p=>p.id===line.productId);
++    const group=product?.groups.find(g=>g.id===line.groupId);
++    const proposed=product&&group?validateConfiguration(operationalPlan,product,group.id,line.quantity):null;
++    if(proposed&&group&&product){
++     const ids=proposed.addons.map(a=>a.addonId);
++     d.agentProposal={productId:product.id,groupId:group.id,addonIds:ids,...(operationalCoreEnabled()&&c.aiMessageKey?{promptKey:`bot:${c.aiMessageKey}`}:{})};d.shownChoices=undefined;
++     d.pendingQuestion=`Você quis ${ids.map(id=>group.addons.find(a=>a.id===id)!.name).join(' e ')}?`;await this.save(c,d);
++     return {text:d.pendingQuestion,source:'AI'};
++    }
++   }
++   if(this.explicitCartQuestion(text)&&!d.pendingLine&&!d.cartEditProposal&&!d.agentProposal){
++    const proposedIds=(operationalPlan?.items||[]).flatMap(i=>i&&typeof i==='object'&&'productId' in i&&aiOid(i.productId)?[i.productId]:[]);
++    if(operationalPlan?.intent==='EDIT_CART'){const live=await this.catalog(c.restaurantId,text,d.items,proposedIds);return this.proposeCartEdit(c,d,operationalPlan,live);}
++    if(operationalPlan?.intent==='CART'){
++     const live=await this.catalog(c.restaurantId,text,d.items,proposedIds);const proposed=parseAiItems(operationalPlan.items,live);
++     if(proposed&&preservesCart(d.items,proposed)&&JSON.stringify(proposed)!==JSON.stringify(d.items)){
++      d.operationProposal={items:proposed,base:this.cartFingerprint(d),expires:Date.now()+5*60000,...(c.aiMessageKey?{promptKey:`bot:${c.aiMessageKey}`}:{})};d.quote=undefined;await this.save(c,d);
++      return {text:'Posso deixar seu carrinho assim?\n'+this.summary(proposed,live)+'\nConfirma essa alteração?',source:'AI'};
++     }
++    }
++   }
++   return this.checkoutQuestion(c,d,botData,text,operationalPlan);
+   }
+   // Recover only drafts, never orders already sent or an uncertain pending confirmation.
+   if(pilot&&!d.pendingKey&&(d.invalidCart||cartOperation==='REMOVE_UNAVAILABLE'||d.stage==='choice'&&!d.pendingLine&&d.items.length)){
+@@ -1465,10 +1548,14 @@
+    const retryKey=current?.aiCheckoutRetryKey;
+    const key=this.checkoutKeyFor(c,retryKey)?retryKey:`wa-ai:${c._id}:${d.quote.code}`;
+    if(d.pendingKey)return this.recoverPendingOrder(c,d,message.key);
++   // A quote from an older snapshot cannot turn an unanswered cash question into
++   // "no change" merely because null is falsey. Ask before claiming any order.
++   if(d.paymentMethod==='CASH'&&typeof d.needsChange!=='boolean')return {text:await this.ask(c,d,'change','Vai precisar de troco? Se sim, para quanto?'),source:'RULE'};
+    let createAttempted=false;
+    try{
+     const products=await this.cartProducts(c,d);
+     const pricing=await this.validatedQuote(String(c.restaurantId),this.checkoutInput(c,d),'AI');
++    if(d.paymentMethod==='CASH'&&d.needsChange&&(!Number.isSafeInteger(d.changeForCents)||d.changeForCents!<pricing.totalCents)){d.needsChange=undefined;return {text:await this.ask(c,d,'change',`O total é ${aiMoney(pricing.totalCents)}. Para quanto precisa de troco?`),source:'RULE'};}
+     if(this.quoteFingerprint(c,d,products,pricing)!==d.quote.fingerprint){
+      d.quote=undefined;await this.save(c,d);
+      return {text:'O pedido sofreu alterações. Revise o novo resumo:\n'+await this.prepare(c,d,store)};
+--- base/Menu-Flow-backend/src/whatsapp/whatsapp-cart-edit.ts
++++ corrigido/Menu-Flow-backend/src/whatsapp/whatsapp-cart-edit.ts
+@@ -25,7 +25,7 @@
+  return next;
+ }
+ export function exactCartEdit(text:string,items:CheckoutItem[],products:AiProduct[]):CartEdit|null {
+- const v=commerceLanguage(text).replace(/[.!]+$/g,'');if(text.includes('?')||!isCartEdit(text))return null;
++ const v=commerceLanguage(text).replace(/[.!]+$/g,'');if(/[?？]/u.test(text)||!isCartEdit(text))return null;
+  const prefix=/^(?:(?:por favor |eu |quero |queria |gostaria de |pode |poderia |voce pode |preciso |agora )+)?/;
+  const s=v.replace(prefix,'');
+  const change=/^(?:troca(?:r)?|substitu(?:ir|i|a)|muda(?:r)?)\s+(?:(.*?)\s+)?(?:por|para)\s+(.+)$/.exec(s);
+--- base/Menu-Flow-backend/src/whatsapp/whatsapp-choice.ts
++++ corrigido/Menu-Flow-backend/src/whatsapp/whatsapp-choice.ts
+@@ -20,6 +20,7 @@
+  return displayedProducts(products).map(p=>({productId:p.id,label:p.name}));
+ }
+ export function choiceNumbers(text:string):number[]|null{
++ if(/[?？]/u.test(text))return null;
+  const v=checkoutCommand(text).replace(/^(?:(?:quero|prefiro|escolho|pode ser|vai ser)\s+)?(?:a[s]?\s+|o[s]?\s+)?(?:(?:opcao|opcoes|numero|numeros)\s+)?/,'').replace(/\b(?:um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove)\b/g,w=>digits[w]||w);
+  if(!/^\d{1,2}(?:\s*(?:,|e|\/)\s*\d{1,2})*$/.test(v))return null;
+  return [...new Set(v.split(/\s*(?:,|e|\/)\s*/).map(Number))];
+@@ -48,6 +49,7 @@
+  return Math.min(20,Math.max(1,words[m[1]]||Number(m[1])||1));
+ }
+ export function exactAddonChoices(text:string,group:AiProduct['groups'][number]){
++ if(/[?？]/u.test(text))return null;
+  const clean=(v:string)=>v.replace(/^(?:(?:eu )?(?:vou querer|gostaria de|queria|quero|prefiro|escolho|pode ser|vai ser|me ve|me manda|manda))\s+/,'').replace(/^(?:(?:a |uma )?(?:outra )?(?:metade|meia)|1\/2|(?:a )?outra)\s+(?:de\s+)?/,'').replace(/^(?:e de|de)\s+/,'').replace(/\s+por favor$/,'').trim();
+  let v=clean(expandCatalogAliases(checkoutCommand(text)));
+  // A maximum of two flavors does not mean two are required. Recognize explicit whole-pizza choices.
+--- base/Menu-Flow-backend/src/whatsapp/whatsapp-history.ts
++++ corrigido/Menu-Flow-backend/src/whatsapp/whatsapp-history.ts
+@@ -9,9 +9,10 @@
+ const shift=(day:string,n:number)=>new Date(Date.parse(day+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
+ export type HistoryReference={kind:'LAST'|'PREVIOUS'|'FAVORITE'|'RANGE';from?:string;through?:string};
+ export function historyReference(text:string,timezone:string,now:Date=new Date()):HistoryReference|undefined{
++ if(/[?？]/u.test(text))return;
+  const s=norm(text);
+  // An habitual order is a history reference, not a product name. Only standalone requests.
+- if(!/[?？]/u.test(text)&&/^(?:(?:me )?(?:manda|mande|envia|envie|ve|traz|pode mandar|pode enviar)|quero|qro|queria|repete|repetir|faz|faca) (?:o |meu |o meu )?(?:pedido )?(?:de sempre|habitual|favorito)$/.test(s))return {kind:'FAVORITE'};
++ if(/^(?:(?:me )?(?:manda|mande|envia|envie|ve|traz|pode mandar|pode enviar)|quero|qro|queria|repete|repetir|faz|faca) (?:o |meu |o meu )?(?:pedido )?(?:de sempre|habitual|favorito)$/.test(s))return {kind:'FAVORITE'};
+  if(!/\b(?:repete|repetir|mesmo|igual|penultimo|quero (?:o |meu )?pedido|manda (?:o |meu )?pedido)\b/.test(s)||/\b(?:nao|sem|troca|trocar|tira|tirar|mas|so muda|cancelar|e|tambem|acrescenta|adiciona|coloca)\b/.test(s)||s.length>100)return;
+  if(/\b(?:de sempre|habitual|favorito)\b/.test(s))return {kind:'FAVORITE'};
+  if(/\bpenultimo\b/.test(s))return {kind:'PREVIOUS'};
+--- base/Menu-Flow-backend/src/whatsapp/whatsapp-operational-checkout.ts
++++ corrigido/Menu-Flow-backend/src/whatsapp/whatsapp-operational-checkout.ts
+@@ -36,7 +36,7 @@
+  const method=/^pagamento (PIX|CASH|CREDIT_CARD|DEBIT_CARD)$/i.exec(command)?.[1]?.toUpperCase() as CheckoutFacts['paymentMethod'];
+  if(method)return {paymentMethod:method};return null;
+ }
+-export function checkoutProjection(d:{stage?:string;items?:readonly unknown[];fulfillment?:string;paymentMethod?:string;address?:unknown;locationAsked?:boolean;needsChange?:boolean;customerName?:string;pendingLine?:unknown;quote?:unknown;pendingKey?:string},hasName=false){return {etapa:d.stage||'conversation',itens:d.items?.length||0,modalidade:d.fulfillment||null,pagamento:d.paymentMethod||null,enderecoInformado:!!d.address,localizacaoRespondida:!!d.locationAsked,trocoDefinido:d.needsChange!==undefined,nomeInformado:hasName||!!d.customerName,itemEmMontagem:!!d.pendingLine,resumoDisponivel:!!d.quote,confirmacaoEmProcessamento:!!d.pendingKey};}
++export function checkoutProjection(d:{stage?:string;items?:readonly unknown[];fulfillment?:string;paymentMethod?:string;address?:unknown;locationAsked?:boolean;needsChange?:boolean;customerName?:string;pendingLine?:unknown;quote?:unknown;pendingKey?:string},hasName=false){return {etapa:d.stage||'conversation',itens:d.items?.length||0,modalidade:d.fulfillment||null,pagamento:d.paymentMethod||null,enderecoInformado:!!d.address,localizacaoRespondida:!!d.locationAsked,trocoDefinido:typeof d.needsChange==='boolean',nomeInformado:hasName||!!d.customerName,itemEmMontagem:!!d.pendingLine,resumoDisponivel:!!d.quote,confirmacaoEmProcessamento:!!d.pendingKey};}
+ 
+ /** Keep raw private address in the backend and strip only a recognized checkout suffix. */
+ export function localAddressInput(raw:string){const combined=orderWithCheckout(raw);return combined&&explicitAddressFragment(combined.order)?combined.order:raw;}
+--- base/Menu-Flow-backend/src/whatsapp/whatsapp-personalization.ts
++++ corrigido/Menu-Flow-backend/src/whatsapp/whatsapp-personalization.ts
+@@ -23,9 +23,9 @@
+  * hypothetical discussion or conflicting follow-up is not an instruction. */
+ export function privacyCommand(s:string):'ALLOW'|'FORGET'|null {
+  const text=norm(s);
++ if(/[?？]/u.test(s))return null;
+  // Granting permission remains confined to the existing affirmative commands.
+  if(/^(?:pode lembrar meus pedidos|aceito a memoria|ativar memoria)$/.test(text))return 'ALLOW';
+- if(/[?？]/u.test(s))return null;
+  const clauses=text.split(/\s+e\s+|[,;.!]+/u).map(value=>value.trim().replace(/^(?:por favor|pfv)\s+/,'').replace(/\s+(?:por favor|pfv|obrigad[oa])$/,'').replace(memoryPurpose,'')).filter(Boolean);
+  const courtesy=(value:string)=>/^(?:por favor|pfv|obrigad[oa])$/.test(value);
+  return clauses.some(value=>revokeMemoryClause.test(value))&&clauses.every(value=>courtesy(value)||revokeMemoryClause.test(value))?'FORGET':null;
+@@ -38,10 +38,10 @@
+  const allowed=c.memoryAllowedAt?(c.memoryAllowedAt instanceof Date?c.memoryAllowedAt:new Date(String(c.memoryAllowedAt))).getTime():NaN;
+  return Number.isFinite(forgotten)&&Number.isFinite(allowed)&&allowed>forgotten;
+ }
+-export const repeatRequest=(s:string)=>/^(?:(?:repete|repetir|quero repetir|(?:me )?(?:manda|mande|mandar|envia|envie|pode mandar)) (?:o |meu |o meu )?(?:ultimo|mesmo)(?: pedido)?|(?:quero |manda )?igual (?:ao anterior|da outra vez))$/.test(norm(s));
++export const repeatRequest=(s:string)=>!/[?？]/u.test(s)&&/^(?:(?:repete|repetir|quero repetir|(?:me )?(?:manda|mande|mandar|envia|envie|pode mandar)) (?:o |meu |o meu )?(?:ultimo|mesmo)(?: pedido)?|(?:quero |manda )?igual (?:ao anterior|da outra vez))$/.test(norm(s));
+ export const decline=(s:string)=>/^(?:nao|agora nao|nao obrigado|nao obrigada|nao quero|nao precisa|so isso|so o pedido|somente isso|sem|dispenso|nada mais|2)$/.test(norm(s));
+ export const declineCommercialOffer=(s:string)=>decline(s)||/^(?:nao[, ]+)?(?:so|somente|apenas) (?:isso|(?:o|a) (?:pedido|pizza|lanche|marmita|combo))(?: mesmo)?$|^(?:nao[, ]+)?(?:sem mais nada|sem extras|sem adicionais|nao quero mais nada|nao preciso de mais nada)$/.test(norm(s));
+-export const acceptOffer=(s:string)=>/^(?:1|um|opcao 1|opcao um|sim|sim pode|sim por favor|pode|pode sim|isso|isso mesmo|quero|quero sim|pode acrescentar|pode adicionar|pode incluir|pode colocar|sim pode incluir|sim pode colocar|sim coloca|coloca sim|inclui sim|bota sim|manda junto|pode mandar junto)$/.test(norm(s).replace(/[,;]+/g,'').replace(/\s+/g,' '));
++export const acceptOffer=(s:string)=>!/[?？]/u.test(s)&&/^(?:1|um|opcao 1|opcao um|sim|sim pode|sim por favor|pode|pode sim|isso|isso mesmo|quero|quero sim|pode acrescentar|pode adicionar|pode incluir|pode colocar|sim pode incluir|sim pode colocar|sim coloca|coloca sim|inclui sim|bota sim|manda junto|pode mandar junto)$/.test(norm(s).replace(/[,;]+/g,'').replace(/\s+/g,' '));
+ export const historyAllowed=(type:unknown)=>type==='RESTAURANT'||type==='CLOTHING';
+ const prohibitedSuggestion=(s:string)=>/\b(?:cerveja|chopp|vinho|vodka|whisky|whiskey|cachaca|alcool|alcoolica|alcoolico|gin|licor|medicamento|cigarro|tabaco|energetico|heineken|budweiser|brahma|skol|corona|amstel|stella|spaten|itaipava)\b/.test(norm(s));
+ const nonAlcoholic=(s:string)=>/\b(?:refrigerantes?|sucos?|aguas?|coca[ -]?cola|guarana|fanta|sprite|pepsi|limonada|cha gelado|vitamina|cafe|agua de coco)\b/.test(norm(s));
+--- base/Menu-Flow-backend/src/whatsapp/whatsapp-provider-control.ts
++++ corrigido/Menu-Flow-backend/src/whatsapp/whatsapp-provider-control.ts
+@@ -140,7 +140,8 @@
+     },signal);
+     if (context.beforeStart) await boundedPreflight(context.beforeStart, signal); assertAvailable(); started = performance.now(); whatsappMetrics.increment('provider_request');
+     const response = await fetcher('https://api.openai.com/v1/responses', { method: 'POST', redirect: 'error', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, signal, body: JSON.stringify(body) });
+-    const data: any = await response.json().catch(error => { if (signal.aborted) throw signal.reason; return null; });
++    // Headers already establish the retry window. A slow or interrupted error
++    // body must not erase Retry-After and permit the next request immediately.
+     if (response.status === 429 || response.status >= 500) {
+       whatsappMetrics.increment(response.status === 429 ? 'provider_429' : 'provider_5xx');
+       const failures = Math.min(8, (map.get(bucket)?.failures || 0) + 1);
+@@ -150,7 +151,9 @@
+       const until=Math.min(8.64e15,Date.now()+delay);
+       if (map.size < 256 || map.has(bucket)) map.set(bucket, { until: Math.max(map.get(bucket)?.until || 0, until), failures });
+       if(context.pauses)await boundedPreflight(()=>context.pauses!.extend(bucket,until),signal);
+-    } else if (response.ok) {
++    }
++    const data: any = await response.json().catch(error => { if (signal.aborted) throw signal.reason; return null; });
++    if (response.ok) {
+       // A concurrent successful request must not erase a still-active rate-limit window.
+       const state = map.get(bucket); if (state && state.until <= Date.now()) map.delete(bucket);
+     }
+--- base/Menu-Flow-backend/src/whatsapp/whatsapp-turn-context.ts
++++ corrigido/Menu-Flow-backend/src/whatsapp/whatsapp-turn-context.ts
+@@ -20,6 +20,8 @@
+ const stamp=(v:unknown)=>v==null?NaN:new Date(v as string|number|Date).getTime();
+ export function burstText(row:BurstRow):boolean {
+  if(row.direction!=='IN'||row.incomingKind!=='text'||row.mediaKind||row.status!=='pending'||row.batchedInto||row.turnStartedAt||typeof row.text!=='string'||!row.text.trim()||row.text.length>MAX_BURST_CHARS)return false;
++ // Questions stay separate from subsequent choices; normalization removes '?'.
++ if(/[?？]/u.test(row.text))return false;
+  const s=checkoutCommand(row.text);
+  // Never merge numbered choices, confirmations, payment/address commands, privacy, opt-out, handoff, or links.
+  if(privacyCommand(row.text)||affirmative(row.text)||choiceNumbers(row.text)||wantsHuman(row.text)||casualThanks(row.text)||casualWait(row.text)||conversationalQuestion(row.text))return false;
+--- base/Menu-Flow-backend/src/whatsapp/whatsapp.service.ts
++++ corrigido/Menu-Flow-backend/src/whatsapp/whatsapp.service.ts
+@@ -221,15 +221,37 @@
+     return { human };
+   }
+   async reply(id: string, cid: string, text: string, requestId: string) {
+-    this.ensureReady(); const c = await this.conversation(id, cid);
+-    if(c.sessionClosedAt)throw new BadRequestException('Atendimento encerrado. Aguarde uma nova mensagem do cliente.');
+-    if (!withinWindow(c.lastIncomingAt)) throw new BadRequestException('Janela de 24 horas encerrada. Aguarde nova mensagem do cliente.');
+-    if (c.optedOut) throw new BadRequestException('Cliente pausou as mensagens. Aguarde ele enviar MENU.');
+-    const connection = await this.connections.findOne({ restaurantId: c.restaurantId, phoneNumberId: c.phoneNumberId }).lean();
+-    if (!connection?.verifiedAt) throw new BadRequestException('Esta conversa não pertence ao número atualmente conectado.');
+-    if (!text.trim()) throw new BadRequestException('Digite uma mensagem.');
+-    await this.conversations.updateOne({ _id: c._id, restaurantId:c.restaurantId }, { $set: { human: true }, $inc:{automationRevision:1}, $unset: { handoffRequestedAt: 1, audioPromptKey: 1 } });
+-    await this.messages.updateOne({ key: `manual:${id}:${requestId}` }, { $setOnInsert: { restaurantId: c.restaurantId, conversationId: c._id, key: `manual:${id}:${requestId}`, direction: 'OUT', text: text.trim(), status: 'pending', source: 'MANUAL' } }, { upsert: true });
++    this.ensureReady();
++    const rid=this.oid(id),conversationId=this.oid(cid),body=text.trim(),key=`manual:${rid}:${requestId}`;
++    if(!body)throw new BadRequestException('Digite uma mensagem.');
++    const replay=(row:any)=>{
++      if(!row)return false;
++      if(String(row.restaurantId)!==String(rid)||String(row.conversationId)!==String(conversationId)||row.direction!=='OUT'||row.source!=='MANUAL'||row.text!==body)
++        throw new ConflictException('Esta solicitação já foi usada para outra mensagem. Atualize a conversa antes de enviar.');
++      return true;
++    };
++    // A retry acknowledges the original accepted operation, including after a later resume.
++    if(replay(await this.messages.findOne({key}).lean()))return {queued:true};
++    try{
++      await this.messages.db.transaction(async session=>{
++        if(replay(await this.messages.findOne({key}).session(session).lean()))return;
++        const c=await this.conversations.findOne({_id:conversationId,restaurantId:rid}).session(session).lean();
++        if(!c)throw new NotFoundException('Conversa não encontrada.');
++        if(c.sessionClosedAt)throw new BadRequestException('Atendimento encerrado. Aguarde uma nova mensagem do cliente.');
++        if(!withinWindow(c.lastIncomingAt))throw new BadRequestException('Janela de 24 horas encerrada. Aguarde nova mensagem do cliente.');
++        if(c.optedOut)throw new BadRequestException('Cliente pausou as mensagens. Aguarde ele enviar MENU.');
++        const connection=await this.connections.findOne({restaurantId:rid,phoneNumberId:c.phoneNumberId}).session(session).lean();
++        if(!connection?.verifiedAt)throw new BadRequestException('Esta conversa não pertence ao número atualmente conectado.');
++        // The output and takeover commit together. A failed write cannot pause the bot alone.
++        await this.messages.create([{restaurantId:c.restaurantId,conversationId:c._id,key,direction:'OUT',text:body,status:'pending',source:'MANUAL'}],{session});
++        const changed=await this.conversations.updateOne({_id:conversationId,restaurantId:rid},
++          {$set:{human:true},$inc:{automationRevision:1},$unset:{handoffRequestedAt:1,audioPromptKey:1}},{session});
++        if(!changed.matchedCount&&!changed.modifiedCount)throw new ConflictException('A conversa mudou durante o envio. Atualize antes de tentar novamente.');
++      },{readPreference:'primary',readConcern:{level:'snapshot'},writeConcern:{w:'majority',j:true,wtimeoutMS:10_000}});
++    }catch(error){
++      // A concurrent insert can finish first; it is a replay only if its payload is identical.
++      if((error as {code?:unknown})?.code!==11000||!replay(await this.messages.findOne({key}).lean()))throw error;
++    }
+     this.wakeQueue();
+     return { queued: true };
+   }
+@@ -485,7 +507,7 @@
+     const urgentReply=await this.messages.findOne({...scope,direction:'OUT',controlReply:{$in:['stop','handoff']}}).select(select).sort({createdAt:1,_id:1}).lean();
+     // An operator takeover may reply while an interrupted input waits for recovery.
+     // Keep manual FIFO and its own provider backoff; revocations still take precedence.
+-    const manual=!urgent&&!urgentReply&&oldest.direction==='IN'&&oldest.turnStartedAt&&!control?
++    const manual=!urgent&&!urgentReply&&!control&&oldest.source!=='MANUAL'?
+       await this.messages.findOne({...scope,direction:'OUT',source:'MANUAL'}).select(select).sort({createdAt:1,_id:1}).lean():null;
+     const message:any=urgent||urgentReply||manual||(oldest.direction==='IN'&&(oldest.turnStartedAt||control)?oldest:
+       await this.messages.findOne({...scope,direction:'OUT'}).select(select).sort({createdAt:1,_id:1}).lean()||oldest);
+@@ -520,11 +542,11 @@
+       }
+       return true;
+     }catch(error){
++      if(!await this.ownsQueueTurn(connection,cid,turnOwner)){whatsappMetrics.increment('stale_turn');return;}
+       if(error instanceof AiTurnSupersededError||(error as Error)?.name==='AiTurnSupersededError'){
+         whatsappMetrics.increment('stale_turn');
+         // An expired owner cannot complete the journal or overwrite another worker's recovery.
+-        const stillOwns=!turnOwner||await this.conversations.exists({_id:cid,restaurantId:connection.restaurantId,aiTurnOwner:turnOwner,aiTurnExpiresAt:{$gt:new Date()}});
+-        if(message.direction==='IN'&&leaseValid()&&stillOwns)await this.messages.updateOne({...scope,_id:message._id},{$set:{status:'received',...messageRetention('received'),error:'automatic_turn_superseded'},$unset:{turnRetryAt:1,turnReply:1}});
++        if(message.direction==='IN'&&leaseValid())await this.messages.updateOne({...scope,_id:message._id},{$set:{status:'received',...messageRetention('received'),error:'automatic_turn_superseded'},$unset:{turnRetryAt:1,turnReply:1}});
+         return true;
+       }
+       const reason=error instanceof BadRequestException||error instanceof ServiceUnavailableException?error.message:'Erro interno ao processar mensagem. Contate o administrador.';
+@@ -537,9 +559,14 @@
+         }else {
+           const attempts=(message.turnAttempts||0)+1;
+           if(attempts>=queueMaxAttempts){
++            const current=await this.conversations.findOne({_id:cid,restaurantId:connection.restaurantId,
++              ...(turnOwner?{aiTurnOwner:turnOwner,aiTurnExpiresAt:{$gt:new Date()}}:{})}).select('+automationRevision').lean();
++            if(!current||!leaseValid())return;
++            const revision=current.automationRevision??0;
+             whatsappMetrics.increment('dead_letter');
+             await this.messages.updateOne({...scope,_id:message._id},{$set:{status:'failed',turnAttempts:attempts,error:'Recuperação esgotada; equipe deve conferir o atendimento.'},$unset:{turnRetryAt:1,retentionExpiresAt:1}},{timestamps:false});
+-            await this.conversations.updateOne({_id:cid,restaurantId:connection.restaurantId},{$set:{human:true,handoffRequestedAt:new Date()},$inc:{automationRevision:1}});
++            await this.conversations.updateOne({...this.handoffWriteFilter(connection,current,message,revision),human:{$ne:true}},
++              {$set:{human:true,handoffRequestedAt:new Date(),automationRevision:revision+1}});
+           }else {whatsappMetrics.increment('retry');await this.messages.updateOne({...scope,_id:message._id},{$set:{turnAttempts:attempts,turnRetryAt:new Date(Date.now()+queueRetryDelay(attempts)),error:reason}},{timestamps:false});}
+         }
+       }else{
+@@ -561,6 +588,33 @@
+     await this.messages.updateOne({_id:message._id,restaurantId:connection.restaurantId,status:{$in:['pending','sending']}},{$set:{status:retry?'pending':error instanceof ServiceUnavailableException?'unknown':'failed',sendAttempts:attempts,error:reason,...(retry?{turnRetryAt:new Date(Date.now()+queueRetryDelay(attempts,(error as MetaRateLimitException).retryAfterMs))}:{})},$unset:{retentionExpiresAt:1,...(!retry?{turnRetryAt:1}:{})}},{timestamps:false});
+   }
+   private sameAutomationRevision(message:any,conversation:any){return (message.sourceAutomationRevision??0)===(conversation.automationRevision??0);}
++  private async ownsQueueTurn(connection:any,cid:Types.ObjectId,turnOwner?:string){
++    if(!connection._queueLease)return true;
++    if(!connection._queueLease.valid())return false;
++    const [bound,owned]=await Promise.all([
++      this.connections.exists({_id:connection._id,restaurantId:connection.restaurantId,leaseOwner:connection._queueLease.owner,leaseUntil:{$gt:new Date()}}),
++      turnOwner?this.conversations.exists({_id:cid,restaurantId:connection.restaurantId,aiTurnOwner:turnOwner,aiTurnExpiresAt:{$gt:new Date()}}):Promise.resolve(true),
++    ]);
++    return !!bound&&!!owned;
++  }
++  private handoffWriteFilter(connection:any,c:any,message:any,revision=message.sourceAutomationRevision??c.automationRevision??0){
++    const epoch=revision===0?{automationRevision:{$in:[0,null]}}:{automationRevision:revision};
++    const received=message.createdAt?new Date(message.createdAt):undefined;
++    // A delayed control, audio fallback or recovery cannot undo a later operator resume.
++    // The epoch also fences a resume that races the outbound journal write.
++    return {_id:c._id,restaurantId:connection.restaurantId,optedOut:{$ne:true},sessionClosedAt:{$exists:false},
++      ...(message.aiTurnOwner?{aiTurnOwner:message.aiTurnOwner,aiTurnExpiresAt:{$gt:new Date()}}:{}),
++      $and:[epoch,...(received&&Number.isFinite(+received)?[{$or:[{automationResumedAt:{$exists:false}},{automationResumedAt:{$lt:received}}]}]:[])]};
++  }
++  private async applyHandoff(connection:any,c:any,message:any,revision=message.sourceAutomationRevision??c.automationRevision??0){
++    if(!await this.ownsQueueTurn(connection,c._id,message.aiTurnOwner))throw new AiTurnSupersededError();
++    const result=await this.conversations.updateOne(this.handoffWriteFilter(connection,c,message,revision),{$set:{human:true,handoffRequestedAt:new Date()}});
++    if(!result.matchedCount&&!result.modifiedCount){
++      if(!await this.ownsQueueTurn(connection,c._id,message.aiTurnOwner))throw new AiTurnSupersededError();
++      await this.messages.updateOne({restaurantId:connection.restaurantId,conversationId:c._id,key:`bot:${message.key}`,status:'pending',controlReply:'handoff'},
++        {$set:{status:'cancelled',...messageRetention('cancelled'),error:'Encaminhamento automático invalidado pelo estado atual do atendimento.'}});
++    }
++  }
+   private guardedConversation(connection:any,c:any,message:any){
+     if(!message.aiTurnOwner)return c;
+     const owner=message.aiTurnOwner,revision=c.automationRevision??0;
+@@ -623,6 +677,7 @@
+     const stop=['sair','parar','stop'].includes(command);
+     const forget=privacyCommand(message.text)==='FORGET';
+     const resume=['menu','inicio'].includes(command);
++    const handoff=message.controlIntent==='handoff'||wantsHuman(message.text);
+     // Resume is an idempotent control operation, not a replay of a purchase.
+     // Never override a human takeover during recovery; the customer can send MENU again.
+     if(resume&&connection.enabled&&c.optedOut&&!c.human&&!c.sessionClosedAt){
+@@ -633,14 +688,14 @@
+     if(forget)await this.conversations.updateOne({_id:c._id,restaurantId:scope.restaurantId},{$set:{memoryForgotAt:new Date()},$unset:{memoryAllowedAt:1,aiTurnMemory:1}});
+     if(!existing&&connection.enabled&&(!c.human||stop)&&(!c.optedOut||stop)&&!c.sessionClosedAt){
+       c=this.guardedConversation(connection,c,message);
+-      if(!stop&&!forget&&!resume&&c.aiAssertActive)await c.aiAssertActive();
+-      const orderReply=!validJournal&&!stop&&!forget&&!resume?await this.ai.recoverInterruptedOrder(c,message.key):null;
+-      const payload=validJournal?{...journal,...scope,key}: {...scope,key,direction:'OUT',text:stop?'Atendimento automático pausado. Envie MENU para retomar.':resume?'Atendimento automático retomado. Como posso ajudar?':orderReply?.text||interruptedTurnText,status:'pending',source:orderReply?.source||'FALLBACK',controlReply:stop?'stop':'',sourceAutomationRevision:c.automationRevision??0,...(message.createdAt?{sourceReceivedAt:new Date(message.createdAt)}:{})};
++      if(!stop&&!forget&&!resume&&!handoff&&c.aiAssertActive)await c.aiAssertActive();
++      const orderReply=!validJournal&&!stop&&!forget&&!resume&&!handoff?await this.ai.recoverInterruptedOrder(c,message.key):null;
++      const payload=validJournal?{...journal,...scope,key}: {...scope,key,direction:'OUT',text:stop?'Atendimento automático pausado. Envie MENU para retomar.':resume?'Atendimento automático retomado. Como posso ajudar?':handoff?messageTemplates(connection).handoffText:orderReply?.text||interruptedTurnText,status:'pending',source:handoff?'RULE':orderReply?.source||'FALLBACK',controlReply:stop?'stop':handoff?'handoff':'',sourceAutomationRevision:c.automationRevision??0,...(message.createdAt?{sourceReceivedAt:new Date(message.createdAt)}:{})};
+       await this.messages.updateOne({key},{$setOnInsert:payload},{upsert:true});
+       existing=await this.messages.findOne({...scope,key,direction:'OUT'}).select('+sourceAutomationRevision').lean();
+     }
+     if(stop||existing?.controlReply==='stop'&&this.sameAutomationRevision(existing,c))await this.conversations.updateOne({_id:c._id,restaurantId:scope.restaurantId},{$set:{optedOut:true},$unset:{handoffRequestedAt:1,aiTurnMemory:1}});
+-    else if(existing?.controlReply==='handoff'&&this.sameAutomationRevision(existing,c)&&connection.enabled&&!c.optedOut)await this.conversations.updateOne({_id:c._id,restaurantId:scope.restaurantId,human:{$ne:true},optedOut:{$ne:true}},{$set:{human:true,handoffRequestedAt:new Date()}});
++    else if(existing?.controlReply==='handoff'&&this.sameAutomationRevision(existing,c)&&connection.enabled&&!c.optedOut)await this.applyHandoff(connection,c,message,existing.sourceAutomationRevision??0);
+     await done();
+   }
+   private async tickLegacy() {
+@@ -766,7 +821,7 @@
+       return;
+     }
+     if (await this.messages.exists({key:`bot:${message.key}`,restaurantId:connection.restaurantId})) {
+-      if(connection.enabled&&!c.human&&!c.optedOut){const queued=await this.messages.findOne({key:`bot:${message.key}`,restaurantId:connection.restaurantId,conversationId:c._id,controlReply:'handoff'}).select('+sourceAutomationRevision').lean();if(queued&&this.sameAutomationRevision(queued,c))await this.conversations.updateOne({_id:c._id,restaurantId:connection.restaurantId,human:{$ne:true},optedOut:{$ne:true}},{$set:{human:true,handoffRequestedAt:new Date()}});}
++      if(connection.enabled&&!c.human&&!c.optedOut){const queued=await this.messages.findOne({key:`bot:${message.key}`,restaurantId:connection.restaurantId,conversationId:c._id,controlReply:'handoff'}).select('+sourceAutomationRevision').lean();if(queued&&this.sameAutomationRevision(queued,c))await this.applyHandoff(connection,c,message,queued.sourceAutomationRevision??0);}
+       await this.messages.updateOne({_id:message._id},{$set:{status:'received',...messageRetention('received')}}); return; }
+     // Reopen only on a new customer message; explicit opt-out remains respected.
+     const sentMs=new Date(message.sentAt).getTime();
+@@ -782,7 +837,7 @@
+       // Keep the original text without expiry and surface the reconciliation to the staff.
+       if(connection.enabled&&!c.human&&!c.optedOut&&!c.sessionClosedAt){
+         await this.queueTurnReply(message,{restaurantId:connection.restaurantId,conversationId:c._id,key:`bot:${message.key}`,direction:'OUT',text:'Uma mensagem anterior chegou com atraso. Vou preservar seu pedido atual e encaminhar à equipe para conferir os detalhes.',source:'FALLBACK',controlReply:'handoff',status:'pending'});
+-        await this.conversations.updateOne({_id:c._id,restaurantId:connection.restaurantId,human:{$ne:true}},{$set:{human:true,handoffRequestedAt:new Date()}});
++        await this.applyHandoff(connection,c,message);
+       }
+       await this.messages.updateOne({_id:message._id,restaurantId:connection.restaurantId},{$set:{status:'failed',error:'out_of_order_requires_review'},$unset:{retentionExpiresAt:1}});return;
+     }
+@@ -807,7 +862,7 @@
+         const live=await this.conversations.findOne({_id:c._id,restaurantId:connection.restaurantId}).lean();
+         if(live&&!live.human&&!live.optedOut){
+           await this.queueTurnReply(message,{restaurantId:connection.restaurantId,conversationId:c._id,key:`bot:${message.key}`,direction:'OUT',text:reply.text,source:'RULE',controlReply:reply.human?'handoff':'',status:'pending'});
+-          if(reply.human)await this.conversations.updateOne({_id:c._id,restaurantId:connection.restaurantId,human:{$ne:true},optedOut:{$ne:true}},{$set:{human:true,handoffRequestedAt:new Date()}});
++          if(reply.human)await this.applyHandoff(connection,c,message);
+         }
+       }
+       await this.messages.updateOne({_id:message._id},{$set:{status:'received',...messageRetention('received')}});return;
+@@ -899,7 +954,7 @@
+       const greetingMenus=(reply.sendGreetingMenu||reply.sendRequestedMenu)&&!reply.human&&!reply.optedOut?activeGreetingMenus(connection):[];
+       const greetingMenu=greetingMenus.length===1&&!isUploaded(greetingMenus[0])?greetingMenus[0]:undefined;
+       await this.queueTurnReply(message,{restaurantId:connection.restaurantId,conversationId:c._id,key:`bot:${message.key}`,direction:'OUT',text:reply.text,source:reply.source||'RULE',controlReply:reply.optedOut?'stop':reply.human?'handoff':'',status:'pending',...(reply.relatedConfirmation?{relatedConfirmation:reply.relatedConfirmation}:{}),...(greetingMenu?{greetingMenu}:greetingMenus.length?{greetingMenus}:{})});
+-      if (reply.human || (nonText&&!locationReply)) await this.conversations.updateOne({ _id: c._id, restaurantId: connection.restaurantId, human: { $ne: true }, optedOut: { $ne: true } }, { $set: { human: true, handoffRequestedAt: new Date() } });
++      if (reply.human || (nonText&&!locationReply)) await this.applyHandoff(connection,c,message);
+     }
+     if (stop) await this.conversations.updateOne({ _id: c._id }, { $set: { optedOut: true }, $unset: { handoffRequestedAt: 1, aiTurnMemory:1 } });
+     await this.messages.updateOne({ _id: message._id }, { $set: { status: 'received', ...messageRetention('received') }, ...(message.turnStartedAt?{$unset:{turnReply:1,turnRetryAt:1,error:1}}:{}) });
+--- base/Menu-Flow-backend/test/whatsapp-resilience.test.js
++++ corrigido/Menu-Flow-backend/test/whatsapp-resilience.test.js
+@@ -67,6 +67,16 @@
+  r=await f.respond('Vou querer metade calabresa e metade frango ao creme');assert.match(r.text,/borda/i);assert.doesNotMatch(r.text,/Qual opção de sabores/);assert.deepEqual(f.draft.pendingLine.addons.map(a=>a.addonId),[rc48oid(500),rc48oid(514)]);assert.equal(f.draft.pendingLine.productId,docs[4]._id);assert.equal(f.providerCalls,1);
+  r=await f.respond('não');assert.match(r.text,/Calabresa/);assert.match(r.text,/Frango ao Creme/);assert.match(r.text,/entrega ou retirada/);assert.equal(f.draft.items.length,1);assert.equal(f.draft.items[0].productId,docs[4]._id);assert.equal(f.createCalls,0);
+ });});
++test('Audit flavor questions preserve the whole draft and use only live products of the selected size',async()=>{const docs=rc48pizza(),f=fixture(docs,[{_id:cat,name:'Pizzas'}]);await withEnv(f,async()=>{
++ await f.respond('quero uma pizza');await f.respond('vou querer uma de 10 fatias');
++ const before=structuredClone(f.draft),providerCalls=f.providerCalls;
++ for(const text of ['Quais sabores?','Quais são os sabores disponíveis?','Quais sabores？']){
++  const r=await f.respond(text);assert.match(r.text,/Calabresa/,text);assert.match(r.text,/Nutella/,text);assert.doesNotMatch(r.text,/6 fatias|8 fatias|12 fatias/,text);assert.deepEqual(f.draft,before,text);assert.equal(f.providerCalls,providerCalls);assert.equal(f.createCalls,0);
++ }
++ // The saved candidates are context, not permission to show a removed product.
++ docs.splice(5,1);
++ const r=await f.respond('Quais sabores?');assert.match(r.text,/Calabresa/);assert.doesNotMatch(r.text,/Nutella|Pizza Doce|6 fatias|8 fatias|12 fatias/);assert.deepEqual(f.draft,before);assert.equal(f.providerCalls,providerCalls);assert.equal(f.createCalls,0);
++});});
+ test('RC4.8 flavor list can expand and numbered choices remain tied to what was displayed',async()=>{const docs=rc48pizza(),f=fixture(docs,[{_id:cat,name:'Pizzas'}]);await withEnv(f,async()=>{
+  await f.respond('quero uma pizza');await f.respond('vou querer uma de 10 fatias');await f.respond('1');assert.equal(f.draft.shownChoices.length,6);
+  let r=await f.respond('15');assert.match(r.text,/1 a 6/);assert.equal(f.draft.pendingLine.addons.length,0);
+--- base/Menu-Flow-frontend/app/empresa/whatsapp/page.tsx
++++ corrigido/Menu-Flow-frontend/app/empresa/whatsapp/page.tsx
+@@ -2,6 +2,7 @@
+ import { ArrowLeft, Bot, Headset, MessagesSquare, Send, Settings2, UserRound } from 'lucide-react';
+ import { FormEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+ import { isChatNearBottom } from '../../../lib/chat-scroll';
++import { RequestSequencer } from '../../../lib/request-sequencer';
+ import WhatsappAiPreferences from '../../../components/empresa/WhatsappAiPreferences';
+ import { AiRecovery } from '../../../components/empresa/WhatsappAiCommercial';
+ import { useEmpresa } from '../../../components/empresa/EmpresaContext';
+@@ -26,6 +27,11 @@
+   const [reply,setReply] = useState(''); const [error,setError] = useState(''); const [notice,setNotice] = useState('');
+   const [busy,setBusy] = useState(false); const [tab,setTab] = useState<'inbox'|'settings'|'ai'|'recovery'>('inbox');
+   const requestId = useRef(''); const active = useRef('');
++  const listRequests = useRef(new RequestSequencer());
++  const historyRequests = useRef(new RequestSequencer());
++  const listLoading = useRef<number|null>(null);
++  const historyLoading = useRef<{cid:string;sequence:number}|null>(null);
++  const attendanceMutation = useRef('');
+   const messageViewport = useRef<HTMLDivElement|null>(null);
+   const threadViewport = useRef<HTMLDivElement|null>(null);
+   useEffect(() => {
+@@ -50,15 +56,36 @@
+     else if(latest!==lastMessageId.current)setHasNewMessages(true);
+     lastMessageId.current=latest;
+   },[history,selected,tab,jumpToLatest]);
+-  const loadList = useCallback(async () => { setList(await request<Conversation[]>('/whatsapp/conversations',{cache:'no-store'})); setInboxLoaded(true); },[request]);
++  const loadList = useCallback(async () => {
++    const sequence=listRequests.current.begin();
++    listLoading.current=sequence;
++    try {
++      const result=await request<Conversation[]>('/whatsapp/conversations',{cache:'no-store'});
++      if(listRequests.current.isCurrent(sequence)){setList(result);setInboxLoaded(true);}
++    } catch(e) { if(listRequests.current.isCurrent(sequence))setError(e instanceof Error?e.message:'Não foi possível carregar as conversas.'); }
++    finally { if(listLoading.current===sequence)listLoading.current=null; }
++  },[request]);
++  const loadHistory = useCallback(async (cid:string) => {
++    const sequence=historyRequests.current.begin();
++    historyLoading.current={cid,sequence};
++    try {
++      const result=await request<History>(`/whatsapp/conversations/${cid}`,{cache:'no-store'});
++      if(active.current===cid&&historyRequests.current.isCurrent(sequence))setHistory(result);
++    } catch(e) { if(active.current===cid&&historyRequests.current.isCurrent(sequence))setError(e instanceof Error?e.message:'Não foi possível carregar a conversa.'); }
++    finally { if(historyLoading.current?.sequence===sequence)historyLoading.current=null; }
++  },[request]);
+   useEffect(() => { let cancelled=false; void request<Settings>('/whatsapp/settings',{cache:'no-store'}).then(v=>{if(!cancelled)setSettings(v)}).catch(e=>{if(!cancelled)setError(e.message)}); return()=>{cancelled=true}; },[request]);
+-  useEffect(() => { void loadList().catch(e=>setError(e.message)); const timer=setInterval(()=>{void loadList().catch(e=>setError(e.message))},10000);return()=>clearInterval(timer); },[loadList]);
+   useEffect(() => {
+-    active.current=selected; setHistory(null);setReply('');requestId.current=''; if(!selected)return;
+-    let cancelled=false;
+-    const refresh=()=>request<History>(`/whatsapp/conversations/${selected}`,{cache:'no-store'}).then(v=>{if(!cancelled)setHistory(v)}).catch(e=>{if(!cancelled)setError(e.message)});
+-    void refresh();const timer=setInterval(()=>{void refresh()},5000);return()=>{cancelled=true;clearInterval(timer)};
+-  },[request,selected]);
++    const refresh=()=>{if(!attendanceMutation.current&&listLoading.current===null)void loadList();};
++    refresh();const timer=setInterval(refresh,10000);
++    return()=>{listRequests.current.invalidate();listLoading.current=null;clearInterval(timer);};
++  },[loadList]);
++  useEffect(() => {
++    active.current=selected;historyRequests.current.invalidate();setHistory(null);setReply('');requestId.current='';if(!selected)return;
++    const refresh=()=>{if(attendanceMutation.current!==selected&&historyLoading.current?.cid!==selected)void loadHistory(selected);};
++    refresh();const timer=setInterval(refresh,5000);
++    return()=>{historyRequests.current.invalidate();historyLoading.current=null;clearInterval(timer);};
++  },[loadHistory,selected]);
+   async function save(e: FormEvent) {
+     e.preventDefault(); if(!settings||busy)return;setBusy(true);setError('');setNotice('');
+     try{setSettings(await request<Settings>('/whatsapp/settings',{method:'PATCH',body:JSON.stringify({enabled:settings.enabled,greeting:settings.greeting,deliveryText:settings.deliveryText,handoffText:settings.handoffText})}));setNotice('Configurações salvas.');}catch(e){setError(e instanceof Error?e.message:'Não foi possível salvar.')}finally{setBusy(false)}
+@@ -74,12 +101,13 @@
+   }
+   async function removeGreetingFile(fileId:string){if(busy)return;setBusy(true);setError('');setNotice('');try{const config=await request<GreetingConfig>(`/whatsapp/greeting-menu/files/${encodeURIComponent(fileId)}`,{method:'DELETE'});setSettings(current=>current?{...current,...config}:current);setNotice('Arquivo removido.');}catch(e){setError(e instanceof Error?e.message:'Falha ao remover.');}finally{setBusy(false);}}
+   async function send(e: FormEvent) {
+-    e.preventDefault();if(!reply.trim()||!selected||busy)return;const cid=selected;setBusy(true);setError('');setNotice('');
++    e.preventDefault();if(!reply.trim()||!selected||busy||attendanceMutation.current)return;const cid=selected;attendanceMutation.current=cid;historyRequests.current.invalidate();listRequests.current.invalidate();historyLoading.current=null;listLoading.current=null;setBusy(true);setError('');setNotice('');
+     if(!requestId.current)requestId.current=crypto.randomUUID();
+-    try{await request(`/whatsapp/conversations/${cid}/messages`,{method:'POST',body:JSON.stringify({text:reply,requestId:requestId.current})});if(active.current===cid){setReply('');requestId.current='';const result=await request<History>(`/whatsapp/conversations/${cid}`,{cache:'no-store'});if(active.current===cid){scrollState.current.follow=true;setHistory(result);}}await loadList();window.dispatchEvent(new Event('menu-flow:whatsapp-handoff-updated'));}catch(e){setError(e instanceof Error?e.message:'Não foi possível enviar.')}finally{setBusy(false)}
++    try{await request(`/whatsapp/conversations/${cid}/messages`,{method:'POST',body:JSON.stringify({text:reply,requestId:requestId.current})});if(active.current===cid){setReply('');requestId.current='';scrollState.current.follow=true;await loadHistory(cid);}await loadList();window.dispatchEvent(new Event('menu-flow:whatsapp-handoff-updated'));}catch(e){setError(e instanceof Error?e.message:'Não foi possível enviar.')}finally{attendanceMutation.current='';setBusy(false)}
+   }
+   async function mode(human:boolean) {
+-    const cid=selected;setBusy(true);setError('');try{await request(`/whatsapp/conversations/${cid}`,{method:'PATCH',body:JSON.stringify({human})});const result=await request<History>(`/whatsapp/conversations/${cid}`,{cache:'no-store'});if(active.current===cid)setHistory(result);await loadList();window.dispatchEvent(new Event('menu-flow:whatsapp-handoff-updated'));}catch(e){setError(e instanceof Error?e.message:'Falha ao alterar atendimento.')}finally{setBusy(false)}
++    if(!selected||busy||attendanceMutation.current)return;
++    const cid=selected;attendanceMutation.current=cid;historyRequests.current.invalidate();listRequests.current.invalidate();historyLoading.current=null;listLoading.current=null;setBusy(true);setError('');try{await request(`/whatsapp/conversations/${cid}`,{method:'PATCH',body:JSON.stringify({human})});if(active.current===cid)await loadHistory(cid);await loadList();window.dispatchEvent(new Event('menu-flow:whatsapp-handoff-updated'));}catch(e){setError(e instanceof Error?e.message:'Falha ao alterar atendimento.')}finally{attendanceMutation.current='';setBusy(false)}
+   }
+   const pending = list.filter(conversation => !conversation.sessionClosedAt && conversation.human && !conversation.optedOut && conversation.handoffRequestedAt).length;
+   const automatic = list.filter(conversation => !conversation.sessionClosedAt && !conversation.human && !conversation.optedOut).length;
+--- base/scripts/ia360/memory-model.cjs
++++ corrigido/scripts/ia360/memory-model.cjs
+@@ -68,6 +68,7 @@
+ class Query {
+  constructor(run){this.run=run;this.order=null;this.cap=null;this.offset=0;}
+  select(){return this;}
++ session(){return this;}
+  sort(order){this.order=order;return this;}
+  limit(cap){this.cap=cap;return this;}
+  skip(offset){this.offset=offset;return this;}
+@@ -76,7 +77,18 @@
+  then(yes,no){return this.exec().then(yes,no);}
+ }
+ class MemoryModel {
+- constructor(name, rows=[], options={}){this.name=name;this.rows=rows.map(copy);this.options=options;this.next=options.start||1;this.calls={};this.workMs=0;this.rebuild();}
++ constructor(name, rows=[], options={}){this.name=name;this.rows=rows.map(copy);this.options=options;this.next=options.start||1;this.calls={};this.workMs=0;this.rebuild();
++  // Offline support for transaction callers. Real isolation/concurrency is verified with MongoDB.
++  let tail=Promise.resolve();
++  this.db={transaction:async work=>{
++   const previous=tail;let release;tail=new Promise(resolve=>{release=resolve;});await previous;
++   const snapshots=new Map();
++   const session={remember:model=>{if(!snapshots.has(model))snapshots.set(model,{rows:copy(model.rows),next:model.next});}};
++   try{return await work(session);}
++   catch(error){for(const [model,snapshot]of snapshots){model.rows=snapshot.rows;model.next=snapshot.next;model.rebuild();}throw error;}
++   finally{release();}
++  }};
++ }
+  rebuild(){this.maps={};for(const key of ['_id','key','restaurantId','conversationId','phoneNumberId']){const index=new Map();for(const row of this.rows){const value=String(scalar(row[key]));if(!index.has(value))index.set(value,new Set());index.get(value).add(row);}this.maps[key]=index;}}
+  record(operation,work){const start=performance.now();try{this.calls[operation]=(this.calls[operation]||0)+1;return work();}finally{this.workMs+=performance.now()-start;}}
+  candidates(filter){let best=this.rows;for(const key of Object.keys(this.maps)){const value=filter?.[key];if(value==null||typeof value==='object'&&!value.toHexString)continue;const subset=this.maps[key].get(String(scalar(value)));if(!subset)return [];if(subset.size<best.length)best=[...subset];}return best;}
+@@ -86,11 +98,11 @@
+  async exists(filter={}){return this.record('exists',()=>this.candidates(filter).some(r=>matches(r,filter)));}
+  async countDocuments(filter={}){return this.record('countDocuments',()=>this.candidates(filter).filter(r=>matches(r,filter)).length);}
+  async distinct(key,filter={}){return this.record('distinct',()=>[...new Set(this.candidates(filter).filter(r=>matches(r,filter)).map(r=>pathValue(r,key)))]);}
+- create(value){return Promise.resolve(this.record('create',()=>this.insert(value)));}
++ create(value,options={}){options.session?.remember?.(this);return Promise.resolve(this.record('create',()=>Array.isArray(value)?value.map(row=>this.insert(row)):this.insert(value)));}
+  insert(value){const row={...copy(this.options.defaults||{}),...copy(value)};if(!row._id)row._id=(this.next++).toString(16).padStart(24,'0');if(!row.createdAt)row.createdAt=new Date();if(!row.updatedAt)row.updatedAt=new Date();for(const keys of this.options.unique||[]){if(this.rows.some(r=>keys.every(k=>eq(r[k],row[k]))))throw Object.assign(new Error('duplicate fixture key'),{code:11000});}this.rows.push(row);this.indexInsert(row);return copy(row);}
+  indexInsert(row){for(const [key,index]of Object.entries(this.maps)){const value=String(scalar(row[key]));if(!index.has(value))index.set(value,new Set());index.get(value).add(row);}}
+  refreshIndex(row,before){for(const [key,index]of Object.entries(this.maps)){const value=String(scalar(row[key]));const prior=String(scalar(before[key]));if(value!==prior){index.get(prior)?.delete(row);if(!index.has(value))index.set(value,new Set());index.get(value).add(row);}}}
+- updateOne(filter,update,options={}){return Promise.resolve(this.record('updateOne',()=>this.update(filter,update,options)));}
++ updateOne(filter,update,options={}){options.session?.remember?.(this);return Promise.resolve(this.record('updateOne',()=>this.update(filter,update,options)));}
+  update(filter,update,options={},returnRow=false){let row=this.candidates(filter).find(r=>matches(r,filter));let inserted=false;if(!row&&options.upsert){const seed=Object.fromEntries(Object.entries(filter).filter(([k,v])=>!k.startsWith('$')&&(v==null||typeof v!=='object'||v.toHexString)));apply(seed,update,true);const insertedRow=this.insert(seed);row=this.maps._id.get(String(insertedRow._id)).values().next().value;inserted=true;}
+  if(!row)return returnRow?null:{matchedCount:0,modifiedCount:0,upsertedCount:0};const before={...row};if(!inserted)apply(row,update,false);if(options.timestamps!==false)row.updatedAt=new Date();this.refreshIndex(row,before);return returnRow?row:{matchedCount:inserted?0:1,modifiedCount:inserted?0:1,upsertedCount:inserted?1:0,upsertedId:inserted?row._id:undefined};}
+  findOneAndUpdate(filter,update,options={}){return new Query(()=>this.record('findOneAndUpdate',()=>this.update(filter,update,options,true)));}

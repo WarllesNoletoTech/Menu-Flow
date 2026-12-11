@@ -1,0 +1,600 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: an interrogative acknowledgement never authorizes an existing proposal
+ok 1 - an interrogative acknowledgement never authorizes an existing proposal
+  ---
+  duration_ms: 3.820925
+  type: 'test'
+  ...
+# Subtest: a question about a numbered option or flavor is not a selection
+ok 2 - a question about a numbered option or flavor is not a selection
+  ---
+  duration_ms: 3.766223
+  type: 'test'
+  ...
+# Subtest: destructive exact cart edits treat both supported question marks consistently
+ok 3 - destructive exact cart edits treat both supported question marks consistently
+  ---
+  duration_ms: 1.86528
+  type: 'test'
+  ...
+# Subtest: questions cannot grant or revoke history permission
+ok 4 - questions cannot grant or revoke history permission
+  ---
+  duration_ms: 1.582893
+  type: 'test'
+  ...
+# Subtest: questions cannot accept an offer or silently repeat a historical purchase
+ok 5 - questions cannot accept an offer or silently repeat a historical purchase
+  ---
+  duration_ms: 1.149378
+  type: 'test'
+  ...
+# Subtest: a short question is a burst barrier and never absorbs the next independent choice
+ok 6 - a short question is a burst barrier and never absorbs the next independent choice
+  ---
+  duration_ms: 8.89851
+  type: 'test'
+  ...
+# (node:13) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC10.1 limits config to safe range and rotates tenants
+ok 7 - RC10.1 limits config to safe range and rotates tenants
+  ---
+  duration_ms: 1.56125
+  type: 'test'
+  ...
+# Subtest: RC10.1 parallel queue bounds active tasks, handles rejection and waits for all
+ok 8 - RC10.1 parallel queue bounds active tasks, handles rejection and waits for all
+  ---
+  duration_ms: 5.088722
+  type: 'test'
+  ...
+# Subtest: RC10.1 timer can schedule a fast tenant again while a slow one is still active
+ok 9 - RC10.1 timer can schedule a fast tenant again while a slow one is still active
+  ---
+  duration_ms: 3.022368
+  type: 'test'
+  ...
+# Subtest: RC10.1 tenant reservation is held until all conversation tasks settle
+ok 10 - RC10.1 tenant reservation is held until all conversation tasks settle
+  ---
+  duration_ms: 2.752751
+  type: 'test'
+  ...
+# Subtest: RC10.1 unavailable tenant lease never starts conversation processing
+ok 11 - RC10.1 unavailable tenant lease never starts conversation processing
+  ---
+  duration_ms: 0.467066
+  type: 'test'
+  ...
+# Subtest: RC10.1 queued reply is processed before a later customer choice
+ok 12 - RC10.1 queued reply is processed before a later customer choice
+  ---
+  duration_ms: 3.04332
+  type: 'test'
+  ...
+# Subtest: RC10.1 STOP retains priority over a queued bot reply
+ok 13 - RC10.1 STOP retains priority over a queued bot reply
+  ---
+  duration_ms: 0.976977
+  type: 'test'
+  ...
+# Subtest: RC10.1 interruption before processing uses recovery message, never reinterprets input
+ok 14 - RC10.1 interruption before processing uses recovery message, never reinterprets input
+  ---
+  duration_ms: 1.227946
+  type: 'test'
+  ...
+# Subtest: RC10.1 writes journal before outbound insert; restarts recover exact reply
+ok 15 - RC10.1 writes journal before outbound insert; restarts recover exact reply
+  ---
+  duration_ms: 1.191401
+  type: 'test'
+  ...
+# Subtest: RC10.1 existing durable outbound is never duplicated after crash
+ok 16 - RC10.1 existing durable outbound is never duplicated after crash
+  ---
+  duration_ms: 0.775833
+  type: 'test'
+  ...
+# Subtest: RC10.1 recovery honors a human takeover, no stale bot reply
+ok 17 - RC10.1 recovery honors a human takeover, no stale bot reply
+  ---
+  duration_ms: 0.643793
+  type: 'test'
+  ...
+# Subtest: RC10.1 forged cross-tenant journal cannot be materialized
+ok 18 - RC10.1 forged cross-tenant journal cannot be materialized
+  ---
+  duration_ms: 0.424372
+  type: 'test'
+  ...
+# Subtest: RC10.1 recovery respects interrupted opt-out
+ok 19 - RC10.1 recovery respects interrupted opt-out
+  ---
+  duration_ms: 0.519255
+  type: 'test'
+  ...
+# Subtest: RC10.1 durable handoff intent is restored after crash
+ok 20 - RC10.1 durable handoff intent is restored after crash
+  ---
+  duration_ms: 0.891047
+  type: 'test'
+  ...
+# Subtest: RC10.1 retry backoff blocks a later turn and does not call AI
+ok 21 - RC10.1 retry backoff blocks a later turn and does not call AI
+  ---
+  duration_ms: 0.225681
+  type: 'test'
+  ...
+# Subtest: RC10.1 lost lease stops turn before processing
+ok 22 - RC10.1 lost lease stops turn before processing
+  ---
+  duration_ms: 0.163657
+  type: 'test'
+  ...
+# Subtest: RC10.1 interruption after execution starts backoffs and does not execute twice
+ok 23 - RC10.1 interruption after execution starts backoffs and does not execute twice
+  ---
+  duration_ms: 0.559366
+  type: 'test'
+  ...
+# Subtest: RC10.1 journaled messages are excluded from new bursts
+ok 24 - RC10.1 journaled messages are excluded from new bursts
+  ---
+  duration_ms: 5.678794
+  type: 'test'
+  ...
+# Subtest: RC10.1 recovery-only AI entry point uses original draft, never calls checkout creation
+ok 25 - RC10.1 recovery-only AI entry point uses original draft, never calls checkout creation
+  ---
+  duration_ms: 0.405723
+  type: 'test'
+  ...
+# Subtest: RC10.1 fast conversation sends its queued reply without waiting for slow sibling
+ok 26 - RC10.1 fast conversation sends its queued reply without waiting for slow sibling
+  ---
+  duration_ms: 3.376723
+  type: 'test'
+  ...
+# Subtest: RC10.5 interrupted MENU resumes opted-out automatic conversation without replay
+ok 27 - RC10.5 interrupted MENU resumes opted-out automatic conversation without replay
+  ---
+  duration_ms: 1.372574
+  type: 'test'
+  ...
+# Subtest: RC10.5 interrupted MENU never overrides a human takeover
+ok 28 - RC10.5 interrupted MENU never overrides a human takeover
+  ---
+  duration_ms: 0.350269
+  type: 'test'
+  ...
+# Subtest: RC10.5 interrupted MENU never re-enables a disabled connection
+ok 29 - RC10.5 interrupted MENU never re-enables a disabled connection
+  ---
+  duration_ms: 0.238871
+  type: 'test'
+  ...
+# Subtest: RC10.5 interrupted MENU with stored reply preserves exact reply and resumes
+ok 30 - RC10.5 interrupted MENU with stored reply preserves exact reply and resumes
+  ---
+  duration_ms: 0.33041
+  type: 'test'
+  ...
+# (node:19) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: default, opt-out, and bounded configuration
+ok 31 - default, opt-out, and bounded configuration
+  ---
+  duration_ms: 1.157099
+  type: 'test'
+  ...
+# Subtest: fragmented order is selected as a single turn after quiet interval
+ok 32 - fragmented order is selected as a single turn after quiet interval
+  ---
+  duration_ms: 8.258403
+  type: 'test'
+  ...
+# Subtest: wait for more messages during the quiet interval
+ok 33 - wait for more messages during the quiet interval
+  ---
+  duration_ms: 0.419164
+  type: 'test'
+  ...
+# Subtest: window never extends indefinitely
+ok 34 - window never extends indefinitely
+  ---
+  duration_ms: 0.434286
+  type: 'test'
+  ...
+# Subtest: max message count is enforced
+ok 35 - max message count is enforced
+  ---
+  duration_ms: 0.281966
+  type: 'test'
+  ...
+# Subtest: max characters are enforced without truncating original texts
+ok 36 - max characters are enforced without truncating original texts
+  ---
+  duration_ms: 0.347856
+  type: 'test'
+  ...
+# Subtest: late/out-of-order Meta message stops grouping
+ok 37 - late/out-of-order Meta message stops grouping
+  ---
+  duration_ms: 0.254826
+  type: 'test'
+  ...
+# Subtest: legacy pending messages without native text metadata do not merge
+ok 38 - legacy pending messages without native text metadata do not merge
+  ---
+  duration_ms: 0.09254
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: sim
+ok 39 - critical or independent turn stays separate: sim
+  ---
+  duration_ms: 0.401917
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: pode mandar
+ok 40 - critical or independent turn stays separate: pode mandar
+  ---
+  duration_ms: 0.440887
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: confirmar A1B2C3D4
+ok 41 - critical or independent turn stays separate: confirmar A1B2C3D4
+  ---
+  duration_ms: 0.203588
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: pode fechar
+ok 42 - critical or independent turn stays separate: pode fechar
+  ---
+  duration_ms: 0.103196
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: fechar pedido
+ok 43 - critical or independent turn stays separate: fechar pedido
+  ---
+  duration_ms: 0.118909
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: não quero mais
+ok 44 - critical or independent turn stays separate: não quero mais
+  ---
+  duration_ms: 0.22479
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: desisti
+ok 45 - critical or independent turn stays separate: desisti
+  ---
+  duration_ms: 0.126231
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: não
+ok 46 - critical or independent turn stays separate: não
+  ---
+  duration_ms: 0.120562
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: 2
+ok 47 - critical or independent turn stays separate: 2
+  ---
+  duration_ms: 0.159692
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: 1 e 2
+ok 48 - critical or independent turn stays separate: 1 e 2
+  ---
+  duration_ms: 0.117147
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: parar
+ok 49 - critical or independent turn stays separate: parar
+  ---
+  duration_ms: 0.102104
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: SAIR
+ok 50 - critical or independent turn stays separate: SAIR
+  ---
+  duration_ms: 0.098579
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: menu
+ok 51 - critical or independent turn stays separate: menu
+  ---
+  duration_ms: 0.141184
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: atendente
+ok 52 - critical or independent turn stays separate: atendente
+  ---
+  duration_ms: 0.089996
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: qro falar com gerente pfv
+ok 53 - critical or independent turn stays separate: qro falar com gerente pfv
+  ---
+  duration_ms: 0.139951
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: esqueça meus dados
+ok 54 - critical or independent turn stays separate: esqueça meus dados
+  ---
+  duration_ms: 0.19206
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: pode lembrar meus pedidos
+ok 55 - critical or independent turn stays separate: pode lembrar meus pedidos
+  ---
+  duration_ms: 0.09223
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: Pix pfv
+ok 56 - critical or independent turn stays separate: Pix pfv
+  ---
+  duration_ms: 0.135865
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: pagamento dinheiro
+ok 57 - critical or independent turn stays separate: pagamento dinheiro
+  ---
+  duration_ms: 0.112239
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: entrega
+ok 58 - critical or independent turn stays separate: entrega
+  ---
+  duration_ms: 0.143067
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: retirada
+ok 59 - critical or independent turn stays separate: retirada
+  ---
+  duration_ms: 0.099531
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: sem troco
+ok 60 - critical or independent turn stays separate: sem troco
+  ---
+  duration_ms: 0.106531
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: Rua A, 12
+ok 61 - critical or independent turn stays separate: Rua A, 12
+  ---
+  duration_ms: 0.104047
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: bairro Centro
+ok 62 - critical or independent turn stays separate: bairro Centro
+  ---
+  duration_ms: 0.09905
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: https://maps.google.com/?q=1,2
+ok 63 - critical or independent turn stays separate: https://maps.google.com/?q=1,2
+  ---
+  duration_ms: 0.064046
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: quais sabores?
+ok 64 - critical or independent turn stays separate: quais sabores?
+  ---
+  duration_ms: 0.065509
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: Quanto custa?
+ok 65 - critical or independent turn stays separate: Quanto custa?
+  ---
+  duration_ms: 0.114313
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: já volto
+ok 66 - critical or independent turn stays separate: já volto
+  ---
+  duration_ms: 0.146671
+  type: 'test'
+  ...
+# Subtest: critical or independent turn stays separate: obg
+ok 67 - critical or independent turn stays separate: obg
+  ---
+  duration_ms: 0.110758
+  type: 'test'
+  ...
+# Subtest: media and queue barrier audio
+ok 68 - media and queue barrier audio
+  ---
+  duration_ms: 0.069135
+  type: 'test'
+  ...
+# Subtest: media and queue barrier native location
+ok 69 - media and queue barrier native location
+  ---
+  duration_ms: 0.033701
+  type: 'test'
+  ...
+# Subtest: media and queue barrier outbound
+ok 70 - media and queue barrier outbound
+  ---
+  duration_ms: 0.030325
+  type: 'test'
+  ...
+# Subtest: media and queue barrier already consumed
+ok 71 - media and queue barrier already consumed
+  ---
+  duration_ms: 0.029464
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: confirm
+ok 72 - checkout stage is not batched: confirm
+  ---
+  duration_ms: 0.1457
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: address
+ok 73 - checkout stage is not batched: address
+  ---
+  duration_ms: 0.041323
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: payment
+ok 74 - checkout stage is not batched: payment
+  ---
+  duration_ms: 0.034522
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: change
+ok 75 - checkout stage is not batched: change
+  ---
+  duration_ms: 0.029064
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: location
+ok 76 - checkout stage is not batched: location
+  ---
+  duration_ms: 0.028072
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: name
+ok 77 - checkout stage is not batched: name
+  ---
+  duration_ms: 0.027492
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: fulfillment
+ok 78 - checkout stage is not batched: fulfillment
+  ---
+  duration_ms: 0.029054
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: offer
+ok 79 - checkout stage is not batched: offer
+  ---
+  duration_ms: 0.028533
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: memoryAddress
+ok 80 - checkout stage is not batched: memoryAddress
+  ---
+  duration_ms: 0.031147
+  type: 'test'
+  ...
+# Subtest: checkout stage is not batched: historyChoice
+ok 81 - checkout stage is not batched: historyChoice
+  ---
+  duration_ms: 0.035785
+  type: 'test'
+  ...
+# Subtest: pending quote, confirmation, proposal, and offer always prevent grouping
+ok 82 - pending quote, confirmation, proposal, and offer always prevent grouping
+  ---
+  duration_ms: 0.144198
+  type: 'test'
+  ...
+# Subtest: snapshot is allow-listed, no customer PII, addresses, links, notes or raw history
+ok 83 - snapshot is allow-listed, no customer PII, addresses, links, notes or raw history
+  ---
+  duration_ms: 1.114815
+  type: 'test'
+  ...
+# Subtest: memory removes consecutive duplicate snapshots and caps size and number
+ok 84 - memory removes consecutive duplicate snapshots and caps size and number
+  ---
+  duration_ms: 0.560858
+  type: 'test'
+  ...
+# Subtest: malformed stored history is sanitized and bounded
+ok 85 - malformed stored history is sanitized and bounded
+  ---
+  duration_ms: 0.223578
+  type: 'test'
+  ...
+# Subtest: worker persists immutable membership, original text and identifiers preserved; consumes only same tenant/conversation
+ok 86 - worker persists immutable membership, original text and identifiers preserved; consumes only same tenant/conversation
+  ---
+  duration_ms: 1.275158
+  type: 'test'
+  ...
+# Subtest: worker restart resumes exact persisted membership and excludes later message
+ok 87 - worker restart resumes exact persisted membership and excludes later message
+  ---
+  duration_ms: 0.58875
+  type: 'test'
+  ...
+# Subtest: partly consumed persisted batch resumes remaining members after restart
+ok 88 - partly consumed persisted batch resumes remaining members after restart
+  ---
+  duration_ms: 0.25798
+  type: 'test'
+  ...
+# Subtest: worker with incomplete claimed group fails closed instead of sending partial order
+ok 89 - worker with incomplete claimed group fails closed instead of sending partial order
+  ---
+  duration_ms: 0.634118
+  type: 'test'
+  ...
+# Subtest: already claimed fragment cannot become another AI request
+ok 90 - already claimed fragment cannot become another AI request
+  ---
+  duration_ms: 0.159552
+  type: 'test'
+  ...
+# Subtest: worker does not group when ineligible: {"human":true}
+ok 91 - worker does not group when ineligible: {"human":true}
+  ---
+  duration_ms: 0.243578
+  type: 'test'
+  ...
+# Subtest: worker does not group when ineligible: {"optedOut":true}
+ok 92 - worker does not group when ineligible: {"optedOut":true}
+  ---
+  duration_ms: 0.142045
+  type: 'test'
+  ...
+# Subtest: worker does not group when ineligible: {"sessionClosedAt":"2026-12-11T03:54:40.008Z"}
+ok 93 - worker does not group when ineligible: {"sessionClosedAt":"2026-12-11T03:54:40.008Z"}
+  ---
+  duration_ms: 0.128945
+  type: 'test'
+  ...
+# Subtest: worker does not group when ineligible: {"aiDraft":{"stage":"confirm"}}
+ok 94 - worker does not group when ineligible: {"aiDraft":{"stage":"confirm"}}
+  ---
+  duration_ms: 0.13258
+  type: 'test'
+  ...
+# Subtest: worker does not group when ineligible: {"phoneNumberId":"other"}
+ok 95 - worker does not group when ineligible: {"phoneNumberId":"other"}
+  ---
+  duration_ms: 0.122955
+  type: 'test'
+  ...
+# Subtest: AI disabled retains conventional queue
+ok 96 - AI disabled retains conventional queue
+  ---
+  duration_ms: 0.271761
+  type: 'test'
+  ...
+# Subtest: RC10 never batches a message during a pending operational proposal
+ok 97 - RC10 never batches a message during a pending operational proposal
+  ---
+  duration_ms: 0.077477
+  type: 'test'
+  ...
+1..97
+# tests 97
+# suites 0
+# pass 97
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2002.312258

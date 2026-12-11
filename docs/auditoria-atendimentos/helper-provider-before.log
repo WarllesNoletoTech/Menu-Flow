@@ -1,0 +1,209 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: an interrogative acknowledgement never authorizes an existing proposal
+not ok 1 - an interrogative acknowledgement never authorizes an existing proposal
+  ---
+  duration_ms: 3.931098
+  type: 'test'
+  location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-safety.test.js:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    sim?
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-safety.test.js:15:164)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+  ...
+# Subtest: a question about a numbered option or flavor is not a selection
+not ok 2 - a question about a numbered option or flavor is not a selection
+  ---
+  duration_ms: 1.777756
+  type: 'test'
+  location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-safety.test.js:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    1?
+    + actual - expected
+    
+    + [
+    +   1
+    + ]
+    - null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual:
+    0: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-safety.test.js:20:84)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: destructive exact cart edits treat both supported question marks consistently
+not ok 3 - destructive exact cart edits treat both supported question marks consistently
+  ---
+  duration_ms: 4.873491
+  type: 'test'
+  location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-safety.test.js:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    tira Coca-Cola 1 Litro？
+    + actual - expected
+    
+    + {
+    +   index: 0,
+    +   replacement: null
+    + }
+    - null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual:
+    index: 0
+    replacement: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-safety.test.js:28:121)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: questions cannot grant or revoke history permission
+not ok 4 - questions cannot grant or revoke history permission
+  ---
+  duration_ms: 0.580077
+  type: 'test'
+  location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-safety.test.js:32:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ativar memória?
+    
+    'ALLOW' !== null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual: 'ALLOW'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-safety.test.js:33:142)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: questions cannot accept an offer or silently repeat a historical purchase
+not ok 5 - questions cannot accept an offer or silently repeat a historical purchase
+  ---
+  duration_ms: 0.605174
+  type: 'test'
+  location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-safety.test.js:38:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    sim?
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-interpretation-safety.test.js:39:69)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# (node:13) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 429 headers persist cooldown even when the body times out; the next request makes no HTTP attempt
+not ok 6 - 429 headers persist cooldown even when the body times out; the next request makes no HTTP attempt
+  ---
+  duration_ms: 33.799833
+  type: 'test'
+  location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-provider-http-errors.test.js:20:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-provider-http-errors.test.js:27:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: caller cancellation after 503 headers preserves the observed cooldown and releases capacity
+not ok 7 - caller cancellation after 503 headers preserves the observed cooldown and releases capacity
+  ---
+  duration_ms: 301.128412
+  type: 'test'
+  location: '/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-provider-http-errors.test.js:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    TimeoutError: The operation was aborted due to timeout
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main/Menu-Flow-backend/test/whatsapp-provider-http-errors.test.js:42:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a broken 429 JSON body retains status and cooldown without an automatic retry
+ok 8 - a broken 429 JSON body retains status and cooldown without an automatic retry
+  ---
+  duration_ms: 2.657724
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 1
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 512.644012

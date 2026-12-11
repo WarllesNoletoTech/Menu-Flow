@@ -1,0 +1,130 @@
+{
+  "date_local": "2026-12-11",
+  "timezone": "America/Sao_Paulo",
+  "status": "local_validation_passed_production_deployment_pending",
+  "input_filename": "Menu-Flow-IA-360-correcao-travamento-e-latencia.zip",
+  "input_sha256": "59fd811d5a14b3e95b8662214e3fc0e0a8de9cd9c4c890a3c720da10dd1c8164",
+  "runtime": {
+    "node": "22.24.0",
+    "npm": "10.9.9",
+    "mongodb": "7.0.16",
+    "topology": "disposable local single-node replica set"
+  },
+  "typecheck": "passed",
+  "backend_build": "passed",
+  "frontend_build": "passed",
+  "suite": [
+    {
+      "tests": 2154,
+      "suites": 9,
+      "pass": 2154,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 13343.956589
+    },
+    {
+      "tests": 57,
+      "suites": 0,
+      "pass": 57,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 245.24223
+    },
+    {
+      "tests": 88,
+      "suites": 0,
+      "pass": 88,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 1050.10257
+    }
+  ],
+  "total_pass": 2299,
+  "total_fail": 0,
+  "total_skipped": 0,
+  "new_regression_tests": 43,
+  "previous_total_tests": 2256,
+  "unchanged_validation_input_files": 485,
+  "dependencies_changed": false,
+  "data_migration_required": false,
+  "production_deployed_by_assistant": false,
+  "real_whatsapp_messages_sent": false,
+  "live_model_calls": false,
+  "production_latency_measured": false,
+  "new_evidence": {
+    "cash_regressions": {
+      "before_failed": 4,
+      "real_orders_service": true,
+      "real_mongo": true
+    },
+    "manual_replay_regressions": {
+      "before_failed": 6,
+      "before_passed_controls": 2,
+      "final_passed": 8,
+      "real_transactions": true
+    },
+    "worker_controls_regressions": {
+      "final_passed": 9,
+      "two_worker_instances": true,
+      "real_mongo": true
+    },
+    "question_state_corpus": {
+      "cases": 20,
+      "mutated_before": 20,
+      "mutated_after": 0,
+      "real_mongo": true,
+      "simulated_provider": true,
+      "simulated_checkout_boundary": true,
+      "is_model_accuracy_benchmark": false
+    },
+    "burst_question_regression": {
+      "raw_question_marks": [
+        "?",
+        "？"
+      ],
+      "questions_kept_separate": true,
+      "ordinary_fragments_still_grouped": true
+    },
+    "frontend_polling": {
+      "reviewed": true,
+      "typechecked": true,
+      "build_passed": true,
+      "authenticated_browser_tested": false
+    }
+  },
+  "queue_benchmark": {
+    "cases": 7,
+    "real_local_mongo": true,
+    "native_timers": true,
+    "ai_transport_simulated": true,
+    "meta_transport_simulated": true,
+    "configuration": {
+      "tenants": 3,
+      "conversationsPerTenant": 4,
+      "burstMs": 1800,
+      "slowAiMs": 5000,
+      "fastAiMs": 25,
+      "metaMs": 10,
+      "scheduler": "native wake + 2000ms interval"
+    },
+    "worker_sha256": "a10a4b15ddd815219724821eca7bb89b9f250c0baf2c30ca37855e1dc95cc288",
+    "turn_context_sha256": "d8694c607d9792fbf3915d7ff3de5ecad7e3f0cda41c23a26caf9f5607a8e4cc",
+    "pending": 0,
+    "failed_or_unknown": 0,
+    "duplicate_execution": 0,
+    "duplicate_keys": 0,
+    "samples_per_case": 1,
+    "mongo_command_counts_include_observer_queries": true
+  },
+  "remaining_validation": [
+    "Publish backend and frontend.",
+    "Validate the real test conversation and a single confirmed order after publication.",
+    "Measure live provider latency and model conversation quality on representative cases."
+  ]
+}

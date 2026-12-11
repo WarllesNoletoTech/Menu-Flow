@@ -1,0 +1,125 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"t":{"$date":"2026-12-11T03:51:29.027Z"},"s":"I",  "c":"CONTROL",  "id":5760901, "ctx":"main","msg":"Applied --setParameter options","attr":{"serverParameters":{"diagnosticDataCollectionEnabled":{"default":true,"value":false}}}}
+PHASE1: isolated MongoDB 7.0.16, replica set phase1rs, Node v22.24.0.
+(node:97) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:104) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: checkout projection requires an explicit boolean for the cash-change answer
+ok 1 - checkout projection requires an explicit boolean for the cash-change answer
+  ---
+  duration_ms: 0.962864
+  type: 'test'
+  ...
+# Subtest: commercial cash decisions survive real Mixed persistence and checkout
+    # Subtest: unanswered null survives resumo; simple yes asks amount locally and only a valid amount permits confirmation
+    ok 1 - unanswered null survives resumo; simple yes asks amount locally and only a valid amount permits confirmation
+      ---
+      duration_ms: 282.386695
+      type: 'test'
+      ...
+    # Subtest: insufficient cash cannot turn into no change through resumo; explicit sem troco remains valid
+    ok 2 - insufficient cash cannot turn into no change through resumo; explicit sem troco remains valid
+      ---
+      duration_ms: 149.716073
+      type: 'test'
+      ...
+    # Subtest: an old quote whose cash choice was never answered is reopened before any order claim
+    ok 3 - an old quote whose cash choice was never answered is reopened before any order claim
+      ---
+      duration_ms: 71.54561
+      type: 'test'
+      ...
+    1..3
+ok 2 - commercial cash decisions survive real Mixed persistence and checkout
+  ---
+  duration_ms: 750.578256
+  type: 'suite'
+  ...
+# (node:105) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: interrogative language cannot mutate persisted commerce state or history consent
+    # Subtest: interrogative confirmation preserves the exact cart edit proposal
+    ok 1 - interrogative confirmation preserves the exact cart edit proposal
+      ---
+      duration_ms: 180.061085
+      type: 'test'
+      ...
+    # Subtest: questions about fulfillment and payment preserve prior choices
+    ok 2 - questions about fulfillment and payment preserve prior choices
+      ---
+      duration_ms: 190.30129
+      type: 'test'
+      ...
+    # Subtest: questions about a named flavor and optional border do not complete a line
+    ok 3 - questions about a named flavor and optional border do not complete a line
+      ---
+      duration_ms: 80.269159
+      type: 'test'
+      ...
+    # Subtest: interrogative product offer acceptance cannot add the product
+    ok 4 - interrogative product offer acceptance cannot add the product
+      ---
+      duration_ms: 31.787372
+      type: 'test'
+      ...
+    # Subtest: questions about cancellation or a new order do not erase the cart
+    ok 5 - questions about cancellation or a new order do not erase the cart
+      ---
+      duration_ms: 107.776954
+      type: 'test'
+      ...
+    # Subtest: question about reusing an address does not apply historical personal data
+    ok 6 - question about reusing an address does not apply historical personal data
+      ---
+      duration_ms: 54.447859
+      type: 'test'
+      ...
+    # Subtest: interrogative memory enablement does not override the persisted objection
+    ok 7 - interrogative memory enablement does not override the persisted objection
+      ---
+      duration_ms: 31.598111
+      type: 'test'
+      ...
+    # Subtest: interrogative history reference cannot silently restore a cart
+    ok 8 - interrogative history reference cannot silently restore a cart
+      ---
+      duration_ms: 123.82849
+      type: 'test'
+      ...
+    # Subtest: clear non-interrogative choices still advance their intended stages
+    ok 9 - clear non-interrogative choices still advance their intended stages
+      ---
+      duration_ms: 130.138695
+      type: 'test'
+      ...
+    # Subtest: polite add/edit requests with question marks produce reviewable proposals
+    ok 10 - polite add/edit requests with question marks produce reviewable proposals
+      ---
+      duration_ms: 97.778985
+      type: 'test'
+      ...
+    # Subtest: polite addon request proposes the current group; a later yes applies it once
+    ok 11 - polite addon request proposes the current group; a later yes applies it once
+      ---
+      duration_ms: 72.431464
+      type: 'test'
+      ...
+    1..11
+ok 3 - interrogative language cannot mutate persisted commerce state or history consent
+  ---
+  duration_ms: 1466.518831
+  type: 'test'
+  ...
+1..3
+# tests 16
+# suites 1
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3384.607026
+PHASE1: validation exited with code 0, signal none.

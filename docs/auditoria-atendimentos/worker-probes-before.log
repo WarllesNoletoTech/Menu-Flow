@@ -1,0 +1,10 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"t":{"$date":"2026-12-11T03:42:01.208Z"},"s":"I",  "c":"CONTROL",  "id":5760901, "ctx":"main","msg":"Applied --setParameter options","attr":{"serverParameters":{"diagnosticDataCollectionEnabled":{"default":true,"value":false}}}}
+PHASE1: isolated MongoDB 7.0.16, replica set phase1rs, Node v22.24.0.
+(node:98) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"case":"interrupted-handoff-before-reply-journal","human":false,"handoffRequested":false,"inputStatus":"received","outControl":"","outText":"Houve uma interrupção no atendimento. Vou manter os dados registrados. Antes de repetir um pedido, podemos conferir seu carrinho ou o status do último pedido. Como prefere continuar?","aiCalls":["recovery"],"sends":1}
+{"case":"manual-behind-obsolete-bot-out-backoff","human":true,"sends":0,"rows":[{"_id":"6b1b710a9eccdd4906e7538e","direction":"OUT","status":"pending","source":"AI"},{"_id":"6b1b710ac54ac1ce8f6b1ed0","direction":"OUT","source":"MANUAL","status":"pending"}]}
+{"case":"operator-resume-during-handoff-journal","humanAfterExplicitResume":true,"automationRevision":1,"handoffRequested":true,"outStatus":"cancelled","sends":0,"aiCalls":[]}
+PHASE1: validation exited with code 0, signal none.
