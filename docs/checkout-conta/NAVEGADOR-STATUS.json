@@ -1,0 +1,8 @@
+{
+  "status": "blocked_before_browser_launch",
+  "executed_scenarios": 0,
+  "planned_scenarios": 9,
+  "playwright_script_syntax_checked": true,
+  "reason": "Chromium launcher exists but browser executable is absent; browser installation returned HTTP 403.",
+  "not_counted_as_passed_tests": true
+}

@@ -1,0 +1,69 @@
+{
+  "date_local": "2026-12-11",
+  "timezone": "America/Sao_Paulo",
+  "status": "code_build_unit_and_http_mongo_tests_passed_production_deployment_pending",
+  "input_filename": "Menu-Flow-IA-360-auditoria-ia-atendimentos.zip",
+  "input_sha256": "67b917e26fe59e73f05e5cf27cc579887f11c747581f9d0a239efebd2365f103",
+  "runtime": {
+    "node": "22.24.0",
+    "npm": "10.9.9",
+    "mongodb": "7.0.16",
+    "topology": "disposable local single-node replica set"
+  },
+  "typecheck": "passed",
+  "backend_build": "passed",
+  "frontend_build": "passed",
+  "suite": [
+    {
+      "tests": 2185,
+      "suites": 9,
+      "pass": 2185,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 14341.198499
+    },
+    {
+      "tests": 70,
+      "suites": 0,
+      "pass": 70,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 247.013812
+    },
+    {
+      "tests": 88,
+      "suites": 0,
+      "pass": 88,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 976.763772
+    }
+  ],
+  "total_pass": 2343,
+  "total_fail": 0,
+  "total_skipped_in_executed_suite": 0,
+  "previous_total_tests": 2299,
+  "new_tests_in_executed_suite": 44,
+  "unchanged_validation_input_files": 491,
+  "browser_validation": {
+    "status": "blocked_before_browser_launch",
+    "executed_scenarios": 0,
+    "planned_scenarios": 9,
+    "playwright_script_syntax_checked": true,
+    "reason": "Chromium launcher exists but browser executable is absent; browser installation returned HTTP 403.",
+    "not_counted_as_passed_tests": true
+  },
+  "real_http_auth_and_mongodb_transactions": true,
+  "dependencies_changed": false,
+  "data_migration_required": false,
+  "production_deployed_by_assistant": false,
+  "real_whatsapp_messages_sent": false,
+  "live_model_calls": false,
+  "real_printer_or_rappidex_calls": false
+}

@@ -1,0 +1,54 @@
+{
+  "evidence": "backend-address-crud-final.tap",
+  "source": "Menu-Flow-backend/test/customer-addresses.integration.test.js",
+  "runtime": "Node 22.24.0; real local MongoDB 7.0.16 replica set; real Nest HTTP/JWT/DTO",
+  "tests": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+  },
+  "observationsVerifiedByAssertions": [
+    {
+      "scenario": "8 concurrent equivalent POST requests",
+      "requests": 8,
+      "storedAddresses": 1,
+      "primaryAddresses": 1
+    },
+    {
+      "scenario": "8 concurrent distinct POST requests",
+      "requests": 8,
+      "storedAddresses": 8,
+      "primaryAddresses": 1
+    },
+    {
+      "scenario": "PATCH second address plus DELETE first address",
+      "operations": 2,
+      "successfulOperations": 2,
+      "storedAddresses": 1,
+      "primaryAddresses": 1,
+      "changedReferencePreserved": true
+    },
+    {
+      "scenario": "autosave plus POST of same location plus PATCH plus DELETE",
+      "operations": 4,
+      "successfulOperations": 4,
+      "storedAddresses": 2,
+      "primaryAddresses": 1,
+      "unrelatedEditsPreserved": true
+    },
+    {
+      "scenario": "8 concurrent autosaves of existing address",
+      "operations": 8,
+      "storedAddresses": 1,
+      "primaryAddresses": 1,
+      "existingIdAndLabelPreserved": true
+    },
+    {
+      "scenario": "number, complement, city and state distinguish locations",
+      "storedAddresses": 5,
+      "primaryAddresses": 1,
+      "duplicatePatchStatus": 409
+    }
+  ],
+  "externalProvidersUsed": false
+}

@@ -1,0 +1,310 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"t":{"$date":"2026-12-11T04:09:02.835Z"},"s":"I",  "c":"CONTROL",  "id":5760901, "ctx":"main","msg":"Applied --setParameter options","attr":{"serverParameters":{"diagnosticDataCollectionEnabled":{"default":true,"value":false}}}}
+PHASE1: isolated MongoDB 7.0.16, replica set phase1rs, Node v22.24.0.
+(node:97) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:104) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: checkout do cardápio exige conta e confirma sem encaminhamento ao WhatsApp
+    # Subtest: consulta de preço e contexto QR continuam públicos; confirmação anônima é 401 sem gravar
+    not ok 1 - consulta de preço e contexto QR continuam públicos; confirmação anônima é 401 sem gravar
+      ---
+      duration_ms: 111.423965
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:135:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"restaurantId":"6b1b77601f2ba893eb0db706","orderNumber":"Menu-0001","publicToken":"tSD-i-6kIKViwtoKLrftPhs2tGwEGlO9s3gFR2sPlx8","idempotencyKey":"8ebdf520-3bdb-4fb3-bece-b85d5c734b6f","customerName":"Pessoa que recebe","phone":"5511999999999","fulfillment":"PICKUP","paymentMethod":"PIX","needsChange":false,"items":[{"productId":"6b1b77601f2ba893eb0db70c","productName":"Prato","unitPrice":30,"unitPriceCents":3000,"quantity":1,"addons":[],"productionSector":"KITCHEN"}],"subtotal":30,"subtotalCents":3000,"deliveryFee":0,"deliveryFeeCents":0,"customerServiceFeeCents":0,"developmentFeeCents":0,"checkoutSource":"WEB","discount":0,"discountCents":0,"total":30,"totalCents":3000,"status":"PENDING","statusHistory":[{"status":"PENDING","changedAt":"2026-12-11T04:09:04.892Z"}],"printerAutoPending":false,"rappidexSyncRequested":false,"rappidexSyncAttempts":0,"rappidexReleaseRequested":false,"rappidexReleaseAttempts":0,"rappidexCancelRequested":false,"_id":"6b1b77601f2ba893eb0db72f","productionStates":[],"createdAt":"2026-12-11T04:09:04.897Z","updatedAt":"2026-12-11T04:09:04.897Z","__v":0,"trackingUrl":"/acompanhar/Menu-0001?token=tSD-i-6kIKViwtoKLrftPhs2tGwEGlO9s3gFR2sPlx8","whatsappUrl":"https://wa.me/5511000000000?text=NOVO%20PEDIDO%20-%20MENU%20FLOW%0A%0APedido%3A%20Menu-0001%0ACliente%3A%20Pessoa%20que%20recebe%0ATelefone%3A%205511999999999%0A%0AItens%3A%0A%0A1x%20Prato%0A%0AModalidade%3A%20Retirada%20no%20estabelecimento%0A%0APagamento%3A%20Pix%0A%0ASubtotal%3A%20R%24%2030%2C00%0ATaxa%20de%20entrega%3A%20R%24%200%2C00%0ATotal%20do%20pedido%3A%20R%24%2030%2C00%0A%0AStatus%3A%20Aguardando%20aceita%C3%A7%C3%A3o.%0A%0AAcompanhar%20pedido%3A%0Ahttps%3A%2F%2Fmenu.example.test%2Facompanhar%2FMenu-0001%3Ftoken%3DtSD-i-6kIKViwtoKLrftPhs2tGwEGlO9s3gFR2sPlx8%0A%0AO%20status%20oficial%20do%20pedido%20%C3%A9%20atualizado%20pelo%20Menu%20Flow."}
+        
+        201 !== 401
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 401
+      actual: 201
+      operator: 'strictEqual'
+      stack: |-
+        expect (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:96:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:138:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:135:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: tokens inválidos, expirados, revogados, contas desativadas e identidade forjada são 401
+    not ok 2 - tokens inválidos, expirados, revogados, contas desativadas e identidade forjada são 401
+      ---
+      duration_ms: 42.823904
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:143:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"orderNumber":"Menu-0002","status":"PENDING_TABLE_APPROVAL"}
+        
+        201 !== 401
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 401
+      actual: 201
+      operator: 'strictEqual'
+      stack: |-
+        expect (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:96:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:152:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:143:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: contas de administrador, lojista e funcionário não substituem a conta CUSTOMER
+    not ok 3 - contas de administrador, lojista e funcionário não substituem a conta CUSTOMER
+      ---
+      duration_ms: 7.066893
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:157:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"message":"Unauthorized","statusCode":401}
+        
+        401 !== 403
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 403
+      actual: 401
+      operator: 'strictEqual'
+      stack: |-
+        expect (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:96:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:160:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:157:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: cadastro e login reais geram sessão CUSTOMER e o pedido pertence à conta autenticada
+    not ok 4 - cadastro e login reais geram sessão CUSTOMER e o pedido pertence à conta autenticada
+      ---
+      duration_ms: 725.873897
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:166:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Unexpected whatsappUrl in checkout response
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        noHandoff (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:101:14)
+        TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:177:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:166:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: customerId e origem enviados no corpo não podem forjar propriedade nem burlar o checkout
+    ok 5 - customerId e origem enviados no corpo não podem forjar propriedade nem burlar o checkout
+      ---
+      duration_ms: 32.080763
+      type: 'test'
+      ...
+    # Subtest: duas confirmações concorrentes com a mesma chave criam um pedido e um aviso à loja
+    not ok 6 - duas confirmações concorrentes com a mesma chave criam um pedido e um aviso à loja
+      ---
+      duration_ms: 53.118613
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:194:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Unexpected whatsappUrl in checkout response
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        noHandoff (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:101:14)
+        /workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:200:35
+        Array.forEach (<anonymous>)
+        TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:200:15)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:194:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: outra conta, conteúdo diferente ou retry sem sessão não reutilizam confirmação WEB
+    not ok 7 - outra conta, conteúdo diferente ou retry sem sessão não reutilizam confirmação WEB
+      ---
+      duration_ms: 44.988108
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:210:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"code":"CHECKOUT_KEY_CONFLICT","message":"Esta chave já está associada a uma confirmação anterior. Verifique se o pedido foi registrado antes de iniciar outro."}
+        
+        409 !== 401
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 401
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        expect (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:96:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:216:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:210:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: mesmo telefone não transfere histórico; acompanhamento continua exigindo o token do pedido
+    ok 8 - mesmo telefone não transfere histórico; acompanhamento continua exigindo o token do pedido
+      ---
+      duration_ms: 56.380375
+      type: 'test'
+      ...
+    # Subtest: QR concorrente vincula cliente sem torná-lo garçom e aguarda aprovação da equipe
+    not ok 9 - QR concorrente vincula cliente sem torná-lo garçom e aguarda aprovação da equipe
+      ---
+      duration_ms: 48.739384
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:237:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'undefined'
+        - '6b1b77601f2ba893eb0db718'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '6b1b77601f2ba893eb0db718'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:244:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:237:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: QR recusa replay entre contas, alteração de itens/adicionais e preço confirmado
+    not ok 10 - QR recusa replay entre contas, alteração de itens/adicionais e preço confirmado
+      ---
+      duration_ms: 7.569553
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:252:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"orderNumber":"Menu-0009","status":"PENDING_TABLE_APPROVAL"}
+        
+        201 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 201
+      operator: 'strictEqual'
+      stack: |-
+        expect (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:96:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:262:23)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:252:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: comanda fechada permite consultar a confirmação já registrada; impede outro pedido
+    not ok 11 - comanda fechada permite consultar a confirmação já registrada; impede outro pedido
+      ---
+      duration_ms: 17.824141
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:270:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        2 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 2
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:274:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:270:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: garçom mantém lançamento interno e idempotência sem se passar por cliente
+    ok 12 - garçom mantém lançamento interno e idempotência sem se passar por cliente
+      ---
+      duration_ms: 56.542505
+      type: 'test'
+      ...
+    # Subtest: IA interna continua criando pedido sem autenticação do site e sem link de reenvio
+    not ok 13 - IA interna continua criando pedido sem autenticação do site e sem link de reenvio
+      ---
+      duration_ms: 18.24738
+      type: 'test'
+      location: '/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:290:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Unexpected whatsappUrl in checkout response
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        noHandoff (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:101:14)
+        TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:298:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:290:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..13
+not ok 1 - checkout do cardápio exige conta e confirma sem encaminhamento ao WhatsApp
+  ---
+  duration_ms: 1685.050202
+  type: 'test'
+  location: '/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/customer-checkout.integration.test.js:30:1'
+  failureType: 'subtestsFailed'
+  error: '10 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 14
+# suites 0
+# pass 3
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2645.136828
+PHASE1: validation exited with code 1, signal none.

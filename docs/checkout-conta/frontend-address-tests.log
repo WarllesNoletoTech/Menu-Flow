@@ -1,0 +1,472 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> test
+> rm -rf .test-dist && tsc lib/chat-scroll.ts lib/request-sequencer.ts lib/payment-methods.ts lib/fulfillment.ts lib/whatsapp.ts lib/whatsapp-signup.ts lib/customer-auth.ts lib/auth.ts lib/development-fee.ts lib/checkout-pricing.ts lib/checkout-attempt.ts lib/financial-operation.ts lib/menu-addons.ts lib/merchant-insights.ts lib/billing-plan-form.ts lib/onesignal.ts lib/authenticated-request.ts lib/location-options.ts lib/para-cities.ts --module commonjs --target es2020 --outDir .test-dist --skipLibCheck && node --test test/*.test.js
+
+(node:27) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:34) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: login de cliente não substitui a sessão do lojista no mesmo aparelho
+ok 1 - login de cliente não substitui a sessão do lojista no mesmo aparelho
+  ---
+  duration_ms: 2.487827
+  type: 'test'
+  ...
+# Subtest: logout do cliente preserva a sessão do lojista
+ok 2 - logout do cliente preserva a sessão do lojista
+  ---
+  duration_ms: 0.208204
+  type: 'test'
+  ...
+# Subtest: logout do lojista preserva a sessão do cliente
+ok 3 - logout do lojista preserva a sessão do cliente
+  ---
+  duration_ms: 0.160413
+  type: 'test'
+  ...
+# Subtest: migra a sessão única antiga sem misturar cliente e lojista
+ok 4 - migra a sessão única antiga sem misturar cliente e lojista
+  ---
+  duration_ms: 0.166822
+  type: 'test'
+  ...
+# Subtest: login unificado redireciona os quatro perfis e impede retorno a outro painel
+ok 5 - login unificado redireciona os quatro perfis e impede retorno a outro painel
+  ---
+  duration_ms: 1.087623
+  type: 'test'
+  ...
+# Subtest: retorno do login rejeita controles removidos pelo navegador antes da navegação
+ok 6 - retorno do login rejeita controles removidos pelo navegador antes da navegação
+  ---
+  duration_ms: 0.398132
+  type: 'test'
+  ...
+# Subtest: retorno do login rejeita origem externa, barras invertidas e caminhos sem raiz local
+ok 7 - retorno do login rejeita origem externa, barras invertidas e caminhos sem raiz local
+  ---
+  duration_ms: 0.137197
+  type: 'test'
+  ...
+# Subtest: retorno do login rejeita caminho que vira duas barras depois da normalização
+ok 8 - retorno do login rejeita caminho que vira duas barras depois da normalização
+  ---
+  duration_ms: 0.173191
+  type: 'test'
+  ...
+# Subtest: retorno do login preserva cardápio, QR, consulta e fragmento locais válidos
+ok 9 - retorno do login preserva cardápio, QR, consulta e fragmento locais válidos
+  ---
+  duration_ms: 0.281095
+  type: 'test'
+  ...
+# (node:35) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 401 atrasado não encerra uma nova sessão operacional
+ok 10 - 401 atrasado não encerra uma nova sessão operacional
+  ---
+  duration_ms: 6.387005
+  type: 'test'
+  ...
+# Subtest: resposta bem-sucedida da sessão anterior é descartada depois do logout
+ok 11 - resposta bem-sucedida da sessão anterior é descartada depois do logout
+  ---
+  duration_ms: 1.010646
+  type: 'test'
+  ...
+# Subtest: 401 da sessão atual encerra somente o escopo autenticado
+ok 12 - 401 da sessão atual encerra somente o escopo autenticado
+  ---
+  duration_ms: 2.130628
+  type: 'test'
+  ...
+# Subtest: troca de conta de cliente não afeta a requisição operacional
+ok 13 - troca de conta de cliente não afeta a requisição operacional
+  ---
+  duration_ms: 1.301526
+  type: 'test'
+  ...
+# Subtest: 503 não encerra sessão
+ok 14 - 503 não encerra sessão
+  ---
+  duration_ms: 1.090818
+  type: 'test'
+  ...
+# Subtest: cancelled fetch preserves AbortError rather than reporting a network failure
+ok 15 - cancelled fetch preserves AbortError rather than reporting a network failure
+  ---
+  duration_ms: 0.752998
+  type: 'test'
+  ...
+# Subtest: cancelled response cannot clear the current session even if HTTP status is 401
+ok 16 - cancelled response cannot clear the current session even if HTTP status is 401
+  ---
+  duration_ms: 0.826648
+  type: 'test'
+  ...
+# (node:36) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: valores em reais: formatação brasileira e decimal simples
+ok 17 - valores em reais: formatação brasileira e decimal simples
+  ---
+  duration_ms: 1.173452
+  type: 'test'
+  ...
+# Subtest: não transforma entradas inválidas em zero
+ok 18 - não transforma entradas inválidas em zero
+  ---
+  duration_ms: 0.389818
+  type: 'test'
+  ...
+# Subtest: faixa gratuita e limite aberto são preservados
+ok 19 - faixa gratuita e limite aberto são preservados
+  ---
+  duration_ms: 2.126021
+  type: 'test'
+  ...
+# Subtest: rejeita lacunas, sobreposição e última faixa fechada
+ok 20 - rejeita lacunas, sobreposição e última faixa fechada
+  ---
+  duration_ms: 0.45711
+  type: 'test'
+  ...
+# (node:42) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: follows latest messages near bottom including a short conversation
+ok 21 - follows latest messages near bottom including a short conversation
+  ---
+  duration_ms: 0.603
+  type: 'test'
+  ...
+# Subtest: does not force scroll while reading older messages
+ok 22 - does not force scroll while reading older messages
+  ---
+  duration_ms: 0.111959
+  type: 'test'
+  ...
+# (node:44) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: aceita o resumo do checkout em centavos inteiros seguros
+ok 23 - aceita o resumo do checkout em centavos inteiros seguros
+  ---
+  duration_ms: 1.016726
+  type: 'test'
+  ...
+# Subtest: oferece reconfirmação somente para um conflito de preço com resumo válido
+ok 24 - oferece reconfirmação somente para um conflito de preço com resumo válido
+  ---
+  duration_ms: 0.536009
+  type: 'test'
+  ...
+# Subtest: interpreta dinheiro para troco sem perder centavos no limite de precisão
+ok 25 - interpreta dinheiro para troco sem perder centavos no limite de precisão
+  ---
+  duration_ms: 0.402508
+  type: 'test'
+  ...
+# (node:54) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: login envia exclusivamente e-mail normalizado e senha
+ok 26 - login envia exclusivamente e-mail normalizado e senha
+  ---
+  duration_ms: 1.718084
+  type: 'test'
+  ...
+# Subtest: cadastro envia os quatro campos previstos, sem confirmação
+ok 27 - cadastro envia os quatro campos previstos, sem confirmação
+  ---
+  duration_ms: 0.349538
+  type: 'test'
+  ...
+# Subtest: checkout accepts only a valid customer session and the original account when recovering
+ok 28 - checkout accepts only a valid customer session and the original account when recovering
+  ---
+  duration_ms: 2.762432
+  type: 'test'
+  ...
+# Subtest: customer login returns to the same menu, table or history without login loops or staff panels
+ok 29 - customer login returns to the same menu, table or history without login loops or staff panels
+  ---
+  duration_ms: 0.921622
+  type: 'test'
+  ...
+# (node:60) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: converte reais com vírgula ou ponto em centavos inteiros
+ok 30 - converte reais com vírgula ou ponto em centavos inteiros
+  ---
+  duration_ms: 1.368251
+  type: 'test'
+  ...
+# Subtest: rejeita taxas negativas, imprecisas ou acima do intervalo seguro
+ok 31 - rejeita taxas negativas, imprecisas ou acima do intervalo seguro
+  ---
+  duration_ms: 0.242586
+  type: 'test'
+  ...
+# Subtest: formata o valor padrão e preserva centavos no limite de precisão
+ok 32 - formata o valor padrão e preserva centavos no limite de precisão
+  ---
+  duration_ms: 2.444061
+  type: 'test'
+  ...
+# (node:61) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a lost financial response keeps the same operation key until the server confirms it
+ok 33 - a lost financial response keeps the same operation key until the server confirms it
+  ---
+  duration_ms: 10.785929
+  type: 'test'
+  ...
+# Subtest: resume restores the exact body and key after reload without retyping, including note
+ok 34 - resume restores the exact body and key after reload without retyping, including note
+  ---
+  duration_ms: 1.930705
+  type: 'test'
+  ...
+# Subtest: simultaneous waiter submissions share one network request and retry key
+ok 35 - simultaneous waiter submissions share one network request and retry key
+  ---
+  duration_ms: 1.108363
+  type: 'test'
+  ...
+# (node:98) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: checkout offers delivery only when enabled and an active zone is returned
+ok 36 - checkout offers delivery only when enabled and an active zone is returned
+  ---
+  duration_ms: 0.984787
+  type: 'test'
+  ...
+# Subtest: saved delivery address fills the matching active zone, complement and reference without mutating the account
+ok 37 - saved delivery address fills the matching active zone, complement and reference without mutating the account
+  ---
+  duration_ms: 9.610714
+  type: 'test'
+  ...
+# Subtest: saved addresses in another city, state or unavailable neighborhood cannot select an eligible delivery zone
+ok 38 - saved addresses in another city, state or unavailable neighborhood cannot select an eligible delivery zone
+  ---
+  duration_ms: 1.433595
+  type: 'test'
+  ...
+# Subtest: citywide delivery reuses saved neighborhoods but still respects city and state
+ok 39 - citywide delivery reuses saved neighborhoods but still respects city and state
+  ---
+  duration_ms: 0.320254
+  type: 'test'
+  ...
+# Subtest: using another address resets only the checkout draft and keeps account addresses intact
+ok 40 - using another address resets only the checkout draft and keeps account addresses intact
+  ---
+  duration_ms: 0.330549
+  type: 'test'
+  ...
+# (node:99) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: offline list includes 27 UFs and 144 PA municipalities including existing city
+ok 41 - offline list includes 27 UFs and 144 PA municipalities including existing city
+  ---
+  duration_ms: 2.633557
+  type: 'test'
+  ...
+# Subtest: saved value remains selected when lookup unavailable
+ok 42 - saved value remains selected when lookup unavailable
+  ---
+  duration_ms: 0.779557
+  type: 'test'
+  ...
+# Subtest: spelling differences preserve stored value and avoid duplicate options
+ok 43 - spelling differences preserve stored value and avoid duplicate options
+  ---
+  duration_ms: 0.330459
+  type: 'test'
+  ...
+# Subtest: malformed response and previous-state codes never populate current dropdown
+ok 44 - malformed response and previous-state codes never populate current dropdown
+  ---
+  duration_ms: 0.335316
+  type: 'test'
+  ...
+# Subtest: customer and courier contact links support local and international DDD 55
+ok 45 - customer and courier contact links support local and international DDD 55
+  ---
+  duration_ms: 0.301946
+  type: 'test'
+  ...
+# (node:105) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: checkout recovery retains the same request and account after a page reload
+ok 46 - checkout recovery retains the same request and account after a page reload
+  ---
+  duration_ms: 3.30442
+  type: 'test'
+  ...
+# Subtest: an unknown checkout outcome keeps the confirmation pending
+ok 47 - an unknown checkout outcome keeps the confirmation pending
+  ---
+  duration_ms: 0.2451
+  type: 'test'
+  ...
+# Subtest: checkout requires a customer account and cannot reuse another customer or guest attempt
+ok 48 - checkout requires a customer account and cannot reuse another customer or guest attempt
+  ---
+  duration_ms: 0.469539
+  type: 'test'
+  ...
+# Subtest: reauthentication changes only the bearer token and preserves the confirmed payload and idempotency key
+ok 49 - reauthentication changes only the bearer token and preserves the confirmed payload and idempotency key
+  ---
+  duration_ms: 0.268516
+  type: 'test'
+  ...
+# Subtest: successful checkout navigates only to the matching local tracking page with its existing token
+ok 50 - successful checkout navigates only to the matching local tracking page with its existing token
+  ---
+  duration_ms: 0.62243
+  type: 'test'
+  ...
+# Subtest: homonymous add-ons belong to their selected group and use each group price rule
+ok 51 - homonymous add-ons belong to their selected group and use each group price rule
+  ---
+  duration_ms: 0.671073
+  type: 'test'
+  ...
+# (node:112) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: datas e horários do painel usam o fuso do estabelecimento
+ok 52 - datas e horários do painel usam o fuso do estabelecimento
+  ---
+  duration_ms: 6.547959
+  type: 'test'
+  ...
+# Subtest: semana comercial começa na terça e compara o mesmo número de dias
+ok 53 - semana comercial começa na terça e compara o mesmo número de dias
+  ---
+  duration_ms: 0.756092
+  type: 'test'
+  ...
+# Subtest: agrega os valores observados em dias, semanas e meses e mantém período sem vendas vazio
+ok 54 - agrega os valores observados em dias, semanas e meses e mantém período sem vendas vazio
+  ---
+  duration_ms: 1.956725
+  type: 'test'
+  ...
+# (node:117) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: concurrent callers and separate module copies share one SDK script and initialization
+ok 55 - concurrent callers and separate module copies share one SDK script and initialization
+  ---
+  duration_ms: 6.795683
+  type: 'test'
+  ...
+# Subtest: failed initialization preserves original error and never retries init in the same document
+ok 56 - failed initialization preserves original error and never retries init in the same document
+  ---
+  duration_ms: 1.921382
+  type: 'test'
+  ...
+# Subtest: script download failure can be retried without repeating SDK init
+ok 57 - script download failure can be retried without repeating SDK init
+  ---
+  duration_ms: 1.468288
+  type: 'test'
+  ...
+# Subtest: operation error after successful initialization does not trigger reinitialization
+ok 58 - operation error after successful initialization does not trigger reinitialization
+  ---
+  duration_ms: 1.042584
+  type: 'test'
+  ...
+# Subtest: SDK initialization error is not treated as a successful subscription
+ok 59 - SDK initialization error is not treated as a successful subscription
+  ---
+  duration_ms: 1.109485
+  type: 'test'
+  ...
+# (node:128) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: traduz todos os métodos de pagamento padronizados para PT-BR
+ok 60 - traduz todos os métodos de pagamento padronizados para PT-BR
+  ---
+  duration_ms: 0.591784
+  type: 'test'
+  ...
+# Subtest: mantém fallback seguro para método externo desconhecido
+ok 61 - mantém fallback seguro para método externo desconhecido
+  ---
+  duration_ms: 0.231209
+  type: 'test'
+  ...
+# (node:139) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a slow initial GET cannot overwrite a category confirmed by POST and refetch
+ok 62 - a slow initial GET cannot overwrite a category confirmed by POST and refetch
+  ---
+  duration_ms: 1.670353
+  type: 'test'
+  ...
+# (node:152) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: v5 launches official code flow with coexistence enabled by default
+ok 63 - v5 launches official code flow with coexistence enabled by default
+  ---
+  duration_ms: 1.094303
+  type: 'test'
+  ...
+# Subtest: parse v5 coexistence and legacy v4 completion
+ok 64 - parse v5 coexistence and legacy v4 completion
+  ---
+  duration_ms: 0.295155
+  type: 'test'
+  ...
+# Subtest: ignore malicious origins and unrelated or malformed events
+ok 65 - ignore malicious origins and unrelated or malformed events
+  ---
+  duration_ms: 0.930505
+  type: 'test'
+  ...
+# Subtest: cancel and error events do not produce credentials
+ok 66 - cancel and error events do not produce credentials
+  ---
+  duration_ms: 0.203277
+  type: 'test'
+  ...
+# Subtest: missing or ambiguous account and phone IDs fail closed
+ok 67 - missing or ambiguous account and phone IDs fail closed
+  ---
+  duration_ms: 0.247664
+  type: 'test'
+  ...
+# (node:160) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: mensagem do WhatsApp mantém UTF-8 pt-BR e remove espaços Unicode problemáticos
+ok 68 - mensagem do WhatsApp mantém UTF-8 pt-BR e remove espaços Unicode problemáticos
+  ---
+  duration_ms: 0.946669
+  type: 'test'
+  ...
+# Subtest: CTA de demonstração usa contato comercial e mensagem predefinida
+ok 69 - CTA de demonstração usa contato comercial e mensagem predefinida
+  ---
+  duration_ms: 0.323338
+  type: 'test'
+  ...
+# Subtest: CTA de contato tem mensagem própria e não inventa telefone
+ok 70 - CTA de contato tem mensagem própria e não inventa telefone
+  ---
+  duration_ms: 0.951998
+  type: 'test'
+  ...
+1..70
+# tests 70
+# suites 0
+# pass 70
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 281.356166

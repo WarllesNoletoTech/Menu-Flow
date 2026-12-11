@@ -2,7 +2,11 @@
 
 Plataforma SaaS de cardápio digital multi-tenant para restaurantes. O monorepo separa uma vitrine **Next.js/PWA** (`Menu-Flow-frontend`) de uma API **NestJS + MongoDB/Mongoose** (`Menu-Flow-backend`). Os nomes dessas pastas são mantidos intencionalmente.
 
-## Auditoria da IA e dos atendimentos — 11/12/2026
+## Checkout com conta, confirmação no site e endereço salvo — 11/12/2026
+
+Pedidos do cardápio digital, inclusive pelo QR da mesa, exigem conta de cliente. O login ou cadastro acontece no checkout, preservando a sacola; a confirmação registra o pedido no sistema e leva ao acompanhamento, sem abrir o WhatsApp da loja. O endereço dos pedidos de entrega é salvo na conta para os próximos pedidos. Consulte [RELATORIO-CHECKOUT-CONTA-E-CONFIRMACAO.md](RELATORIO-CHECKOUT-CONTA-E-CONFIRMACAO.md) para os fluxos, testes e orientações de publicação. As correções anteriores estão incluídas.
+
+## Auditoria anterior da IA e dos atendimentos — 11/12/2026
 
 Esta revisão reforça a confirmação de troco, separa perguntas de autorizações para alterar o pedido, preserva a decisão do operador durante retomadas e torna o envio manual idempotente e transacional. Também corrige a espera de respostas manuais atrás de mensagens automáticas antigas, o tratamento de limites do provedor e consultas desatualizadas no painel. Consulte [RELATORIO-AUDITORIA-IA-ATENDIMENTOS.md](RELATORIO-AUDITORIA-IA-ATENDIMENTOS.md) para os defeitos reproduzidos, testes executados e limites da validação local. As atualizações anteriores abaixo continuam incluídas.
 
@@ -121,7 +125,7 @@ npm run typecheck
 
 ## Fluxos já implementados
 
-- Checkout público recalcula preços no servidor, recusa produtos de outro tenant, loja bloqueada/fechada, pedido abaixo do mínimo e bairros sem zona de entrega.
+- O cardápio é público, mas a confirmação do pedido exige JWT de cliente. O checkout recalcula preços no servidor, recusa produtos de outro tenant, loja bloqueada/fechada, pedido abaixo do mínimo e bairros sem zona de entrega.
 - Cupons válidos aplicam desconto no servidor; o pedido persiste somente o valor calculado.
 - Administradores podem criar e atualizar categorias e produtos no restaurante do token. Produtos suportam grupos de adicionais e regras mínimas/máximas, validadas no checkout pelo backend. Funcionários podem consultar pedidos e avançar o status conforme o fluxo permitido.
 - A criação de usuários exige uma associação válida entre o papel e uma loja existente; administradores da loja não podem alterar o bloqueio da plataforma.
@@ -129,7 +133,7 @@ npm run typecheck
 
 ## Usuários e seed de desenvolvimento
 
-A autenticação é centralizada em `POST /auth/login`: a API devolve o papel do usuário e a interface o direciona para `/admin`, `/empresa`, `/funcionario` ou `/cliente`. Clientes (`CUSTOMER`) não possuem `restaurantId`; pedidos podem ter `customerId` opcional, preservando o checkout visitante. A rota `/` é o login unificado, enquanto `/<slug>` permanece o cardápio público.
+A autenticação é centralizada em `POST /auth/login`: a API devolve o papel do usuário e a interface o direciona para `/admin`, `/empresa`, `/funcionario` ou `/cliente`. Clientes (`CUSTOMER`) não possuem `restaurantId`. Novos pedidos enviados pelo cardápio e pelo QR público exigem conta de cliente e recebem o `customerId` do JWT. O campo continua opcional no modelo para os caminhos internos e os registros históricos; isso não permite checkout de visitante pela API pública. `/<slug>` permanece o cardápio público, com login e cadastro de cliente disponíveis dentro do checkout e em `/cliente/login`.
 
 Para preparar dados de desenvolvimento/teste, com o MongoDB configurado:
 

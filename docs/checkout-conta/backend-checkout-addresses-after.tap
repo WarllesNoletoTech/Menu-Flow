@@ -1,0 +1,387 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"t":{"$date":"2026-12-11T04:18:49.995Z"},"s":"I",  "c":"CONTROL",  "id":5760901, "ctx":"main","msg":"Applied --setParameter options","attr":{"serverParameters":{"diagnosticDataCollectionEnabled":{"default":true,"value":false}}}}
+PHASE1: isolated MongoDB 7.0.16, replica set phase1rs, Node v22.24.0.
+(node:97) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:104) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: cash register and coupon transaction consistency
+    # Subtest: competing withdrawals cannot spend the same cash
+    ok 1 - competing withdrawals cannot spend the same cash
+      ---
+      duration_ms: 86.73659
+      type: 'test'
+      ...
+    # Subtest: closing the register and withdrawing concurrently produce a matching closing balance
+    ok 2 - closing the register and withdrawing concurrently produce a matching closing balance
+      ---
+      duration_ms: 100.208291
+      type: 'test'
+      ...
+    # Subtest: cash movement failure rolls back regular payments and allows a retry
+    ok 3 - cash movement failure rolls back regular payments and allows a retry
+      ---
+      duration_ms: 132.658408
+      type: 'test'
+      ...
+    # Subtest: cash movement failure rolls back quick-close payments and allows a retry
+    ok 4 - cash movement failure rolls back quick-close payments and allows a retry
+      ---
+      duration_ms: 121.088712
+      type: 'test'
+      ...
+    # Subtest: concurrent partial payments use the latest balance and count each sale once
+    ok 5 - concurrent partial payments use the latest balance and count each sale once
+      ---
+      duration_ms: 75.571845
+      type: 'test'
+      ...
+    # Subtest: refreshing the table cannot overwrite a payment made during recalculation
+    ok 6 - refreshing the table cannot overwrite a payment made during recalculation
+      ---
+      duration_ms: 59.013714
+      type: 'test'
+      ...
+    # Subtest: an uncommitted coupon order stays hidden and rolls back if the coupon runs out
+    ok 7 - an uncommitted coupon order stays hidden and rolls back if the coupon runs out
+      ---
+      duration_ms: 65.120683
+      type: 'test'
+      ...
+    # Subtest: the same confirmation key returns one committed order and consumes one coupon use
+    ok 8 - the same confirmation key returns one committed order and consumes one coupon use
+      ---
+      duration_ms: 55.126311
+      type: 'test'
+      ...
+    # Subtest: different confirmations cannot both use the last application of a coupon
+    ok 9 - different confirmations cannot both use the last application of a coupon
+      ---
+      duration_ms: 55.737981
+      type: 'test'
+      ...
+    # Subtest: waiter order and close serialize even when the creation is delayed after checking the table
+    ok 10 - waiter order and close serialize even when the creation is delayed after checking the table
+      ---
+      duration_ms: 212.520149
+      type: 'test'
+      ...
+    # Subtest: closing wins before an order is submitted; closed sessions reject a new key
+    ok 11 - closing wins before an order is submitted; closed sessions reject a new key
+      ---
+      duration_ms: 49.110925
+      type: 'test'
+      ...
+    # Subtest: a cancellation racing with a payment never leaves paid value without consumption
+    ok 12 - a cancellation racing with a payment never leaves paid value without consumption
+      ---
+      duration_ms: 205.016149
+      type: 'test'
+      ...
+    # Subtest: the general order endpoint also rejects cancelling paid table consumption
+    ok 13 - the general order endpoint also rejects cancelling paid table consumption
+      ---
+      duration_ms: 39.359761
+      type: 'test'
+      ...
+    # Subtest: concurrent waiter retries share one order, charge, audit event and production dispatch
+    ok 14 - concurrent waiter retries share one order, charge, audit event and production dispatch
+      ---
+      duration_ms: 93.31735
+      type: 'test'
+      ...
+    # Subtest: a separate deliberate waiter order may use identical items with a new key
+    ok 15 - a separate deliberate waiter order may use identical items with a new key
+      ---
+      duration_ms: 60.569363
+      type: 'test'
+      ...
+    # Subtest: QR requests wait for staff approval before charging the table or printing
+    ok 16 - QR requests wait for staff approval before charging the table or printing
+      ---
+      duration_ms: 88.048132
+      type: 'test'
+      ...
+    # Subtest: QR orders go straight to the right open session when approval is disabled
+    ok 17 - QR orders go straight to the right open session when approval is disabled
+      ---
+      duration_ms: 91.631294
+      type: 'test'
+      ...
+    # Subtest: repeating a partial payment and a withdrawal only records each financial operation once
+    ok 18 - repeating a partial payment and a withdrawal only records each financial operation once
+      ---
+      duration_ms: 84.389024
+      type: 'test'
+      ...
+    # Subtest: a discount revalidates the paid total when payment commits first
+    ok 19 - a discount revalidates the paid total when payment commits first
+      ---
+      duration_ms: 43.814534
+      type: 'test'
+      ...
+    # Subtest: billing rejects an open month and still calculates a closed month from legacy orders
+    ok 20 - billing rejects an open month and still calculates a closed month from legacy orders
+      ---
+      duration_ms: 89.046831
+      type: 'test'
+      ...
+# [Nest] 104  - 12/11/2026, 1:18:53 AM     LOG [BillingService] Cobrança mensal automática gerada para 6b1b79ad69b358d5a2701105, competência 2026-10.
+# [Nest] 104  - 12/11/2026, 1:18:53 AM     LOG [BillingService] Cobrança mensal automática gerada para 6b1b79ad69b358d5a2701105, competência 2026-11.
+    # Subtest: monthly recovery generates both missing closed periods and does not duplicate invoices
+    ok 21 - monthly recovery generates both missing closed periods and does not duplicate invoices
+      ---
+      duration_ms: 63.85706
+      type: 'test'
+      ...
+    # Subtest: financial metrics attribute cancellation and rejection to their event date, not order creation
+    ok 22 - financial metrics attribute cancellation and rejection to their event date, not order creation
+      ---
+      duration_ms: 30.161911
+      type: 'test'
+      ...
+    # Subtest: finalized Rappidex deliveries exit the queue and transient failures defer retries
+    ok 23 - finalized Rappidex deliveries exit the queue and transient failures defer retries
+      ---
+      duration_ms: 81.204729
+      type: 'test'
+      ...
+# [Nest] 104  - 12/11/2026, 1:18:53 AM    WARN [OrdersService] Aviso do pedido 6b1b79ad69b358d5a27011de pendente de nova tentativa: Error
+    # Subtest: checkout rolls back order and coupon on CRM failure, then retries push without repeating the purchase
+    ok 24 - checkout rolls back order and coupon on CRM failure, then retries push without repeating the purchase
+      ---
+      duration_ms: 171.380941
+      type: 'test'
+      ...
+# [Nest] 104  - 12/11/2026, 1:18:53 AM   ERROR [TablesService] Falha ao enfileirar impressão automática do pedido Menu-0013
+# Error: simulated print queue failure
+#     at printer.queueProductionOrder (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/checkout-cash-consistency.integration.test.js:643:36)
+#     at PrinterService.flushTableOrder (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/dist/printer/printer.service.js:111:35)
+#     at TablesService.queueOrderProduction (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/dist/tables/tables.service.js:357:52)
+#     at TablesService.approveQrOrder (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/dist/tables/tables.service.js:334:20)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+#     at async TestContext.<anonymous> (/workspace/scratch/20eb59c96152/checkout-conta/Menu-Flow-main/Menu-Flow-backend/test/checkout-cash-consistency.integration.test.js:648:5)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+    # Subtest: a failed print after QR approval is recovered as one job for the original order
+    ok 25 - a failed print after QR approval is recovered as one job for the original order
+      ---
+      duration_ms: 75.921644
+      type: 'test'
+      ...
+    # Subtest: 25 failing old prints do not starve a newer pending order
+    ok 26 - 25 failing old prints do not starve a newer pending order
+      ---
+      duration_ms: 72.657173
+      type: 'test'
+      ...
+    # Subtest: automatic cash closure prints the closed shift even after another shift opens
+    ok 27 - automatic cash closure prints the closed shift even after another shift opens
+      ---
+      duration_ms: 38.743004
+      type: 'test'
+      ...
+    # Subtest: one dashboard refresh reads all table totals together without writing the sessions
+    ok 28 - one dashboard refresh reads all table totals together without writing the sessions
+      ---
+      duration_ms: 83.246624
+      type: 'test'
+      ...
+    1..28
+ok 1 - cash register and coupon transaction consistency
+  ---
+  duration_ms: 2818.227264
+  type: 'suite'
+  ...
+# (node:105) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: checkout do cardápio exige conta e confirma sem encaminhamento ao WhatsApp
+    # Subtest: consulta de preço e contexto QR continuam públicos; confirmação anônima é 401 sem gravar
+    ok 1 - consulta de preço e contexto QR continuam públicos; confirmação anônima é 401 sem gravar
+      ---
+      duration_ms: 64.448813
+      type: 'test'
+      ...
+    # Subtest: tokens inválidos, expirados, revogados, contas desativadas e identidade forjada são 401
+    ok 2 - tokens inválidos, expirados, revogados, contas desativadas e identidade forjada são 401
+      ---
+      duration_ms: 50.201412
+      type: 'test'
+      ...
+    # Subtest: contas de administrador, lojista e funcionário não substituem a conta CUSTOMER
+    ok 3 - contas de administrador, lojista e funcionário não substituem a conta CUSTOMER
+      ---
+      duration_ms: 23.863889
+      type: 'test'
+      ...
+    # Subtest: cadastro e login reais geram sessão CUSTOMER e o pedido pertence à conta autenticada
+    ok 4 - cadastro e login reais geram sessão CUSTOMER e o pedido pertence à conta autenticada
+      ---
+      duration_ms: 752.070033
+      type: 'test'
+      ...
+    # Subtest: customerId e origem enviados no corpo não podem forjar propriedade nem burlar o checkout
+    ok 5 - customerId e origem enviados no corpo não podem forjar propriedade nem burlar o checkout
+      ---
+      duration_ms: 25.293251
+      type: 'test'
+      ...
+    # Subtest: duas confirmações concorrentes com a mesma chave criam um pedido e um aviso à loja
+    ok 6 - duas confirmações concorrentes com a mesma chave criam um pedido e um aviso à loja
+      ---
+      duration_ms: 45.753293
+      type: 'test'
+      ...
+    # Subtest: outra conta, conteúdo diferente ou retry sem sessão não reutilizam confirmação WEB
+    ok 7 - outra conta, conteúdo diferente ou retry sem sessão não reutilizam confirmação WEB
+      ---
+      duration_ms: 30.347662
+      type: 'test'
+      ...
+    # Subtest: mesmo telefone não transfere histórico; acompanhamento continua exigindo o token do pedido
+    ok 8 - mesmo telefone não transfere histórico; acompanhamento continua exigindo o token do pedido
+      ---
+      duration_ms: 49.519858
+      type: 'test'
+      ...
+    # Subtest: entrega confirmada salva endereço completo na conta com referência; replay não duplica
+    ok 9 - entrega confirmada salva endereço completo na conta com referência; replay não duplica
+      ---
+      duration_ms: 60.678648
+      type: 'test'
+      ...
+    # Subtest: formatação e acentos não duplicam endereço; novo número ou apartamento preservam os anteriores
+    ok 10 - formatação e acentos não duplicam endereço; novo número ou apartamento preservam os anteriores
+      ---
+      duration_ms: 117.298631
+      type: 'test'
+      ...
+    # Subtest: mesmo telefone em outra conta salva somente nela; edição ou exclusão não muda snapshot do pedido
+    ok 11 - mesmo telefone em outra conta salva somente nela; edição ou exclusão não muda snapshot do pedido
+      ---
+      duration_ms: 72.012529
+      type: 'test'
+      ...
+    # Subtest: quote, pedido rejeitado, retirada e IA não gravam endereço na conta
+    ok 12 - quote, pedido rejeitado, retirada e IA não gravam endereço na conta
+      ---
+      duration_ms: 80.492844
+      type: 'test'
+      ...
+    # Subtest: falha ao salvar endereço reverte pedido, cupom e CRM; retry pode confirmar uma única vez
+    ok 13 - falha ao salvar endereço reverte pedido, cupom e CRM; retry pode confirmar uma única vez
+      ---
+      duration_ms: 67.813126
+      type: 'test'
+      ...
+    # Subtest: pedidos concorrentes com endereços iguais ou diferentes mantêm uma cópia e um principal
+    ok 14 - pedidos concorrentes com endereços iguais ou diferentes mantêm uma cópia e um principal
+      ---
+      duration_ms: 90.420731
+      type: 'test'
+      ...
+    # Subtest: QR concorrente vincula cliente sem torná-lo garçom e aguarda aprovação da equipe
+    ok 15 - QR concorrente vincula cliente sem torná-lo garçom e aguarda aprovação da equipe
+      ---
+      duration_ms: 42.133776
+      type: 'test'
+      ...
+    # Subtest: QR recusa replay entre contas, alteração de itens/adicionais e preço confirmado
+    ok 16 - QR recusa replay entre contas, alteração de itens/adicionais e preço confirmado
+      ---
+      duration_ms: 50.62116
+      type: 'test'
+      ...
+    # Subtest: aprovação QR emite atualização para a conta proprietária e não repete impressão
+    ok 17 - aprovação QR emite atualização para a conta proprietária e não repete impressão
+      ---
+      duration_ms: 37.031112
+      type: 'test'
+      ...
+    # Subtest: comanda fechada permite consultar a confirmação já registrada; impede outro pedido
+    ok 18 - comanda fechada permite consultar a confirmação já registrada; impede outro pedido
+      ---
+      duration_ms: 22.691217
+      type: 'test'
+      ...
+    # Subtest: garçom mantém lançamento interno e idempotência sem se passar por cliente
+    ok 19 - garçom mantém lançamento interno e idempotência sem se passar por cliente
+      ---
+      duration_ms: 64.6414
+      type: 'test'
+      ...
+    # Subtest: IA interna continua criando pedido sem autenticação do site e sem link de reenvio
+    ok 20 - IA interna continua criando pedido sem autenticação do site e sem link de reenvio
+      ---
+      duration_ms: 22.610971
+      type: 'test'
+      ...
+    1..20
+ok 2 - checkout do cardápio exige conta e confirma sem encaminhamento ao WhatsApp
+  ---
+  duration_ms: 2331.537031
+  type: 'test'
+  ...
+# (node:106) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: development fee HTTP and MongoDB integration
+    # Subtest: defaults configuram R$ 1,00 e permanecem desligados sem gravar nas lojas existentes
+    ok 1 - defaults configuram R$ 1,00 e permanecem desligados sem gravar nas lojas existentes
+      ---
+      duration_ms: 226.762166
+      type: 'test'
+      ...
+    # Subtest: valida papéis, escopo do lojista e valores aceitos pelo backend
+    ok 2 - valida papéis, escopo do lojista e valores aceitos pelo backend
+      ---
+      duration_ms: 86.122373
+      type: 'test'
+      ...
+    # Subtest: taxa, escopo e IA são independentes e o valor vigente é compartilhado
+    ok 3 - taxa, escopo e IA são independentes e o valor vigente é compartilhado
+      ---
+      duration_ms: 87.908976
+      type: 'test'
+      ...
+    # Subtest: persiste loja com BSON legado e concorrência em loja sem configurações
+    ok 4 - persiste loja com BSON legado e concorrência em loja sem configurações
+      ---
+      duration_ms: 59.95113
+      type: 'test'
+      ...
+    # Subtest: registra mudanças concorrentes em ordem, sem duplicar gravações do mesmo valor
+    ok 5 - registra mudanças concorrentes em ordem, sem duplicar gravações do mesmo valor
+      ---
+      duration_ms: 55.658579
+      type: 'test'
+      ...
+    # Subtest: histórico paginado conserva todas as revisões e informa o valor vigente
+    ok 6 - histórico paginado conserva todas as revisões e informa o valor vigente
+      ---
+      duration_ms: 213.006108
+      type: 'test'
+      ...
+    # Subtest: checkout aplica uma taxa por pedido, exige reconfirmação e preserva snapshots
+    ok 7 - checkout aplica uma taxa por pedido, exige reconfirmação e preserva snapshots
+      ---
+      duration_ms: 379.924286
+      type: 'test'
+      ...
+    1..7
+ok 3 - development fee HTTP and MongoDB integration
+  ---
+  duration_ms: 1469.113161
+  type: 'test'
+  ...
+1..3
+# tests 57
+# suites 1
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3420.956389
+PHASE1: validation exited with code 0, signal none.

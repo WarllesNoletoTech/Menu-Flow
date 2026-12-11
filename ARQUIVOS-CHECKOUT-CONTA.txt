@@ -1,0 +1,56 @@
+Base: Menu-Flow-IA-360-auditoria-ia-atendimentos.zip
+SHA-256: 67b917e26fe59e73f05e5cf27cc579887f11c747581f9d0a239efebd2365f103
+
+Arquivos alterados:
+Menu-Flow-backend/src/common/schemas.ts
+Menu-Flow-backend/src/customers/customers.controller.ts
+Menu-Flow-backend/src/customers/customers.module.ts
+Menu-Flow-backend/src/customers/customers.service.ts
+Menu-Flow-backend/src/orders/orders.controller.ts
+Menu-Flow-backend/src/orders/orders.module.ts
+Menu-Flow-backend/src/orders/orders.service.ts
+Menu-Flow-backend/src/tables/tables.controller.ts
+Menu-Flow-backend/src/tables/tables.service.ts
+Menu-Flow-backend/test/checkout-cash-consistency.integration.test.js
+Menu-Flow-backend/test/development-fee.integration.test.js
+Menu-Flow-frontend/app/(public)/cliente/login/page.tsx
+Menu-Flow-frontend/app/acompanhar/[orderNumber]/page.tsx
+Menu-Flow-frontend/app/cliente/enderecos/page.tsx
+Menu-Flow-frontend/app/cliente/pedidos/page.tsx
+Menu-Flow-frontend/components/menu.tsx
+Menu-Flow-frontend/lib/auth.ts
+Menu-Flow-frontend/lib/checkout-attempt.ts
+Menu-Flow-frontend/lib/customer-auth.ts
+Menu-Flow-frontend/lib/fulfillment.ts
+Menu-Flow-frontend/test/auth-session-separation.test.js
+Menu-Flow-frontend/test/customer-auth.test.js
+Menu-Flow-frontend/test/fulfillment.test.js
+Menu-Flow-frontend/test/menu-checkout-retry.test.js
+README.md
+MANIFESTO-SHA256.txt
+
+Arquivos adicionados:
+ARQUIVOS-CHECKOUT-CONTA.txt
+Menu-Flow-backend/src/customers/customer-address.ts
+Menu-Flow-backend/test/customer-addresses.integration.test.js
+Menu-Flow-backend/test/customer-checkout.integration.test.js
+Menu-Flow-frontend/components/auth/CustomerAuthForm.tsx
+RELATORIO-CHECKOUT-CONTA-E-CONFIRMACAO.md
+docs/checkout-conta/ALTERACOES-CODIGO.diff
+docs/checkout-conta/NAVEGADOR-STATUS.json
+docs/checkout-conta/RESULTADOS.json
+docs/checkout-conta/address-concurrency-baseline.json
+docs/checkout-conta/address-concurrency-final.json
+docs/checkout-conta/backend-address-crud-final.tap
+docs/checkout-conta/backend-build-final.log
+docs/checkout-conta/backend-checkout-addresses-after.tap
+docs/checkout-conta/backend-customer-after.tap
+docs/checkout-conta/backend-customer-before.tap
+docs/checkout-conta/browser-final.log
+docs/checkout-conta/browser-install.log
+docs/checkout-conta/frontend-address-tests.log
+docs/checkout-conta/frontend-build-final.log
+docs/checkout-conta/test-ia360-final.log
+docs/checkout-conta/typecheck-final.log
+docs/checkout-conta/validated-source-inputs-final.json
+scripts/checkout-account/browser-smoke.cjs

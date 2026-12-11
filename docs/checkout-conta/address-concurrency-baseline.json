@@ -1,0 +1,141 @@
+{
+  "baseline": "/workspace/scratch/20eb59c96152/audit-ia/Menu-Flow-main",
+  "patchParameterTypes": [
+    "Object",
+    "String",
+    "Object"
+  ],
+  "scenarios": [
+    {
+      "name": "8 identical concurrent address additions",
+      "successfulWrites": 8,
+      "failures": [],
+      "addresses": [
+        {
+          "id": "6b1b78d4233b6a82d0aa3bce",
+          "label": "Casa",
+          "number": "10",
+          "primary": true
+        },
+        {
+          "id": "6b1b78d4233b6a82d0aa3bcf",
+          "label": "Casa",
+          "number": "10",
+          "primary": true
+        },
+        {
+          "id": "6b1b78d4233b6a82d0aa3bd0",
+          "label": "Casa",
+          "number": "10",
+          "primary": true
+        },
+        {
+          "id": "6b1b78d4233b6a82d0aa3bd1",
+          "label": "Casa",
+          "number": "10",
+          "primary": true
+        },
+        {
+          "id": "6b1b78d4233b6a82d0aa3bd3",
+          "label": "Casa",
+          "number": "10",
+          "primary": true
+        },
+        {
+          "id": "6b1b78d4233b6a82d0aa3bd2",
+          "label": "Casa",
+          "number": "10",
+          "primary": true
+        },
+        {
+          "id": "6b1b78d4233b6a82d0aa3bd4",
+          "label": "Casa",
+          "number": "10",
+          "primary": true
+        },
+        {
+          "id": "6b1b78d4233b6a82d0aa3bd5",
+          "label": "Casa",
+          "number": "10",
+          "primary": true
+        }
+      ],
+      "primaryCount": 8
+    },
+    {
+      "name": "8 distinct concurrent primary additions",
+      "successfulWrites": 8,
+      "failures": [],
+      "addresses": [
+        {
+          "id": "6b1b78d4233b6a82d0aa3bed",
+          "label": "Casa",
+          "number": "4",
+          "primary": true
+        },
+        {
+          "id": "6b1b78d4233b6a82d0aa3bee",
+          "label": "Casa",
+          "number": "1",
+          "primary": true
+        },
+        {
+          "id": "6b1b78d4233b6a82d0aa3bef",
+          "label": "Casa",
+          "number": "7",
+          "primary": true
+        },
+        {
+          "id": "6b1b78d4233b6a82d0aa3be9",
+          "label": "Casa",
+          "number": "2",
+          "primary": true
+        },
+        {
+          "id": "6b1b78d4233b6a82d0aa3bea",
+          "label": "Casa",
+          "number": "3",
+          "primary": true
+        },
+        {
+          "id": "6b1b78d4233b6a82d0aa3beb",
+          "label": "Casa",
+          "number": "5",
+          "primary": true
+        },
+        {
+          "id": "6b1b78d4233b6a82d0aa3bec",
+          "label": "Casa",
+          "number": "6",
+          "primary": true
+        },
+        {
+          "id": "6b1b78d4233b6a82d0aa3bf0",
+          "label": "Casa",
+          "number": "8",
+          "primary": true
+        }
+      ],
+      "primaryCount": 8
+    },
+    {
+      "name": "edit second address while deleting first",
+      "successfulWrites": 1,
+      "failures": [
+        {
+          "name": "VersionError",
+          "message": "No matching document found for id \"6b1b78d4233b6a82d0aa3bfa\" version 0 modifiedPaths \"addresses, addresses.1, addresses.1.label\""
+        }
+      ],
+      "addresses": [
+        {
+          "id": "6b1b78d4233b6a82d0aa3bfc",
+          "label": "Trabalho",
+          "number": "20",
+          "primary": true
+        }
+      ],
+      "primaryCount": 1
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"t":{"$date":"2026-12-11T04:18:45.885Z"},"s":"I",  "c":"CONTROL",  "id":5760901, "ctx":"main","msg":"Applied --setParameter options","attr":{"serverParameters":{"diagnosticDataCollectionEnabled":{"default":true,"value":false}}}}
+PHASE1: isolated MongoDB 7.0.16, replica set phase1rs, Node v22.24.0.
+(node:97) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:104) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: endereços da conta conservam propriedade, identidade e consistência em concorrência
+    # Subtest: rotas de endereço exigem CUSTOMER; telefone igual não entrega dados de outra conta
+    ok 1 - rotas de endereço exigem CUSTOMER; telefone igual não entrega dados de outra conta
+      ---
+      duration_ms: 151.504091
+      type: 'test'
+      ...
+    # Subtest: PATCH parcial atualiza campos permitidos e rejeita campos extras, nulos e tipos inválidos sem alterar o endereço
+    ok 2 - PATCH parcial atualiza campos permitidos e rejeita campos extras, nulos e tipos inválidos sem alterar o endereço
+      ---
+      duration_ms: 90.500045
+      type: 'test'
+      ...
+    # Subtest: oito cadastros simultâneos do mesmo endereço normalizado mantêm um registro e um principal
+    ok 3 - oito cadastros simultâneos do mesmo endereço normalizado mantêm um registro e um principal
+      ---
+      duration_ms: 73.519241
+      type: 'test'
+      ...
+    # Subtest: endereços distintos concorrentes não se perdem e deixam somente um principal
+    ok 4 - endereços distintos concorrentes não se perdem e deixam somente um principal
+      ---
+      duration_ms: 147.532888
+      type: 'test'
+      ...
+    # Subtest: editar o segundo endereço e remover o primeiro em paralelo aplica ambas as operações
+    ok 5 - editar o segundo endereço e remover o primeiro em paralelo aplica ambas as operações
+      ---
+      duration_ms: 29.362359
+      type: 'test'
+      ...
+    # Subtest: autosave do checkout concorre com POST, PATCH e DELETE sem duplicar ou perder alterações
+    ok 6 - autosave do checkout concorre com POST, PATCH e DELETE sem duplicar ou perder alterações
+      ---
+      duration_ms: 56.140886
+      type: 'test'
+      ...
+    # Subtest: autosaves simultâneos preservam rótulo, id e principal já escolhidos pelo cliente
+    ok 7 - autosaves simultâneos preservam rótulo, id e principal já escolhidos pelo cliente
+      ---
+      duration_ms: 42.152811
+      type: 'test'
+      ...
+    # Subtest: número, complemento, cidade e UF distinguem endereços; editar para duplicar outro é conflito
+    ok 8 - número, complemento, cidade e UF distinguem endereços; editar para duplicar outro é conflito
+      ---
+      duration_ms: 39.665253
+      type: 'test'
+      ...
+    # Subtest: remover o principal promove outro sem modificar referências dos endereços restantes
+    ok 9 - remover o principal promove outro sem modificar referências dos endereços restantes
+      ---
+      duration_ms: 28.129803
+      type: 'test'
+      ...
+    1..9
+ok 1 - endereços da conta conservam propriedade, identidade e consistência em concorrência
+  ---
+  duration_ms: 965.175906
+  type: 'test'
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1635.614341
+PHASE1: validation exited with code 0, signal none.

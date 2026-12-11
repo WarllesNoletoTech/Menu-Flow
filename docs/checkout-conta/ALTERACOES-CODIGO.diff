@@ -1,0 +1,2928 @@
+--- base/Menu-Flow-backend/src/common/schemas.ts
++++ atualizado/Menu-Flow-backend/src/common/schemas.ts
+@@ -96,6 +96,7 @@
+   @Prop({ required: true }) state!: string;
+   @Prop({ required: true }) zipCode!: string;
+   @Prop() complement?: string;
++  @Prop() reference?: string;
+   @Prop({ default: false }) primary!: boolean;
+ }
+ export const CustomerAddressSchema =
+--- base/Menu-Flow-backend/src/customers/customers.controller.ts
++++ atualizado/Menu-Flow-backend/src/customers/customers.controller.ts
+@@ -1,10 +1,37 @@
+ import { Body, Controller, Delete, Get, Param, Patch, Post, Req, UseGuards } from '@nestjs/common';
+-import { IsBoolean, IsOptional, IsString } from 'class-validator';
++import { IsBoolean, IsOptional, IsString, MaxLength, ValidateIf } from 'class-validator';
+ import { JwtGuard } from '../auth/jwt.guard';
+ import { Role } from '../common/roles';
+ import { Roles, RolesGuard } from '../common/roles.guard';
+ import { CustomersService } from './customers.service';
+-class AddressDto { @IsString() label!: string; @IsString() street!: string; @IsString() number!: string; @IsString() neighborhood!: string; @IsString() city!: string; @IsString() state!: string; @IsString() zipCode!: string; @IsOptional() @IsString() complement?: string; @IsOptional() @IsBoolean() primary?: boolean; }
++import { addressFieldLimits as limits } from './customer-address';
++
++class AddressDto {
++  @IsString() @MaxLength(limits.label) label!: string;
++  @IsString() @MaxLength(limits.street) street!: string;
++  @IsString() @MaxLength(limits.number) number!: string;
++  @IsString() @MaxLength(limits.neighborhood) neighborhood!: string;
++  @IsString() @MaxLength(limits.city) city!: string;
++  @IsString() @MaxLength(limits.state) state!: string;
++  @IsString() @MaxLength(limits.zipCode) zipCode!: string;
++  @ValidateIf((_, value) => value !== undefined) @IsString() @MaxLength(limits.complement) complement?: string;
++  @ValidateIf((_, value) => value !== undefined) @IsString() @MaxLength(limits.reference) reference?: string;
++  @ValidateIf((_, value) => value !== undefined) @IsBoolean() primary?: boolean;
++}
++
++// Partial<AddressDto> alone erases to Object and bypasses runtime validation.
++class UpdateAddressDto {
++  @ValidateIf((_, value) => value !== undefined) @IsString() @MaxLength(limits.label) label?: string;
++  @ValidateIf((_, value) => value !== undefined) @IsString() @MaxLength(limits.street) street?: string;
++  @ValidateIf((_, value) => value !== undefined) @IsString() @MaxLength(limits.number) number?: string;
++  @ValidateIf((_, value) => value !== undefined) @IsString() @MaxLength(limits.neighborhood) neighborhood?: string;
++  @ValidateIf((_, value) => value !== undefined) @IsString() @MaxLength(limits.city) city?: string;
++  @ValidateIf((_, value) => value !== undefined) @IsString() @MaxLength(limits.state) state?: string;
++  @ValidateIf((_, value) => value !== undefined) @IsString() @MaxLength(limits.zipCode) zipCode?: string;
++  @ValidateIf((_, value) => value !== undefined) @IsString() @MaxLength(limits.complement) complement?: string;
++  @ValidateIf((_, value) => value !== undefined) @IsString() @MaxLength(limits.reference) reference?: string;
++  @ValidateIf((_, value) => value !== undefined) @IsBoolean() primary?: boolean;
++}
+ class UpdateProfileDto { @IsOptional() @IsString() name?: string; @IsOptional() @IsString() phone?: string; }
+ @Controller('customer') @UseGuards(JwtGuard, RolesGuard) @Roles(Role.CUSTOMER)
+-export class CustomersController { constructor(private readonly customers: CustomersService) {} @Get('me') me(@Req() req: { user: { sub: string } }) { return this.customers.profile(req.user.sub); } @Patch('me') update(@Req() req: { user: { sub: string } }, @Body() body: UpdateProfileDto) { return this.customers.updateProfile(req.user.sub, body); } @Post('addresses') add(@Req() req: { user: { sub: string } }, @Body() body: AddressDto) { return this.customers.addAddress(req.user.sub, body); } @Patch('addresses/:addressId') edit(@Req() req: { user: { sub: string } }, @Param('addressId') addressId: string, @Body() body: Partial<AddressDto>) { return this.customers.updateAddress(req.user.sub, addressId, body); } @Delete('addresses/:addressId') remove(@Req() req: { user: { sub: string } }, @Param('addressId') addressId: string) { return this.customers.removeAddress(req.user.sub, addressId); } }
++export class CustomersController { constructor(private readonly customers: CustomersService) {} @Get('me') me(@Req() req: { user: { sub: string } }) { return this.customers.profile(req.user.sub); } @Patch('me') update(@Req() req: { user: { sub: string } }, @Body() body: UpdateProfileDto) { return this.customers.updateProfile(req.user.sub, body); } @Post('addresses') add(@Req() req: { user: { sub: string } }, @Body() body: AddressDto) { return this.customers.addAddress(req.user.sub, body); } @Patch('addresses/:addressId') edit(@Req() req: { user: { sub: string } }, @Param('addressId') addressId: string, @Body() body: UpdateAddressDto) { return this.customers.updateAddress(req.user.sub, addressId, body); } @Delete('addresses/:addressId') remove(@Req() req: { user: { sub: string } }, @Param('addressId') addressId: string) { return this.customers.removeAddress(req.user.sub, addressId); } }
+--- base/Menu-Flow-backend/src/customers/customers.module.ts
++++ atualizado/Menu-Flow-backend/src/customers/customers.module.ts
+@@ -3,5 +3,5 @@
+ import { CustomersController } from './customers.controller';
+ import { CustomersService } from './customers.service';
+ 
+-@Module({ imports: [AuthModule], controllers: [CustomersController], providers: [CustomersService] })
++@Module({ imports: [AuthModule], controllers: [CustomersController], providers: [CustomersService], exports: [CustomersService] })
+ export class CustomersModule {}
+--- base/Menu-Flow-backend/src/customers/customers.service.ts
++++ atualizado/Menu-Flow-backend/src/customers/customers.service.ts
+@@ -1,17 +1,95 @@
+-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
++import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+ import { InjectModel } from '@nestjs/mongoose';
+-import { Model } from 'mongoose';
+-import { CustomerAddress, User, UserDocument } from '../common/schemas';
++import { ClientSession, Model } from 'mongoose';
++import { User, UserDocument } from '../common/schemas';
+ import { Role } from '../common/roles';
++import { AddressInput, customerAddressKey, normalizeCustomerAddress } from './customer-address';
+ 
+-export type AddressInput = { label: string; street: string; number: string; neighborhood: string; city: string; state: string; zipCode: string; complement?: string; primary?: boolean };
++export type { AddressInput } from './customer-address';
+ @Injectable()
+ export class CustomersService {
+   constructor(@InjectModel(User.name) private readonly users: Model<UserDocument>) {}
+-  private customer(id: string) { return this.users.findOne({ _id: id, role: Role.CUSTOMER, active: true }); }
++  private customer(id: string) { return this.users.findOne({ _id: id, role: Role.CUSTOMER, active: true, deletedAt: null }); }
+   async profile(id: string) { const user = await this.customer(id).lean(); if (!user) throw new NotFoundException('Customer not found'); return { id: user._id.toString(), name: user.name, email: user.email, phone: user.phone, addresses: user.addresses ?? [] }; }
+-  async updateProfile(id: string, input: { name?: string; phone?: string }) { const user = await this.users.findOneAndUpdate({ _id: id, role: Role.CUSTOMER }, input, { new: true }).lean(); if (!user) throw new NotFoundException('Customer not found'); return this.profile(id); }
+-  async addAddress(id: string, input: AddressInput) { const user = await this.customer(id); if (!user) throw new NotFoundException('Customer not found'); if (input.primary || user.addresses.length === 0) user.addresses.forEach((address) => { address.primary = false; }); user.addresses.push({ ...input, primary: input.primary ?? user.addresses.length === 0 }); await user.save(); return user.addresses; }
+-  async updateAddress(id: string, addressId: string, input: Partial<AddressInput>) { const user = await this.customer(id); if (!user) throw new NotFoundException('Customer not found'); const address = (user.addresses as Array<CustomerAddress & { _id: { toString(): string } }>).find((item) => item._id.toString() === addressId); if (!address) throw new NotFoundException('Address not found'); if (input.primary) user.addresses.forEach((item) => { item.primary = false; }); Object.assign(address, input); await user.save(); return user.addresses; }
+-  async removeAddress(id: string, addressId: string) { const user = await this.customer(id); if (!user) throw new NotFoundException('Customer not found'); const index = (user.addresses as Array<CustomerAddress & { _id: { toString(): string } }>).findIndex((item) => item._id.toString() === addressId); if (index < 0) throw new NotFoundException('Address not found'); const wasPrimary = user.addresses[index].primary; user.addresses.splice(index, 1); if (wasPrimary && user.addresses[0]) user.addresses[0].primary = true; await user.save(); return user.addresses; }
++  async updateProfile(id: string, input: { name?: string; phone?: string }) { const user = await this.users.findOneAndUpdate({ _id: id, role: Role.CUSTOMER, active: true, deletedAt: null }, input, { new: true }).lean(); if (!user) throw new NotFoundException('Customer not found'); return this.profile(id); }
++
++  async addAddress(id: string, input: AddressInput) {
++    const clean = normalizeCustomerAddress(input, true) as AddressInput;
++    return this.users.db.transaction(async session => {
++      const user = await this.addressOwner(id, session);
++      const key = customerAddressKey(clean);
++      let index = user.addresses.findIndex(address => customerAddressKey(address) === key);
++      if (index >= 0) Object.assign(user.addresses[index], clean);
++      else {
++        user.addresses.push({ ...clean, primary: clean.primary ?? user.addresses.length === 0 });
++        index = user.addresses.length - 1;
++      }
++      this.ensurePrimary(user, clean.primary ? index : undefined);
++      await user.save({ session });
++      return user.toObject().addresses;
++    });
++  }
++
++  async updateAddress(id: string, addressId: string, input: Partial<AddressInput>) {
++    const clean = normalizeCustomerAddress(input, false);
++    return this.users.db.transaction(async session => {
++      const user = await this.addressOwner(id, session);
++      const index = user.addresses.findIndex(address => this.addressId(address) === addressId);
++      if (index < 0) throw new NotFoundException('Address not found');
++      const candidate = { ...user.toObject().addresses[index], ...clean };
++      const key = customerAddressKey(candidate);
++      if (user.addresses.some((address, i) => i !== index && customerAddressKey(address) === key))
++        throw new ConflictException('Este endereço já está salvo na sua conta.');
++      Object.assign(user.addresses[index], clean);
++      this.ensurePrimary(user, clean.primary ? index : undefined);
++      await user.save({ session });
++      return user.toObject().addresses;
++    });
++  }
++
++  async removeAddress(id: string, addressId: string) {
++    return this.users.db.transaction(async session => {
++      const user = await this.addressOwner(id, session);
++      const index = user.addresses.findIndex(address => this.addressId(address) === addressId);
++      if (index < 0) throw new NotFoundException('Address not found');
++      user.addresses.splice(index, 1);
++      this.ensurePrimary(user);
++      await user.save({ session });
++      return user.toObject().addresses;
++    });
++  }
++
++  // The order owns this transaction. The contact phone and merchant CRM never
++  // select a user, and a failed checkout cannot leave a saved address behind.
++  async saveCheckoutAddress(id: string, snapshot: Record<string, string>, session: ClientSession) {
++    const clean = normalizeCustomerAddress({
++      label: 'Endereço de entrega', street: snapshot.street, number: snapshot.number,
++      neighborhood: snapshot.neighborhood, city: snapshot.city, state: snapshot.state,
++      zipCode: snapshot.zipCode, complement: snapshot.complement, reference: snapshot.reference,
++    }, true) as AddressInput;
++    const user = await this.addressOwner(id, session);
++    const key = customerAddressKey(clean);
++    const existing = user.addresses.find(address => customerAddressKey(address) === key);
++    if (existing) {
++      if (clean.reference) existing.reference = clean.reference;
++    } else user.addresses.push({ ...clean, primary: user.addresses.length === 0 });
++    this.ensurePrimary(user);
++    await user.save({ session });
++  }
++
++  private async addressOwner(id: string, session: ClientSession) {
++    const user = await this.customer(id).session(session);
++    if (!user) throw new NotFoundException('Customer not found');
++    return user;
++  }
++
++  private addressId(address: unknown) {
++    return (address as { _id?: { toString(): string } })._id?.toString();
++  }
++
++  private ensurePrimary(user: UserDocument, preferred?: number) {
++    const current = user.addresses.findIndex(address => address.primary);
++    const index = preferred ?? (current >= 0 ? current : 0);
++    user.addresses.forEach((address, i) => { address.primary = i === index; });
++  }
+ }
+--- base/Menu-Flow-backend/src/orders/orders.controller.ts
++++ atualizado/Menu-Flow-backend/src/orders/orders.controller.ts
+@@ -1,7 +1,7 @@
+ import { BadRequestException, Body, Controller, Get, Header, Headers, HttpCode, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
+ import { Type } from 'class-transformer';
+ import { ArrayMinSize, IsArray, IsBoolean, IsIn, IsInt, IsMongoId, IsObject, IsOptional, IsString, Matches, Max, MaxLength, Min, ValidateIf, ValidateNested } from 'class-validator';
+-import { JwtGuard } from '../auth/jwt.guard'; import { OptionalJwtGuard } from '../auth/optional-jwt.guard'; import { Role } from '../common/roles'; import { Roles, RolesGuard } from '../common/roles.guard'; import { TenantGuard } from '../common/tenant.guard'; import { OrdersService } from './orders.service';
++import { JwtGuard } from '../auth/jwt.guard'; import { Role } from '../common/roles'; import { Roles, RolesGuard } from '../common/roles.guard'; import { TenantGuard } from '../common/tenant.guard'; import { OrdersService } from './orders.service';
+ class AddonSelectionDto { @IsMongoId() groupId!: string; @IsMongoId() addonId!: string; }
+ class CheckoutItemDto { @IsMongoId() productId!: string; @IsInt() @Min(1) quantity!: number; @IsOptional() @IsArray() @ValidateNested({ each: true }) @Type(() => AddonSelectionDto) addons?: AddonSelectionDto[]; @IsOptional() @IsArray() @IsString({ each: true }) addonNames?: string[]; @IsOptional() @IsString() @MaxLength(500) observation?: string; }
+ const checkoutPaymentMethods = ['PIX', 'CASH', 'CREDIT_CARD', 'DEBIT_CARD'];
+@@ -49,11 +49,13 @@
+   }
+ 
+   @Post()
+-  @UseGuards(OptionalJwtGuard)
+-  create(@Param('restaurantId') id: string, @Body() body: CreateOrderDto, @Req() req: { user?: { sub: string; role: Role } }, @Headers('idempotency-key') key?: string) {
++  @UseGuards(JwtGuard, RolesGuard)
++  @Roles(Role.CUSTOMER)
++  @Header('Cache-Control', 'no-store, private')
++  create(@Param('restaurantId') id: string, @Body() body: CreateOrderDto, @Req() req: { user: { sub: string; role: Role } }, @Headers('idempotency-key') key?: string) {
+     if (key !== undefined && (!key.trim() || key.length > 128 || /^(?:wa-ai|table-qr|table-waiter):/i.test(key)))
+       throw new BadRequestException("Chave de confirmação inválida.");
+-    return this.orders.create(id, body, req.user?.sub, key);
++    return this.orders.create(id, body, req.user.sub, key);
+   }
+ 
+   @Get() @UseGuards(JwtGuard,TenantGuard) list(@Param('restaurantId') id:string,@Query() query:OrderListQueryDto){return query.group?this.orders.listGrouped(id,query.group,query.page,query.limit,query.start,query.end):this.orders.list(id)}
+--- base/Menu-Flow-backend/src/orders/orders.module.ts
++++ atualizado/Menu-Flow-backend/src/orders/orders.module.ts
+@@ -7,13 +7,14 @@
+ import { OrdersGateway } from './orders.gateway';
+ import { OrdersService } from './orders.service';
+ import { AuthModule } from '../auth/auth.module';
++import { CustomersModule } from '../customers/customers.module';
+ import { IntegrationsModule } from '../integrations/integrations.module';
+ import { OrdersRealtimeModule } from './orders-realtime.module';
+ import { NotificationsModule } from '../notifications/notifications.module';
+ import { DevelopmentFeeModule } from '../development-fee/development-fee.module';
+ 
+ @Module({
+-  imports: [PrinterModule, AuthModule, IntegrationsModule, OrdersRealtimeModule, NotificationsModule, DevelopmentFeeModule, MongooseModule.forFeature([
++  imports: [PrinterModule, AuthModule, CustomersModule, IntegrationsModule, OrdersRealtimeModule, NotificationsModule, DevelopmentFeeModule, MongooseModule.forFeature([
+     { name: Order.name, schema: OrderSchema },
+     { name: Category.name, schema: CategorySchema },
+     { name: Product.name, schema: ProductSchema },
+--- base/Menu-Flow-backend/src/orders/orders.service.ts
++++ atualizado/Menu-Flow-backend/src/orders/orders.service.ts
+@@ -1,4 +1,5 @@
+ import { checkoutFingerprint } from './checkout-fingerprint';
++import { CustomersService } from '../customers/customers.service';
+ import { markCheckoutPrewriteRejection } from './checkout-prewrite';
+ import { PrinterService } from '../printer/printer.service';
+ import { safeDeliveryMap } from '../common/delivery-map';
+@@ -36,7 +37,6 @@
+ import { applyTableTotals, billableSubtotal, nonBillableStatuses } from '../common/table-totals';
+ import { canAcceptOrdersNow } from "../restaurants/business-hours";
+ import { OrdersGateway } from "./orders.gateway";
+-import { buildOrderWhatsAppMessage, buildWhatsAppUrl } from "./order-whatsapp";
+ import { MENU_FLOW_ORDER_SERVICE_FEE_CENTS } from "../billing/billing-rules";
+ import { zonedDateRange, type ZonedRange } from "../common/date-range";
+ import { RappidexIntegrationService } from "../integrations/rappidex.service";
+@@ -82,6 +82,7 @@
+   requiresApproval: boolean;
+   confirmedSubtotalCents?: number;
+   fingerprint?: string;
++  customerId?: string;
+ };
+ export const transitions: Record<string, string[]> = {
+   PENDING: ["ACCEPTED", "REJECTED", "CANCELLED"],
+@@ -231,7 +232,8 @@
+     @Inject(RappidexIntegrationService)
+     private readonly rappidex: RappidexIntegrationService | undefined,
+     private readonly developmentFee: DevelopmentFeeService,
+-    @Optional() private readonly printer?: PrinterService,
++    @Optional() private readonly printer: PrinterService | undefined,
++    private readonly customerAccounts: CustomersService,
+   ) {}
+ 
+   async quote(restaurantId: string, input: CheckoutPricingInput, source: CheckoutSource = 'WEB') {
+@@ -605,6 +607,8 @@
+               },
+               { upsert: true, session },
+             );
++            if (source === 'WEB' && authenticatedCustomerId && customerAddress)
++              await this.customerAccounts.saveCheckoutAddress(authenticatedCustomerId.toHexString(), customerAddress, session);
+             return created;
+           });
+           break;
+@@ -702,6 +706,7 @@
+     const tableId = this.objectId(input.tableId, "Mesa inválida.");
+     const tableSessionId = this.objectId(input.tableSessionId, "Comanda inválida.");
+     const actor = actorId ? this.objectId(actorId, "Responsável inválido.") : undefined;
++    const customer = qr?.customerId ? this.objectId(qr.customerId, "Cliente autenticado inválido.") : undefined;
+     const waiter = input.waiterId ? this.objectId(input.waiterId, "Garçom inválido.") : actor;
+     const restaurantQuery = this.restaurants.findById(rid);
+     if (qr) restaurantQuery.session(qr.session);
+@@ -724,6 +729,7 @@
+       try {
+         const values = {
+           restaurantId: rid,
++          ...(customer ? { customerId: customer } : {}),
+           orderNumber: await this.newOrderNumber(),
+           publicToken: randomBytes(32).toString("base64url"),
+           customerName: input.tableName,
+@@ -756,7 +762,7 @@
+           ...(orderStatus === 'PREPARING' ? { printerAutoPending: true } : {}),
+           preparingAt: orderStatus === "PREPARING" ? new Date() : undefined,
+           readyAt: orderStatus === "READY" ? new Date() : undefined,
+-          statusHistory: [{ status: orderStatus, changedAt: new Date(), ...(actor ? { changedBy: actor } : {}) }],
++          statusHistory: [{ status: orderStatus, changedAt: new Date(), ...((actor || customer) ? { changedBy: actor || customer } : {}) }],
+         };
+         if (qr) [order] = await this.orders.create([values], { session: qr.session });
+         else order = await this.orders.create(values);
+@@ -779,6 +785,10 @@
+       totalCents: order.totalCents,
+       fulfillment: order.fulfillment,
+     }).catch(() => undefined);
++  }
++
++  publishTableOrderUpdate(restaurantId: string, order: Order) {
++    this.gateway.publishOrderUpdated(restaurantId, order.customerId?.toString(), order);
+   }
+ 
+   async list(restaurantId: string) {
+@@ -1185,22 +1195,12 @@
+       !order.checkoutRequestFingerprint || order.checkoutRequestFingerprint !== checkoutFingerprint(input, source))
+       throw new ConflictException({ code: 'CHECKOUT_KEY_CONFLICT', message: 'Esta chave já está associada a uma confirmação anterior. Verifique se o pedido foi registrado antes de iniciar outro.' });
+   }
+-  private checkoutResponse(order: any, restaurant: Restaurant) {
++  private checkoutResponse(order: any, _restaurant: Restaurant) {
+     const trackingUrl = `/acompanhar/${encodeURIComponent(order.orderNumber)}?token=${encodeURIComponent(order.publicToken)}`;
+-    const frontend = this.config
+-      .getOrThrow<string>("FRONTEND_URL")
+-      .trim()
+-      .replace(/\/$/, "");
+-    const whatsappMessage = buildOrderWhatsAppMessage(
+-      order,
+-      restaurant,
+-      `${frontend}${trackingUrl}`,
+-    );
+     const { checkoutRequestFingerprint, ...safeOrder } = order;
+     return {
+       ...safeOrder,
+       trackingUrl,
+-      whatsappUrl: buildWhatsAppUrl(restaurant.orderWhatsapp, whatsappMessage),
+     };
+   }
+   private async newOrderNumber() {
+--- base/Menu-Flow-backend/src/tables/tables.controller.ts
++++ atualizado/Menu-Flow-backend/src/tables/tables.controller.ts
+@@ -93,9 +93,11 @@
+   }
+ 
+   @Post('orders')
++  @UseGuards(JwtGuard, RolesGuard)
++  @Roles(Role.CUSTOMER)
+   @Header('Cache-Control', 'no-store, private')
+   @Throttle({ default: { limit: 30, ttl: 60_000 } })
+-  order(@Param('restaurantId') restaurantId: string, @Param('token') token: string, @Headers('idempotency-key') key: string | undefined, @Body() body: CreateTableQrOrderDto) {
+-    return this.tables.submitQrOrder(restaurantId, token, key, body);
++  order(@Param('restaurantId') restaurantId: string, @Param('token') token: string, @Headers('idempotency-key') key: string | undefined, @Body() body: CreateTableQrOrderDto, @Req() req: { user: { sub: string } }) {
++    return this.tables.submitQrOrder(restaurantId, token, key, body, req.user.sub);
+   }
+ }
+--- base/Menu-Flow-backend/src/tables/tables.service.ts
++++ atualizado/Menu-Flow-backend/src/tables/tables.service.ts
+@@ -233,21 +233,34 @@
+     sessionId: string;
+     items: CheckoutItem[];
+     confirmedSubtotalCents: number;
+-  }) {
++  }, customerId: string) {
+     const rid = this.oid(restaurantId, 'Mesa não encontrada.');
+     const sessionId = this.oid(input.sessionId, 'Comanda não encontrada.');
++    const customer = this.oid(customerId, 'Cliente autenticado inválido.');
+     if (!key || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(key))
+       throw new BadRequestException('Chave de confirmação inválida.');
+     if (input.items.reduce((quantity, item) => quantity + item.quantity, 0) > 100 ||
+         input.items.some(item => (item.addons?.length ?? 0) > 50))
+       throw new BadRequestException('O pedido ultrapassa o limite de itens ou adicionais.');
++    const fingerprint = createHash('sha256').update(JSON.stringify({
++      version: 1,
++      confirmedSubtotalCents: input.confirmedSubtotalCents,
++      items: input.items.map(item => ({
++        productId: item.productId, quantity: item.quantity, observation: item.observation ?? '',
++        addons: item.addons?.map(addon => ({ groupId: addon.groupId, addonId: addon.addonId })) ?? null,
++      })),
++    })).digest('hex');
+ 
+     const result = await this.sessions.db.transaction(async (mongoSession) => {
+       const { table, settings, restaurant } = await this.qrTable(rid, token, mongoSession);
+       const idempotencyKey = `table-qr:${table._id}:${sessionId}:${key.toLowerCase()}`;
+       const existing = await this.orders.findOne({ restaurantId: rid, tableSessionId: sessionId, idempotencyKey })
+-        .session(mongoSession).select('orderNumber status').lean();
+-      if (existing) return { order: existing };
++        .session(mongoSession).select('orderNumber status customerId +tableRequestFingerprint').lean();
++      if (existing) {
++        if (existing.customerId?.toString() !== customer.toHexString() || existing.tableRequestFingerprint !== fingerprint)
++          throw new ConflictException({ code: 'CHECKOUT_KEY_CONFLICT', message: 'Esta chave já está associada a uma confirmação anterior. Verifique se o pedido foi registrado antes de iniciar outro.' });
++        return { order: existing };
++      }
+ 
+       const tableSession = await this.lockQrSession(rid, sessionId, mongoSession, table._id);
+       const order = await this.ordersService.createTableOrder(restaurantId, {
+@@ -261,6 +274,8 @@
+         idempotencyKey,
+         requiresApproval: settings.qrRequireWaiterApproval !== false,
+         confirmedSubtotalCents: input.confirmedSubtotalCents,
++        fingerprint,
++        customerId: customer.toHexString(),
+       });
+       if (order.status !== 'PENDING_TABLE_APPROVAL') {
+         await this.calculateTotals(tableSession, mongoSession);
+@@ -302,6 +317,7 @@
+       await this.event(actor, session._id, 'QR_ORDER_APPROVED', order.tableId, { orderNumber: order.orderNumber }, mongoSession);
+       return order.toObject();
+     });
++    this.ordersService.publishTableOrderUpdate(actor.restaurantId, approved);
+     await this.queueOrderProduction(actor.restaurantId, approved);
+     return this.session(actor, sessionId);
+   }
+--- base/Menu-Flow-backend/test/checkout-cash-consistency.integration.test.js
++++ atualizado/Menu-Flow-backend/test/checkout-cash-consistency.integration.test.js
+@@ -278,6 +278,10 @@
+     const fixture = await cashierFixture();
+     const rid = fixture.store._id;
+     const restaurantId = String(rid);
++    const customer = await User.create({
++      name: 'Cliente QR', email: randomUUID() + '@example.test', role: 'CUSTOMER', passwordHash: 'test-only',
++    });
++    const customerId = String(customer._id);
+     const token = randomBytes(18).toString('base64url');
+     await RestaurantSettings.create({
+       restaurantId: rid, tableServiceEnabled: true, qrOrderingEnabled: true, qrRequireWaiterApproval: requiresApproval,
+@@ -313,7 +317,7 @@
+         items: [{ productId: String(product._id), quantity: 1, addons: [{ groupId: String(group._id), addonId: String(group.addons[0]._id) }] }],
+       };
+     };
+-    return { ...fixture, restaurantId, token, tables, printed, openSession, qrOrder };
++    return { ...fixture, restaurantId, customerId, token, tables, printed, openSession, qrOrder };
+   }
+ 
+   test('waiter order and close serialize even when the creation is delayed after checking the table', { timeout: 20_000 }, async t => {
+@@ -404,7 +408,7 @@
+   });
+ 
+   test('QR requests wait for staff approval before charging the table or printing', async () => {
+-    const { actor, restaurantId, token, tables, printed, openSession, qrOrder } = await qrFixture(true);
++    const { actor, restaurantId, customerId, token, tables, printed, openSession, qrOrder } = await qrFixture(true);
+     assert.deepEqual(await tables.qrContext(restaurantId, token), { tableName: 'Mesa 1', sessionId: null, requiresApproval: true });
+     const session = await openSession();
+     const sessionId = String(session._id);
+@@ -413,7 +417,7 @@
+ 
+     const key = randomUUID();
+     const payload = qrOrder(sessionId);
+-    const submit = () => tables.submitQrOrder(restaurantId, token, key, payload);
++    const submit = () => tables.submitQrOrder(restaurantId, token, key, payload, customerId);
+     const [first, retry] = await Promise.all([submit(), submit()]);
+     assert.deepEqual(first, retry);
+     assert.equal(first.status, 'PENDING_TABLE_APPROVAL');
+@@ -438,25 +442,25 @@
+   });
+ 
+   test('QR orders go straight to the right open session when approval is disabled', async () => {
+-    const { actor, restaurantId, token, tables, printed, openSession, qrOrder } = await qrFixture(false);
++    const { actor, restaurantId, customerId, token, tables, printed, openSession, qrOrder } = await qrFixture(false);
+     const initial = await openSession();
+     const sessionId = String(initial._id);
+     const payload = qrOrder(sessionId);
+     assert.equal((await tables.qrContext(restaurantId, token)).requiresApproval, false);
+-    await assert.rejects(tables.submitQrOrder(restaurantId, token, randomUUID(), { ...payload, confirmedSubtotalCents: 1 }), /preços mudaram/);
++    await assert.rejects(tables.submitQrOrder(restaurantId, token, randomUUID(), { ...payload, confirmedSubtotalCents: 1 }, customerId), /preços mudaram/);
+     assert.equal(await models.Order.countDocuments({ tableSessionId: initial._id }), 0);
+ 
+     const key = randomUUID();
+-    const placed = await tables.submitQrOrder(restaurantId, token, key, payload);
++    const placed = await tables.submitQrOrder(restaurantId, token, key, payload, customerId);
+     assert.equal(placed.status, 'PREPARING');
+     assert.equal((await tables.session(actor, sessionId)).balanceCents, 3500);
+     assert.equal(printed.length, 1);
+     assert.equal((await tables.requestBill(actor, sessionId)).status, 'AWAITING_PAYMENT');
+     assert.equal((await tables.qrContext(restaurantId, token)).sessionId, null);
+-    assert.deepEqual(await tables.submitQrOrder(restaurantId, token, key, payload), placed);
++    assert.deepEqual(await tables.submitQrOrder(restaurantId, token, key, payload, customerId), placed);
+     await models.TableSession.updateOne({ _id: initial._id }, { $set: { status: 'CLOSED', active: false } });
+     const next = await openSession();
+-    await assert.rejects(tables.submitQrOrder(restaurantId, token, randomUUID(), payload), /comanda mudou/);
++    await assert.rejects(tables.submitQrOrder(restaurantId, token, randomUUID(), payload, customerId), /comanda mudou/);
+     assert.equal(await models.Order.countDocuments({ tableSessionId: next._id }), 0);
+     const disabled = await models.RestaurantSettings.updateOne(
+       { restaurantId: new Types.ObjectId(restaurantId) }, { $set: { qrOrderingEnabled: false } },
+@@ -625,7 +629,7 @@
+   });
+ 
+   test('a failed print after QR approval is recovered as one job for the original order', async () => {
+-    const { actor, restaurantId, token, tables, openSession, qrOrder } = await qrFixture(true);
++    const { actor, restaurantId, customerId, token, tables, openSession, qrOrder } = await qrFixture(true);
+     const rid = new Types.ObjectId(restaurantId);
+     const tableSession = await openSession();
+     const sessionId = String(tableSession._id);
+@@ -639,7 +643,7 @@
+       if (++attempted === 1) throw new Error('simulated print queue failure');
+       return original(...args);
+     };
+-    const placed = await tables.submitQrOrder(restaurantId, token, randomUUID(), qrOrder(sessionId));
++    const placed = await tables.submitQrOrder(restaurantId, token, randomUUID(), qrOrder(sessionId), customerId);
+     const order = await Order.findOne({ orderNumber: placed.orderNumber });
+     await tables.approveQrOrder(actor, sessionId, String(order._id));
+     assert.equal(await PrintJob.countDocuments({ restaurantId: rid }), 0);
+--- base/Menu-Flow-backend/test/development-fee.integration.test.js
++++ atualizado/Menu-Flow-backend/test/development-fee.integration.test.js
+@@ -285,23 +285,23 @@
+       subtotalCents: 5000, deliveryFeeCents: 500, discountCents: 0,
+       customerServiceFeeCents: 0, developmentFeeCents: 100, totalCents: 5600,
+     });
+-    const omitted = (await expectResponse(409, checkout, undefined, 'POST', orderInput)).body;
++    const omitted = (await expectResponse(409, checkout, customer, 'POST', orderInput)).body;
+     assert.equal(omitted.code, 'CHECKOUT_QUOTE_CHANGED');
+     assert.deepEqual(omitted.quote, firstPrice);
+-    await expectResponse(400, checkout, undefined, 'POST', { ...orderInput, source: 'AI' });
+-    await expectResponse(400, checkout, undefined, 'POST', { ...orderInput, developmentFeeCents: 0 });
+-    await expectResponse(400, checkout, undefined, 'POST', { ...orderInput, changeForCents: Number.MAX_SAFE_INTEGER + 1 });
++    await expectResponse(400, checkout, customer, 'POST', { ...orderInput, source: 'AI' });
++    await expectResponse(400, checkout, customer, 'POST', { ...orderInput, developmentFeeCents: 0 });
++    await expectResponse(400, checkout, customer, 'POST', { ...orderInput, changeForCents: Number.MAX_SAFE_INTEGER + 1 });
+     assert.equal(await model(Order).countDocuments({ restaurantId: rid }), 0);
+ 
+     const firstKey = { 'idempotency-key': randomUUID() };
+     const firstBody = { ...orderInput, confirmedPricing: confirm(firstPrice) };
+-    const first = (await expectResponse(201, checkout, undefined, 'POST', firstBody, firstKey)).body;
++    const first = (await expectResponse(201, checkout, customer, 'POST', firstBody, firstKey)).body;
+     assert.equal(first.totalCents, 5600);
+     assert.equal(first.expectedChangeCents, 400);
+     assert.equal(first.developmentFeeCents, 100);
+ 
+     await expectResponse(200, globalPath, admin, 'PATCH', { amountCents: 175 });
+-    const retry = (await expectResponse(201, checkout, undefined, 'POST', firstBody, firstKey)).body;
++    const retry = (await expectResponse(201, checkout, customer, 'POST', firstBody, firstKey)).body;
+     assert.equal(retry._id, first._id);
+     assert.equal(retry.developmentFeeCents, 100);
+ 
+@@ -371,11 +371,11 @@
+     const webWithoutFee = await price();
+     assert.equal(webWithoutFee.developmentFeeCents, 0);
+     assert.equal(webWithoutFee.totalCents, 5500);
+-    const disabledDuringCheckout = (await expectResponse(409, checkout, undefined, 'POST', {
++    const disabledDuringCheckout = (await expectResponse(409, checkout, customer, 'POST', {
+       ...orderInput, confirmedPricing: { developmentFeeCents: 175, totalCents: 5675 },
+     })).body;
+     assert.deepEqual(disabledDuringCheckout.quote, webWithoutFee);
+-    const legacy = (await expectResponse(201, checkout, undefined, 'POST', orderInput)).body;
++    const legacy = (await expectResponse(201, checkout, customer, 'POST', orderInput)).body;
+     assert.equal(legacy.developmentFeeCents, 0);
+     assert.equal(legacy.totalCents, 5500);
+ 
+--- base/Menu-Flow-frontend/app/(public)/cliente/login/page.tsx
++++ atualizado/Menu-Flow-frontend/app/(public)/cliente/login/page.tsx
+@@ -1,91 +1,22 @@
+ 'use client';
+ 
+-import { FormEvent, useEffect, useState } from 'react';
+-import { ArrowRight, CircleAlert, LoaderCircle } from 'lucide-react';
++import { useEffect, useState } from 'react';
+ import { useRouter } from 'next/navigation';
+-import { useAuth } from '../../../../components/AuthProvider';
+-import { safeReturnTo } from '../../../../lib/auth';
+-import { apiUrl } from '../../../../lib/api';
+-import { PasswordField } from '../../../../components/auth/PasswordField';
+ import { AuthFrame } from '../../../../components/auth/AuthFrame';
+-
+-function customerReturnTo(value: string | null) {
+-  const destination = safeReturnTo(value);
+-  // Evita loop de /cliente/login -> /cliente/login, inclusive quando uma versão
+-  // antiga do layout protegido gravou a própria tela de login como returnTo.
+-  if (destination === '/cliente/login' || destination.startsWith('/cliente/login?')) return '/';
+-  return destination;
+-}
++import { CustomerAuthForm } from '../../../../components/auth/CustomerAuthForm';
++import { customerReturnTo, type CustomerAuthMode } from '../../../../lib/customer-auth';
+ 
+ export default function CustomerLoginPage() {
+   const router = useRouter();
+-  const { loginCustomer: login } = useAuth();
+-  const [register, setRegister] = useState(false);
+-  const [error, setError] = useState('');
+-  const [loading, setLoading] = useState(false);
++  const [mode, setMode] = useState<CustomerAuthMode>('login');
+ 
+-  useEffect(() => { if (new URLSearchParams(window.location.search).get('register') === '1') setRegister(true); }, []);
+-
+-  async function submit(event: FormEvent<HTMLFormElement>) {
+-    event.preventDefault();
+-    if (loading) return;
+-    const form = new FormData(event.currentTarget);
+-    setLoading(true);
+-    setError('');
+-    const endpoint = register ? '/auth/customer/register' : '/auth/login';
+-    const payload = Object.fromEntries(form);
+-
+-    try {
+-      const response = await fetch(apiUrl(endpoint), {
+-        method: 'POST',
+-        headers: { 'Content-Type': 'application/json' },
+-        body: JSON.stringify(payload),
+-      });
+-      const data = await response.json().catch(() => null) as {
+-        accessToken?: string;
+-        user?: { id: string; name: string; email: string; phone?: string; role: 'CUSTOMER' };
+-        message?: string | string[];
+-      } | null;
+-
+-      const message = Array.isArray(data?.message) ? data?.message[0] : data?.message;
+-      if (!response.ok) throw new Error(message ?? 'Não foi possível continuar.');
+-      if (!data?.accessToken || data.user?.role !== 'CUSTOMER') {
+-        throw new Error('Esta conta não é uma conta de cliente.');
+-      }
+-
+-      login({ accessToken: data.accessToken, user: data.user });
+-      const requestedReturn = new URLSearchParams(window.location.search).get('returnTo');
+-      router.replace(requestedReturn ? customerReturnTo(requestedReturn) : '/cliente');
+-    } catch (cause) {
+-      setError(cause instanceof Error ? cause.message : 'Erro inesperado.');
+-    } finally {
+-      setLoading(false);
+-    }
+-  }
++  useEffect(() => { if (new URLSearchParams(window.location.search).get('register') === '1') setMode('register'); }, []);
+ 
+   return (
+-    <AuthFrame title={register ? 'Crie sua conta' : 'Minha conta'} description={register ? 'Cadastre seus dados para acompanhar pedidos e salvar endereços.' : 'Acesse seu histórico de pedidos e endereços salvos.'}>
+-      <form onSubmit={submit} className="space-y-4" aria-busy={loading}>
+-        {register && (
+-          <div className="grid gap-4 sm:grid-cols-2">
+-            <div><label htmlFor="customer-name" className="text-sm font-semibold">Nome</label><input className="field" id="customer-name" required name="name" autoComplete="name" /></div>
+-            <div><label htmlFor="customer-phone" className="text-sm font-semibold">Telefone</label><input className="field" id="customer-phone" required name="phone" autoComplete="tel" type="tel" /></div>
+-          </div>
+-        )}
+-        <div><label htmlFor="customer-email" className="text-sm font-semibold">E-mail</label><input className="field" id="customer-email" required name="email" type="email" autoComplete="email" /></div>
+-        <div>
+-          <label htmlFor="customer-password" className="text-sm font-semibold">Senha</label>
+-          <PasswordField id="customer-password" required name="password" autoComplete={register ? 'new-password' : 'current-password'} minLength={8} aria-describedby={register ? 'customer-password-help' : undefined} />
+-          {register && <p id="customer-password-help" className="mt-1 text-xs text-text-secondary">Use pelo menos 8 caracteres.</p>}
+-        </div>
+-        {error && <p className="flex items-start gap-2 rounded-xl border border-danger/20 bg-danger/10 p-3 text-sm font-medium text-danger" role="alert"><CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{error}</p>}
+-        <button type="submit" disabled={loading} className="mf-button mf-button--primary !min-h-12 w-full">
+-          {loading ? <><LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> AGUARDE…</> : <>{register ? 'CRIAR CONTA' : 'ENTRAR'} <ArrowRight size={17} aria-hidden="true" /></>}
+-        </button>
+-        <button type="button" disabled={loading} onClick={() => { setRegister(!register); setError(''); }} className="flex min-h-11 w-full items-center justify-center border-t border-border pt-3 text-center text-sm font-semibold text-primary underline-offset-4 hover:underline disabled:opacity-60">
+-          {register ? 'Já tenho uma conta' : 'Ainda não tenho uma conta'}
+-        </button>
+-      </form>
++    <AuthFrame title={mode === 'register' ? 'Crie sua conta' : 'Minha conta'} description={mode === 'register' ? 'Cadastre seus dados para fazer pedidos e salvar endereços.' : 'Entre para fazer pedidos, acompanhar seu histórico e usar endereços salvos.'}>
++      <CustomerAuthForm initialMode={mode} onModeChange={setMode} onAuthenticated={() => {
++        router.replace(customerReturnTo(new URLSearchParams(window.location.search).get('returnTo')));
++      }} />
+     </AuthFrame>
+   );
+ }
+--- base/Menu-Flow-frontend/app/acompanhar/[orderNumber]/page.tsx
++++ atualizado/Menu-Flow-frontend/app/acompanhar/[orderNumber]/page.tsx
+@@ -1,7 +1,7 @@
+ 'use client';
+ 
+ import Link from 'next/link';
+-import { ArrowUpRight, Check, CircleAlert, CircleCheck, MapPin, MessageCircle, Package, ReceiptText, RefreshCw, Store, Truck, WalletCards } from 'lucide-react';
++import { ArrowUpRight, Check, CircleAlert, CircleCheck, MapPin, Package, ReceiptText, RefreshCw, Store, Truck, WalletCards } from 'lucide-react';
+ import { BrandLogo } from '../../../components/BrandLogo';
+ import { useParams, useSearchParams } from 'next/navigation';
+ import { useCallback, useEffect, useRef, useState } from 'react';
+@@ -48,6 +48,7 @@
+ };
+ 
+ const label: Record<string, string> = {
++  PENDING_TABLE_APPROVAL: 'Aguardando aprovação da equipe',
+   PENDING: 'Aguardando aceitação',
+   ACCEPTED: 'Aceito',
+   PREPARING: 'Em preparo',
+@@ -97,7 +98,6 @@
+   const search = useSearchParams();
+   const token = search.get('token') || '';
+   const confirmed = search.get('confirmed') === '1';
+-  const [whatsappUrl, setWhatsappUrl] = useState('');
+   const [order, setOrder] = useState<Order>();
+   const [error, setError] = useState('');
+   const requestVersion = useRef(0);
+@@ -125,12 +125,6 @@
+     [orderNumber, token],
+   );
+ 
+-  useEffect(() => {
+-    setWhatsappUrl(
+-      sessionStorage.getItem(`menu-flow-whatsapp:${orderNumber}`) ?? '',
+-    );
+-  }, [orderNumber]);
+-
+   useOrderSocket(
+     useCallback(() => {
+       void load();
+@@ -175,7 +169,7 @@
+     order.fulfillment === 'DELIVERY'
+       ? ['PENDING', 'ACCEPTED', 'PREPARING', 'READY', 'OUT_FOR_DELIVERY', 'COMPLETED']
+       : order.fulfillment === 'TABLE'
+-        ? ['PENDING', 'ACCEPTED', 'PREPARING', 'READY', 'DELIVERED_TO_TABLE', 'COMPLETED']
++        ? [...(order.status === 'PENDING_TABLE_APPROVAL' || order.statusHistory?.some(entry => entry.status === 'PENDING_TABLE_APPROVAL') ? ['PENDING_TABLE_APPROVAL'] : []), 'PENDING', 'ACCEPTED', 'PREPARING', 'READY', 'DELIVERED_TO_TABLE', 'COMPLETED']
+         : ['PENDING', 'ACCEPTED', 'PREPARING', 'READY', 'COMPLETED'];
+   const current = steps.indexOf(order.status);
+   const rappidexLabel = order.rappidexStatus
+@@ -204,17 +198,13 @@
+             <div className="flex min-w-0 items-start gap-3">
+               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-success/10 text-success"><CircleCheck aria-hidden="true" className="h-5 w-5" /></span>
+               <div className="min-w-0">
+-                <h2 className="font-bold">Pedido enviado ao estabelecimento</h2>
+-                <p className="mt-1 text-sm leading-5 text-text-secondary">Acompanhe a aceitação e as próximas etapas por aqui.</p>
++                <h2 className="font-bold">Pedido #{order.orderNumber} registrado</h2>
++                <p className="mt-1 text-sm leading-5 text-text-secondary">O estabelecimento recebeu seu pedido pelo cardápio. Acompanhe a aceitação e as próximas etapas nesta página ou em Meus pedidos.</p>
+               </div>
+             </div>
+             <div className="flex flex-wrap gap-2">
+               <a href="#status" className="mf-button mf-button--primary">Acompanhar pedido</a>
+-              {whatsappUrl && (
+-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mf-button hover:border-success">
+-                  <MessageCircle aria-hidden="true" className="h-4 w-4 text-success" /> Enviar no WhatsApp
+-                </a>
+-              )}
++              <Link href="/cliente/pedidos" className="mf-button hover:border-success"><Package aria-hidden="true" className="h-4 w-4 text-success" />Meus pedidos</Link>
+             </div>
+           </section>
+         )}
+--- base/Menu-Flow-frontend/app/cliente/enderecos/page.tsx
++++ atualizado/Menu-Flow-frontend/app/cliente/enderecos/page.tsx
+@@ -14,12 +14,13 @@
+   state: string;
+   zipCode: string;
+   complement: string;
++  reference: string;
+   primary: boolean;
+ };
+-type Address = Omit<AddressForm, 'complement' | 'primary'> & { _id: string; complement?: string; primary?: boolean };
++type Address = Omit<AddressForm, 'complement' | 'reference' | 'primary'> & { _id: string; complement?: string; reference?: string; primary?: boolean };
+ type Profile = { addresses: Address[] };
+ 
+-const blank: AddressForm = { label: '', street: '', number: '', neighborhood: '', city: '', state: '', zipCode: '', complement: '', primary: false };
++const blank: AddressForm = { label: '', street: '', number: '', neighborhood: '', city: '', state: '', zipCode: '', complement: '', reference: '', primary: false };
+ const fields = [
+   ['label', 'Identificação', 'Ex.: Casa'],
+   ['zipCode', 'CEP', '00000-000'],
+@@ -27,6 +28,7 @@
+   ['number', 'Número', 'Número do imóvel'],
+   ['neighborhood', 'Bairro', 'Seu bairro'],
+   ['complement', 'Complemento', 'Ex.: bloco ou apartamento'],
++  ['reference', 'Referência', 'Ex.: próximo à praça'],
+   ['city', 'Cidade', 'Sua cidade'],
+   ['state', 'Estado', 'UF'],
+ ] as const;
+@@ -62,8 +64,8 @@
+   function openForm(address?: Address) {
+     setEditing(address?._id);
+     if (address) {
+-      const { label, street, number, neighborhood, city, state, zipCode, complement = '', primary = false } = address;
+-      setForm({ label, street, number, neighborhood, city, state, zipCode, complement, primary });
++      const { label, street, number, neighborhood, city, state, zipCode, complement = '', reference = '', primary = false } = address;
++      setForm({ label, street, number, neighborhood, city, state, zipCode, complement, reference, primary });
+     } else {
+       setForm(blank);
+     }
+@@ -109,7 +111,7 @@
+ 
+   return (
+     <section className="mx-auto max-w-6xl space-y-6">
+-      <PageHeader title="Meus endereços" description="Cadastre os locais que você usa para receber seus pedidos." actions={
++      <PageHeader title="Meus endereços" description="Gerencie os endereços salvos nos seus pedidos ou cadastre outro local de entrega." actions={
+         !showForm && <button type="button" className="mf-button mf-button--primary" onClick={() => openForm()}><Plus aria-hidden="true" className="h-4 w-4" /> Cadastrar endereço</button>
+       } />
+ 
+@@ -125,8 +127,8 @@
+           <fieldset disabled={busy} className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+             {fields.map(([name, label, placeholder]) => (
+               <label key={name} className={`text-sm font-semibold text-text-primary ${name === 'street' ? 'lg:col-span-2' : ''}`}>
+-                {label}{name !== 'complement' && ' *'}
+-                <input className="field" name={name} required={name !== 'complement'} inputMode={name === 'zipCode' ? 'numeric' : 'text'} value={form[name]} placeholder={placeholder} onChange={(event) => setForm({ ...form, [name]: event.target.value })} />
++                {label}{name !== 'complement' && name !== 'reference' && ' *'}
++                <input className="field" name={name} required={name !== 'complement' && name !== 'reference'} inputMode={name === 'zipCode' ? 'numeric' : 'text'} value={form[name]} placeholder={placeholder} onChange={(event) => setForm({ ...form, [name]: event.target.value })} />
+               </label>
+             ))}
+             <label className="flex min-h-11 items-center gap-3 text-sm font-semibold text-text-primary sm:col-span-2 lg:col-span-3">
+@@ -162,6 +164,7 @@
+                 <p>{address.street}, {address.number}{address.complement && ` · ${address.complement}`}</p>
+                 <p>{address.neighborhood} · {address.city}/{address.state}</p>
+                 <p>CEP {address.zipCode}</p>
++                {address.reference && <p>Referência: {address.reference}</p>}
+               </address>
+               <footer className="mt-auto flex flex-wrap gap-2 border-t border-border pt-4">
+                 <button type="button" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold text-text-primary" onClick={() => openForm(address)}><Pencil aria-hidden="true" className="h-4 w-4" />Editar</button>
+--- base/Menu-Flow-frontend/app/cliente/pedidos/page.tsx
++++ atualizado/Menu-Flow-frontend/app/cliente/pedidos/page.tsx
+@@ -22,6 +22,7 @@
+ 
+ const labels: Record<string, string> = {
+   PENDING: 'Aguardando aceitação',
++  PENDING_TABLE_APPROVAL: 'Aguardando aprovação da equipe',
+   ACCEPTED: 'Aceito',
+   PREPARING: 'Em preparo',
+   READY: 'Pronto',
+--- base/Menu-Flow-frontend/components/menu.tsx
++++ atualizado/Menu-Flow-frontend/components/menu.tsx
+@@ -1,13 +1,14 @@
+ 'use client';
+ 
+ import { ArrowRight, ArrowUp, CakeSlice, ChevronDown, Clock3, CupSoda, Image as ImageIcon, MapPin, Minus, Pizza, Plus, Sandwich, Search, ShoppingBag, Star, Truck, Utensils, X } from 'lucide-react';
+-import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
++import { FormEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+ import { apiUrl } from '../lib/api';
+ import { paymentMethodLabel } from '../lib/payment-methods';
+-import { clearCustomerSession, getCustomerSession } from '../lib/auth';
++import { getCustomerSession } from '../lib/auth';
+ import { useAuth } from './AuthProvider';
+ import { UserMenu } from './auth/UserMenu';
+-import { canOfferDelivery } from '../lib/fulfillment';
++import { CustomerAuthForm } from './auth/CustomerAuthForm';
++import { canOfferDelivery, selectDeliveryAddress, type CheckoutAddressDraft, type SavedDeliveryAddress } from '../lib/fulfillment';
+ import { legacyEstablishmentLabel } from '../lib/public-restaurants';
+ import Link from 'next/link';
+ import { BrandLogo } from './BrandLogo';
+@@ -15,7 +16,7 @@
+ import { isCheckoutQuote, parseCashTenderedCents, updatedCheckoutQuote, type CheckoutQuote } from '../lib/checkout-pricing';
+ import { formatDevelopmentFee as moneyCents } from '../lib/development-fee';
+ import { RequestSequencer } from '../lib/request-sequencer';
+-import { isCheckoutRejection, readCheckoutAttempt, writeCheckoutAttempt, type CheckoutAttempt } from '../lib/checkout-attempt';
++import { authenticatedCheckoutRequest, checkoutAccountIssue, confirmedTrackingUrl, isCheckoutRejection, readCheckoutAttempt, writeCheckoutAttempt, type CheckoutAccountIssue, type CheckoutAttempt } from '../lib/checkout-attempt';
+ import { addonAmount, menuAddonKey, menuAddonLabels, menuAddonPrice as addonPrice, restoreMenuAddons, type MenuAddonGroup as AddonGroup, type MenuAddonSelection } from '../lib/menu-addons';
+ 
+ type Category = { _id: string; name: string };
+@@ -93,7 +94,7 @@
+ 
+ 
+ export function Menu({ slug, tableQrToken }: { slug: string; tableQrToken?: string }) {
+-  const { customerUser: user, logoutCustomer: logout } = useAuth();
++  const { customerUser: user, customerLoading, logoutCustomer: logout } = useAuth();
+   const [restaurant, setRestaurant] = useState<Restaurant>();
+   const [tableQr, setTableQr] = useState<TableQrContext>();
+   const [categories, setCategories] = useState<Category[]>([]);
+@@ -110,6 +111,9 @@
+   const submittingRef = useRef(false);
+   const [pendingAttempt, setPendingAttempt] = useState<CheckoutAttempt>();
+   const [checkoutKeyConflict, setCheckoutKeyConflict] = useState(false);
++  const [accountNotice, setAccountNotice] = useState('');
++  const [tableConfirmation, setTableConfirmation] = useState<{ orderNumber: string; status: string }>();
++  const [pricingRevision, setPricingRevision] = useState(0);
+   const [menuQuery, setMenuQuery] = useState('');
+   const menuScope = tableQrToken ? `${slug}:mesa:${tableQrToken}` : slug;
+   const cartPrefix = `menu-flow-cart:${menuScope}`;
+@@ -195,14 +199,18 @@
+ 
+   const openCheckout = () => {
+     setMessage(undefined);
+-    if (pendingAttempt) {
+-      void sendAttempt(pendingAttempt);
+-      return;
+-    }
+     if (tableQrToken && !tableQr?.sessionId) return;
+-    if (!tableQrToken && restaurant) setFulfillment(canOfferDelivery(restaurant) ? 'DELIVERY' : 'PICKUP');
++    if (!pendingAttempt) setPricingRevision(0);
++    if (!pendingAttempt && !tableQrToken && restaurant) setFulfillment(canOfferDelivery(restaurant) ? 'DELIVERY' : 'PICKUP');
+     setCheckout(true);
+   };
++
++  function currentCustomerSession() {
++    const session = getCustomerSession();
++    // A session changed in another tab must be explicitly reflected in this
++    // checkout before its account can be used to submit the current cart.
++    return session?.user.id === user?.id && user?.role === 'CUSTOMER' ? session : null;
++  }
+ 
+   const subtotal = useMemo(() => cart.reduce((total, item) => total + ((item.promotionalPrice ?? item.price) + addonPrice(item, item.addons)) * item.quantity, 0), [cart]);
+   const checkoutItems = useMemo(() => cart.map(({ _id, quantity, addons, observation }) =>
+@@ -254,7 +262,11 @@
+     event.preventDefault();
+     if (!restaurant || !checkoutItems?.length || submittingRef.current) return;
+     if (pendingAttempt) return sendAttempt(pendingAttempt);
+-    const customerSession = getCustomerSession();
++    const customerSession = currentCustomerSession();
++    if (!customerSession || customerLoading) {
++      setAccountNotice('Entre na sua conta ou crie uma para finalizar. Sua sacola está salva.');
++      return;
++    }
+     const form = new FormData(event.currentTarget);
+     const payload = {
+       customerName: form.get('name'), phone: form.get('phone'), fulfillment,
+@@ -269,20 +281,23 @@
+     const attempt: CheckoutAttempt = {
+       key: crypto.randomUUID(),
+       restaurantId: restaurant._id,
+-      customerId: customerSession?.user.id,
++      customerId: customerSession.user.id,
+       body: JSON.stringify({
+         ...payload,
+         confirmedPricing: { developmentFeeCents: quote.developmentFeeCents, totalCents: quote.totalCents },
+       }),
+     };
+-    return sendAttempt(attempt, true);
++    return sendAttempt(attempt);
+   }
+ 
+-  async function sendAttempt(attempt: CheckoutAttempt, firstSubmission = false) {
++  async function sendAttempt(attempt: CheckoutAttempt) {
+     if (!restaurant || restaurant._id !== attempt.restaurantId || submittingRef.current) return;
+-    const customerSession = getCustomerSession();
+-    if (attempt.customerId && customerSession?.user.id !== attempt.customerId) {
+-      setMessage('Entre na mesma conta para retomar a confirmação do pedido.');
++    const customerSession = currentCustomerSession();
++    const issue = checkoutAccountIssue(attempt, customerSession);
++    if (issue || !customerSession || customerLoading) {
++      setCheckout(true);
++      setMessage(undefined);
++      setAccountNotice(issue === 'LEGACY_ATTEMPT' ? '' : 'Entre na mesma conta para retomar a confirmação do pedido.');
+       return;
+     }
+     submittingRef.current = true;
+@@ -291,37 +306,27 @@
+     setPendingAttempt(attempt);
+     setCheckoutKeyConflict(false);
+     writeCheckoutAttempt(attemptKey, attempt);
+-    // Reserve the tab during the click and navigate it only after confirmation.
+-    const whatsappWindow = !tableQrToken && restaurant.orderWhatsapp ? window.open('about:blank', '_blank') : null;
+     try {
+-      const sendOrder = (saved: CheckoutAttempt) => {
+-        const headers: Record<string, string> = { 'Content-Type': 'application/json', 'Idempotency-Key': saved.key };
+-        if (saved.customerId && customerSession) headers.Authorization = `Bearer ${customerSession.accessToken}`;
+-        const restaurantPath = `/restaurants/${saved.restaurantId}`;
+-        const path = tableQrToken ? `${restaurantPath}/table-qr/${encodeURIComponent(tableQrToken)}/orders` : `${restaurantPath}/orders`;
+-        return fetch(apiUrl(path), { method: 'POST', headers, body: saved.body });
+-      };
+-      let response = await sendOrder(attempt);
+-      if (response.status === 401 && attempt.customerId) {
+-        clearCustomerSession();
++      const restaurantPath = `/restaurants/${attempt.restaurantId}`;
++      const path = tableQrToken ? `${restaurantPath}/table-qr/${encodeURIComponent(tableQrToken)}/orders` : `${restaurantPath}/orders`;
++      const response = await fetch(apiUrl(path), authenticatedCheckoutRequest(attempt, customerSession));
++      const result: unknown = await response.json().catch(() => null);
++      if (getCustomerSession()?.accessToken !== customerSession.accessToken) {
++        setCheckout(true);
++        setAccountNotice('Sua conta mudou durante a confirmação. Entre na mesma conta para conferir o resultado.');
++        return;
++      }
++      if (response.status === 401) {
+         logout();
+-        if (!firstSubmission) {
+-          whatsappWindow?.close();
+-          setMessage('Entre na mesma conta para retomar a confirmação do pedido.');
+-          return;
+-        }
+-        // The first request was rejected by the authentication guard before creating an order.
+-        const guestAttempt = { ...attempt, customerId: undefined };
+-        setPendingAttempt(guestAttempt);
+-        writeCheckoutAttempt(attemptKey, guestAttempt);
+-        response = await sendOrder(guestAttempt);
++        setCheckout(true);
++        setAccountNotice('Sua sessão expirou. Entre novamente na mesma conta para retomar este pedido. Sua sacola e os dados preenchidos estão salvos.');
++        return;
+       }
+       if (!response.ok) {
+-        const data = await response.json().catch(() => null) as { message?: string | string[]; code?: string } | null;
+-        whatsappWindow?.close();
++        const data = result as { message?: string | string[]; code?: string } | null;
+         if (response.status === 409 && data?.code === 'CHECKOUT_KEY_CONFLICT') {
+           setCheckoutKeyConflict(true);
+-          setCheckout(false);
++          setCheckout(true);
+           setMessage('Esta confirmação já foi usada. Consulte os seus pedidos ou fale com o estabelecimento antes de tentar novamente.');
+           return;
+         }
+@@ -330,12 +335,15 @@
+           writeCheckoutAttempt(attemptKey);
+           if (tableQrToken) setCheckout(false);
+         } else {
+-          setCheckout(false);
++          setCheckout(true);
+           setMessage('A confirmação ainda está pendente. Retome o pedido para verificar o resultado.');
+           return;
+         }
+         const latest = updatedCheckoutQuote(response.status, data);
+         if (latest) {
++          // Recovery is initiated outside the form as well. Invalidate its
++          // displayed quote before another confirmation can be submitted.
++          setPricingRevision(revision => revision + 1);
+           if (!checkout) {
+             setCheckout(true);
+             setMessage('O total mudou. Confira o resumo e confirme o pedido novamente.');
+@@ -345,30 +353,24 @@
+         setMessage(Array.isArray(data?.message) ? data.message[0] : data?.message ?? 'Não foi possível enviar o pedido');
+         return;
+       }
+-      const order = await response.json() as { orderNumber?: string; status?: string; trackingUrl?: string; whatsappUrl?: string };
+-      if (!order.orderNumber || (tableQrToken ? !order.status : !order.trackingUrl?.startsWith('/acompanhar/')))
++      const order = result as { orderNumber?: string; status?: string; trackingUrl?: string } | null;
++      const trackingUrl = typeof order?.orderNumber === 'string' ? confirmedTrackingUrl(order.orderNumber, order.trackingUrl) : undefined;
++      if (!order || typeof order.orderNumber !== 'string' || !order.orderNumber || (tableQrToken ? typeof order.status !== 'string' || !order.status : !trackingUrl))
+         throw new Error('Confirmação inválida.');
+       setCart([]);
+       setCheckout(false);
+       try {
+         sessionStorage.removeItem(cartKey);
+-        if (order.whatsappUrl) sessionStorage.setItem(`menu-flow-whatsapp:${order.orderNumber}`, order.whatsappUrl);
+       } catch { /* A confirmação independe do armazenamento do navegador. */ }
+       writeCheckoutAttempt(attemptKey);
+       setPendingAttempt(undefined);
+       if (tableQrToken) {
+-        setMessage(order.status === 'PENDING_TABLE_APPROVAL'
+-          ? `Pedido ${order.orderNumber} enviado para aprovação da equipe.`
+-          : ['CANCELLED', 'REJECTED'].includes(order.status ?? '')
+-            ? `Pedido ${order.orderNumber} cancelado pela equipe.`
+-            : `Pedido ${order.orderNumber} confirmado na sua comanda.`);
++        setTableConfirmation({ orderNumber: order.orderNumber, status: order.status! });
+         return;
+       }
+-      if (order.whatsappUrl) { if (whatsappWindow) whatsappWindow.location.href = order.whatsappUrl; else window.open(order.whatsappUrl, '_blank', 'noopener,noreferrer'); } else whatsappWindow?.close();
+-      window.location.assign(`${order.trackingUrl}&confirmed=1`);
++      window.location.assign(trackingUrl!);
+     } catch {
+-      whatsappWindow?.close();
+-      setCheckout(false);
++      setCheckout(true);
+       setMessage('A confirmação ainda está pendente. Retome o pedido para verificar o resultado.');
+     } finally {
+       submittingRef.current = false;
+@@ -379,9 +381,15 @@
+   function submitTableOrder() {
+     if (!restaurant || !tableQr?.sessionId || !checkoutItems.length || submittingRef.current) return;
+     if (pendingAttempt) return void sendAttempt(pendingAttempt);
++    const customerSession = currentCustomerSession();
++    if (!customerSession || customerLoading) {
++      setAccountNotice('Entre na sua conta ou crie uma para enviar o pedido. Sua sacola está salva.');
++      return;
++    }
+     void sendAttempt({
+       key: crypto.randomUUID(),
+       restaurantId: restaurant._id,
++      customerId: customerSession.user.id,
+       body: JSON.stringify({
+         sessionId: tableQr.sessionId,
+         items: checkoutItems,
+@@ -390,15 +398,28 @@
+     });
+   }
+ 
++  function releasePendingAttempt() {
++    if (submittingRef.current) return;
++    if (!window.confirm('Antes de continuar, confira Meus pedidos ou consulte o estabelecimento. Você verificou que esta confirmação anterior não gerou um pedido e quer iniciar uma nova?')) return;
++    setPendingAttempt(undefined);
++    setCheckoutKeyConflict(false);
++    writeCheckoutAttempt(attemptKey);
++    setMessage(undefined);
++    setAccountNotice('');
++  }
++
+   if (message && !restaurant) return <StatePage error message={message} />;
+   if (!restaurant) return <StatePage message="Carregando cardápio…" />;
+   const developmentFeeCents = tableQrToken ? 0 : restaurant.developmentFeeCents ?? 0;
+   const menuLoading = hydratedCartKey !== cartKey && !message;
++  const accountIssue = checkoutAccountIssue(pendingAttempt, currentCustomerSession());
++  const checkoutBlocked = customerLoading || Boolean(accountIssue) || Boolean(pendingAttempt);
++  const accountStep = <CheckoutAccountStep loading={customerLoading} issue={accountIssue} pendingAttempt={pendingAttempt} conflict={checkoutKeyConflict} notice={accountNotice} submitting={submitting} onAuthenticated={() => { setAccountNotice(''); setMessage(undefined); }} resume={() => { if (pendingAttempt) void sendAttempt(pendingAttempt); }} release={releasePendingAttempt} />;
+ 
+   return (
+     <main className={`mf-public-menu min-h-screen bg-background text-text-primary ${cart.length ? 'pb-0 lg:pb-14' : 'pb-12'}`}>
+       {message && <div role="status" className="fixed inset-x-4 top-4 z-[80] mx-auto max-w-md rounded-xl border border-danger/25 bg-surface px-4 py-3 text-sm font-semibold text-danger shadow-soft sm:left-auto sm:right-6">{message}</div>}
+-      <MenuHeader restaurant={restaurant} slug={slug} tableQr={tableQr} />
++      <MenuHeader restaurant={restaurant} slug={slug} tableQr={tableQr} tableQrToken={tableQrToken} />
+ 
+       <div className="mx-auto w-full max-w-[1440px] px-4 pb-6 pt-5 sm:px-6 lg:px-8 lg:pt-8">
+         {tableQr && <div className="mb-4 rounded-xl border border-border bg-surface p-4">
+@@ -408,16 +429,19 @@
+             : 'Chame a equipe para abrir a comanda e atualize esta página.'}</p>
+           {!tableQr.sessionId && <button type="button" className="mt-2 text-sm font-semibold underline" onClick={() => window.location.reload()}>Atualizar comanda</button>}
+         </div>}
++        {tableConfirmation && <section className="mb-4 rounded-xl border border-success/30 bg-surface p-4" role="status">
++          <h2 className="font-bold">Pedido #{tableConfirmation.orderNumber}</h2>
++          <p className="mt-1 text-sm text-text-secondary">{tableConfirmation.status === 'PENDING_TABLE_APPROVAL'
++            ? 'Enviado para aprovação da equipe.'
++            : ['CANCELLED', 'REJECTED'].includes(tableConfirmation.status) ? 'Cancelado pela equipe.' : 'Confirmado na sua comanda.'}</p>
++          <Link href="/cliente/pedidos" className="mt-3 inline-flex min-h-10 items-center gap-2 font-semibold text-success hover:underline">Meus pedidos <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
++        </section>}
+         {pendingAttempt && <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4">
+           <p className="text-sm font-semibold">{checkoutKeyConflict ? 'Confirmação anterior: verifique com o estabelecimento se o pedido já foi registrado.' : 'Você tem um pedido com confirmação pendente.'}</p>
+           <button type="button" className="mf-primary-button" disabled={submitting} onClick={() => void sendAttempt(pendingAttempt)}>
+             {submitting ? 'Verificando…' : 'Retomar confirmação'}
+           </button>
+-          {checkoutKeyConflict && <button type="button" className="mf-button" disabled={submitting} onClick={() => {
+-            if (!window.confirm('Confirme que verificou a situação do pedido anterior com o estabelecimento e que deseja iniciar uma nova confirmação.')) return;
+-            setPendingAttempt(undefined); setCheckoutKeyConflict(false); writeCheckoutAttempt(attemptKey);
+-            setMessage(undefined);
+-          }}>Liberar nova confirmação</button>}
++          {(checkoutKeyConflict || accountIssue === 'LEGACY_ATTEMPT') && <button type="button" className="mf-button" disabled={submitting} onClick={releasePendingAttempt}>Já conferi: iniciar nova confirmação</button>}
+         </div>}
+         <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
+           <div className="min-w-0">
+@@ -495,19 +519,65 @@
+             <h2 className="text-xl font-extrabold">Pedido de {tableQr.tableName}</h2>
+             <button type="button" onClick={() => setCheckout(false)} disabled={submitting} aria-label="Fechar pedido"><X className="h-5 w-5" /></button>
+           </div>
++          {accountStep}
++          <div hidden={checkoutBlocked}>
++          {user && <p className="mb-3 text-sm text-text-secondary">Pedido vinculado à conta de <b className="text-text-primary">{user.name}</b>.</p>}
+           {cart.map(item => <CartRow key={`${item._id}-${menuAddonKey(item.addons)}-${item.observation}`} item={item} addonPrice={addonPrice} setQuantity={setQuantity} />)}
+           <p className="flex justify-between gap-3 text-sm font-bold"><span>Subtotal dos itens</span><span>{money(subtotal)}</span></p>
+           <button type="button" className="w-full rounded-xl bg-lime px-4 py-3 font-extrabold text-[#0F141A] disabled:opacity-45" disabled={submitting || !cart.length} onClick={submitTableOrder}>
+             {submitting ? 'Enviando…' : tableQr.requiresApproval ? 'Enviar para aprovação' : 'Enviar pedido'}
+           </button>
++          </div>
+         </div>
+       </ModalFrame>}
+-      {checkout && !tableQrToken && <CheckoutModal restaurant={restaurant} cart={cart} checkoutItems={checkoutItems} subtotal={subtotal} addonPrice={addonPrice} setQuantity={setQuantity} close={() => { if (!submittingRef.current) setCheckout(false); }} submit={submit} fulfillment={fulfillment} setFulfillment={setFulfillment} customer={user?.role === 'CUSTOMER' ? user : undefined} submitting={submitting} />}
++      {checkout && !tableQrToken && <CheckoutModal restaurant={restaurant} cart={cart} checkoutItems={checkoutItems} subtotal={subtotal} addonPrice={addonPrice} setQuantity={setQuantity} close={() => { if (!submittingRef.current) setCheckout(false); }} submit={submit} fulfillment={fulfillment} setFulfillment={setFulfillment} customer={user?.role === 'CUSTOMER' ? user : undefined} submitting={submitting} accountStep={accountStep} accountBlocked={checkoutBlocked} pricingRevision={pricingRevision} />}
+     </main>
+   );
+ }
+ 
+-function MenuHeader({ restaurant, slug, tableQr }: { restaurant: Restaurant; slug: string; tableQr?: TableQrContext }) {
++function CheckoutAccountStep({ loading, issue, pendingAttempt, conflict, notice, submitting, onAuthenticated, resume, release }: {
++  loading: boolean; issue?: CheckoutAccountIssue; pendingAttempt?: CheckoutAttempt; conflict: boolean; notice: string; submitting: boolean;
++  onAuthenticated: () => void; resume: () => void; release: () => void;
++}) {
++  if (loading) return <p role="status" className="p-4 text-center text-sm text-text-secondary">Conferindo sua conta…</p>;
++  if (issue === 'LEGACY_ATTEMPT' || conflict) return (
++    <section className="space-y-3 p-4 sm:p-6">
++      <h3 className="text-lg font-bold">Confira a confirmação anterior</h3>
++      <p className="text-sm text-text-secondary">{issue === 'LEGACY_ATTEMPT'
++        ? 'Há uma confirmação antiga, iniciada sem conta, salva neste navegador. Confira com o estabelecimento se o pedido foi recebido antes de iniciar outra compra.'
++        : 'Esta confirmação já foi usada. Consulte seus pedidos ou fale com o estabelecimento para verificar o resultado.'}</p>
++      <div className="flex flex-wrap gap-2">
++        <Link href="/cliente/pedidos" className="mf-button">Meus pedidos</Link>
++        <button type="button" className="mf-button" disabled={submitting} onClick={release}>Já conferi: iniciar nova confirmação</button>
++      </div>
++    </section>
++  );
++  if (issue) return (
++    <section className="mx-auto max-w-lg space-y-4 p-4 sm:p-6">
++      <div>
++        <h3 className="text-lg font-bold">{pendingAttempt ? 'Entre para retomar o pedido' : 'Entre ou crie sua conta'}</h3>
++        <p className="mt-1 text-sm text-text-secondary">{notice || (pendingAttempt
++          ? 'Use a mesma conta da confirmação anterior. Sua sacola e os dados do pedido estão salvos.'
++          : 'Para finalizar seu pedido, entre na sua conta ou faça um cadastro. Sua sacola continua aqui.')}</p>
++      </div>
++      <CustomerAuthForm checkout expectedCustomerId={pendingAttempt?.customerId} onAuthenticated={onAuthenticated} />
++    </section>
++  );
++  if (pendingAttempt) return (
++    <section className="space-y-3 p-4 sm:p-6">
++      <h3 className="text-lg font-bold">Confirmação do pedido</h3>
++      <p role="status" className="text-sm text-text-secondary">{submitting ? 'Conferindo o registro do seu pedido…' : 'Os dados do seu pedido estão salvos. Retome a confirmação para conferir o resultado.'}</p>
++      {notice && <p className="text-sm text-text-secondary">{notice}</p>}
++      <div className="flex flex-wrap gap-2">
++        <button type="button" className="mf-button mf-button--primary" disabled={submitting} onClick={resume}>{submitting ? 'Verificando…' : 'Retomar confirmação'}</button>
++        <Link href="/cliente/pedidos" className="mf-button">Meus pedidos</Link>
++      </div>
++    </section>
++  );
++  return null;
++}
++
++function MenuHeader({ restaurant, slug, tableQr, tableQrToken }: { restaurant: Restaurant; slug: string; tableQr?: TableQrContext; tableQrToken?: string }) {
+   const name = restaurant.tradeName || restaurant.name;
+   const location = [restaurant.city, restaurant.state].filter(Boolean).join(' - ');
+   const establishmentLabel = restaurant.establishmentTypeName ?? legacyEstablishmentLabel(restaurant.establishmentType);
+@@ -524,7 +594,7 @@
+           <Link href="/#explorar" aria-label="Explorar estabelecimentos no Menu Flow" className="flex shrink-0 items-center">
+             <BrandLogo variant="wordmark" priority className="h-8 w-auto sm:h-9 [&_img]:h-full [&_img]:w-auto" />
+           </Link>
+-          <UserMenu returnTo={`/${slug}`} audience="customer" />
++          <UserMenu returnTo={tableQrToken ? `/${encodeURIComponent(slug)}/mesa/${encodeURIComponent(tableQrToken)}` : `/${encodeURIComponent(slug)}`} audience="customer" />
+         </div>
+       </div>
+ 
+@@ -801,7 +871,7 @@
+   );
+ }
+ 
+-function CheckoutModal({ restaurant, cart, checkoutItems, subtotal, addonPrice, setQuantity, close, submit, fulfillment, setFulfillment, customer, submitting }: { restaurant: Restaurant; cart: CartItem[]; checkoutItems: CheckoutItem[] | null; subtotal: number; addonPrice: (product: Product, addons: MenuAddonSelection[]) => number; setQuantity: (item: CartItem, quantity: number) => void; close: () => void; submit: (event: FormEvent<HTMLFormElement>, quote: CheckoutQuote) => Promise<CheckoutQuote | undefined>; fulfillment: 'PICKUP' | 'DELIVERY'; setFulfillment: (value: 'PICKUP' | 'DELIVERY') => void; customer?: { name: string; phone?: string }; submitting: boolean }) {
++function CheckoutModal({ restaurant, cart, checkoutItems, subtotal, addonPrice, setQuantity, close, submit, fulfillment, setFulfillment, customer, submitting, accountStep, accountBlocked, pricingRevision }: { restaurant: Restaurant; cart: CartItem[]; checkoutItems: CheckoutItem[] | null; subtotal: number; addonPrice: (product: Product, addons: MenuAddonSelection[]) => number; setQuantity: (item: CartItem, quantity: number) => void; close: () => void; submit: (event: FormEvent<HTMLFormElement>, quote: CheckoutQuote) => Promise<CheckoutQuote | undefined>; fulfillment: 'PICKUP' | 'DELIVERY'; setFulfillment: (value: 'PICKUP' | 'DELIVERY') => void; customer?: { id: string; name: string; phone?: string }; submitting: boolean; accountStep: ReactNode; accountBlocked: boolean; pricingRevision: number }) {
+   const methods = useMemo(() => restaurant.paymentMethods.filter(method => method.active !== false), [restaurant.paymentMethods]);
+   const zones = useMemo(() => restaurant.deliveryZones.filter(zone => zone.active !== false), [restaurant.deliveryZones]);
+   const deliveryOffered = canOfferDelivery(restaurant);
+@@ -810,16 +880,33 @@
+   const [name, setName] = useState(customer?.name ?? '');
+   const [phone, setPhone] = useState(customer?.phone ?? '');
+   const [addressComplete, setAddressComplete] = useState(false);
+-  const [address, setAddress] = useState({ zipCode:'', street:'', number:'', neighborhood:'', complement:'', reference:'' });
++  const [address, setAddress] = useState<CheckoutAddressDraft>({ zipCode:'', street:'', number:'', neighborhood:'', complement:'', reference:'' });
+   const [postalError, setPostalError] = useState('');
+   const [lookingUpPostalCode, setLookingUpPostalCode] = useState(false);
+-  const [savedAddresses, setSavedAddresses] = useState<Array<{_id:string;label:string;zipCode:string;street:string;number:string;neighborhood:string;complement?:string;city:string;state:string}>>([]);
++  const postalLookup = useRef<AbortController | null>(null);
++  const [savedAddresses, setSavedAddresses] = useState<SavedDeliveryAddress[]>([]);
++  const [selectedSavedAddressId, setSelectedSavedAddressId] = useState('');
+   const [cashChange, setCashChange] = useState(noCashChange);
+   const quoteRequests = useRef(new RequestSequencer()).current;
+   const [quoteState, setQuoteState] = useState<QuoteState>();
+   const [quoteRetry, setQuoteRetry] = useState(0);
+   const [couponDraft, setCouponDraft] = useState('');
+   const [couponCode, setCouponCode] = useState('');
++  const lastCustomerId = useRef(customer?.id);
++  useEffect(() => {
++    if (!customer) return;
++    const changedAccount = Boolean(lastCustomerId.current && lastCustomerId.current !== customer.id);
++    setName(current => changedAccount ? customer.name : current || customer.name);
++    setPhone(current => changedAccount ? customer.phone ?? '' : current || customer.phone || '');
++    if (changedAccount) {
++      cancelPostalLookup();
++      setAddress({ zipCode: '', street: '', number: '', neighborhood: '', complement: '', reference: '' });
++      setSelectedSavedAddressId('');
++      setZoneId(zones.find(zone => zone.coverageType === 'ALL')?._id ?? '');
++      setPostalError('');
++    }
++    lastCustomerId.current = customer.id;
++  }, [customer]);
+   useEffect(() => {
+     if (!methods.some((item) => item.method === payment)) {
+       setPayment(methods[0]?.method ?? '');
+@@ -831,14 +918,27 @@
+     if (fulfillment === 'PICKUP' && !restaurant.pickupEnabled && deliveryOffered) setFulfillment('DELIVERY');
+     if (fulfillment === 'DELIVERY' && !deliveryOffered && restaurant.pickupEnabled) setFulfillment('PICKUP');
+   }, [deliveryOffered, fulfillment, restaurant.pickupEnabled, setFulfillment]);
+-  useEffect(()=>{const session=getCustomerSession();if(session?.user.role!=='CUSTOMER')return;void fetch(apiUrl('/customer/me'),{headers:{Authorization:`Bearer ${session.accessToken}`}}).then(async response=>{if(response.ok){const profile=await response.json() as {addresses?:typeof savedAddresses};setSavedAddresses(profile.addresses??[])}}).catch(()=>undefined)},[]); // Addresses remain account-wide; eligibility is checked when selected.
++  useEffect(() => {
++    setSavedAddresses([]);
++    const session = getCustomerSession();
++    if (!customer?.id || session?.user.id !== customer.id) return;
++    const controller = new AbortController();
++    void fetch(apiUrl('/customer/me'), { headers: { Authorization: `Bearer ${session.accessToken}` }, cache: 'no-store', signal: controller.signal })
++      .then(async response => {
++        if (!response.ok) return;
++        const profile = await response.json() as { addresses?: typeof savedAddresses };
++        if (!controller.signal.aborted && getCustomerSession()?.accessToken === session.accessToken) setSavedAddresses(profile.addresses ?? []);
++      }).catch(() => undefined);
++    return () => controller.abort();
++  }, [customer?.id]); // Addresses are scoped to the signed-in account and checked for delivery eligibility when selected.
++  useEffect(() => () => postalLookup.current?.abort(), []);
+   const universalZone = zones.find(zone => zone.coverageType === 'ALL');
+   const selectedZone = universalZone ?? zones.find(zone => zone._id === zoneId);
+   const deliveryZoneId = fulfillment === 'DELIVERY' ? selectedZone?._id : undefined;
+   const quoteInput = useMemo<QuoteInput | undefined>(() => {
+     if (!checkoutItems?.length || !restaurant.canAcceptOrdersNow || (fulfillment === 'DELIVERY' && !deliveryZoneId)) return;
+     return { fulfillment, items: checkoutItems, deliveryZoneId, couponCode: couponCode || undefined };
+-  }, [checkoutItems, deliveryZoneId, fulfillment, restaurant.canAcceptOrdersNow, couponCode]);
++  }, [checkoutItems, deliveryZoneId, fulfillment, restaurant.canAcceptOrdersNow, couponCode, pricingRevision]);
+   const currentQuoteState = quoteState?.input === quoteInput ? quoteState : undefined;
+   const quote = currentQuoteState && 'quote' in currentQuoteState ? currentQuoteState.quote : undefined;
+   const quoteError = currentQuoteState && 'error' in currentQuoteState ? currentQuoteState.error : undefined;
+@@ -865,7 +965,7 @@
+           setQuoteState({ input, error: detail || 'Não foi possível conferir o total do pedido.' });
+           return;
+         }
+-        setQuoteState({ input, quote: result });
++        setQuoteState({ input, quote: result, changed: pricingRevision > 0 });
+       } catch {
+         if (quoteRequests.isCurrent(sequence)) {
+           setQuoteState({ input, error: 'Não foi possível conectar para conferir o total do pedido.' });
+@@ -877,16 +977,55 @@
+       quoteRequests.invalidate();
+       controller.abort();
+     };
+-  }, [quoteInput, quoteRequests, quoteRetry, restaurant._id]);
++  }, [quoteInput, quoteRequests, quoteRetry, restaurant._id, pricingRevision]);
+   useEffect(()=>setAddressComplete(['zipCode','street','number','neighborhood'].every(field=>address[field as keyof typeof address].trim().length>0)),[address]);
++  function cancelPostalLookup() {
++    postalLookup.current?.abort();
++    postalLookup.current = null;
++    setLookingUpPostalCode(false);
++  }
++  function editAddress(field: keyof CheckoutAddressDraft, value: string) {
++    cancelPostalLookup();
++    setSelectedSavedAddressId('');
++    setAddress(current => ({ ...current, [field]: value }));
++    if (field === 'zipCode') setPostalError('');
++  }
++  function chooseSavedAddress(id: string) {
++    cancelPostalLookup();
++    const saved = id ? savedAddresses.find(item => item._id === id) : undefined;
++    if (id && !saved) return;
++    const selection = selectDeliveryAddress(saved, restaurant);
++    if (selection.ok === false) { setPostalError(selection.error); return; }
++    setSelectedSavedAddressId(id);
++    setAddress(selection.address);
++    setZoneId(selection.zoneId);
++    setPostalError('');
++  }
+   async function lookupPostalCode() {
+-    const digits=address.zipCode.replace(/\D/g,''); if(digits.length!==8)return;
+-    setLookingUpPostalCode(true); setPostalError('');
+-    try { const response=await fetch(`https://viacep.com.br/ws/${digits}/json/`); const data=await response.json() as {erro?:boolean;logradouro?:string;bairro?:string;localidade?:string;uf?:string};
+-      if(data.erro) throw new Error('CEP não encontrado.');
+-      if(data.localidade?.localeCompare(restaurant.city??'','pt-BR',{sensitivity:'base'})!==0||data.uf?.toUpperCase()!==restaurant.state?.toUpperCase()) { setPostalError(`Este estabelecimento realiza entregas somente em ${restaurant.city} - ${restaurant.state}.`); return; }
+-      setAddress(current=>({...current,street:data.logradouro||current.street,neighborhood:data.bairro||current.neighborhood}));
+-    } catch(error){setPostalError(error instanceof Error?error.message:'Não foi possível consultar o CEP.');} finally{setLookingUpPostalCode(false);}
++    const digits = address.zipCode.replace(/\D/g, '');
++    cancelPostalLookup();
++    if (digits.length !== 8) return;
++    const controller = new AbortController();
++    postalLookup.current = controller;
++    setLookingUpPostalCode(true);
++    setPostalError('');
++    try {
++      const response = await fetch(`https://viacep.com.br/ws/${digits}/json/`, { signal: controller.signal });
++      const data = await response.json() as { erro?: boolean; logradouro?: string; bairro?: string; localidade?: string; uf?: string };
++      if (controller.signal.aborted || postalLookup.current !== controller) return;
++      if (!response.ok || data.erro) throw new Error('CEP não encontrado.');
++      if (data.localidade?.localeCompare(restaurant.city ?? '', 'pt-BR', { sensitivity: 'base' }) !== 0 || data.uf?.toUpperCase() !== restaurant.state?.toUpperCase()) {
++        setPostalError(`Este estabelecimento realiza entregas somente em ${restaurant.city} - ${restaurant.state}.`);
++        return;
++      }
++      const matching = zones.find(zone => zone.coverageType !== 'ALL' && zone.name.localeCompare(data.bairro ?? '', 'pt-BR', { sensitivity: 'base' }) === 0);
++      if (!universalZone && data.bairro) setZoneId(matching?._id ?? '');
++      setAddress(current => ({ ...current, street: data.logradouro || current.street, neighborhood: (!universalZone ? matching?.name : undefined) || data.bairro || current.neighborhood }));
++    } catch (error) {
++      if (!controller.signal.aborted && postalLookup.current === controller) setPostalError(error instanceof Error ? error.message : 'Não foi possível consultar o CEP.');
++    } finally {
++      if (postalLookup.current === controller) { postalLookup.current = null; setLookingUpPostalCode(false); }
++    }
+   }
+   const subtotalCents = quote?.subtotalCents ?? Math.round(subtotal * 100);
+   const deliveryFeeCents = quote?.deliveryFeeCents ?? (fulfillment === 'DELIVERY' ? selectedZone?.feeCents ?? Math.round((selectedZone?.fee ?? 0) * 100) : 0);
+@@ -903,6 +1042,7 @@
+     : !name.trim() ? 'Informe seu nome.'
+     : !phone.trim() ? 'Informe seu telefone.'
+     : fulfillment === 'DELIVERY' && !selectedZone ? 'Entrega não disponível para esta região.'
++    : fulfillment === 'DELIVERY' && lookingUpPostalCode ? 'Aguarde a consulta do CEP.'
+     : fulfillment === 'DELIVERY' && Boolean(postalError) ? postalError
+     : fulfillment === 'DELIVERY' && !addressComplete ? 'Preencha o endereço completo para entrega.'
+     : methods.length === 0 ? 'Este estabelecimento ainda não configurou formas de pagamento.'
+@@ -910,7 +1050,7 @@
+     : payment === 'CASH' && !cashValid ? 'Configure um valor de troco válido.' : '';
+   async function confirm(event: FormEvent<HTMLFormElement>) {
+     event.preventDefault();
+-    if (!quote || !quoteInput || invalidReason || submitting) return;
++    if (!quote || !quoteInput || invalidReason || submitting || accountBlocked) return;
+     const updated = await submit(event, quote);
+     if (updated) {
+       quoteRequests.invalidate();
+@@ -920,7 +1060,6 @@
+ 
+   return (
+     <ModalFrame label="Finalizar pedido" close={close} wide>
+-      <form onSubmit={(event) => void confirm(event)}>
+         <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-4 sm:px-6">
+           <div>
+             <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">Finalizar pedido</h2>
+@@ -928,10 +1067,13 @@
+           </div>
+           <button type="button" disabled={submitting} onClick={close} aria-label="Fechar checkout" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border disabled:opacity-50"><X aria-hidden="true" className="h-4 w-4" /></button>
+         </header>
+-
+-        <fieldset disabled={submitting} className="grid min-w-0 gap-4 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
++        {accountStep}
++        <div hidden={accountBlocked}>
++      <form onSubmit={(event) => void confirm(event)}>
++        <fieldset disabled={submitting || accountBlocked} className="grid min-w-0 gap-4 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
+           <div className="min-w-0 space-y-4">
+             <CheckoutSection title="Seus dados">
++              {customer && <p className="mb-3 text-sm text-text-secondary">Pedido vinculado à conta de <b className="text-text-primary">{customer.name}</b>.</p>}
+               <div className="grid gap-3 sm:grid-cols-2">
+                 <label className="text-sm font-semibold">Nome<input required name="name" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} className="field" /></label>
+                 <label className="text-sm font-semibold">Telefone<input required name="phone" type="tel" autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} className="field" /></label>
+@@ -949,42 +1091,35 @@
+             {(fulfillment === 'DELIVERY' || restaurant.address || restaurant.city || restaurant.state || restaurant.pickupInstructions || restaurant.mapUrl) && <CheckoutSection title={fulfillment === 'DELIVERY' ? 'Endereço de entrega' : 'Retirada'}>
+               {fulfillment === 'DELIVERY' ? (
+                 <div className="grid gap-3 sm:grid-cols-2">
++                  <p className="text-sm text-text-secondary sm:col-span-2">O endereço de entrega será salvo na sua conta para os próximos pedidos.</p>
+                   {savedAddresses.length > 0 && (
+                     <label className="text-sm font-semibold sm:col-span-2">
+                       Usar endereço salvo
+-                      <select className="field" defaultValue="" onChange={(event) => {
+-                        const saved = savedAddresses.find((item) => item._id === event.target.value);
+-                        if (!saved) return;
+-                        if (saved.city.localeCompare(restaurant.city ?? '', 'pt-BR', { sensitivity: 'base' }) !== 0 || saved.state.toUpperCase() !== restaurant.state?.toUpperCase()) {
+-                          setPostalError('Este endereço está fora da cidade atendida pelo estabelecimento.');
+-                          return;
+-                        }
+-                        setPostalError('');
+-                        setAddress({ zipCode: saved.zipCode, street: saved.street, number: saved.number, neighborhood: saved.neighborhood, complement: saved.complement ?? '', reference: '' });
+-                        const matching = zones.find((zone) => zone.coverageType !== 'ALL' && zone.name.localeCompare(saved.neighborhood, 'pt-BR', { sensitivity: 'base' }) === 0);
+-                        if (!universalZone) setZoneId(matching?._id ?? '');
+-                      }}>
+-                        <option value="">Preencher outro endereço</option>
+-                        {savedAddresses.map((item) => <option key={item._id} value={item._id}>{item.label} · {item.neighborhood}, {item.city}/{item.state}</option>)}
++                      <select className="field" value={selectedSavedAddressId} onChange={(event) => chooseSavedAddress(event.target.value)}>
++                        <option value="">Usar outro endereço</option>
++                        {savedAddresses.map(item => {
++                          const eligible = selectDeliveryAddress(item, restaurant).ok;
++                          return <option key={item._id} value={item._id} disabled={!eligible}>{item.label} · {item.street}, {item.number}{item.complement ? ` · ${item.complement}` : ''} · {item.neighborhood}, {item.city}/{item.state}{eligible ? '' : ' — Fora da área de entrega'}</option>;
++                        })}
+                       </select>
+                     </label>
+                   )}
+ 
+                   <label className="text-sm font-semibold">
+                     CEP
+-                    <input required name="zipCode" inputMode="numeric" autoComplete="postal-code" value={address.zipCode} onChange={(event) => { setAddress({ ...address, zipCode: event.target.value }); setPostalError(''); }} onBlur={() => void lookupPostalCode()} className="field" />
++                    <input required name="zipCode" inputMode="numeric" autoComplete="postal-code" value={address.zipCode} onChange={(event) => editAddress('zipCode', event.target.value)} onBlur={() => void lookupPostalCode()} className="field" />
+                     {lookingUpPostalCode && <small className="mt-1 block text-text-secondary">Consultando CEP…</small>}
+                   </label>
+ 
+                   <label className="text-sm font-semibold">
+                     Bairro
+                     {universalZone ? (
+-                      <input required maxLength={100} name="neighborhood" value={address.neighborhood} onChange={(event) => setAddress({ ...address, neighborhood: event.target.value })} className="field" placeholder="Informe seu bairro" />
++                      <input required maxLength={100} name="neighborhood" value={address.neighborhood} onChange={(event) => editAddress('neighborhood', event.target.value)} className="field" placeholder="Informe seu bairro" />
+                     ) : (
+                       <select required name="deliveryZoneId" className="field" value={zoneId} onChange={(event) => {
+                         setZoneId(event.target.value);
+                         const chosen = zones.find((zone) => zone._id === event.target.value);
+-                        setAddress({ ...address, neighborhood: chosen?.name ?? '' });
++                        editAddress('neighborhood', chosen?.name ?? '');
+                       }}>
+                         <option value="">Selecione o bairro</option>
+                         {zones.filter((zone) => zone.coverageType !== 'ALL').map((zone) => <option key={zone._id} value={zone._id}>{zone.name}</option>)}
+@@ -995,7 +1130,7 @@
+                   </label>
+ 
+                   {([['street', 'Rua', true], ['number', 'Número', true], ['complement', 'Complemento', false], ['reference', 'Referência', false]] as const).map(([key, label, required]) => (
+-                    <label key={key} className="text-sm font-semibold">{label}<input required={required} name={key} value={address[key]} onChange={(event) => setAddress({ ...address, [key]: event.target.value })} className="field" /></label>
++                    <label key={key} className="text-sm font-semibold">{label}<input required={required} name={key} value={address[key]} onChange={(event) => editAddress(key, event.target.value)} className="field" /></label>
+                   ))}
+                   <label className="text-sm font-semibold">Cidade<input required readOnly name="city" value={restaurant.city ?? ''} className="field" /></label>
+                   <label className="text-sm font-semibold">UF<input required readOnly name="state" value={restaurant.state ?? ''} className="field" /></label>
+@@ -1062,11 +1197,12 @@
+ 
+         <footer className="mf-dialog-footer sticky bottom-0 z-10 flex flex-col gap-2 border-t border-border bg-surface px-4 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] sm:px-6 md:flex-row md:items-center md:justify-end md:gap-4">
+           {invalidReason && <p role="alert" className="text-xs font-semibold text-danger sm:text-sm">{invalidReason}</p>}
+-          <button type="submit" disabled={submitting || Boolean(invalidReason) || !quote} className="min-h-12 shrink-0 rounded-xl bg-lime px-4 text-sm font-extrabold uppercase text-[#0F141A] disabled:opacity-45">
++          <button type="submit" disabled={submitting || accountBlocked || Boolean(invalidReason) || !quote} className="min-h-12 shrink-0 rounded-xl bg-lime px-4 text-sm font-extrabold uppercase text-[#0F141A] disabled:opacity-45">
+             {submitting ? 'Enviando…' : quote ? `Confirmar pedido · ${moneyCents(quote.totalCents)}` : 'Confirmar pedido'}
+           </button>
+         </footer>
+       </form>
++        </div>
+     </ModalFrame>
+   );
+ }
+--- base/Menu-Flow-frontend/lib/auth.ts
++++ atualizado/Menu-Flow-frontend/lib/auth.ts
+@@ -119,7 +119,19 @@
+ }
+ 
+ export function safeReturnTo(value: string | null) {
+-  return value && value.startsWith('/') && !value.startsWith('//') && !value.includes('\\') ? value : '/';
++  if (!value || !value.startsWith('/') || value.startsWith('//') ||
++    value.includes('\\') || /[\x00-\x1f\x7f]/.test(value)) return '/';
++  try {
++    // Browsers remove certain controls and resolve dot segments before navigating.
++    // Validate the resolved URL as well, without changing a valid local query/hash.
++    const origin = 'https://menu-flow.invalid';
++    const destination = new URL(value, origin);
++    if (destination.origin !== origin || destination.username || destination.password ||
++      destination.pathname.startsWith('//')) return '/';
++    return value;
++  } catch {
++    return '/';
++  }
+ }
+ 
+ /** Only allow a protected return path belonging to the authenticated role. */
+--- base/Menu-Flow-frontend/lib/checkout-attempt.ts
++++ atualizado/Menu-Flow-frontend/lib/checkout-attempt.ts
+@@ -1,9 +1,40 @@
++import { type AuthSession } from './auth';
++
+ export type CheckoutAttempt = {
+   key: string;
+   restaurantId: string;
+   customerId?: string;
+   body: string;
+ };
++
++export type CheckoutAccountIssue = 'SIGN_IN' | 'DIFFERENT_ACCOUNT' | 'LEGACY_ATTEMPT';
++
++export function checkoutAccountIssue(attempt: CheckoutAttempt | undefined, session: AuthSession | null): CheckoutAccountIssue | undefined {
++  // Older guest attempts may already have created an order. Never silently
++  // attach them to a different identity or create a fresh confirmation.
++  if (attempt && !attempt.customerId) return 'LEGACY_ATTEMPT';
++  if (!session?.accessToken || session.user.role !== 'CUSTOMER' || !session.user.id) return 'SIGN_IN';
++  if (attempt && attempt.customerId !== session.user.id) return 'DIFFERENT_ACCOUNT';
++}
++
++export function authenticatedCheckoutRequest(attempt: CheckoutAttempt, session: AuthSession | null): RequestInit {
++  if (checkoutAccountIssue(attempt, session) || !session) throw new Error('Entre na mesma conta de cliente para confirmar o pedido.');
++  return {
++    method: 'POST',
++    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.accessToken}`, 'Idempotency-Key': attempt.key },
++    body: attempt.body,
++  };
++}
++
++export function confirmedTrackingUrl(orderNumber: string, trackingUrl: unknown): string | undefined {
++  if (typeof trackingUrl !== 'string' || !trackingUrl.startsWith('/') || /[\\\x00-\x1f\x7f]/.test(trackingUrl)) return;
++  try {
++    const url = new URL(trackingUrl, 'https://menu-flow.invalid');
++    if (url.origin !== 'https://menu-flow.invalid' || url.pathname !== `/acompanhar/${encodeURIComponent(orderNumber)}` || !url.searchParams.get('token')) return;
++    url.searchParams.set('confirmed', '1');
++    return `${url.pathname}${url.search}`;
++  } catch { return; }
++}
+ 
+ export function readCheckoutAttempt(key: string): CheckoutAttempt | undefined {
+   try {
+--- base/Menu-Flow-frontend/lib/customer-auth.ts
++++ atualizado/Menu-Flow-frontend/lib/customer-auth.ts
+@@ -1,3 +1,5 @@
++import { safeReturnTo, type AuthSession } from './auth';
++
+ export type CustomerAuthMode = 'login' | 'register';
+ 
+ export function customerAuthPayload(mode: CustomerAuthMode, form: FormData) {
+@@ -13,3 +15,26 @@
+       }
+     : { email, password };
+ }
++
++export function customerAuthSession(data: unknown, expectedCustomerId?: string): AuthSession {
++  const value = data as Partial<AuthSession> | null;
++  if (!value || typeof value.accessToken !== 'string' || !value.accessToken ||
++    value.user?.role !== 'CUSTOMER' || typeof value.user.id !== 'string' || !value.user.id || typeof value.user.name !== 'string') {
++    throw new Error('Entre com uma conta de cliente para continuar.');
++  }
++  if (expectedCustomerId && value.user.id !== expectedCustomerId) {
++    throw new Error('Entre na mesma conta usada ao confirmar este pedido. Sua confirmação continua salva.');
++  }
++  return { accessToken: value.accessToken, user: value.user };
++}
++
++export function customerReturnTo(value: string | null) {
++  if (!value) return '/cliente';
++  const destination = safeReturnTo(value);
++  try {
++    const url = new URL(destination, 'https://menu-flow.invalid');
++    const pathname = decodeURIComponent(url.pathname).replace(/\/+$/, '') || '/';
++    if (pathname === '/cliente/login' || /^\/(?:admin|empresa|funcionario)(?:\/|$)/.test(pathname)) return '/cliente';
++    return `${url.pathname}${url.search}${url.hash}`;
++  } catch { return '/cliente'; }
++}
+--- base/Menu-Flow-frontend/lib/fulfillment.ts
++++ atualizado/Menu-Flow-frontend/lib/fulfillment.ts
+@@ -3,3 +3,35 @@
+ export function canOfferDelivery(restaurant: DeliveryContract) {
+   return restaurant.deliveryEnabled === true && restaurant.deliveryAvailable === true && restaurant.deliveryZones.some((zone) => zone.active !== false);
+ }
++
++export type CheckoutAddressDraft = { zipCode: string; street: string; number: string; neighborhood: string; complement: string; reference: string };
++export type SavedDeliveryAddress = Omit<CheckoutAddressDraft, 'complement' | 'reference'> & {
++  _id: string; label: string; city: string; state: string; complement?: string; reference?: string; primary?: boolean;
++};
++type DeliveryArea = { city?: string; state?: string; deliveryZones: Array<{ _id: string; name: string; coverageType?: 'ALL' | 'SPECIFIC'; active?: boolean }> };
++
++/** Resolve a saved address into a fresh checkout draft; never edit the account's address in place. */
++export function selectDeliveryAddress(saved: SavedDeliveryAddress | undefined, area: DeliveryArea):
++  { ok: true; address: CheckoutAddressDraft; zoneId: string } | { ok: false; error: string } {
++  const zones = area.deliveryZones.filter(zone => zone.active !== false);
++  const universal = zones.find(zone => zone.coverageType === 'ALL');
++  if (!saved) return { ok: true, address: { zipCode: '', street: '', number: '', neighborhood: '', complement: '', reference: '' }, zoneId: universal?._id ?? '' };
++  const samePlace = (a: unknown, b: unknown) => typeof a === 'string' && typeof b === 'string' && Boolean(a.trim()) && Boolean(b.trim()) && a.trim().localeCompare(b.trim(), 'pt-BR', { sensitivity: 'base' }) === 0;
++  if (!samePlace(saved.city, area.city) || !samePlace(saved.state, area.state)) {
++    return { ok: false, error: 'Este endereço está fora da cidade atendida pelo estabelecimento.' };
++  }
++  const zone = universal ?? zones.find(candidate => samePlace(candidate.name, saved.neighborhood));
++  if (!zone) return { ok: false, error: 'O bairro deste endereço não está na área de entrega do estabelecimento.' };
++  return {
++    ok: true,
++    zoneId: zone._id,
++    address: {
++      zipCode: saved.zipCode,
++      street: saved.street,
++      number: saved.number,
++      neighborhood: universal ? saved.neighborhood : zone.name,
++      complement: saved.complement ?? '',
++      reference: saved.reference ?? '',
++    },
++  };
++}
+--- base/Menu-Flow-frontend/test/auth-session-separation.test.js
++++ atualizado/Menu-Flow-frontend/test/auth-session-separation.test.js
+@@ -74,3 +74,38 @@
+   assert.equal(auth.loginDestination('CUSTOMER','/cliente/login'),'/cliente');
+   for(const bad of ['//evil.test','/cliente/../admin','/cliente/%2e%2e/admin','/cliente\\evil'])assert.equal(auth.loginDestination('CUSTOMER',bad),'/cliente');
+ });
++
++test('retorno do login rejeita controles removidos pelo navegador antes da navegação', () => {
++  for (const code of [...Array(32).keys(), 127]) {
++    const character = String.fromCharCode(code);
++    assert.equal(auth.safeReturnTo(`/${character}/hostile.invalid`), '/', `control ${code}`);
++    assert.equal(auth.safeReturnTo(`/loja?next=${character}`), '/', `query control ${code}`);
++  }
++  // URLSearchParams decodes the hostile returnTo before the login consumes it.
++  const decoded = new URLSearchParams('returnTo=%2F%0A%2Fhostile.invalid').get('returnTo');
++  assert.equal(new URL(decoded, 'https://menuflowapps.com').origin, 'https://hostile.invalid');
++  assert.equal(auth.safeReturnTo(decoded), '/');
++});
++
++test('retorno do login rejeita origem externa, barras invertidas e caminhos sem raiz local', () => {
++  for (const value of [null, '', 'https://hostile.invalid', 'javascript:alert(1)',
++    '//hostile.invalid', '///hostile.invalid', '//customer@hostile.invalid',
++    '/\\hostile.invalid', '/loja\\..\\hostile.invalid', 'loja', '?next=/loja']) {
++    assert.equal(auth.safeReturnTo(value), '/', String(value));
++  }
++});
++
++test('retorno do login rejeita caminho que vira duas barras depois da normalização', () => {
++  for (const value of ['/loja/..//hostile.invalid', '/loja/%2e%2e//hostile.invalid']) {
++    assert.equal(new URL(value, 'https://menuflowapps.com').pathname, '//hostile.invalid');
++    assert.equal(auth.safeReturnTo(value), '/');
++  }
++});
++
++test('retorno do login preserva cardápio, QR, consulta e fragmento locais válidos', () => {
++  for (const value of ['/', '/forno-da-praca', '/loja/mesa/qr-token?checkout=1#carrinho',
++    '/cliente/pedidos?status=active#pedido', '/caf%C3%A9?nome=Jo%C3%A3o&next=%2Floja#resumo']) {
++    assert.equal(auth.safeReturnTo(value), value);
++    assert.equal(new URL(auth.safeReturnTo(value), 'https://menuflowapps.com').origin, 'https://menuflowapps.com');
++  }
++});
+--- base/Menu-Flow-frontend/test/customer-auth.test.js
++++ atualizado/Menu-Flow-frontend/test/customer-auth.test.js
+@@ -1,6 +1,6 @@
+ const assert = require('node:assert/strict');
+ const test = require('node:test');
+-const { customerAuthPayload } = require('../.test-dist/customer-auth.js');
++const { customerAuthPayload, customerAuthSession, customerReturnTo } = require('../.test-dist/customer-auth.js');
+ 
+ test('login envia exclusivamente e-mail normalizado e senha', () => {
+   const form = new FormData();
+@@ -22,3 +22,29 @@
+   form.set('confirmPassword', 'segredo123');
+   assert.deepEqual(customerAuthPayload('register', form), { name: 'Maria Silva', phone: '11999999999', email: 'maria@exemplo.com', password: 'segredo123' });
+ });
++
++test('checkout accepts only a valid customer session and the original account when recovering', () => {
++  const session = { accessToken: 'customer-token', user: { id: 'customer-a', name: 'Maria', role: 'CUSTOMER' } };
++  assert.deepEqual(customerAuthSession(session), session);
++  assert.deepEqual(customerAuthSession(session, 'customer-a'), session);
++  assert.throws(() => customerAuthSession(session, 'customer-b'), /mesma conta/);
++  for (const role of ['SUPER_ADMIN', 'RESTAURANT_ADMIN', 'EMPLOYEE']) {
++    assert.throws(() => customerAuthSession({ ...session, user: { ...session.user, role } }), /conta de cliente/);
++  }
++  for (const invalid of [null, {}, { user: session.user }, { ...session, user: { role: 'CUSTOMER', name: 'Maria' } }]) {
++    assert.throws(() => customerAuthSession(invalid), /conta de cliente/);
++  }
++});
++
++test('customer login returns to the same menu, table or history without login loops or staff panels', () => {
++  assert.equal(customerReturnTo(null), '/cliente');
++  assert.equal(customerReturnTo('/forno-da-praca'), '/forno-da-praca');
++  assert.equal(customerReturnTo('/forno-da-praca/mesa/table-token?checkout=1#sacola'), '/forno-da-praca/mesa/table-token?checkout=1#sacola');
++  assert.equal(customerReturnTo('/cliente/pedidos'), '/cliente/pedidos');
++  for (const path of ['/cliente/login', '/cliente/login/?register=1', '/x/../cliente/login', '/x/%2e%2e/cliente/login', '/%63liente/login', '/admin', '/empresa/pedidos', '/x/../funcionario']) {
++    assert.equal(customerReturnTo(path), '/cliente', path);
++  }
++  for (const path of ['https://outside.invalid', '//outside.invalid', '/\n/outside.invalid', '/\\outside.invalid']) {
++    assert.equal(customerReturnTo(path), '/', path);
++  }
++});
+--- base/Menu-Flow-frontend/test/fulfillment.test.js
++++ atualizado/Menu-Flow-frontend/test/fulfillment.test.js
+@@ -1,9 +1,50 @@
+ const test = require('node:test');
+ const assert = require('node:assert/strict');
+-const { canOfferDelivery } = require('../.test-dist/fulfillment');
++const { canOfferDelivery, selectDeliveryAddress } = require('../.test-dist/fulfillment');
+ 
+ test('checkout offers delivery only when enabled and an active zone is returned', () => {
+   assert.equal(canOfferDelivery({ deliveryEnabled: true, deliveryAvailable: true, deliveryZones: [{ active: true }] }), true);
+   assert.equal(canOfferDelivery({ deliveryEnabled: false, deliveryAvailable: false, deliveryZones: [{ active: true }] }), false);
+   assert.equal(canOfferDelivery({ deliveryEnabled: true, deliveryAvailable: false, deliveryZones: [] }), false);
+ });
++
++const saved = Object.freeze({ _id: 'home', label: 'Casa', zipCode: '68500000', street: 'Rua Graciliano Ramos', number: '10', neighborhood: 'Aripuanã', city: 'Marabá', state: 'PA', complement: 'Apto 2', reference: 'Portão verde', primary: true });
++const area = { city: 'Maraba', state: 'pa', deliveryZones: [{ _id: 'zone', name: 'Aripuana', coverageType: 'SPECIFIC', active: true }] };
++
++test('saved delivery address fills the matching active zone, complement and reference without mutating the account', () => {
++  const result = selectDeliveryAddress(saved, area);
++  assert.equal(result.ok, true);
++  assert.equal(result.zoneId, 'zone');
++  assert.deepEqual(result.address, { zipCode: '68500000', street: 'Rua Graciliano Ramos', number: '10', neighborhood: 'Aripuana', complement: 'Apto 2', reference: 'Portão verde' });
++  result.address.number = '20';
++  result.address.reference = 'Outro acesso';
++  assert.equal(saved.number, '10');
++  assert.equal(saved.reference, 'Portão verde');
++});
++
++test('saved addresses in another city, state or unavailable neighborhood cannot select an eligible delivery zone', () => {
++  for (const address of [{ ...saved, city: 'Belém' }, { ...saved, state: 'AM' }, { ...saved, city: '' }, { ...saved, neighborhood: 'Outro bairro' }]) {
++    assert.equal(selectDeliveryAddress(address, area).ok, false);
++  }
++  assert.equal(selectDeliveryAddress(saved, { ...area, deliveryZones: [{ ...area.deliveryZones[0], active: false }] }).ok, false);
++});
++
++test('citywide delivery reuses saved neighborhoods but still respects city and state', () => {
++  const citywide = { ...area, deliveryZones: [{ _id: 'all', name: 'Cidade', coverageType: 'ALL', active: true }] };
++  const result = selectDeliveryAddress(saved, citywide);
++  assert.equal(result.ok, true);
++  assert.equal(result.zoneId, 'all');
++  assert.equal(result.address.neighborhood, saved.neighborhood);
++  assert.equal(selectDeliveryAddress({ ...saved, city: 'Belém' }, citywide).ok, false);
++});
++
++test('using another address resets only the checkout draft and keeps account addresses intact', () => {
++  const original = selectDeliveryAddress(saved, area);
++  const fresh = selectDeliveryAddress(undefined, area);
++  assert.deepEqual(fresh, { ok: true, address: { zipCode: '', street: '', number: '', neighborhood: '', complement: '', reference: '' }, zoneId: '' });
++  assert.equal(original.address.street, saved.street);
++  assert.equal(saved.primary, true);
++  const citywide = selectDeliveryAddress(undefined, { ...area, deliveryZones: [{ _id: 'all', name: 'Cidade', coverageType: 'ALL' }] });
++  assert.equal(citywide.zoneId, 'all');
++  assert.notEqual(fresh.address, citywide.address);
++});
+--- base/Menu-Flow-frontend/test/menu-checkout-retry.test.js
++++ atualizado/Menu-Flow-frontend/test/menu-checkout-retry.test.js
+@@ -1,6 +1,6 @@
+ const test = require('node:test');
+ const assert = require('node:assert/strict');
+-const { isCheckoutRejection, readCheckoutAttempt, writeCheckoutAttempt } = require('../.test-dist/checkout-attempt');
++const { authenticatedCheckoutRequest, checkoutAccountIssue, confirmedTrackingUrl, isCheckoutRejection, readCheckoutAttempt, writeCheckoutAttempt } = require('../.test-dist/checkout-attempt');
+ const { menuAddonKey, menuAddonLabels, menuAddonPrice, restoreMenuAddons } = require('../.test-dist/menu-addons');
+ 
+ test('checkout recovery retains the same request and account after a page reload', t => {
+@@ -26,6 +26,48 @@
+ test('an unknown checkout outcome keeps the confirmation pending', () => {
+   for (const status of [401, 408, 429, 500, 503]) assert.equal(isCheckoutRejection(status), false);
+   for (const status of [400, 403, 404, 409, 422]) assert.equal(isCheckoutRejection(status), true);
++});
++
++test('checkout requires a customer account and cannot reuse another customer or guest attempt', () => {
++  const attempt = { key: 'same-key', restaurantId: 'shop', customerId: 'customer-a', body: '{"items":[{"productId":"pizza","quantity":1}]}' };
++  const session = { accessToken: 'token-a', user: { id: 'customer-a', name: 'Maria', role: 'CUSTOMER' } };
++  assert.equal(checkoutAccountIssue(undefined, null), 'SIGN_IN');
++  assert.equal(checkoutAccountIssue(attempt, null), 'SIGN_IN');
++  assert.throws(() => authenticatedCheckoutRequest(attempt, null));
++  const staff = { ...session, user: { ...session.user, role: 'RESTAURANT_ADMIN' } };
++  assert.equal(checkoutAccountIssue(attempt, staff), 'SIGN_IN');
++  assert.throws(() => authenticatedCheckoutRequest(attempt, staff));
++  const other = { ...session, user: { ...session.user, id: 'customer-b' } };
++  assert.equal(checkoutAccountIssue(attempt, other), 'DIFFERENT_ACCOUNT');
++  assert.throws(() => authenticatedCheckoutRequest(attempt, other));
++  const legacy = { ...attempt, customerId: undefined };
++  assert.equal(checkoutAccountIssue(legacy, session), 'LEGACY_ATTEMPT');
++  assert.throws(() => authenticatedCheckoutRequest(legacy, session));
++  assert.equal(checkoutAccountIssue(attempt, session), undefined);
++});
++
++test('reauthentication changes only the bearer token and preserves the confirmed payload and idempotency key', () => {
++  const body = JSON.stringify({ fulfillment: 'DELIVERY', address: { street: 'Rua Teste', number: '10' }, paymentMethod: 'CASH', needsChange: true, changeForCents: 10000, items: [{ productId: 'pizza', quantity: 1 }] });
++  const attempt = Object.freeze({ key: 'same-key', restaurantId: 'shop', customerId: 'customer-a', body });
++  const user = Object.freeze({ id: 'customer-a', name: 'Maria', role: 'CUSTOMER' });
++  const first = authenticatedCheckoutRequest(attempt, { accessToken: 'expired-token', user });
++  const resumed = authenticatedCheckoutRequest(attempt, { accessToken: 'renewed-token', user });
++  assert.equal(first.method, 'POST');
++  assert.equal(resumed.body, first.body);
++  assert.equal(resumed.body, body);
++  assert.equal(first.headers['Idempotency-Key'], 'same-key');
++  assert.equal(resumed.headers['Idempotency-Key'], 'same-key');
++  assert.equal(first.headers.Authorization, 'Bearer expired-token');
++  assert.equal(resumed.headers.Authorization, 'Bearer renewed-token');
++  assert.equal(attempt.customerId, 'customer-a');
++});
++
++test('successful checkout navigates only to the matching local tracking page with its existing token', () => {
++  assert.equal(confirmedTrackingUrl('MF123', '/acompanhar/MF123?token=private-token'), '/acompanhar/MF123?token=private-token&confirmed=1');
++  assert.equal(confirmedTrackingUrl('MF123', '/acompanhar/MF123?confirmed=0&token=private-token'), '/acompanhar/MF123?confirmed=1&token=private-token');
++  for (const destination of [undefined, 'https://wa.me/55000000000?text=pedido', '//outside.invalid/acompanhar/MF123?token=x', '/\n/outside.invalid/acompanhar/MF123?token=x', '/acompanhar/OUTRO?token=x', '/acompanhar/MF123', '/acompanhar/MF123?token=', '/cliente/pedidos']) {
++    assert.equal(confirmedTrackingUrl('MF123', destination), undefined, String(destination));
++  }
+ });
+ 
+ const groups = [
+--- base/README.md
++++ atualizado/README.md
+@@ -2,7 +2,11 @@
+ 
+ Plataforma SaaS de cardápio digital multi-tenant para restaurantes. O monorepo separa uma vitrine **Next.js/PWA** (`Menu-Flow-frontend`) de uma API **NestJS + MongoDB/Mongoose** (`Menu-Flow-backend`). Os nomes dessas pastas são mantidos intencionalmente.
+ 
+-## Auditoria da IA e dos atendimentos — 11/12/2026
++## Checkout com conta, confirmação no site e endereço salvo — 11/12/2026
++
++Pedidos do cardápio digital, inclusive pelo QR da mesa, exigem conta de cliente. O login ou cadastro acontece no checkout, preservando a sacola; a confirmação registra o pedido no sistema e leva ao acompanhamento, sem abrir o WhatsApp da loja. O endereço dos pedidos de entrega é salvo na conta para os próximos pedidos. Consulte [RELATORIO-CHECKOUT-CONTA-E-CONFIRMACAO.md](RELATORIO-CHECKOUT-CONTA-E-CONFIRMACAO.md) para os fluxos, testes e orientações de publicação. As correções anteriores estão incluídas.
++
++## Auditoria anterior da IA e dos atendimentos — 11/12/2026
+ 
+ Esta revisão reforça a confirmação de troco, separa perguntas de autorizações para alterar o pedido, preserva a decisão do operador durante retomadas e torna o envio manual idempotente e transacional. Também corrige a espera de respostas manuais atrás de mensagens automáticas antigas, o tratamento de limites do provedor e consultas desatualizadas no painel. Consulte [RELATORIO-AUDITORIA-IA-ATENDIMENTOS.md](RELATORIO-AUDITORIA-IA-ATENDIMENTOS.md) para os defeitos reproduzidos, testes executados e limites da validação local. As atualizações anteriores abaixo continuam incluídas.
+ 
+@@ -121,7 +125,7 @@
+ 
+ ## Fluxos já implementados
+ 
+-- Checkout público recalcula preços no servidor, recusa produtos de outro tenant, loja bloqueada/fechada, pedido abaixo do mínimo e bairros sem zona de entrega.
++- O cardápio é público, mas a confirmação do pedido exige JWT de cliente. O checkout recalcula preços no servidor, recusa produtos de outro tenant, loja bloqueada/fechada, pedido abaixo do mínimo e bairros sem zona de entrega.
+ - Cupons válidos aplicam desconto no servidor; o pedido persiste somente o valor calculado.
+ - Administradores podem criar e atualizar categorias e produtos no restaurante do token. Produtos suportam grupos de adicionais e regras mínimas/máximas, validadas no checkout pelo backend. Funcionários podem consultar pedidos e avançar o status conforme o fluxo permitido.
+ - A criação de usuários exige uma associação válida entre o papel e uma loja existente; administradores da loja não podem alterar o bloqueio da plataforma.
+@@ -129,7 +133,7 @@
+ 
+ ## Usuários e seed de desenvolvimento
+ 
+-A autenticação é centralizada em `POST /auth/login`: a API devolve o papel do usuário e a interface o direciona para `/admin`, `/empresa`, `/funcionario` ou `/cliente`. Clientes (`CUSTOMER`) não possuem `restaurantId`; pedidos podem ter `customerId` opcional, preservando o checkout visitante. A rota `/` é o login unificado, enquanto `/<slug>` permanece o cardápio público.
++A autenticação é centralizada em `POST /auth/login`: a API devolve o papel do usuário e a interface o direciona para `/admin`, `/empresa`, `/funcionario` ou `/cliente`. Clientes (`CUSTOMER`) não possuem `restaurantId`. Novos pedidos enviados pelo cardápio e pelo QR público exigem conta de cliente e recebem o `customerId` do JWT. O campo continua opcional no modelo para os caminhos internos e os registros históricos; isso não permite checkout de visitante pela API pública. `/<slug>` permanece o cardápio público, com login e cadastro de cliente disponíveis dentro do checkout e em `/cliente/login`.
+ 
+ Para preparar dados de desenvolvimento/teste, com o MongoDB configurado:
+ 
+--- /dev/null
++++ atualizado/Menu-Flow-backend/src/customers/customer-address.ts
+@@ -0,0 +1,57 @@
++import { BadRequestException } from '@nestjs/common';
++
++export type AddressInput = {
++  label: string; street: string; number: string; neighborhood: string;
++  city: string; state: string; zipCode: string;
++  complement?: string; reference?: string; primary?: boolean;
++};
++
++export const addressFieldLimits = {
++  label: 80, street: 160, number: 30, neighborhood: 100,
++  city: 160, state: 2, zipCode: 10, complement: 160, reference: 160,
++} as const;
++
++const requiredFields = ['label', 'street', 'number', 'neighborhood', 'city', 'state', 'zipCode'] as const;
++
++export function normalizeCustomerAddress(input: Partial<AddressInput>, complete: boolean): Partial<AddressInput> {
++  if (!input || typeof input !== 'object' || Array.isArray(input))
++    throw new BadRequestException('Endereço inválido.');
++  const result: Partial<AddressInput> = {};
++  for (const field of Object.keys(input)) {
++    if (field !== 'primary' && !Object.hasOwn(addressFieldLimits, field))
++      throw new BadRequestException('Campo de endereço inválido.');
++  }
++  for (const field of Object.keys(addressFieldLimits) as Array<keyof typeof addressFieldLimits>) {
++    const value = input[field];
++    if (value === undefined) continue;
++    if (typeof value !== 'string') throw new BadRequestException('Preencha o endereço com texto válido.');
++    const clean = value.normalize('NFKC').trim().replace(/\s+/g, ' ');
++    if (clean.length > addressFieldLimits[field]) throw new BadRequestException('Um campo do endereço ultrapassa o tamanho permitido.');
++    result[field] = clean;
++  }
++  for (const field of requiredFields) {
++    if ((complete || input[field] !== undefined) && !result[field])
++      throw new BadRequestException('Preencha o endereço completo para entrega.');
++  }
++  if (result.state !== undefined) result.state = result.state.toUpperCase();
++  if (result.zipCode !== undefined) {
++    const digits = result.zipCode.replace(/\D/g, '');
++    if (digits.length === 8) result.zipCode = `${digits.slice(0, 5)}-${digits.slice(5)}`;
++  }
++  if (input.primary !== undefined) {
++    if (typeof input.primary !== 'boolean') throw new BadRequestException('Endereço principal inválido.');
++    result.primary = input.primary;
++  }
++  return result;
++}
++
++// Apartment/complement, number, ZIP and city identify the location. Labels and
++// directions can change without creating a second copy of that same address.
++export function customerAddressKey(address: Partial<AddressInput>): string {
++  const text = (value: string | undefined) => (value ?? '').normalize('NFKD')
++    .replace(/\p{M}/gu, '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('pt-BR');
++  return JSON.stringify([
++    address.street, address.number, address.neighborhood, address.city, address.state,
++    address.zipCode?.replace(/[^a-zA-Z0-9]/g, ''), address.complement,
++  ].map(text));
++}
+--- /dev/null
++++ atualizado/Menu-Flow-backend/test/customer-addresses.integration.test.js
+@@ -0,0 +1,210 @@
++'use strict';
++
++// Real customer HTTP routes, session guards and transactions against a disposable
++// Mongo replica set. No account, address or provider outside this process is used.
++const assert = require('node:assert/strict');
++const { randomUUID } = require('node:crypto');
++const path = require('node:path');
++const test = require('node:test');
++const { Module, ValidationPipe } = require('@nestjs/common');
++const { NestFactory } = require('@nestjs/core');
++const { JwtService } = require('@nestjs/jwt');
++const { getModelToken } = require('@nestjs/mongoose');
++const { createConnection } = require('mongoose');
++
++const dist = process.env.CUSTOMER_ADDRESS_TEST_DIST || path.resolve(__dirname, '../dist');
++const load = file => require(path.join(dist, file));
++const { User, UserSchema, Restaurant, RestaurantSchema } = load('common/schemas');
++const { Role } = load('common/roles');
++const { JwtGuard } = load('auth/jwt.guard');
++const { RolesGuard } = load('common/roles.guard');
++const { CustomersController } = load('customers/customers.controller');
++const { CustomersService } = load('customers/customers.service');
++const uri = process.env.CUSTOMER_ADDRESSES_TEST_MONGODB_URI || process.env.MERCHANT_OPERATIONS_TEST_MONGODB_URI;
++
++const home = {
++  label: 'Casa', street: 'Rua Graciliano Ramos', number: '10', neighborhood: 'Aripuanã',
++  city: 'Marabá', state: 'PA', zipCode: '68500-000', complement: 'Apto 2', reference: 'Portão verde',
++};
++
++test('endereços da conta conservam propriedade, identidade e consistência em concorrência', {
++  skip: !uri && 'Run through scripts/phase1/with-local-mongo.cjs', timeout: 60000,
++}, async t => {
++  assert.match(uri, /^mongodb:\/\/127\.0\.0\.1:\d+\//, 'Only a disposable local MongoDB is permitted');
++  const connection = createConnection(uri, {
++    dbName: `menuflow_customer_addresses_${randomUUID().replaceAll('-', '')}`, serverSelectionTimeoutMS: 5000,
++  });
++  await connection.asPromise();
++  let app;
++  t.after(async () => {
++    try { await app?.close(); await connection.dropDatabase(); }
++    finally { await connection.close(); }
++  });
++  const users = connection.model(User.name, UserSchema);
++  const restaurants = connection.model(Restaurant.name, RestaurantSchema);
++  await Promise.all([users.init(), restaurants.init()]);
++  const jwt = new JwtService({ secret: 'customer-address-isolated-test-only', signOptions: { expiresIn: '1h' } });
++  const customers = new CustomersService(users);
++  class TestModule {}
++  Module({
++    controllers: [CustomersController],
++    providers: [
++      { provide: JwtService, useValue: jwt }, { provide: CustomersService, useValue: customers },
++      { provide: getModelToken(User.name), useValue: users },
++      { provide: getModelToken(Restaurant.name), useValue: restaurants },
++      JwtGuard, RolesGuard,
++    ],
++  })(TestModule);
++  app = await NestFactory.create(TestModule, { logger: false, abortOnError: false });
++  app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
++  await app.listen(0, '127.0.0.1');
++  const base = await app.getUrl();
++  const shop = await restaurants.create({ name: 'Loja sintética', slug: randomUUID() });
++  async function actor(role = Role.CUSTOMER) {
++    const user = await users.create({
++      name: 'Cliente sintético', email: randomUUID() + '@example.test', phone: '5511999999999',
++      passwordHash: 'not-used', role, active: true,
++      ...(role === Role.RESTAURANT_ADMIN ? { restaurantId: shop._id } : {}),
++    });
++    return { id: user.id, token: jwt.sign({ sub: user.id, role, authVersion: 0,
++      ...(user.restaurantId ? { restaurantId: String(user.restaurantId) } : {}) }) };
++  }
++  async function request(expected, method, route, owner, body) {
++    const response = await fetch(base + route, { method, headers: {
++      ...(owner && { Authorization: `Bearer ${owner.token}` }),
++      ...(body !== undefined && { 'Content-Type': 'application/json' }),
++    }, ...(body !== undefined && { body: JSON.stringify(body) }) });
++    const result = await response.json();
++    assert.equal(response.status, expected, `${method} ${route}: ${JSON.stringify(result)}`);
++    return result;
++  }
++  const profile = owner => request(200, 'GET', '/customer/me', owner);
++  const add = (owner, value = home) => request(201, 'POST', '/customer/addresses', owner, value);
++  const patch = (owner, id, value, expected = 200) => request(expected, 'PATCH', `/customer/addresses/${id}`, owner, value);
++  const remove = (owner, id, expected = 200) => request(expected, 'DELETE', `/customer/addresses/${id}`, owner);
++  const saveAtCheckout = (owner, value) => connection.transaction(session => customers.saveCheckoutAddress(owner.id, value, session));
++  const onePrimary = addresses => assert.equal(addresses.filter(address => address.primary).length, addresses.length ? 1 : 0);
++
++  await t.test('rotas de endereço exigem CUSTOMER; telefone igual não entrega dados de outra conta', async () => {
++    const first = await actor(), second = await actor(), staff = await actor(Role.RESTAURANT_ADMIN);
++    const [saved] = await add(first);
++    for (const [method, route, body] of [
++      ['GET', '/customer/me'], ['POST', '/customer/addresses', home],
++      ['PATCH', `/customer/addresses/${saved._id}`, { label: 'Mudança' }], ['DELETE', `/customer/addresses/${saved._id}`],
++    ]) {
++      await request(401, method, route, undefined, body);
++      await request(403, method, route, staff, body);
++    }
++    assert.deepEqual((await profile(second)).addresses, []);
++    await patch(second, saved._id, { label: 'Outra conta' }, 404);
++    await remove(second, saved._id, 404);
++    const original = (await profile(first)).addresses;
++    assert.equal(original.length, 1);
++    assert.equal(original[0].label, 'Casa');
++    assert.equal(original[0].reference, 'Portão verde');
++  });
++
++  await t.test('PATCH parcial atualiza campos permitidos e rejeita campos extras, nulos e tipos inválidos sem alterar o endereço', async () => {
++    const owner = await actor(), [saved] = await add(owner);
++    await patch(owner, saved._id, { reference: 'Entrada lateral', label: 'Casa principal' });
++    const before = (await profile(owner)).addresses;
++    assert.equal(before[0].street, home.street);
++    assert.equal(before[0].reference, 'Entrada lateral');
++    for (const body of [
++      { _id: '000000000000000000000001' }, { customerId: owner.id }, { userId: owner.id },
++      { role: Role.SUPER_ADMIN }, { mapUrl: 'https://example.test/private' }, { $set: { primary: true } },
++      { street: null }, { reference: null }, { primary: 'true' }, { label: '' }, { state: 'PARA' },
++    ]) await patch(owner, saved._id, body, 400);
++    assert.deepEqual((await profile(owner)).addresses, before);
++    assert.equal((await users.findById(owner.id).lean()).role, Role.CUSTOMER);
++  });
++
++  await t.test('oito cadastros simultâneos do mesmo endereço normalizado mantêm um registro e um principal', async () => {
++    const owner = await actor();
++    const variants = Array.from({ length: 8 }, (_, index) => index % 2 ? {
++      ...home, street: '  rua  graciliano ramos ', neighborhood: ' aripuana ', city: 'maraba', state: 'pa',
++      zipCode: '68500000', complement: ' apto 2 ', primary: true,
++    } : { ...home, primary: true });
++    const responses = await Promise.all(variants.map(value => add(owner, value)));
++    const saved = (await profile(owner)).addresses;
++    assert.equal(saved.length, 1);
++    onePrimary(saved);
++    assert.ok(responses.every(addresses => addresses.length === 1 && addresses[0]._id === saved[0]._id));
++  });
++
++  await t.test('endereços distintos concorrentes não se perdem e deixam somente um principal', async () => {
++    const owner = await actor();
++    await Promise.all(Array.from({ length: 8 }, (_, index) => add(owner, { ...home, number: String(index + 1), primary: true })));
++    const saved = (await profile(owner)).addresses;
++    assert.equal(saved.length, 8);
++    assert.deepEqual(saved.map(address => address.number).sort(), ['1', '2', '3', '4', '5', '6', '7', '8']);
++    onePrimary(saved);
++  });
++
++  await t.test('editar o segundo endereço e remover o primeiro em paralelo aplica ambas as operações', async () => {
++    const owner = await actor();
++    const [first] = await add(owner);
++    const second = (await add(owner, { ...home, label: 'Trabalho', number: '20' })).find(address => address.number === '20');
++    await Promise.all([patch(owner, second._id, { label: 'Trabalho editado', reference: 'Recepção' }), remove(owner, first._id)]);
++    const saved = (await profile(owner)).addresses;
++    assert.equal(saved.length, 1);
++    assert.equal(saved[0]._id, second._id);
++    assert.equal(saved[0].label, 'Trabalho editado');
++    assert.equal(saved[0].reference, 'Recepção');
++    onePrimary(saved);
++  });
++
++  await t.test('autosave do checkout concorre com POST, PATCH e DELETE sem duplicar ou perder alterações', async () => {
++    const owner = await actor();
++    const [first] = await add(owner);
++    const second = (await add(owner, { ...home, label: 'Trabalho', number: '20' })).find(address => address.number === '20');
++    const next = { ...home, label: 'Nova casa', number: '30', reference: 'Interfone 30' };
++    await Promise.all([
++      saveAtCheckout(owner, { ...next, reference: '' }), add(owner, next),
++      patch(owner, second._id, { reference: 'Recepção atualizada' }), remove(owner, first._id),
++    ]);
++    const saved = (await profile(owner)).addresses;
++    assert.equal(saved.length, 2);
++    assert.equal(saved.filter(address => address.number === '30').length, 1);
++    assert.equal(saved.find(address => address.number === '30').label, 'Nova casa');
++    assert.equal(saved.find(address => address.number === '30').reference, 'Interfone 30');
++    assert.equal(saved.find(address => address._id === second._id).reference, 'Recepção atualizada');
++    assert.equal(saved.some(address => address._id === first._id), false);
++    onePrimary(saved);
++  });
++
++  await t.test('autosaves simultâneos preservam rótulo, id e principal já escolhidos pelo cliente', async () => {
++    const owner = await actor(), [saved] = await add(owner, { ...home, label: 'Minha casa', primary: true });
++    await Promise.all(Array.from({ length: 8 }, () => saveAtCheckout(owner, { ...home, reference: 'Portão atualizado' })));
++    const addresses = (await profile(owner)).addresses;
++    assert.equal(addresses.length, 1);
++    assert.equal(addresses[0]._id, saved._id);
++    assert.equal(addresses[0].label, 'Minha casa');
++    assert.equal(addresses[0].reference, 'Portão atualizado');
++    onePrimary(addresses);
++  });
++
++  await t.test('número, complemento, cidade e UF distinguem endereços; editar para duplicar outro é conflito', async () => {
++    const owner = await actor();
++    const variants = [home, { ...home, number: '11' }, { ...home, complement: 'Apto 3' },
++      { ...home, city: 'Redenção' }, { ...home, state: 'AM' }];
++    for (const value of variants) await add(owner, value);
++    const before = (await profile(owner)).addresses;
++    assert.equal(before.length, 5);
++    onePrimary(before);
++    const differentNumber = before.find(address => address.number === '11');
++    await patch(owner, differentNumber._id, { number: '10' }, 409);
++    assert.deepEqual((await profile(owner)).addresses, before);
++  });
++
++  await t.test('remover o principal promove outro sem modificar referências dos endereços restantes', async () => {
++    const owner = await actor(), [first] = await add(owner);
++    const second = (await add(owner, { ...home, number: '20', reference: 'Entrada da loja' })).find(address => address.number === '20');
++    const remaining = await remove(owner, first._id);
++    assert.equal(remaining.length, 1);
++    assert.equal(remaining[0]._id, second._id);
++    assert.equal(remaining[0].reference, 'Entrada da loja');
++    onePrimary(remaining);
++    assert.deepEqual(await remove(owner, second._id), []);
++  });
++});
+--- /dev/null
++++ atualizado/Menu-Flow-backend/test/customer-checkout.integration.test.js
+@@ -0,0 +1,455 @@
++'use strict';
++
++// Real HTTP routes, JWT/session guards, order transactions and MongoDB indexes.
++// Side-effect adapters are local stubs: no WhatsApp, push, print or delivery call.
++const assert = require('node:assert/strict');
++const { randomBytes, randomUUID } = require('node:crypto');
++const path = require('node:path');
++const test = require('node:test');
++const { Module, ValidationPipe } = require('@nestjs/common');
++const { NestFactory } = require('@nestjs/core');
++const { JwtService } = require('@nestjs/jwt');
++const { getModelToken } = require('@nestjs/mongoose');
++const { createConnection, Types } = require('mongoose');
++
++const dist = process.env.CHECKOUT_TEST_DIST || path.resolve(__dirname, '../dist');
++const load = file => require(path.join(dist, file));
++const schemas = load('common/schemas');
++const { Role } = load('common/roles');
++const { JwtGuard } = load('auth/jwt.guard');
++const { OptionalJwtGuard } = load('auth/optional-jwt.guard');
++const { RolesGuard } = load('common/roles.guard');
++const { AuthController } = load('auth/auth.controller');
++const { AuthService } = load('auth/auth.service');
++const { CustomersService } = load('customers/customers.service');
++const { CustomersController } = load('customers/customers.controller');
++const { OrdersService } = load('orders/orders.service');
++const { OrdersController, CustomerOrdersController, PublicOrderController } = load('orders/orders.controller');
++const { TablesService } = load('tables/tables.service');
++const { TableQrController, TablesController } = load('tables/tables.controller');
++const uri = process.env.CUSTOMER_CHECKOUT_TEST_MONGODB_URI || process.env.MERCHANT_OPERATIONS_TEST_MONGODB_URI;
++
++test('checkout do cardápio exige conta e confirma sem encaminhamento ao WhatsApp', {
++  skip: !uri && 'Run through scripts/phase1/with-local-mongo.cjs',
++  timeout: 60000,
++}, async t => {
++  assert.match(uri, /^mongodb:\/\/127\.0\.0\.1:\d+\//, 'Only a disposable local MongoDB is permitted');
++  const connection = createConnection(uri, {
++    dbName: `menuflow_customer_checkout_${randomUUID().replaceAll('-', '')}`,
++    serverSelectionTimeoutMS: 5000,
++  });
++  await connection.asPromise();
++  let app;
++  t.after(async () => {
++    try { await app?.close(); await connection.dropDatabase(); }
++    finally { await connection.close(); }
++  });
++  const names = ['Order', 'Product', 'Category', 'Customer', 'DeliveryZone', 'Restaurant',
++    'RestaurantSettings', 'Coupon', 'Payment', 'User', 'RestaurantTable', 'TableSession', 'TableEvent'];
++  const models = Object.fromEntries(names.map(name => [name, connection.model(name, schemas[name + 'Schema'])]));
++  await Promise.all(Object.values(models).map(model => model.init()));
++  const jwt = new JwtService({ secret: 'customer-checkout-isolated-test-only', signOptions: { expiresIn: '1h' } });
++  const config = { get: () => undefined, getOrThrow: () => 'https://menu.example.test' };
++  const notices = [], published = [], updated = [], printed = [];
++  const notifications = {
++    notifyNewOrder: async input => { notices.push(input); },
++    notifyOrderCancelled: async () => {}, notifyOrderStatus: async () => {},
++  };
++  const customers = new CustomersService(models.User);
++  const orders = new OrdersService(
++    models.Order, models.Product, models.Category, models.Customer, models.DeliveryZone,
++    models.Restaurant, models.RestaurantSettings, models.Coupon, models.Payment,
++    { publishNewOrder: (_rid, order) => { published.push(order); },
++      publishOrderUpdated: (restaurantId, customerId, order) => { updated.push({ restaurantId, customerId, order }); } },
++    config, notifications, undefined, { getOrderFeeCents: async () => 0 }, undefined, customers,
++  );
++  const tables = new TablesService(
++    models.RestaurantTable, models.TableSession, models.TableEvent, models.Order, models.User,
++    models.RestaurantSettings, orders,
++    { flushTableOrder: async (_rid, id) => { printed.push(id); return { queued: true }; } },
++    notifications, {}, models.Restaurant,
++  );
++  const auth = new AuthService(models.User, models.Restaurant, jwt, config);
++  class TestModule {}
++  Module({
++    controllers: [AuthController, CustomersController, OrdersController, CustomerOrdersController, PublicOrderController, TableQrController, TablesController],
++    providers: [
++      { provide: JwtService, useValue: jwt }, { provide: AuthService, useValue: auth },
++      { provide: CustomersService, useValue: customers },
++      { provide: OrdersService, useValue: orders }, { provide: TablesService, useValue: tables },
++      { provide: getModelToken(schemas.User.name), useValue: models.User },
++      { provide: getModelToken(schemas.Restaurant.name), useValue: models.Restaurant },
++      JwtGuard, OptionalJwtGuard, RolesGuard,
++    ],
++  })(TestModule);
++  app = await NestFactory.create(TestModule, { logger: false, abortOnError: false });
++  app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
++  await app.listen(0, '127.0.0.1');
++  const base = await app.getUrl();
++  const request = async (url, token, body, key, method = 'POST') => {
++    const response = await fetch(base + url, {
++      method, headers: {
++        ...(token && { Authorization: `Bearer ${token}` }),
++        ...(body !== undefined && { 'Content-Type': 'application/json' }),
++        ...(key && { 'Idempotency-Key': key }),
++      }, ...(body !== undefined && { body: JSON.stringify(body) }),
++    });
++    return { status: response.status, body: await response.json(), headers: response.headers };
++  };
++  const expect = async (status, ...args) => {
++    const result = await request(...args);
++    assert.equal(result.status, status, JSON.stringify(result.body));
++    return result;
++  };
++  const noHandoff = body => {
++    for (const key of ['whatsappUrl', 'whatsappMessage', 'checkoutRequestFingerprint', 'tableRequestFingerprint'])
++      assert.equal(Object.hasOwn(body, key), false, `Unexpected ${key} in checkout response`);
++  };
++  const shop = await models.Restaurant.create({ name: 'Loja isolada', slug: randomUUID(), orderWhatsapp: '5511000000000', city: 'São Paulo', state: 'SP' });
++  const openingHours = Array.from({ length: 7 }, (_, dayOfWeek) => ({
++    dayOfWeek, isOpen: true,
++    periods: [{ openTime: '00:00', closeTime: '12:00' }, { openTime: '12:00', closeTime: '00:00' }],
++  }));
++  await models.RestaurantSettings.create({ restaurantId: shop._id, pickupEnabled: true, deliveryEnabled: true, openingHours,
++    tableServiceEnabled: true, waiterAppEnabled: true, qrOrderingEnabled: true, qrRequireWaiterApproval: true });
++  const category = await models.Category.create({ restaurantId: shop._id, name: 'Pratos', productionSector: 'KITCHEN' });
++  const product = await models.Product.create({ restaurantId: shop._id, categoryId: category._id, name: 'Prato', price: 30, priceCents: 3000,
++    addonGroups: [{ name: 'Extras', min: 0, max: 1, addons: [{ name: 'Queijo', price: 2, priceCents: 200 }] }] });
++  await models.Payment.create({ restaurantId: shop._id, name: 'Pix', method: 'PIX' });
++  const zone = await models.DeliveryZone.create({ restaurantId: shop._id, name: 'Área atendida', coverageType: 'ALL', fee: 0, feeCents: 0 });
++  async function actor(role, fields = {}) {
++    const user = await models.User.create({ name: 'Conta de teste', email: randomUUID() + '@example.test', role,
++      passwordHash: 'not-used', ...(role === Role.EMPLOYEE || role === Role.RESTAURANT_ADMIN ? { restaurantId: shop._id, permissions: ['TABLES_VIEW', 'TABLES_ORDER'] } : {}), ...fields });
++    return { id: user.id, user, token: jwt.sign({ sub: user.id, role, authVersion: 0,
++      ...(user.restaurantId ? { restaurantId: String(user.restaurantId) } : {}) }) };
++  }
++  const admin = await actor(Role.SUPER_ADMIN), merchant = await actor(Role.RESTAURANT_ADMIN), employee = await actor(Role.EMPLOYEE);
++  const customerA = await actor(Role.CUSTOMER), customerB = await actor(Role.CUSTOMER);
++  const qrToken = randomBytes(18).toString('base64url');
++  const table = await models.RestaurantTable.create({ restaurantId: shop._id, number: 1, name: 'Mesa 1', qrToken });
++  async function openSession() {
++    return models.TableSession.create({ restaurantId: shop._id, primaryTableId: table._id, tableIds: [table._id],
++      openedBy: merchant.user._id, waiterId: employee.user._id, status: 'OPEN', serviceFeePercent: 0 });
++  }
++  const session = await openSession();
++  const webPath = `/restaurants/${shop.id}/orders`, qrPath = `/restaurants/${shop.id}/table-qr/${qrToken}/orders`;
++  const items = [{ productId: product.id, quantity: 1 }];
++  const pricing = { fulfillment: 'PICKUP', paymentMethod: 'PIX', items };
++  const webBody = { ...pricing, customerName: 'Pessoa que recebe', phone: '5511999999999' };
++  const address = { zipCode: '01001000', street: '  Rua João   Pessoa  ', number: ' 25 ', neighborhood: ' Centro ',
++    city: 'São Paulo', state: 'sp', complement: ' apto 10 ', reference: 'Portão azul' };
++  const deliveryBody = { ...webBody, fulfillment: 'DELIVERY', deliveryZoneId: zone.id, address };
++  const savedAddresses = async (customer) => (await expect(200, '/customer/me', customer.token, undefined, undefined, 'GET')).body.addresses;
++  const qrBody = { sessionId: session.id, confirmedSubtotalCents: 3000, items };
++
++  await t.test('consulta de preço e contexto QR continuam públicos; confirmação anônima é 401 sem gravar', async () => {
++    assert.equal((await expect(200, webPath + '/quote', undefined, pricing)).body.totalCents, 3000);
++    assert.equal((await expect(200, qrPath.replace(/\/orders$/, ''), undefined, undefined, undefined, 'GET')).body.sessionId, session.id);
++    await expect(401, webPath, undefined, webBody, randomUUID());
++    await expect(401, qrPath, undefined, qrBody, randomUUID());
++    assert.equal(await models.Order.countDocuments(), 0);
++  });
++
++  await t.test('tokens inválidos, expirados, revogados, contas desativadas e identidade forjada são 401', async () => {
++    const revoked = await actor(Role.CUSTOMER, { authVersion: 1 }), disabled = await actor(Role.CUSTOMER, { active: false });
++    const invalidTokens = ['invalid.jwt', jwt.sign({ sub: customerA.id, role: Role.CUSTOMER, authVersion: 0 }, { expiresIn: -1 }),
++      revoked.token, disabled.token,
++      jwt.sign({ sub: merchant.id, role: Role.CUSTOMER, authVersion: 0 }),
++      jwt.sign({ sub: new Types.ObjectId().toHexString(), role: Role.CUSTOMER, authVersion: 0 })];
++    const count = await models.Order.countDocuments();
++    for (const token of invalidTokens) {
++      await expect(401, webPath, token, webBody, randomUUID());
++      await expect(401, qrPath, token, qrBody, randomUUID());
++    }
++    assert.equal(await models.Order.countDocuments(), count);
++  });
++
++  await t.test('contas de administrador, lojista e funcionário não substituem a conta CUSTOMER', async () => {
++    const count = await models.Order.countDocuments();
++    for (const member of [admin, merchant, employee]) {
++      await expect(403, webPath, member.token, webBody, randomUUID());
++      await expect(403, qrPath, member.token, qrBody, randomUUID());
++    }
++    assert.equal(await models.Order.countDocuments(), count);
++  });
++
++  await t.test('cadastro e login reais geram sessão CUSTOMER e o pedido pertence à conta autenticada', async () => {
++    const registration = { name: 'Cliente cadastrado', email: randomUUID() + '@example.test', phone: '5511988888888', password: 'local-test-password' };
++    const created = (await expect(201, '/auth/customer/register', undefined, registration)).body;
++    assert.equal(created.user.role, Role.CUSTOMER);
++    const login = (await expect(201, '/auth/login', undefined, { email: registration.email, password: registration.password })).body;
++    assert.equal(login.user.id, created.user.id);
++    const order = (await expect(201, webPath, login.accessToken, webBody, randomUUID())).body;
++    assert.equal(order.customerId, login.user.id);
++    assert.equal(order.customerName, webBody.customerName);
++    assert.equal(order.phone, webBody.phone);
++    assert.match(order.trackingUrl, /^\/acompanhar\/[^?]+\?token=.+$/);
++    noHandoff(order);
++    const saved = await models.Order.findById(order._id).lean();
++    assert.equal(String(saved.customerId), login.user.id);
++    assert.equal(saved.checkoutSource, 'WEB');
++    assert.equal(String(saved.statusHistory[0].changedBy), login.user.id);
++  });
++
++  await t.test('customerId e origem enviados no corpo não podem forjar propriedade nem burlar o checkout', async () => {
++    const count = await models.Order.countDocuments();
++    await expect(400, webPath, customerA.token, { ...webBody, customerId: customerB.id }, randomUUID());
++    await expect(400, webPath, customerA.token, { ...webBody, source: 'AI' }, randomUUID());
++    await expect(400, qrPath, customerA.token, { ...qrBody, customerId: customerB.id }, randomUUID());
++    assert.equal(await models.Order.countDocuments(), count);
++  });
++
++  let webOrder;
++  const webKey = randomUUID();
++  await t.test('duas confirmações concorrentes com a mesma chave criam um pedido e um aviso à loja', async () => {
++    const responses = await Promise.all([expect(201, webPath, customerA.token, webBody, webKey), expect(201, webPath, customerA.token, webBody, webKey)]);
++    webOrder = responses[0].body;
++    assert.equal(responses[1].body._id, webOrder._id);
++    assert.equal(await models.Order.countDocuments({ idempotencyKey: webKey }), 1);
++    assert.equal(webOrder.customerId, customerA.id);
++    responses.forEach(response => noHandoff(response.body));
++    const deadline = Date.now() + 3000;
++    while (await models.Order.exists({ _id: webOrder._id, checkoutNoticePending: true })) {
++      assert.ok(Date.now() < deadline, 'Order notice did not finish');
++      await new Promise(resolve => setTimeout(resolve, 10));
++    }
++    assert.equal(notices.filter(notice => notice.orderNumber === webOrder.orderNumber).length, 1);
++    assert.equal(published.filter(order => order.orderNumber === webOrder.orderNumber).length, 1);
++  });
++
++  await t.test('outra conta, conteúdo diferente ou retry sem sessão não reutilizam confirmação WEB', async () => {
++    assert.ok(webOrder);
++    const conflict = (await expect(409, webPath, customerB.token, webBody, webKey)).body;
++    assert.equal(conflict.code, 'CHECKOUT_KEY_CONFLICT');
++    assert.equal(Object.hasOwn(conflict, 'orderNumber'), false);
++    await expect(409, webPath, customerA.token, { ...webBody, items: [{ productId: product.id, quantity: 2 }] }, webKey);
++    await expect(401, webPath, undefined, webBody, webKey);
++    assert.equal(await models.Order.countDocuments({ idempotencyKey: webKey }), 1);
++  });
++
++  await t.test('mesmo telefone não transfere histórico; acompanhamento continua exigindo o token do pedido', async () => {
++    assert.ok(webOrder);
++    const other = (await expect(201, webPath, customerB.token, webBody, randomUUID())).body;
++    const ownA = (await expect(200, '/customer/orders', customerA.token, undefined, undefined, 'GET')).body;
++    const ownB = (await expect(200, '/customer/orders', customerB.token, undefined, undefined, 'GET')).body;
++    assert.equal(ownA.some(order => order._id === webOrder._id), true);
++    assert.equal(ownB.some(order => order._id === webOrder._id), false);
++    assert.equal(ownA.some(order => order._id === other._id), false);
++    await expect(404, `/customer/orders/${webOrder._id}/cancel`, customerB.token, {}, undefined, 'PATCH');
++    await expect(404, `/track/orders/${webOrder.orderNumber}/wrong-token`, undefined, undefined, undefined, 'GET');
++    const tracked = (await expect(200, `/track/orders/${webOrder.orderNumber}/${webOrder.publicToken}`, undefined, undefined, undefined, 'GET')).body;
++    assert.equal(tracked._id, webOrder._id);
++    noHandoff(tracked);
++  });
++
++  let deliveryOrder, firstAddress;
++  const deliveryKey = randomUUID();
++  await t.test('entrega confirmada salva endereço completo na conta com referência; replay não duplica', async () => {
++    assert.deepEqual(await savedAddresses(customerA), []);
++    deliveryOrder = (await expect(201, webPath, customerA.token, deliveryBody, deliveryKey)).body;
++    const addresses = await savedAddresses(customerA);
++    assert.equal(addresses.length, 1);
++    firstAddress = addresses[0];
++    assert.equal(firstAddress.label, 'Endereço de entrega');
++    assert.equal(firstAddress.street, 'Rua João Pessoa');
++    assert.equal(firstAddress.number, '25');
++    assert.equal(firstAddress.neighborhood, 'Centro');
++    assert.equal(firstAddress.zipCode, '01001-000');
++    assert.equal(firstAddress.complement, 'apto 10');
++    assert.equal(firstAddress.city, 'São Paulo');
++    assert.equal(firstAddress.state, 'SP');
++    assert.equal(firstAddress.reference, 'Portão azul');
++    assert.equal(firstAddress.primary, true);
++    const retry = (await expect(201, webPath, customerA.token, deliveryBody, deliveryKey)).body;
++    assert.equal(retry._id, deliveryOrder._id);
++    assert.deepEqual(await savedAddresses(customerA), addresses);
++    assert.equal(await models.Order.countDocuments({ idempotencyKey: deliveryKey }), 1);
++  });
++
++  await t.test('formatação e acentos não duplicam endereço; novo número ou apartamento preservam os anteriores', async () => {
++    assert.ok(firstAddress);
++    await expect(200, `/customer/addresses/${firstAddress._id}`, customerA.token, { label: 'Casa', primary: true }, undefined, 'PATCH');
++    const equivalent = { ...address, street: 'rua joao pessoa', zipCode: '01001-000', number: '25', neighborhood: 'CENTRO',
++      complement: 'APTO 10', city: 'sao paulo', state: 'SP', reference: 'Entrada pela lateral' };
++    await expect(201, webPath, customerA.token, { ...deliveryBody, address: equivalent }, randomUUID());
++    let addresses = await savedAddresses(customerA);
++    assert.equal(addresses.length, 1);
++    assert.equal(addresses[0]._id, firstAddress._id);
++    assert.equal(addresses[0].label, 'Casa');
++    assert.equal(addresses[0].primary, true);
++    assert.equal(addresses[0].reference, 'Entrada pela lateral');
++    await expect(201, webPath, customerA.token, { ...deliveryBody, address: { ...equivalent, reference: '' } }, randomUUID());
++    assert.equal((await savedAddresses(customerA))[0].reference, 'Entrada pela lateral');
++    await expect(201, webPath, customerA.token, { ...deliveryBody, address: { ...address, number: '26' } }, randomUUID());
++    await expect(201, webPath, customerA.token, { ...deliveryBody, address: { ...address, complement: 'apto 20' } }, randomUUID());
++    addresses = await savedAddresses(customerA);
++    assert.equal(addresses.length, 3);
++    assert.equal(addresses.filter(item => item.primary).length, 1);
++    assert.equal(addresses.find(item => item.primary)._id, firstAddress._id);
++    assert.equal(addresses[0].label, 'Casa');
++  });
++
++  await t.test('mesmo telefone em outra conta salva somente nela; edição ou exclusão não muda snapshot do pedido', async () => {
++    const beforeA = await savedAddresses(customerA);
++    assert.deepEqual(await savedAddresses(customerB), []);
++    await expect(201, webPath, customerB.token, deliveryBody, randomUUID());
++    const addressesB = await savedAddresses(customerB);
++    assert.equal(addressesB.length, 1);
++    assert.notEqual(addressesB[0]._id, firstAddress._id);
++    assert.deepEqual(await savedAddresses(customerA), beforeA);
++    await expect(404, `/customer/addresses/${firstAddress._id}`, customerB.token, { street: 'Rua forjada' }, undefined, 'PATCH');
++    await expect(404, `/customer/addresses/${firstAddress._id}`, customerB.token, undefined, undefined, 'DELETE');
++    const original = await models.Order.findById(deliveryOrder._id).lean();
++    await expect(200, `/customer/addresses/${firstAddress._id}`, customerA.token, { street: 'Rua nova', reference: 'Nova referência' }, undefined, 'PATCH');
++    await expect(200, `/customer/addresses/${firstAddress._id}`, customerA.token, undefined, undefined, 'DELETE');
++    assert.deepEqual((await models.Order.findById(deliveryOrder._id).lean()).address, original.address);
++    assert.deepEqual(await savedAddresses(customerB), addressesB);
++    const remaining = await savedAddresses(customerA);
++    assert.equal(remaining.length, 2);
++    assert.equal(remaining.filter(item => item.primary).length, 1);
++    // A retry remains a read of the receipt; it does not recreate a removed address.
++    await expect(201, webPath, customerA.token, deliveryBody, deliveryKey);
++    assert.deepEqual(await savedAddresses(customerA), remaining);
++  });
++
++  await t.test('quote, pedido rejeitado, retirada e IA não gravam endereço na conta', async () => {
++    const before = await savedAddresses(customerA), count = await models.Order.countDocuments();
++    const { customerName, phone, ...deliveryPricing } = deliveryBody;
++    await expect(200, webPath + '/quote', undefined, deliveryPricing);
++    await expect(400, webPath, customerA.token, { ...deliveryBody, customerName: '' }, randomUUID());
++    await expect(400, webPath, customerA.token, { ...deliveryBody, address: { ...address, street: '' } }, randomUUID());
++    await expect(401, webPath, undefined, deliveryBody, randomUUID());
++    assert.equal(await models.Order.countDocuments(), count);
++    assert.deepEqual(await savedAddresses(customerA), before);
++    await expect(201, webPath, customerA.token, { ...webBody, address }, randomUUID());
++    await orders.create(shop.id, deliveryBody, undefined, `wa-ai:address-anonymous:${randomUUID()}`, 'AI');
++    await orders.create(shop.id, deliveryBody, customerA.id, `wa-ai:address-authenticated:${randomUUID()}`, 'AI');
++    assert.deepEqual(await savedAddresses(customerA), before);
++  });
++
++  await t.test('falha ao salvar endereço reverte pedido, cupom e CRM; retry pode confirmar uma única vez', async sub => {
++    const customer = await actor(Role.CUSTOMER);
++    const coupon = await models.Coupon.create({ restaurantId: shop._id, code: 'ADDRESS5', type: 'FIXED', value: 5 });
++    const body = { ...deliveryBody, phone: '5511977777777', couponCode: coupon.code }, key = randomUUID();
++    const originalSave = customers.saveCheckoutAddress.bind(customers);
++    const failure = sub.mock.method(customers, 'saveCheckoutAddress', async (...args) => {
++      await originalSave(...args);
++      throw new Error('synthetic failure after address persistence');
++    });
++    await expect(500, webPath, customer.token, body, key);
++    assert.equal(await models.Order.countDocuments({ idempotencyKey: key }), 0);
++    assert.equal((await models.Coupon.findById(coupon._id).lean()).usageCount, 0);
++    assert.equal(await models.Customer.countDocuments({ restaurantId: shop._id, phone: body.phone }), 0);
++    assert.deepEqual(await savedAddresses(customer), []);
++    failure.mock.restore();
++    const first = (await expect(201, webPath, customer.token, body, key)).body;
++    const retry = (await expect(201, webPath, customer.token, body, key)).body;
++    assert.equal(retry._id, first._id);
++    assert.equal(await models.Order.countDocuments({ idempotencyKey: key }), 1);
++    assert.equal((await models.Coupon.findById(coupon._id).lean()).usageCount, 1);
++    const crm = await models.Customer.findOne({ restaurantId: shop._id, phone: body.phone }).lean();
++    assert.equal(crm.orderCount, 1);
++    assert.equal((await savedAddresses(customer)).length, 1);
++  });
++
++  await t.test('pedidos concorrentes com endereços iguais ou diferentes mantêm uma cópia e um principal', async () => {
++    const customer = await actor(Role.CUSTOMER);
++    const place = address => expect(201, webPath, customer.token, { ...deliveryBody, address, phone: '5511966666666' }, randomUUID());
++    await Promise.all([place(address), place({ ...address, street: 'rua joao pessoa', zipCode: '01001-000' })]);
++    let addresses = await savedAddresses(customer);
++    assert.equal(addresses.length, 1);
++    assert.equal(addresses[0].primary, true);
++    await Promise.all([place({ ...address, number: '27' }), place({ ...address, number: '28' })]);
++    addresses = await savedAddresses(customer);
++    assert.equal(addresses.length, 3);
++    assert.equal(addresses.filter(item => item.primary).length, 1);
++    assert.equal(await models.Order.countDocuments({ customerId: customer.user._id }), 4);
++  });
++
++  const qrAddressesBefore = await savedAddresses(customerA);
++  const qrKey = randomUUID();
++  let qrOrder;
++  await t.test('QR concorrente vincula cliente sem torná-lo garçom e aguarda aprovação da equipe', async () => {
++    const results = await Promise.all([expect(201, qrPath, customerA.token, qrBody, qrKey), expect(201, qrPath, customerA.token, qrBody, qrKey)]);
++    qrOrder = results[0].body;
++    assert.deepEqual(qrOrder, results[1].body);
++    assert.equal(qrOrder.status, 'PENDING_TABLE_APPROVAL');
++    noHandoff(qrOrder);
++    const saved = await models.Order.findOne({ orderNumber: qrOrder.orderNumber }).lean();
++    assert.equal(String(saved.customerId), customerA.id);
++    assert.equal(String(saved.waiterId), employee.id);
++    assert.equal(String(saved.statusHistory[0].changedBy), customerA.id);
++    assert.equal(await models.Order.countDocuments({ tableSessionId: session._id }), 1);
++    assert.equal((await models.TableSession.findById(session._id).lean()).balanceCents, 0);
++    assert.equal(printed.length, 0);
++    assert.deepEqual(await savedAddresses(customerA), qrAddressesBefore);
++  });
++
++  await t.test('QR recusa replay entre contas, alteração de itens/adicionais e preço confirmado', async () => {
++    assert.ok(qrOrder);
++    const group = product.addonGroups[0], addon = group.addons[0];
++    const changes = [
++      { ...qrBody, items: [{ productId: product.id, quantity: 2 }] },
++      { ...qrBody, items: [{ ...items[0], addons: [] }] },
++      { ...qrBody, items: [{ ...items[0], observation: 'sem sal' }] },
++      { ...qrBody, items: [{ ...items[0], addons: [{ groupId: String(group._id), addonId: String(addon._id) }] }] },
++      { ...qrBody, confirmedSubtotalCents: 1 },
++    ];
++    const conflict = (await expect(409, qrPath, customerB.token, qrBody, qrKey)).body;
++    assert.equal(conflict.code, 'CHECKOUT_KEY_CONFLICT');
++    assert.equal(Object.hasOwn(conflict, 'orderNumber'), false);
++    for (const body of changes) await expect(409, qrPath, customerA.token, body, qrKey);
++    assert.equal(await models.Order.countDocuments({ tableSessionId: session._id }), 1);
++    assert.deepEqual((await expect(201, qrPath, customerA.token, qrBody, qrKey)).body, qrOrder);
++  });
++
++  await t.test('aprovação QR emite atualização para a conta proprietária e não repete impressão', async () => {
++    assert.ok(qrOrder);
++    const saved = await models.Order.findOne({ orderNumber: qrOrder.orderNumber }).lean();
++    const url = `/table-service/sessions/${session.id}/orders/${saved._id}/approve-qr`;
++    await expect(200, url, employee.token, {}, undefined, 'PATCH');
++    const committed = await models.Order.findById(saved._id).lean();
++    assert.equal(committed.status, 'PREPARING');
++    const events = updated.filter(event => event.order.orderNumber === qrOrder.orderNumber);
++    assert.equal(events.length, 1);
++    assert.equal(events[0].customerId, customerA.id);
++    assert.equal(events[0].restaurantId, shop.id);
++    assert.equal(events[0].order.status, committed.status);
++    assert.deepEqual(printed, [String(saved._id)]);
++    await expect(409, url, employee.token, {}, undefined, 'PATCH');
++    assert.equal(updated.filter(event => event.order.orderNumber === qrOrder.orderNumber).length, 1);
++    assert.deepEqual(printed, [String(saved._id)]);
++    qrOrder = { ...qrOrder, status: committed.status };
++  });
++
++  await t.test('comanda fechada permite consultar a confirmação já registrada; impede outro pedido', async () => {
++    await models.TableSession.updateOne({ _id: session._id }, { $set: { status: 'CLOSED', active: false } });
++    assert.deepEqual((await expect(201, qrPath, customerA.token, qrBody, qrKey)).body, qrOrder);
++    await expect(409, qrPath, customerA.token, qrBody, randomUUID());
++    assert.equal(await models.Order.countDocuments({ tableSessionId: session._id }), 1);
++  });
++
++  await t.test('garçom mantém lançamento interno e idempotência sem se passar por cliente', async () => {
++    await models.RestaurantSettings.updateOne({ restaurantId: shop._id }, { $set: { qrRequireWaiterApproval: false } });
++    const next = await openSession(), key = randomUUID(), url = `/table-service/sessions/${next.id}/orders`;
++    await expect(403, url, customerA.token, { items }, key);
++    const first = (await expect(201, url, employee.token, { items }, key)).body;
++    const retry = (await expect(201, url, employee.token, { items }, key)).body;
++    assert.equal(first.orders.length, 1);
++    assert.equal(retry.orders.length, 1);
++    assert.equal(Object.hasOwn(first.orders[0], 'customerId'), false);
++    assert.equal(String(first.orders[0].waiterId), employee.id);
++    assert.equal(await models.Order.countDocuments({ tableSessionId: next._id }), 1);
++  });
++
++  await t.test('IA interna continua criando pedido sem autenticação do site e sem link de reenvio', async () => {
++    const key = `wa-ai:checkout-test:${randomUUID()}`;
++    const first = await orders.create(shop.id, webBody, undefined, key, 'AI');
++    const retry = await orders.create(shop.id, webBody, undefined, key, 'AI');
++    assert.equal(String(first._id), String(retry._id));
++    assert.equal(first.checkoutSource, 'AI');
++    assert.equal(Object.hasOwn(first, 'customerId'), false);
++    assert.equal(await models.Order.countDocuments({ idempotencyKey: key }), 1);
++    noHandoff(first);
++  });
++});
+--- /dev/null
++++ atualizado/Menu-Flow-frontend/components/auth/CustomerAuthForm.tsx
+@@ -0,0 +1,93 @@
++'use client';
++
++import { ArrowRight, CircleAlert, LoaderCircle } from 'lucide-react';
++import { FormEvent, useEffect, useId, useRef, useState } from 'react';
++import { apiUrl } from '../../lib/api';
++import { type AuthSession } from '../../lib/auth';
++import { customerAuthPayload, customerAuthSession, type CustomerAuthMode } from '../../lib/customer-auth';
++import { useAuth } from '../AuthProvider';
++import { PasswordField } from './PasswordField';
++
++type Props = {
++  initialMode?: CustomerAuthMode;
++  expectedCustomerId?: string;
++  checkout?: boolean;
++  onAuthenticated: (session: AuthSession) => void;
++  onModeChange?: (mode: CustomerAuthMode) => void;
++};
++
++/** The same customer-only sign in is used by the account page and checkout. */
++export function CustomerAuthForm({ initialMode = 'login', expectedCustomerId, checkout = false, onAuthenticated, onModeChange }: Props) {
++  const { loginCustomer } = useAuth();
++  const [mode, setMode] = useState<CustomerAuthMode>(initialMode);
++  const [error, setError] = useState('');
++  const [loading, setLoading] = useState(false);
++  const request = useRef<AbortController | undefined>(undefined);
++  const id = useId();
++  const register = mode === 'register' && !expectedCustomerId;
++
++  useEffect(() => { setMode(initialMode); }, [initialMode]);
++  useEffect(() => () => request.current?.abort(), []);
++
++  async function submit(event: FormEvent<HTMLFormElement>) {
++    event.preventDefault();
++    if (request.current) return;
++    const form = new FormData(event.currentTarget);
++    const controller = new AbortController();
++    request.current = controller;
++    setLoading(true);
++    setError('');
++    try {
++      const response = await fetch(apiUrl(register ? '/auth/customer/register' : '/auth/login'), {
++        method: 'POST',
++        headers: { 'Content-Type': 'application/json' },
++        body: JSON.stringify(customerAuthPayload(register ? 'register' : 'login', form)),
++        signal: controller.signal,
++      });
++      const data: unknown = await response.json().catch(() => null);
++      if (controller.signal.aborted) return;
++      if (!response.ok) {
++        const detail = data && typeof data === 'object' && 'message' in data ? data.message : undefined;
++        const message = Array.isArray(detail) ? detail[0] : detail;
++        throw new Error(typeof message === 'string' ? message : 'Não foi possível entrar. Tente novamente.');
++      }
++      const session = customerAuthSession(data, expectedCustomerId);
++      loginCustomer(session);
++      onAuthenticated(session);
++    } catch (cause) {
++      if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : 'Não foi possível conectar. Tente novamente.');
++    } finally {
++      if (request.current === controller) request.current = undefined;
++      if (!controller.signal.aborted) setLoading(false);
++    }
++  }
++
++  return (
++    <form onSubmit={submit} className="space-y-4" aria-busy={loading}>
++      <fieldset disabled={loading} className="space-y-4">
++        {register && (
++          <div className="grid gap-4 sm:grid-cols-2">
++            <div><label htmlFor={`${id}-name`} className="text-sm font-semibold">Nome</label><input className="field" id={`${id}-name`} required name="name" autoComplete="name" maxLength={120} /></div>
++            <div><label htmlFor={`${id}-phone`} className="text-sm font-semibold">Telefone</label><input className="field" id={`${id}-phone`} required name="phone" autoComplete="tel" type="tel" maxLength={30} /></div>
++          </div>
++        )}
++        <div><label htmlFor={`${id}-email`} className="text-sm font-semibold">E-mail</label><input className="field" id={`${id}-email`} required name="email" type="email" autoComplete="email" /></div>
++        <div>
++          <label htmlFor={`${id}-password`} className="text-sm font-semibold">Senha</label>
++          <PasswordField id={`${id}-password`} required name="password" autoComplete={register ? 'new-password' : 'current-password'} minLength={register ? 8 : undefined} aria-describedby={register ? `${id}-password-help` : undefined} />
++          {register && <p id={`${id}-password-help`} className="mt-1 text-xs text-text-secondary">Use pelo menos 8 caracteres.</p>}
++        </div>
++        {error && <p className="flex items-start gap-2 rounded-xl border border-danger/20 bg-danger/10 p-3 text-sm font-medium text-danger" role="alert"><CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{error}</p>}
++        <button type="submit" className="mf-button mf-button--primary !min-h-12 w-full">
++          {loading ? <><LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> Aguarde…</> : <>{register ? 'Criar conta' : 'Entrar'}{checkout ? ' e continuar' : ''} <ArrowRight size={17} aria-hidden="true" /></>}
++        </button>
++        {!expectedCustomerId && <button type="button" onClick={() => {
++          const next = register ? 'login' : 'register';
++          setMode(next); setError(''); onModeChange?.(next);
++        }} className="flex min-h-11 w-full items-center justify-center border-t border-border pt-3 text-center text-sm font-semibold text-primary underline-offset-4 hover:underline disabled:opacity-60">
++          {register ? 'Já tenho uma conta' : 'Criar uma conta de cliente'}
++        </button>}
++      </fieldset>
++    </form>
++  );
++}
+--- /dev/null
++++ atualizado/scripts/checkout-account/browser-smoke.cjs
+@@ -0,0 +1,323 @@
++'use strict';
++
++// Tests the built Next.js UI in Chromium against an isolated, simulated API.
++// No real customer account, order, WhatsApp message or external provider is used.
++// Build with NEXT_PUBLIC_API_URL=http://127.0.0.1:3001 before running this script.
++const assert = require('node:assert/strict');
++const fs = require('node:fs/promises');
++const http = require('node:http');
++const path = require('node:path');
++const { spawn } = require('node:child_process');
++const { once } = require('node:events');
++const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
++
++const root = path.resolve(__dirname, '../..');
++const output = process.env.CHECKOUT_BROWSER_EVIDENCE || path.join(root, 'docs/checkout-conta/browser');
++const ids = { customer: '000000000000000000000101', other: '000000000000000000000102',
++  restaurant: '000000000000000000000201', product: '000000000000000000000301',
++  category: '000000000000000000000401', session: '000000000000000000000501' };
++const slug = 'teste-checkout';
++const qrToken = 'abcdefghijklmnopqrstuvwx';
++const authStorage = 'menu-flow.auth-session.customer.v1';
++const staffStorage = 'menu-flow.auth-session.staff.v1';
++const customer = { id: ids.customer, name: 'Cliente do teste', email: 'cliente@example.test', phone: '11999999999', role: 'CUSTOMER' };
++const other = { ...customer, id: ids.other, name: 'Outro cliente', email: 'outro@example.test' };
++const staff = { id: '000000000000000000000901', name: 'Lojista do teste', role: 'RESTAURANT_ADMIN', restaurantId: ids.restaurant };
++const restaurant = { _id: ids.restaurant, slug, name: 'Loja de validação', tradeName: 'Loja de validação',
++  city: 'Redenção', state: 'PA', timezone: 'America/Sao_Paulo', address: 'Rua de teste, 10',
++  orderWhatsapp: '5511999999999', pickupEnabled: true, deliveryEnabled: false, deliveryAvailable: false,
++  minimumOrderCents: 0, customerServiceFeeCents: 0, developmentFeeCents: 0, businessHours: [],
++  openingStatus: { status: 'OPEN', isOpen: true }, acceptingOrders: true, canAcceptOrdersNow: true,
++  deliveryZones: [], paymentMethods: [{ _id: 'pix', name: 'Pix', method: 'PIX', active: true }] };
++const product = { _id: ids.product, name: 'Pizza de teste', description: 'Produto fictício para validação', price: 40, categoryId: ids.category, available: true, addonGroups: [] };
++const quote = { subtotalCents: 4000, deliveryFeeCents: 0, discountCents: 0, customerServiceFeeCents: 0, developmentFeeCents: 0, totalCents: 4000 };
++const normalBody = { customerName: customer.name, phone: customer.phone, fulfillment: 'PICKUP', paymentMethod: 'PIX', needsChange: false,
++  items: [{ productId: ids.product, quantity: 1, addons: [], observation: '' }], confirmedPricing: { developmentFeeCents: 0, totalCents: 4000 } };
++let state;
++let orderCounter = 0;
++const results = [];
++const serverErrors = [];
++const reset = (mode = 'normal') => { state = { mode, requests: [], orders: new Map(), failed: false, quoteChanged: false, registrations: 0, logins: 0 }; };
++const currentQuote = () => state.quoteChanged ? { ...quote, subtotalCents: 4500, totalCents: 4500 } : quote;
++reset();
++
++function json(res, status, body, origin) {
++  res.writeHead(status, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': origin || '*',
++    'Access-Control-Allow-Headers': 'authorization,content-type,idempotency-key',
++    'Access-Control-Allow-Methods': 'GET,POST,PATCH,OPTIONS', 'Cache-Control': 'no-store' });
++  res.end(JSON.stringify(body));
++}
++
++const api = http.createServer(async (req, res) => {
++  try {
++    if (req.method === 'OPTIONS') return json(res, 204, undefined, req.headers.origin);
++    const url = new URL(req.url, 'http://127.0.0.1:3001');
++    let raw = '';
++    for await (const part of req) raw += part;
++    const body = raw ? JSON.parse(raw) : undefined;
++    const auth = req.headers.authorization;
++    state.requests.push({ method: req.method, path: url.pathname, auth, key: req.headers['idempotency-key'], raw, body });
++    const send = (status, value) => json(res, status, value, req.headers.origin);
++    if (url.pathname === `/restaurants/${slug}`) return send(200, restaurant);
++    if (url.pathname === `/restaurants/${ids.restaurant}/menu`) return send(200, { categories: [{ _id: ids.category, name: 'Pizzas' }], products: [product] });
++    if (url.pathname === `/restaurants/${ids.restaurant}/table-qr/${qrToken}`) return send(200, { tableName: 'Mesa 7', sessionId: ids.session, requiresApproval: true });
++    if (url.pathname === '/auth/me') return send(200, auth === 'Bearer staff-token' ? staff : auth === 'Bearer other-token' ? other : customer);
++    if (url.pathname === '/customer/me') return send(200, { ...customer, addresses: [] });
++    if (url.pathname === '/auth/login' || url.pathname === '/auth/customer/register') {
++      state[url.pathname.endsWith('/register') ? 'registrations' : 'logins']++;
++      const user = body.email === other.email ? other : body.email === 'lojista@example.test' ? staff : customer;
++      return send(200, { accessToken: user === other ? 'other-token' : user === staff ? 'staff-token' : 'customer-token', user });
++    }
++    if (url.pathname.endsWith('/orders/quote')) return send(200, currentQuote());
++    if (req.method === 'POST' && url.pathname.endsWith('/orders')) {
++      if (!auth || auth === 'Bearer staff-token') return send(401, { message: 'Entre na conta de cliente.' });
++      if (['expired', 'quote-changed-after-expiry'].includes(state.mode) && !state.failed) { state.failed = true; return send(401, { message: 'Sessão expirada.' }); }
++      if (state.mode === 'quote-changed-after-expiry' && !state.quoteChanged) {
++        state.quoteChanged = true;
++        return send(409, { code: 'CHECKOUT_QUOTE_CHANGED', message: 'O total mudou. Confira antes de confirmar.', quote: currentQuote() });
++      }
++      const key = req.headers['idempotency-key'];
++      const existing = state.orders.get(key);
++      if (existing && (existing.auth !== auth || existing.raw !== raw)) return send(409, { code: 'CHECKOUT_KEY_CONFLICT', message: 'Confirmação anterior.' });
++      const isQr = url.pathname.includes('/table-qr/');
++      const record = existing || { auth, raw, orderNumber: `MF-UI-${++orderCounter}`, status: isQr ? 'PENDING_TABLE_APPROVAL' : 'PENDING',
++        fulfillment: isQr ? 'TABLE' : body.fulfillment, paymentMethod: isQr ? 'TABLE' : body.paymentMethod, publicToken: 'ui-test-token', needsChange: false,
++        ...currentQuote(), items: [{ productName: product.name, quantity: 1, addons: [] }], restaurantId: restaurant };
++      state.orders.set(key, record);
++      if (state.mode === 'lost-response' && !state.failed) { state.failed = true; return send(503, { message: 'Resposta temporariamente indisponível.' }); }
++      // The mock deliberately returns the legacy field to prove the UI cannot use it.
++      return send(201, isQr ? { orderNumber: record.orderNumber, status: record.status } : { ...record,
++        trackingUrl: `/acompanhar/${record.orderNumber}?token=ui-test-token`, whatsappUrl: 'https://wa.me/5511999999999?text=NAO_ENVIAR' });
++    }
++    if (url.pathname.startsWith('/track/orders/')) {
++      const record = [...state.orders.values()].find(order => url.pathname.includes(order.orderNumber));
++      return send(record ? 200 : 404, record || { message: 'Pedido não encontrado.' });
++    }
++    if (url.pathname === '/customer/orders') return send(200, [...state.orders.values()].map(record => ({ ...record, _id: record.orderNumber })));
++    if (url.pathname.includes('/socket.io/')) return send(503, { message: 'Realtime is outside this UI simulation.' });
++    return send(404, { message: 'Fixture route not configured.' });
++  } catch (error) { serverErrors.push(String(error)); json(res, 500, { message: 'Fixture error.' }, req.headers.origin); }
++});
++
++async function freePort() {
++  const server = http.createServer();
++  server.listen(0, '127.0.0.1'); await once(server, 'listening');
++  const port = server.address().port;
++  await new Promise(resolve => server.close(resolve));
++  return port;
++}
++async function ready(url, child) {
++  const deadline = Date.now() + 30000;
++  while (Date.now() < deadline) {
++    if (child.exitCode !== null) throw new Error('Next.js exited before becoming ready.');
++    try { if ((await fetch(url)).ok) return; } catch {}
++    await new Promise(resolve => setTimeout(resolve, 150));
++  }
++  throw new Error('Next.js did not become ready.');
++}
++
++let browser;
++let next;
++let frontend;
++let nextOutput = '';
++const orderRequests = () => state.requests.filter(r => r.method === 'POST' && r.path.endsWith('/orders'));
++
++async function scenario(name, options, run) {
++  reset(options.mode);
++  const context = await browser.newContext({ viewport: options.mobile ? { width: 390, height: 844 } : { width: 1365, height: 900 }, serviceWorkers: 'block' });
++  const external = [];
++  const errors = [];
++  let popups = 0;
++  const seed = options.seed || {};
++  await context.addInitScript(({ seed, authStorage, staffStorage }) => {
++    if (sessionStorage.getItem('menu-flow-ui-fixture-seeded')) return;
++    sessionStorage.setItem('menu-flow-ui-fixture-seeded', 'true');
++    if (seed.session) localStorage.setItem(authStorage, JSON.stringify(seed.session));
++    if (seed.staff) localStorage.setItem(staffStorage, JSON.stringify(seed.staff));
++    for (const [key, value] of Object.entries(seed.storage || {})) sessionStorage.setItem(key, JSON.stringify(value));
++    // Avoid installation UI unrelated to checkout.
++    localStorage.setItem('menu-flow-pwa-install-dismissed', 'true');
++  }, { seed, authStorage, staffStorage });
++  await context.route('**/*', async route => {
++    const url = new URL(route.request().url());
++    if (url.origin === frontend || ['http://127.0.0.1:3001', 'http://localhost:3001'].includes(url.origin)) return route.continue();
++    external.push(url.href); await route.abort();
++  });
++  const page = await context.newPage();
++  page.on('popup', () => popups++);
++  page.on('pageerror', error => errors.push(error.message));
++  const began = Date.now();
++  try {
++    await page.goto(`${frontend}/${slug}${options.qr ? `/mesa/${qrToken}` : ''}`);
++    await page.getByRole('heading', { name: restaurant.name, exact: true }).waitFor();
++    await run(page);
++    assert.equal(popups, 0, 'Checkout opened an additional window.');
++    assert.equal(external.filter(url => /wa\.me|whatsapp/i.test(url)).length, 0, 'Checkout attempted a WhatsApp navigation.');
++    assert.deepEqual(errors, [], 'Browser runtime errors.');
++    assert.deepEqual(serverErrors, [], 'Fixture API errors.');
++    const result = { name, passed: true, elapsedMs: Date.now() - began, orderRequests: orderRequests().length,
++      recordedOrders: state.orders.size, registrations: state.registrations, logins: state.logins, popups, externalRequests: external };
++    results.push(result); console.log(`PASS ${name}`);
++    await page.screenshot({ path: path.join(output, `${name}.png`), fullPage: true });
++  } catch (error) {
++    results.push({ name, passed: false, error: String(error), url: page.url(), orderRequests: orderRequests(), runtimeErrors: errors });
++    await page.screenshot({ path: path.join(output, `${name}-FAILED.png`), fullPage: true }).catch(() => {});
++    await fs.writeFile(path.join(output, `${name}-FAILED.html`), await page.content()).catch(() => {});
++    throw error;
++  } finally { await context.close(); }
++}
++
++async function addAndCheckout(page) {
++  await page.getByRole('button', { name: `Adicionar ${product.name}`, exact: true }).click();
++  const productDialog = page.getByRole('dialog', { name: product.name, exact: true });
++  await productDialog.locator('textarea').fill('Sem cebola, por favor');
++  await productDialog.getByRole('button', { name: /^Adicionar ·/ }).click();
++  await page.getByRole('button', { name: /Finalizar pedido|Ver sacola/ }).first().click();
++}
++
++async function login(page, register = false, email = customer.email) {
++  if (register) await page.getByRole('button', { name: 'Criar uma conta de cliente', exact: true }).click();
++  const form = page.locator('form').filter({ has: page.locator('input[name="email"]') });
++  await form.locator('input[name="email"]').fill(email);
++  await form.locator('input[name="password"]').fill('SenhaSomenteTeste123');
++  if (register) {
++    await form.locator('input[name="name"]').fill(customer.name);
++    await form.locator('input[name="phone"]').fill(customer.phone);
++  }
++  await form.getByRole('button', { name: /^(Entrar|Criar conta) e continuar$/ }).click();
++}
++
++async function confirm(page) {
++  const modal = page.getByRole('dialog', { name: 'Finalizar pedido', exact: true });
++  await modal.getByRole('button', { name: /^Confirmar pedido/ }).click();
++}
++
++async function recorded(page) {
++  await page.waitForURL(/\/acompanhar\/MF-UI-/);
++  await page.getByRole('heading', { name: /Pedido #MF-UI-.* registrado/ }).waitFor();
++  assert.equal(await page.locator('a[href*="wa.me"],a[href*="whatsapp"]').count(), 0);
++  assert.equal(state.orders.size, 1);
++  assert.ok(orderRequests().every(r => r.auth && r.key));
++  assert.equal(await page.evaluate(key => sessionStorage.getItem(key), `menu-flow-checkout-attempt:${slug}`), null);
++}
++
++async function main() {
++  await fs.mkdir(output, { recursive: true });
++  api.listen(3001, '127.0.0.1'); await once(api, 'listening');
++  const port = await freePort(); frontend = `http://127.0.0.1:${port}`;
++  next = spawn(process.execPath, [path.join(root, 'node_modules/next/dist/bin/next'), 'start', '-p', String(port), '-H', '127.0.0.1'],
++    { cwd: path.join(root, 'Menu-Flow-frontend'), env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1', MENU_FLOW_INTERNAL_API_URL: 'http://127.0.0.1:3001' }, stdio: ['ignore', 'pipe', 'pipe'] });
++  next.stdout.on('data', chunk => { nextOutput += chunk; }); next.stderr.on('data', chunk => { nextOutput += chunk; });
++  await ready(frontend + '/manifest.webmanifest', next);
++  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_BINARY || '/usr/bin/chromium', headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
++
++  await scenario('guest-login-no-whatsapp', { seed: { staff: { accessToken: 'staff-token', user: staff } } }, async page => {
++    await addAndCheckout(page);
++    await page.locator('input[name="email"]').waitFor();
++    assert.equal(orderRequests().length, 0, 'Guest order was sent before authentication.');
++    await login(page);
++    assert.equal(orderRequests().length, 0, 'Signing in must not place an unconfirmed new order.');
++    await confirm(page); await recorded(page);
++    assert.equal(JSON.parse(await page.evaluate(key => localStorage.getItem(key), staffStorage)).accessToken, 'staff-token');
++    assert.equal(orderRequests()[0].body.items[0].observation, 'Sem cebola, por favor');
++  });
++
++  await scenario('guest-registration-mobile', { mobile: true }, async page => {
++    await addAndCheckout(page); assert.equal(orderRequests().length, 0);
++    await login(page, true); await confirm(page); await recorded(page);
++    assert.equal(state.registrations, 1); assert.equal(orderRequests().length, 1);
++  });
++
++  await scenario('expired-session-reuses-confirmation', { mode: 'expired', seed: { session: { accessToken: 'expired-token', user: customer } } }, async page => {
++    await addAndCheckout(page);
++    const modal = page.getByRole('dialog', { name: 'Finalizar pedido', exact: true });
++    await modal.locator('input[name="name"]').fill('Contato preservado');
++    await confirm(page); await page.locator('input[name="email"]').waitFor();
++    assert.equal(orderRequests().length, 1);
++    await login(page);
++    await page.getByRole('dialog', { name: 'Finalizar pedido', exact: true }).getByRole('button', { name: 'Retomar confirmação', exact: true }).click();
++    await recorded(page);
++    const requests = orderRequests(); assert.equal(requests.length, 2);
++    assert.equal(requests[0].key, requests[1].key); assert.equal(requests[0].raw, requests[1].raw);
++    assert.equal(requests[0].body.customerName, 'Contato preservado');
++    assert.equal(requests[0].auth, 'Bearer expired-token');
++    assert.equal(requests[1].auth, 'Bearer customer-token');
++  });
++
++  await scenario('lost-response-retry-does-not-duplicate', { mode: 'lost-response', seed: { session: { accessToken: 'customer-token', user: customer } } }, async page => {
++    await addAndCheckout(page);
++    const failedResponse = page.waitForResponse(response => response.request().method() === 'POST' && response.url().endsWith('/orders') && response.status() === 503);
++    await confirm(page); await failedResponse;
++    await page.getByRole('dialog', { name: 'Finalizar pedido', exact: true }).getByRole('button', { name: 'Retomar confirmação', exact: true }).waitFor();
++    assert.equal(state.orders.size, 1);
++    await page.reload();
++    await page.getByRole('button', { name: 'Retomar confirmação', exact: true }).click();
++    await recorded(page);
++    const requests = orderRequests(); assert.equal(requests.length, 2);
++    assert.equal(requests[0].key, requests[1].key); assert.equal(requests[0].raw, requests[1].raw);
++  });
++
++  await scenario('changed-price-after-reauth-needs-new-confirmation', { mode: 'quote-changed-after-expiry', seed: { session: { accessToken: 'expired-token', user: customer } } }, async page => {
++    await addAndCheckout(page); await confirm(page);
++    await page.locator('input[name="email"]').waitFor();
++    await login(page);
++    const modal = page.getByRole('dialog', { name: 'Finalizar pedido', exact: true });
++    await modal.getByRole('button', { name: 'Retomar confirmação', exact: true }).click();
++    const changedTotal = modal.getByRole('button', { name: /^Confirmar pedido.*45,00$/ });
++    await changedTotal.waitFor();
++    assert.equal(state.orders.size, 0, 'A price change must not create an unconfirmed order.');
++    assert.equal(orderRequests().length, 2);
++    await changedTotal.click(); await recorded(page);
++    const requests = orderRequests(); assert.equal(requests.length, 3);
++    assert.equal(requests[0].key, requests[1].key); assert.equal(requests[0].raw, requests[1].raw);
++    assert.notEqual(requests[1].key, requests[2].key);
++    assert.equal(requests[2].body.confirmedPricing.totalCents, 4500);
++  });
++
++  await scenario('qr-requires-customer-account', { qr: true }, async page => {
++    await addAndCheckout(page); await page.locator('input[name="email"]').waitFor();
++    assert.equal(orderRequests().length, 0); await login(page);
++    await page.getByRole('button', { name: 'Enviar para aprovação', exact: true }).click();
++    await page.getByText(/enviado para aprovação/i).waitFor();
++    assert.equal(state.orders.size, 1); assert.equal(orderRequests().length, 1);
++    assert.equal(orderRequests()[0].auth, 'Bearer customer-token');
++    assert.equal(orderRequests()[0].body.sessionId, ids.session);
++  });
++
++  await scenario('wrong-customer-cannot-replay-pending-order', { seed: {
++    session: { accessToken: 'other-token', user: other }, storage: {
++      [`menu-flow-checkout-attempt:${slug}`]: { key: '00000000-0000-4000-8000-000000000601', restaurantId: ids.restaurant, customerId: ids.customer, body: JSON.stringify(normalBody) },
++    } } }, async page => {
++    await page.getByRole('button', { name: 'Retomar confirmação', exact: true }).click();
++    await page.locator('input[name="email"]').waitFor();
++    await login(page, false, other.email);
++    await page.getByRole('alert').filter({ hasText: /mesma conta|outra conta/i }).waitFor();
++    assert.equal(orderRequests().length, 0); assert.equal(state.orders.size, 0);
++  });
++
++  await scenario('staff-account-cannot-authorize-customer-order', {}, async page => {
++    await addAndCheckout(page); await login(page, false, 'lojista@example.test');
++    await page.getByRole('alert').filter({ hasText: /cliente/ }).waitFor();
++    assert.equal(orderRequests().length, 0);
++    assert.equal(await page.evaluate(key => localStorage.getItem(key), authStorage), null);
++  });
++
++  await scenario('legacy-guest-attempt-never-replayed', { seed: { storage: {
++    [`menu-flow-checkout-attempt:${slug}`]: { key: '00000000-0000-4000-8000-000000000602', restaurantId: ids.restaurant, body: JSON.stringify(normalBody) },
++  } } }, async page => {
++    await page.getByRole('button', { name: 'Retomar confirmação', exact: true }).click();
++    await page.getByRole('dialog', { name: 'Finalizar pedido', exact: true }).getByRole('button', { name: 'Já conferi: iniciar nova confirmação', exact: true }).waitFor();
++    assert.equal(orderRequests().length, 0); assert.equal(state.orders.size, 0);
++    assert.ok(await page.evaluate(key => sessionStorage.getItem(key), `menu-flow-checkout-attempt:${slug}`));
++  });
++}
++
++main().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => {
++  await browser?.close();
++  if (next && next.exitCode === null) { next.kill('SIGTERM'); await once(next, 'exit').catch(() => {}); }
++  if (api.listening) await new Promise(resolve => api.close(resolve));
++  await fs.mkdir(output, { recursive: true });
++  await fs.writeFile(path.join(output, 'results.json'), JSON.stringify({ simulatedApi: true, realBrowser: 'Chromium',
++    realProductionFrontendBuild: true, realExternalProviders: false, results }, null, 2) + '\n');
++  await fs.writeFile(path.join(output, 'next-server.log'), nextOutput);
++});
