@@ -1,0 +1,15 @@
+{
+  "protected_files_unchanged": 10,
+  "sha256": {
+    "Menu-Flow-backend/src/whatsapp/whatsapp.service.ts": "79bc16bc65a792347a946fec60a03683fb62b212be1c56af90594c621dbe8ec0",
+    "Menu-Flow-backend/src/whatsapp/whatsapp-ai.service.ts": "1f66f28c3175cf04f54dd1bd0c821fce138f67660ca32df4fab4c8d540e51ff3",
+    "Menu-Flow-backend/src/whatsapp/whatsapp-ai.provider.ts": "295f68b757b2a03c2f43d5762e86b82875f1e76945eda54e3274b598115bdfa8",
+    "Menu-Flow-backend/src/whatsapp/whatsapp-agent.ts": "1fbe3147d81fa971c10f0899a8a334545a5d093509f2a62032ec14cfdd3d4e34",
+    "Menu-Flow-backend/src/whatsapp/whatsapp.controller.ts": "10cedc7a4f668491d5d6a544fae245f0890cfb03b167c160265d71e0cdfc4f92",
+    "Menu-Flow-backend/src/whatsapp/whatsapp-personalization.ts": "7339db630e0c47c444618fd4e58a2deb9b539b3b72d2e47747f6d59944edbf8e",
+    "Menu-Flow-backend/src/whatsapp/whatsapp-adaptive.ts": "46f9e1f9fa04f661bf8bd060422437c013030b52dc4eb1260008bc51744e5067",
+    "Menu-Flow-backend/src/orders/orders.service.ts": "b3d1fdbc7834c6dfbc6a5dc083b7603f75ff5bed5cb797229365a2c9e6341052",
+    "Menu-Flow-backend/src/orders/orders.controller.ts": "0bf94d039bfc8ce32c0c473194254619f2e6cc75c49d39163bc78bcf77f39324",
+    "package-lock.json": "efa52d6d4be085a245a70f3e0d9764e77b7e0b86586c5cbcd799e196754aa859"
+  }
+}

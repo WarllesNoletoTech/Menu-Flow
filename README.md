@@ -2,6 +2,12 @@
 
 Plataforma SaaS de cardápio digital multi-tenant para restaurantes. O monorepo separa uma vitrine **Next.js/PWA** (`Menu-Flow-frontend`) de uma API **NestJS + MongoDB/Mongoose** (`Menu-Flow-backend`). Os nomes dessas pastas são mantidos intencionalmente.
 
+## Endereço principal, rolagem e revisão responsiva — 11/12/2026
+
+O checkout preenche o endereço principal da conta automaticamente, inclusive depois de entrar na conta durante a finalização. Os modais e o menu lateral compartilham um único controle de rolagem, com liberação ao fechar ou navegar; os diálogos acompanham a área visível quando o teclado móvel abre. Atualizações temporariamente indisponíveis preservam o conteúdo confirmado no acompanhamento e no histórico de pedidos.
+
+O novo painel de aprendizado funciona **em observação**: reúne sinais e propõe conhecimentos objetivos a partir de respostas humanas, com revisão e simulação isolada. A base aprovada ainda não é aplicada ao atendimento dos clientes. O processamento, os prompts e a fila do atendimento que já funciona foram preservados. Consulte [RELATORIO-ENDERECO-RESPONSIVIDADE-E-APRENDIZADO.md](RELATORIO-ENDERECO-RESPONSIVIDADE-E-APRENDIZADO.md) para escopo, validação e publicação.
+
 ## Checkout com conta, confirmação no site e endereço salvo — 11/12/2026
 
 Pedidos do cardápio digital, inclusive pelo QR da mesa, exigem conta de cliente. O login ou cadastro acontece no checkout, preservando a sacola; a confirmação registra o pedido no sistema e leva ao acompanhamento, sem abrir o WhatsApp da loja. O endereço dos pedidos de entrega é salvo na conta para os próximos pedidos. Consulte [RELATORIO-CHECKOUT-CONTA-E-CONFIRMACAO.md](RELATORIO-CHECKOUT-CONTA-E-CONFIRMACAO.md) para os fluxos, testes e orientações de publicação. As correções anteriores estão incluídas.

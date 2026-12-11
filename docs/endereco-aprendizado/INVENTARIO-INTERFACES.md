@@ -1,0 +1,28 @@
+# Inventário de interfaces revisadas
+
+Revisão estática da estrutura dos componentes e validação por TypeScript. Este inventário não afirma que todos os estados foram executados em navegador real. Os ajustes globais de navegação, diálogos, viewport e cardápio são tratados separadamente no relatório principal.
+
+| Área | Caminhos principais | Constatação e tratamento |
+| --- | --- | --- |
+| Acompanhamento público | `app/acompanhar/[orderNumber]/page.tsx` | Uma falha transitória do polling substituía todo o pedido por uma tela curta de erro, perdendo a continuidade de rolagem. Agora conserva o último conteúdo e mostra aviso de atualização. Respostas 401/403/404 continuam retirando os detalhes. Requisições simultâneas do timer, socket e botão compartilham a mesma atualização, cancelada ao trocar de pedido. Cabeçalho passa a quebrar linha em espaço estreito. |
+| Histórico do cliente | `app/cliente/pedidos/page.tsx` | Falha de atualização também desmontava os cartões. Agora mantém a última lista, filtros e indicadores com aviso. Atualizações simultâneas são agrupadas e canceladas ao sair da tela. |
+| Conta, endereços e acesso | `app/cliente/*`, `components/auth/*`, `components/dashboard/AccountPage.tsx` | Formulários usam colunas condicionadas à largura; campos podem ocupar toda a largura; dados longos têm quebra. Sem alteração local de identidade ou regras de cadastro. Beneficiam-se das correções globais de largura mínima e viewport. |
+| Cardápio da mesa | `app/[slug]/mesa/[token]/page.tsx` | Usa o componente comum do cardápio com chave por loja/mesa. Correções do menu e modal são herdadas; nenhum fluxo de pedido adicional foi criado. |
+| Suporte de lojista e administrador | `components/support/SupportPanel.tsx` | Em celular o detalhe ficava após formulário e até 25 chamados, fora da região visível. Agora alterna lista/detalhe, oferece volta aos chamados e restaura foco no item escolhido. Enviar resposta ou atualizar o mesmo chamado não desloca a tela novamente. No desktop mantém as duas colunas. Controles têm altura mínima de toque e paginação com quebra de linha. |
+| Operação de mesas, produção e caixa | `components/tables/TablesWorkspace.tsx` | Grades de mesas, produtos e pagamentos já mudam por breakpoint e modais usam `Dialog` comum. Polling de impressora e caixa agora aguarda a consulta anterior e pausa com a aba oculta. A linha de impressões permite quebra de ações e o QR mantém proporção quadrada quando reduzido. Nenhuma operação financeira ou de pedido foi alterada. |
+| Pedidos operacionais | `components/dashboard/OrdersList.tsx`, páginas de pedidos de empresa/admin/funcionário | Cartões, filtros e ações já usam `minmax`, `min-w-0`, quebra de linha e carregamento incremental. Troca de abas já preserva rolagem por navegação com `scroll:false`. Sem ajuste local necessário nesta revisão. |
+| Catálogo | `components/empresa/CatalogManager.tsx` | Categorias, produtos, importação e adicionais já têm grades responsivas; tabela usa o contêiner comum com rolagem horizontal; edição usa `Dialog`. Sem alteração arbitrária de layout local. |
+| WhatsApp | `app/empresa/whatsapp/page.tsx`, `app/admin/whatsapp/page.tsx` | Caixa de entrada alterna lista/conversa em telas estreitas; mensagens usam rolagem própria e seguem o fim apenas quando o operador já está perto dele. Novas mensagens possuem ação explícita para avançar. Tabela de consumo do admin tem região rolável. Sem alteração da lógica de atendimento. |
+| Aprendizado | `components/empresa/WhatsappAiLearning.tsx` | Novo painel com cartões e ações responsivos, revisão protegida por versão, rascunhos preservados em conflito e consulta isolada da base aprovada. Troca de loja aborta requisições e oculta imediatamente dados anteriores. Não publica conhecimento no atendimento atual. |
+| Estoque e gestão | `components/merchant-tools/*` | Botões de movimentação/custo/histórico do estoque passam a quebrar linha, evitando três ações comprimidas em uma faixa estreita. Fidelidade, despesas, operações e alertas já usam grades por breakpoint e ações flexíveis. |
+| Financeiro e cobrança | `components/finance/*`, `app/empresa/faturamento`, `app/admin/cobrancas/*`, `app/admin/taxa-de-desenvolvimento` | Navegação e filtros permitem quebra; cobranças e indicadores usam grades responsivas; tabelas têm contêiner local para rolagem horizontal. Sem ajuste local adicional. |
+| Administração e configurações | Usuários, estabelecimentos, integrações, banners, tipos, horários, dados e configurações | Estruturas existentes usam colunas por breakpoint e ações flexíveis; formulários e painéis se beneficiam das restrições globais de largura. Sem alteração local desnecessária. |
+| Notificações e instalação | `components/notifications/*`, páginas de instalação de empresa e funcionário | Grades se adaptam por breakpoint; preferências usam controles dentro de rótulos flexíveis. Navegação e notificações comuns são tratadas pelo ajuste global. |
+
+## Verificação executada nesta frente
+
+- Typecheck do frontend aprovado após os ajustes de suporte, mesas e estoque.
+- Testes frontend: 102 aprovados no último ciclo desta frente, incluindo os testes adicionados paralelamente pelas outras frentes.
+- Sete testes novos de revisão do conhecimento: revisão otimista, edição, descarte, validação, contagem e respostas atrasadas.
+- Cinco testes novos de atualização em segundo plano: agrupamento de timer/socket/botão, troca de recurso, cancelamento ao desmontar, recuperação após falha e atualização subsequente quando há evento durante uma consulta lenta.
+- Nenhum envio real de mensagem, pedido, pagamento, impressão ou publicação em produção foi realizado para esta revisão.

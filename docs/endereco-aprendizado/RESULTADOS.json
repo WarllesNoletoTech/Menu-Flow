@@ -1,0 +1,73 @@
+{
+  "date_local": "2026-12-11",
+  "timezone": "America/Sao_Paulo",
+  "status": "source_review_build_behavior_http_mongodb_checks_passed_production_deployment_pending",
+  "input_filename": "Menu-Flow-checkout-conta-endereco-e-confirmacao-no-site.zip",
+  "input_sha256": "1dde61e64ac457e56619ca045728a8c62a0036de2aa2801671c5b6932cb5fe9d",
+  "runtime": {
+    "node": "22.24.0",
+    "mongodb": "7.0.16",
+    "topology": "isolated local replica set"
+  },
+  "typecheck": "passed",
+  "backend_build": "passed_in_full_suite",
+  "frontend_build": "passed",
+  "suite": [
+    {
+      "tests": 2224,
+      "suites": 9,
+      "pass": 2224,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 19494.2447
+    },
+    {
+      "tests": 102,
+      "suites": 0,
+      "pass": 102,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 420.457238
+    },
+    {
+      "tests": 88,
+      "suites": 0,
+      "pass": 88,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 1390.862182
+    }
+  ],
+  "total_pass": 2414,
+  "total_fail": 0,
+  "total_skipped_in_executed_suite": 0,
+  "previous_total_tests": 2343,
+  "new_tests_in_executed_suite": 71,
+  "unchanged_validation_input_files": 508,
+  "protected_core_unchanged": 10,
+  "frontend_page_inventory": 56,
+  "shared_panel_pages": 46,
+  "browser_validation": {
+    "status": "not_executed",
+    "executed_scenarios": 0,
+    "local_reason": "Chromium executable is unavailable.",
+    "cloud_reason": "Cloud browser could not access the local Next.js server; stopped after authority/policy denial on the error page.",
+    "no_production_browser_testing": true,
+    "not_counted_as_passed_tests": true
+  },
+  "dependencies_changed": false,
+  "existing_data_migration_required": false,
+  "new_learning_collections_and_message_read_index": true,
+  "learning_mode": "observe",
+  "learned_knowledge_applied_to_live_service": false,
+  "production_deployed_by_assistant": false,
+  "real_whatsapp_messages_sent": false,
+  "live_model_calls": false,
+  "real_payment_printer_or_rappidex_calls": false
+}

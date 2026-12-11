@@ -1,0 +1,54 @@
+Base: Menu-Flow-checkout-conta-endereco-e-confirmacao-no-site.zip
+SHA-256: 1dde61e64ac457e56619ca045728a8c62a0036de2aa2801671c5b6932cb5fe9d
+
+Arquivos alterados:
+.env.example
+Menu-Flow-backend/src/whatsapp/whatsapp.module.ts
+Menu-Flow-backend/src/whatsapp/whatsapp.schemas.ts
+Menu-Flow-frontend/app/acompanhar/[orderNumber]/page.tsx
+Menu-Flow-frontend/app/cliente/pedidos/page.tsx
+Menu-Flow-frontend/app/globals.css
+Menu-Flow-frontend/components/dashboard/DashboardShell.tsx
+Menu-Flow-frontend/components/empresa/WhatsappAiPreferences.tsx
+Menu-Flow-frontend/components/menu.tsx
+Menu-Flow-frontend/components/merchant-tools/MerchantTools.tsx
+Menu-Flow-frontend/components/pwa/ViewportObserver.tsx
+Menu-Flow-frontend/components/support/SupportPanel.tsx
+Menu-Flow-frontend/components/tables/TablesWorkspace.tsx
+Menu-Flow-frontend/components/ui/dashboard.tsx
+Menu-Flow-frontend/lib/fulfillment.ts
+Menu-Flow-frontend/package.json
+Menu-Flow-frontend/test/fulfillment.test.js
+README.md
+MANIFESTO-SHA256.txt
+
+Arquivos adicionados:
+ARQUIVOS-ENDERECO-RESPONSIVIDADE.txt
+Menu-Flow-backend/src/whatsapp/whatsapp-learning.controller.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-learning.schema.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-learning.service.ts
+Menu-Flow-backend/src/whatsapp/whatsapp-learning.ts
+Menu-Flow-backend/test/whatsapp-learning.integration.test.js
+Menu-Flow-backend/test/whatsapp-learning.test.js
+Menu-Flow-frontend/components/empresa/WhatsappAiLearning.tsx
+Menu-Flow-frontend/lib/background-refresh.ts
+Menu-Flow-frontend/lib/modal-lifecycle.ts
+Menu-Flow-frontend/lib/viewport-layout.ts
+Menu-Flow-frontend/lib/whatsapp-learning.ts
+Menu-Flow-frontend/test/background-refresh.test.js
+Menu-Flow-frontend/test/modal-lifecycle.test.js
+Menu-Flow-frontend/test/viewport-layout.test.js
+Menu-Flow-frontend/test/whatsapp-learning.test.js
+RELATORIO-ENDERECO-RESPONSIVIDADE-E-APRENDIZADO.md
+docs/endereco-aprendizado/ALTERACOES-CODIGO.diff
+docs/endereco-aprendizado/INVENTARIO-INTERFACES.md
+docs/endereco-aprendizado/NAVEGADOR-STATUS.json
+docs/endereco-aprendizado/RESULTADOS.json
+docs/endereco-aprendizado/frontend-build-final.log
+docs/endereco-aprendizado/frontend-routes.json
+docs/endereco-aprendizado/learning-build.log
+docs/endereco-aprendizado/learning-focused.log
+docs/endereco-aprendizado/protected-core-verified.json
+docs/endereco-aprendizado/test-ia360-final.log
+docs/endereco-aprendizado/typecheck-final.log
+docs/endereco-aprendizado/validated-source-inputs-final.json

@@ -1,0 +1,8 @@
+{
+  "status": "not_executed",
+  "executed_scenarios": 0,
+  "local_reason": "Chromium executable is unavailable.",
+  "cloud_reason": "Cloud browser could not access the local Next.js server; stopped after authority/policy denial on the error page.",
+  "no_production_browser_testing": true,
+  "not_counted_as_passed_tests": true
+}
