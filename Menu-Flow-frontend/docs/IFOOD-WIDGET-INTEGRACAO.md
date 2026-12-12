@@ -28,6 +28,7 @@ O painel dispensa alterações no Vercel para novos lojistas. Nunca coloque toke
 | GET `/integrations/ifood-widget` | SUPER_ADMIN | Lojas e estado dos vínculos |
 | PATCH `/:restaurantId/integrations/ifood-widget` | SUPER_ADMIN | `merchantId`, `storeName`, `enabled`, `pdvEnabled`, `pdvManageAll` e `revision`. Para remover, envie somente `unlink: true`, `enabled: false` e `revision` |
 | GET `/me/ifood-widget` | RESTAURANT_ADMIN | Loja determinada pela sessão validada, vínculo e configuração pública |
+| GET `/integrations/ifood-orders` | SUPER_ADMIN | Consulta de pedidos dos vínculos ativos por grupo, cidade, estado, período e página. Inclui o nome do estabelecimento. |
 | GET `/me/ifood-orders` | RESTAURANT_ADMIN | Pedidos do vínculo atual. Sem filtros, mantém os últimos 30. Com grupo, devolve página, contadores e ações permitidas. |
 | GET `/me/ifood-orders/:orderId/cancellation-reasons` | RESTAURANT_ADMIN | Motivos retornados pelo iFood para o pedido autorizado da loja |
 | POST `/me/ifood-orders/:orderId/actions` | RESTAURANT_ADMIN | Envia o comando manual autorizado com `action`, `eventId` e, ao cancelar, `cancellationCode` |
@@ -83,7 +84,9 @@ Para voltar à consulta periódica, reative o polling do aplicativo iFood e defi
 2. Entre como lojista em **Empresa → Pedidos**. Gere um novo pedido de teste no iFood Developer e procure pelo número em **Para aceitar**. Confira o selo iFood, os itens e o total. A indicação de pedido de teste depende de `test: true` nos detalhes do iFood.
 3. Clique em **Aceitar pedido** no Menu Flow e confira a mudança no Gestor. Em outro pedido, use **Recusar pedido**, selecione um motivo do iFood e confirme. Confira a passagem para **Em andamento**, **Finalizados** ou **Cancelados**. O painel recebe um aviso por socket sem dados do pedido e também atualiza a cada 15 segundos com a página visível, ao recuperar o foco ou a conexão.
 4. Confira as origens **Cardápio digital** (`WEB`) e **IA do WhatsApp** (`AI`) em pedidos criados pelos canais correspondentes. Pedidos de mesa e registros sem origem declarada têm rótulo próprio. A busca por origem considera os cartões carregados. Números iguais em canais distintos continuam separados.
-5. Valide reenvios, outra loja, perda de conexão e o histórico da Rappidex. A origem iFood é exclusiva do painel do lojista vinculado. As filas de administração, funcionários, impressão, cobrança e despacho continuam independentes. Nenhuma ação é automática. O Menu Flow não cria entregas para esses pedidos.
+5. Valide reenvios, outra loja, perda de conexão e o histórico da Rappidex. Em **Administração → Pedidos**, o superadministrador acompanha os pedidos do iFood em modo de leitura. Somente o lojista vinculado recebe as ações permitidas. O painel de funcionários, a impressão e a cobrança permanecem independentes.
+
+O ADM e a loja combinam os pedidos locais e do iFood por data e somam os contadores por grupo. Cada canal é consultado separadamente. Ao mudar de grupo, cidade ou período, o painel descarta as respostas anteriores. Ao voltar para a aba do navegador, as páginas visíveis são consultadas novamente. O socket avisa a loja e o superadministrador sem incluir dados do pedido.
 
 A consulta agrupada usa `GET /restaurants/me/ifood-orders` com `group` (`pending`, `in_progress`, `completed`, `cancelled`), `page` e `limit` de até 50 itens por página. O intervalo `start` e `end` em `YYYY-MM-DD` filtra os eventos finais no fuso do estabelecimento. Os pedidos em aberto independem do período.
 
@@ -102,9 +105,16 @@ Somente o lojista autenticado da loja vinculada pode enviar comandos. O superadm
 | --- | --- |
 | Recebido | Aceitar (`confirm`) ou solicitar cancelamento com motivo |
 | Confirmado | Iniciar preparo (`startPreparation`) ou solicitar cancelamento |
-| Em preparo | Informar que está pronto (`readyToPickup`) para retirada ou entrega iFood. Informar saída (`dispatch`) apenas se a entrega é própria. Também é possível solicitar cancelamento. |
-| Pronto para retirada | Solicitar cancelamento quando houver motivo autorizado |
+| Em preparo | **Marcar como pronto** (`readyToPickup`) para entrega própria, entrega iFood ou retirada. Também é possível solicitar cancelamento. |
+| Pronto | Para entrega própria, usar **Saiu para entrega** (`dispatch`) somente após a coleta. Na entrega iFood, acompanhar os eventos. |
+| Pronto para retirada | Aguardar o cliente. A retirada não aciona um entregador. |
 | Saiu para entrega, concluído ou cancelado | Acompanhar os eventos do iFood |
+
+**Coleta e iFood Logistics**
+
+Ao marcar como pronto, o Menu Flow envia o aviso ao iFood para o UUID original e aguarda o evento `READY_TO_PICKUP`. Quando a Rappidex já recebe o pedido pelo Logistics, o Menu Flow não cria outra entrega nem usa o endpoint de liberação de pedidos nativos. A atribuição de entregador depende do operador logístico. O evento de pronto não confirma essa atribuição.
+
+Na homologação, use pedidos de teste com entrega própria e entrega iFood. Confira o aviso no Gestor e se a coleta foi liberada uma única vez no operador responsável. Se o iFood recusar o aviso ou se o Logistics não liberar a corrida existente, verifique o pedido no Gestor e na Rappidex antes de prosseguir. Não informe a saída para tentar chamar o entregador.
 
 A recusa usa `requestCancellation` e o servidor confere o código consultando os motivos atuais no iFood. O envio registra a tentativa no histórico de auditoria e bloqueia novos comandos para o mesmo evento por até 90 segundos. Um novo evento libera a etapa seguinte. O status muda pelo evento do iFood, inclusive na conclusão. Em caso de timeout, consulte o Gestor antes de tentar novamente. O backend não reenvia comandos automaticamente. A aplicação precisa de autorização do iFood para as ações correspondentes.
 
