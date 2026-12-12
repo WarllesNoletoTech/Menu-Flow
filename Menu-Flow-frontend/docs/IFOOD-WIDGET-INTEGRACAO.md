@@ -38,7 +38,7 @@ Em **Configurações → Integração iFood**, confira a loja e o Merchant ID. C
 
 O painel consulta o vínculo ao entrar, ao recuperar o foco ou a conexão e a cada minuto com a página visível. Uma falha na consulta oculta o widget. A instância é reservada a uma única identidade por documento. Se o Widget ID ou o vínculo mudar durante a sessão, recarregue o painel para iniciar uma nova instância. Uma trava permite apenas uma aba por origem e perfil. Use perfis de navegador separados para lojas diferentes. A trava não coordena domínios distintos nem substitui as permissões do iFood.
 
-O símbolo branco em fundo vermelho é uma decoração do Menu Flow sobre o botão compacto, baseada no [Simple Icons v13](https://www.npmjs.com/package/simple-icons) (CC0). Não captura cliques nem altera o conteúdo, os estilos ou a autenticação do iframe. Se o formato do widget não for reconhecido ou ele estiver expandido, prevalece a interface oficial.
+O Menu Flow identifica o botão visível no canto inferior direito mesmo quando o iFood troca ou redimensiona o quadro após a autorização. O símbolo branco em fundo vermelho é uma decoração baseada no [Simple Icons v13](https://www.npmjs.com/package/simple-icons) (CC0). Não captura cliques nem altera o conteúdo, os estilos ou a autenticação do iframe. Se o formato do widget não for reconhecido ou ele estiver expandido, prevalece a interface oficial.
 
 ## Recebimento de pedidos em homologação
 
