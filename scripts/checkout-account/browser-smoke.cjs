@@ -169,7 +169,7 @@ async function scenario(name, options, run) {
 
 async function addAndCheckout(page) {
   await page.getByRole('button', { name: `Adicionar ${product.name}`, exact: true }).click();
-  const productDialog = page.getByRole('dialog', { name: product.name, exact: true });
+  const productDialog = page.getByRole('dialog', { name: `Personalizar ${product.name}`, exact: true });
   await productDialog.locator('textarea').fill('Sem cebola, por favor');
   await productDialog.getByRole('button', { name: /^Adicionar ·/ }).click();
   await page.getByRole('button', { name: /Finalizar pedido|Ver sacola/ }).first().click();

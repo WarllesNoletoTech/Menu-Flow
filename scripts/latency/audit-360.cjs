@@ -1,0 +1,104 @@
+'use strict';
+// Only use the fixture's disposable loopback replica set, synthetic tokens
+// and blocked HTTP transport. Nothing here targets a deployed service.
+const { fixture, waitFor } = require('./queue-mongo.cjs');
+const assert = require('node:assert/strict');
+const { randomUUID } = require('node:crypto');
+const { performance } = require('node:perf_hooks');
+const { writeFileSync } = require('node:fs');
+const round = value => Math.round(value * 100) / 100;
+function percentiles(samples) {
+  const sorted = samples.slice().sort((a,b) => a-b);
+  const at = p => sorted.length ? round(sorted[Math.ceil(sorted.length*p/100)-1]) : null;
+  return { n: sorted.length, p50: at(50), p95: at(95), p99: at(99) };
+}
+async function scenario(name, sizes, kind = 'normal') {
+  const f = await fixture();
+  const { Restaurant, RestaurantSettings, WhatsappConnection, WhatsappMessage, WhatsappConversation, Order } = f.models;
+  const { service, state } = f;
+  const stores = [];
+  const cpu = process.cpuUsage();
+  let maxRss = process.memoryUsage().rss;
+  const sample = setInterval(() => { maxRss = Math.max(maxRss, process.memoryUsage().rss); }, 50);
+  try {
+    const first = await WhatsappConnection.findOne({restaurantId:f.store._id}).select('+encryptedToken').lean();
+    for (const [i, size] of sizes.entries()) {
+      const phone = String(BigInt(first.phoneNumberId) + BigInt(i));
+      const store = i === 0 ? f.store : await Restaurant.create({name:'Synthetic',slug:randomUUID(),open:true});
+      if (i) {
+        await RestaurantSettings.create({restaurantId:store._id,deliveryEnabled:true,pickupEnabled:true});
+        await WhatsappConnection.create({restaurantId:store._id,phoneNumberId:phone,enabled:true,verifiedAt:new Date(),encryptedToken:first.encryptedToken});
+      }
+      stores.push({rid:String(store._id),phone,size});
+    }
+    const packets = stores.flatMap(({rid,phone,size},i) => Array.from({length:size},(_,j) => {
+      const type = kind==='mixed' && j<2 ? 'audio' : 'text';
+      const from = f.phone(kind==='normal' ? j : 0);
+      const marker = 'loja'+i+'cliente'+from;
+      const id = 'synthetic-'+i+'-'+j;
+      const msg = {from,id,timestamp:String(Math.floor(Date.now()/1000)),type,
+        ...(type==='audio' ? {audio:{id:'fake-'+id}} : {text:{body:marker+' parte '+j+(kind==='burst'?'':'?')}})};
+      return {rid,phone,from,marker,id,body:{object:'whatsapp_business_account',entry:[{changes:[
+        {field:'messages',value:{metadata:{phone_number_id:phone},messages:[msg]}}]}]}};
+    }));
+    await f.start();
+    const start = performance.now();
+    const requests = await Promise.allSettled(packets.map(async p => {
+      p.started = performance.now();
+      await service.receive(p.body);
+      p.ack = performance.now();
+    }));
+    const errors = requests.filter(r => r.status==='rejected').length;
+    assert.equal(errors,0);
+    await waitFor(async()=> !await WhatsappMessage.exists({status:{$in:['pending','sending']}}),'drain',120000);
+    const elapsed = performance.now()-start;
+    const rows = await WhatsappMessage.find({}).select('key status direction conversationId restaurantId transcriptionStatus').lean();
+    const chats = await WhatsappConversation.find({}).lean();
+    const inRows = rows.filter(row => row.direction==='IN');
+    assert.equal(inRows.length,packets.length);
+    assert.equal(new Set(rows.map(r=>r.key)).size,rows.length);
+    assert.equal(state.duplicateExecution,0);
+    assert.equal(await Order.countDocuments(),0);
+    for (const p of packets) {
+      const row = inRows.find(r=>r.key==='in:'+p.phone+':'+p.id);
+      const chat = chats.find(c=>String(c._id)===String(row.conversationId));
+      assert.equal(String(row.restaurantId),p.rid);
+      assert.equal(String(chat.restaurantId),p.rid);
+      assert.equal(chat.customerPhone,p.from);
+    }
+    const sent=[], queue=[];
+    for (const msg of state.sends) {
+      const p = packets.find(p=>p.phone===msg.sender && p.from===msg.phone);
+      assert.ok(p);
+      if (kind==='normal') assert.ok(msg.text.includes(p.marker));
+      sent.push(msg.at-p.started);
+    }
+    for (const call of state.calls) {
+      const p = packets.find(p=>p.rid===call.restaurant && p.from===call.phone);
+      assert.ok(p && call.text.includes(p.marker));
+      queue.push(call.start-p.started);
+    }
+    if (kind==='normal') {
+      assert.equal(new Set(state.sends.map(s=>s.sender+':'+s.phone)).size,packets.length);
+      assert.equal(state.sends.length,packets.length);
+    }
+    if (kind==='mixed') assert.equal(inRows.filter(row=>row.transcriptionStatus==='UNAVAILABLE').length,2);
+    const usage=process.cpuUsage(cpu);
+    return {name,sizes,events:packets.length,errors,failedOrUnknown:rows.filter(r=>['failed','unknown'].includes(r.status)).length,
+      stored:inRows.length,chats:chats.length,responses:sent.length,simulatedAiCalls:queue.length,
+      elapsedMs:round(elapsed),eventsPerSecond:round(packets.length*1000/elapsed),peakRssMiB:round(maxRss/1048576),
+      nodeCpuMs:round((usage.user+usage.system)/1000), ackMs:percentiles(packets.map(p=>p.ack-p.started)),
+      queueToAiMs:percentiles(queue),firstInputToSendMs:percentiles(sent),
+      byStoreLastSendMs:stores.map(s=>round(Math.max(0,...state.sends.filter(m=>m.sender===s.phone).map(m=>m.at-start)))),
+      commands:state.commands,mongoSumMs:state.commandMs,warnings:state.warnings.length};
+  } finally {clearInterval(sample);await f.close();}
+}
+(async()=>{
+  const report = {node:process.version,results:[]};
+  for (const args of [['burst',[10],'burst'],['mixed',[5],'mixed'],['single',[50]],['multi',[25,25,25,25]],['hot',[400,25,25,25,25]]]) {
+    const result = await scenario(...args);
+    report.results.push(result);
+    console.log(result.name,result.stored,result.responses,result.elapsedMs,result.failedOrUnknown);
+    if (process.env.AUDIT_OUT) writeFileSync(process.env.AUDIT_OUT,JSON.stringify(report,null,2)+'\n');
+  }
+})().catch(e=>{console.error(e);process.exitCode=1;});

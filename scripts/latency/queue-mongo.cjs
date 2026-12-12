@@ -70,7 +70,7 @@ async function fixture(options = {}) {
       const cid = String(c._id), start = performance.now();
       if (state.active.has(cid)) state.duplicateExecution++;
       state.active.add(cid); state.peak = Math.max(state.peak, state.active.size);
-      const call = { key: message.key, phone: c.customerPhone, text: message.text, start, end: null };
+      const call = { key: message.key, restaurant: String(c.restaurantId), phone: c.customerPhone, text: message.text, start, end: null };
       state.calls.push(call);
       try {
         await pause(message.text.includes('slow?') ? options.slowMs || 5000 : options.fastMs || 25);
@@ -88,7 +88,7 @@ async function fixture(options = {}) {
   service.graph = async (route, token, body) => {
     assert.ok(route.endsWith('/messages')); assert.equal(token, 'synthetic-token');
     await pause(10);
-    state.sends.push({ phone: body.to, text: body.text?.body, at: performance.now() });
+    state.sends.push({ sender: route.split('/')[0], phone: body.to, text: body.text?.body, at: performance.now() });
     return { messages: [{ id: 'synthetic-' + state.sends.length }] };
   };
   const phone = index => String(5594000000000 + index);
@@ -204,4 +204,5 @@ async function main() {
     }));
   }
 }
-main().catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = { fixture, waitFor };
+if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
