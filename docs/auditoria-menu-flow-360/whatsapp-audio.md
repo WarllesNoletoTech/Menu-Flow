@@ -36,6 +36,15 @@ Para pausar uma loja, desmarque a opção ou salve R$ 0. Para pausar todas, defi
 - Um áudio legítimo que continue falhando após a segunda tentativa precisa ser analisado em homologação usando uma captura consentida; esta mudança não declara corrigidos todos os erros de mídia. O cliente pode continuar por texto ou atendimento humano. O carrinho não é alterado por falha de transcrição.
 - Após o deploy do backend e frontend, habilite `WHATSAPP_AI_AUDIO_ENABLED=true` e configure o orçamento por loja no painel; o PR não altera variáveis privadas do Heroku.
 
+## Atualização rápida de conversas (auditoria 12/12/2026)
+
+- O painel do lojista consulta mudanças na conversa a cada 2,5 s **somente enquanto a aba de mensagens estiver visível**. O primeiro acesso carrega até 100 mensagens e os seguintes usam um cursor para pedir apenas mensagens novas ou mudanças de status.
+- O endpoint `GET /whatsapp/conversations/:id?since=<ISO>` é retrocompatível: sem cursor, com cursor inválido ou com mais de 100 mudanças em uma rodada, retorna o histórico completo. Após dois minutos de inatividade do cursor, um snapshot completo também garante sincronização.
+- O novo índice por estabelecimento, conversa e `updatedAt` mantém a consulta incremental eficiente. O frontend mescla as mensagens por identificador, preservando a ordem e o limite das últimas 100.
+- A espera padrão de agrupamento de mensagens de texto foi reduzida de 1.800 para 1.200 ms. A variável opcional `WHATSAPP_AI_BURST_MS` ainda aceita de 0 a 3.000 ms. Intervalos grandes entre mensagens fragmentadas podem resultar em turnos separados; o carrinho e as regras de pedido continuam protegidos.
+- A falha de áudio agora registra o código de configuração efetivo (`missing_ai`, `missing_exchange`, `audio_text_only`) ou `missing_media_id`, permitindo distinguir configuração global, mídia da Meta e chamada paga da OpenAI.
+- Não foram executadas chamadas reais à Meta/OpenAI nem testes de carga em produção. Depois de publicar, validar `npm run build`, `npm run typecheck`, os testes unitários e ao menos duas lojas atendendo simultaneamente.
+
 ## Validação
 
 O teste local usou MongoDB isolado, um arquivo Ogg/Opus sintético e respostas simuladas da Meta e da OpenAI. Foram aprovados 2.298 testes de backend, 109 de frontend e 88 cenários offline com `npm run test:ia360`. As compilações e `npm run typecheck` passaram. Em navegador com API simulada, a ativação e o salvamento de R$ 10,35 foram verificados em larguras de 390 e 1.366 pixels. A precisão da fala real precisa de validação no número de teste.
