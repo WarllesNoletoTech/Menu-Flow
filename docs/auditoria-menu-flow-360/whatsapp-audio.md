@@ -28,6 +28,14 @@ Para pausar uma loja, desmarque a opção ou salve R$ 0. Para pausar todas, defi
 - A mídia é baixada da Meta com o token do número da loja e enviada à OpenAI. O Menu Flow não salva o arquivo de voz. A transcrição fica no histórico com a mesma política das mensagens. Informe os clientes sobre esse tratamento e o canal de atendimento humano.
 - A [API de transcrição](https://developers.openai.com/api/docs/guides/speech-to-text/) recebe termos do cardápio ativo da própria loja. A transcrição pode errar nomes, negações e números. Diante de indícios de fala incompreensível, a IA pede nova mensagem e mantém o carrinho. Duas falhas consecutivas encaminham à equipe. A IA apresenta o resumo antes do envio e exige confirmação escrita.
 
+## Diagnóstico real e recuperação de downloads Ogg
+
+- Em **Administração → WhatsApp**, o botão **Testar transcrição de áudio** faz uma chamada real à OpenAI, com uma amostra sintética em português (não utiliza dados de clientes). Esta operação consome créditos e é limitada a três chamadas por minuto por administrador. O resultado distingue configuração incompleta, falha HTTP e transcrição da amostra. **Não testa a obtenção de mídias pela Meta**.
+- Em caso de arquivo Ogg incompleto (tamanho divergente dos metadados, cabeçalho/corpo truncado ou falta da página final), o download da Meta é repetido no máximo uma vez, antes de qualquer chamada paga. Formatos incompatíveis e páginas estruturalmente inválidas não são repetidos.
+- Logs de `invalid_ogg` passam a incluir somente um motivo técnico, como `media_size_mismatch` ou `truncated_page_body`, sem registrar a gravação, a transcrição ou credenciais.
+- Um áudio legítimo que continue falhando após a segunda tentativa precisa ser analisado em homologação usando uma captura consentida; esta mudança não declara corrigidos todos os erros de mídia. O cliente pode continuar por texto ou atendimento humano. O carrinho não é alterado por falha de transcrição.
+- Após o deploy do backend e frontend, habilite `WHATSAPP_AI_AUDIO_ENABLED=true` e configure o orçamento por loja no painel; o PR não altera variáveis privadas do Heroku.
+
 ## Validação
 
 O teste local usou MongoDB isolado, um arquivo Ogg/Opus sintético e respostas simuladas da Meta e da OpenAI. Foram aprovados 2.298 testes de backend, 109 de frontend e 88 cenários offline com `npm run test:ia360`. As compilações e `npm run typecheck` passaram. Em navegador com API simulada, a ativação e o salvamento de R$ 10,35 foram verificados em larguras de 390 e 1.366 pixels. A precisão da fala real precisa de validação no número de teste.
