@@ -1,0 +1,43 @@
+# Áudio na IA do WhatsApp
+
+O Menu Flow recebe notas de voz, transcreve em português e responde por texto. A versão anterior encaminhava todo áudio para uma resposta fixa. A transcrição é opcional e começa desligada para todas as lojas, inclusive as que já usam IA.
+
+## Ativação
+
+1. Após a revisão, atualize o backend no Heroku e o painel na Vercel. Não há variável nova na Vercel nem migração de dados. O MongoDB precisa suportar transações, como no restante da fila.
+2. No Heroku, mantenha a chave `OPENAI_API_KEY`, o modelo de texto `WHATSAPP_AI_MODEL` e a conexão da Meta já configurados. O projeto da API precisa de acesso ao modelo de transcrição e saldo disponível. O token da loja deve conseguir consultar a mídia do número cadastrado.
+3. Configure o backend conforme o bloco abaixo. Use a cotação de orçamento em reais por dólar com ponto decimal. O valor 5.50 serve apenas de exemplo. A cotação também é usada para estimar a IA de texto.
+4. Confira se o WhatsApp e o autoatendimento da loja estão ativos e se a IA está habilitada no cadastro do estabelecimento. O piloto de pedidos continua independente e requer `WHATSAPP_AI_ORDER_PILOT=true` para montar e enviar pedidos.
+5. Em **Administração → WhatsApp** (`/admin/whatsapp`), selecione a loja e abra **Controle de consumo da IA → Áudios do WhatsApp**. Marque **Transcrever áudios desta loja e responder por texto**, defina um limite mensal em reais e clique em **Salvar limites e modelo**. Só o administrador geral pode alterar esses controles.
+
+```env
+WHATSAPP_AI_AUDIO_ENABLED=true
+WHATSAPP_AI_AUDIO_MODEL=gpt-transcribe
+WHATSAPP_AI_AUDIO_MAX_SECONDS=120
+WHATSAPP_AI_USD_BRL=5.50
+```
+
+Para pausar uma loja, desmarque a opção ou salve R$ 0. Para pausar todas, defina `WHATSAPP_AI_AUDIO_ENABLED=false`. A pausa preserva o saldo já reservado no mês e o atendimento por texto. Reativar a opção não reprocessa áudios antigos.
+
+## Consumo e privacidade
+
+- O servidor valida o formato Ogg/Opus, o limite de 4 MiB e a duração configurada de 1 a 120 segundos. Uma nota acima do limite precisa ser reenviada em partes.
+- O valor reservado usa a duração do áudio em minutos, o preço do modelo em dólares e a cotação configurada. Com [gpt-transcribe](https://developers.openai.com/api/docs/models/gpt-transcribe/) a US$ 0,0045 por minuto e câmbio de R$ 5,50, dez minutos custam cerca de R$ 0,25 em transcrições. Revise tarifas e câmbio periodicamente.
+- O teto controla o **custo estimado de transcrição por loja**. A fatura real pode variar. A interpretação do texto, eventuais tarifas da Meta e tributos ficam fora desse valor. Cada tentativa reservada conta também nos limites gerais de chamadas por dia, mês e conversa.
+- Uma transação no MongoDB reserva o valor antes da chamada paga e registra a chave única da mensagem. Se não houver saldo suficiente para o áudio inteiro, o cliente pode continuar por texto. Falhas de resultado incerto conservam a reserva para evitar gasto duplicado. O mês segue o horário de Belém.
+- A mídia é baixada da Meta com o token do número da loja e enviada à OpenAI. O Menu Flow não salva o arquivo de voz. A transcrição fica no histórico com a mesma política das mensagens. Informe os clientes sobre esse tratamento e o canal de atendimento humano.
+- A [API de transcrição](https://developers.openai.com/api/docs/guides/speech-to-text/) recebe termos do cardápio ativo da própria loja. A transcrição pode errar nomes, negações e números. Diante de indícios de fala incompreensível, a IA pede nova mensagem e mantém o carrinho. Duas falhas consecutivas encaminham à equipe. A IA apresenta o resumo antes do envio e exige confirmação escrita.
+
+## Validação
+
+O teste local usou MongoDB isolado, um arquivo Ogg/Opus sintético e respostas simuladas da Meta e da OpenAI. Foram aprovados 2.298 testes de backend, 109 de frontend e 88 cenários offline com `npm run test:ia360`. As compilações e `npm run typecheck` passaram. Em navegador com API simulada, a ativação e o salvamento de R$ 10,35 foram verificados em larguras de 390 e 1.366 pixels. A precisão da fala real precisa de validação no número de teste.
+
+### Roteiro de homologação com uma loja
+
+Use um número autorizado e dados fictícios. As chamadas reais consomem saldo. Ajuste os exemplos ao cardápio da loja.
+
+1. Envie “Quero dois X-Tudo e uma Coca de um litro, para retirada, no Pix”. Compare a transcrição no histórico com os itens, as quantidades e o pagamento do resumo.
+2. Peça “Uma pizza grande, metade calabresa e metade frango” e depois “Sem borda”. Confira os dois sabores e a ausência de cobrança por borda.
+3. Diga “São duas, corrige, é uma só”. Teste também um número de endereço e um áudio com ruído. Confira cada detalhe antes de confirmar. Se houver erro, corrija por texto e registre a divergência sem dados pessoais.
+4. Responda “sim” por voz. O pedido deve aguardar a confirmação por escrito. Só conclua o fluxo em ambiente autorizado para pedidos de teste.
+5. Confira o consumo da loja. Pause o áudio e valide que um novo envio pede texto sem nova transcrição. Verifique que o consumo da outra loja não mudou.

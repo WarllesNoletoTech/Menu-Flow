@@ -94,9 +94,9 @@ O backend precisa permanecer em execução para processar a fila (intervalo de 2
 - Falha de rede após uma tentativa de envio não dispara reenvio automático: o provedor pode já ter aceitado a mensagem. Confirme a conversa antes de mandar novamente.
 - Cada callback tem chave única; callbacks repetidos não criam novas respostas. Uma falha de banco antes da persistência retorna erro para permitir reentrega pela Meta.
 - Histórico: até 100 conversas na lista e até 100 mensagens recentes por conversa. Conteúdos de mensagens são removidos por índice TTL após aproximadamente 30 dias; os metadados da conversa (nome, telefone e última prévia) permanecem no cadastro.
-- Áudio, imagem e outros anexos não são baixados ou reproduzidos: aparece um aviso e o robô solicita atendimento humano. O humano pode pedir que o cliente escreva a solicitação; o acesso pelo aplicativo depende da coexistência previamente configurada.
-- Somente mensagens de texto. Não há IA, campanhas, modelos pagos, aviso automático de status, acompanhamento de pedido ou sincronização de mensagens enviadas pelo aplicativo do celular. Nesta versão a equipe deve responder pelo painel para que o histórico e a pausa do robô sejam consistentes.
-- A integração existente com o Rappidex continua no módulo próprio. Este robô envia o cardápio e informações da loja; não cria entregas nem modifica pedidos.
+- A [transcrição de voz por estabelecimento](docs/auditoria-menu-flow-360/whatsapp-audio.md) vem desligada. Quando autorizada e com saldo, processa notas de voz Ogg/Opus e exibe a transcrição na conversa. Imagens e outros anexos recebidos continuam sem reprodução no painel.
+- A IA responde por texto. Se dois áudios seguidos ficarem sem transcrição, a conversa passa para a equipe. Responda pelo painel para manter o histórico e a pausa do robô.
+- Com o piloto de pedidos habilitado, o cliente pode montar o pedido por voz e deve confirmar por escrito após a revisão. A integração com o Rappidex permanece no fluxo de pedidos existente.
 - O volume deve ser acompanhado no piloto: a fila processa uma mensagem por loja em cada rodada; para grandes volumes, evolua o worker e o monitoramento antes de ampliar a operação.
 
 ## Cobrança
