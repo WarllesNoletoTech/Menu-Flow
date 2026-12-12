@@ -1,0 +1,271 @@
+{
+  "node": "v22.24.0",
+  "results": [
+    {
+      "name": "burst",
+      "sizes": [
+        10
+      ],
+      "events": 10,
+      "errors": 0,
+      "failedOrUnknown": 0,
+      "stored": 10,
+      "chats": 1,
+      "responses": 2,
+      "simulatedAiCalls": 2,
+      "elapsedMs": 1939.42,
+      "eventsPerSecond": 5.16,
+      "peakRssMiB": 126.53,
+      "nodeCpuMs": 397.64,
+      "ackMs": {
+        "n": 10,
+        "p50": 53.7,
+        "p95": 62.81,
+        "p99": 62.81
+      },
+      "queueToAiMs": {
+        "n": 2,
+        "p50": 109.48,
+        "p95": 1881.73,
+        "p99": 1881.73
+      },
+      "firstInputToSendMs": {
+        "n": 2,
+        "p50": 174.79,
+        "p95": 1938.14,
+        "p99": 1938.14
+      },
+      "byStoreLastSendMs": [
+        1938.15
+      ],
+      "commands": {
+        "find": 257,
+        "findAndModify": 13,
+        "insert": 10,
+        "update": 65,
+        "distinct": 4,
+        "aggregate": 8,
+        "dropDatabase": 1,
+        "endSessions": 1
+      },
+      "mongoSumMs": 622,
+      "warnings": 0
+    },
+    {
+      "name": "mixed",
+      "sizes": [
+        5
+      ],
+      "events": 5,
+      "errors": 0,
+      "failedOrUnknown": 0,
+      "stored": 5,
+      "chats": 1,
+      "responses": 2,
+      "simulatedAiCalls": 0,
+      "elapsedMs": 218.14,
+      "eventsPerSecond": 22.92,
+      "peakRssMiB": 129.78,
+      "nodeCpuMs": 173.49,
+      "ackMs": {
+        "n": 5,
+        "p50": 17.22,
+        "p95": 17.9,
+        "p99": 17.9
+      },
+      "queueToAiMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "firstInputToSendMs": {
+        "n": 2,
+        "p50": 86.42,
+        "p95": 135.4,
+        "p99": 135.4
+      },
+      "byStoreLastSendMs": [
+        135.4
+      ],
+      "commands": {
+        "find": 96,
+        "findAndModify": 7,
+        "insert": 5,
+        "update": 64,
+        "distinct": 2,
+        "aggregate": 5,
+        "dropDatabase": 1,
+        "endSessions": 1
+      },
+      "mongoSumMs": 195,
+      "warnings": 0
+    },
+    {
+      "name": "single",
+      "sizes": [
+        50
+      ],
+      "events": 50,
+      "errors": 0,
+      "failedOrUnknown": 0,
+      "stored": 50,
+      "chats": 50,
+      "responses": 50,
+      "simulatedAiCalls": 50,
+      "elapsedMs": 1341.56,
+      "eventsPerSecond": 37.27,
+      "peakRssMiB": 134.54,
+      "nodeCpuMs": 1373.67,
+      "ackMs": {
+        "n": 50,
+        "p50": 114.6,
+        "p95": 121,
+        "p99": 126.42
+      },
+      "queueToAiMs": {
+        "n": 50,
+        "p50": 706.42,
+        "p95": 1262,
+        "p99": 1266.78
+      },
+      "firstInputToSendMs": {
+        "n": 50,
+        "p50": 781.01,
+        "p95": 1330.23,
+        "p99": 1339.69
+      },
+      "byStoreLastSendMs": [
+        1339.79
+      ],
+      "commands": {
+        "find": 1510,
+        "findAndModify": 53,
+        "update": 754,
+        "insert": 50,
+        "distinct": 4,
+        "aggregate": 9,
+        "dropDatabase": 1,
+        "endSessions": 1
+      },
+      "mongoSumMs": 4275,
+      "warnings": 0
+    },
+    {
+      "name": "multi",
+      "sizes": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "events": 100,
+      "errors": 0,
+      "failedOrUnknown": 0,
+      "stored": 100,
+      "chats": 100,
+      "responses": 100,
+      "simulatedAiCalls": 100,
+      "elapsedMs": 1581.77,
+      "eventsPerSecond": 63.22,
+      "peakRssMiB": 161.6,
+      "nodeCpuMs": 1833.18,
+      "ackMs": {
+        "n": 100,
+        "p50": 205.54,
+        "p95": 215.35,
+        "p99": 217.97
+      },
+      "queueToAiMs": {
+        "n": 100,
+        "p50": 803.73,
+        "p95": 1453.92,
+        "p99": 1529.11
+      },
+      "firstInputToSendMs": {
+        "n": 100,
+        "p50": 867.75,
+        "p95": 1512.83,
+        "p99": 1578.07
+      },
+      "byStoreLastSendMs": [
+        1209.44,
+        1212.65,
+        1418.85,
+        1580.13
+      ],
+      "commands": {
+        "find": 2905,
+        "insert": 109,
+        "findAndModify": 108,
+        "update": 1509,
+        "distinct": 6,
+        "aggregate": 25,
+        "getMore": 1,
+        "dropDatabase": 1,
+        "endSessions": 1
+      },
+      "mongoSumMs": 13814,
+      "warnings": 0
+    },
+    {
+      "name": "hot",
+      "sizes": [
+        400,
+        25,
+        25,
+        25,
+        25
+      ],
+      "events": 500,
+      "errors": 0,
+      "failedOrUnknown": 0,
+      "stored": 500,
+      "chats": 500,
+      "responses": 500,
+      "simulatedAiCalls": 500,
+      "elapsedMs": 10809.93,
+      "eventsPerSecond": 46.25,
+      "peakRssMiB": 238.03,
+      "nodeCpuMs": 7915.04,
+      "ackMs": {
+        "n": 500,
+        "p50": 930.42,
+        "p95": 962.65,
+        "p99": 967.34
+      },
+      "queueToAiMs": {
+        "n": 500,
+        "p50": 5215.98,
+        "p95": 10246.24,
+        "p99": 10672.26
+      },
+      "firstInputToSendMs": {
+        "n": 500,
+        "p50": 5271.48,
+        "p95": 10305.82,
+        "p99": 10731.97
+      },
+      "byStoreLastSendMs": [
+        10805.92,
+        2716.71,
+        2719.14,
+        2719.77,
+        2935.8
+      ],
+      "commands": {
+        "find": 14865,
+        "insert": 512,
+        "findAndModify": 530,
+        "update": 7535,
+        "distinct": 30,
+        "aggregate": 69,
+        "getMore": 2,
+        "dropDatabase": 1,
+        "endSessions": 1
+      },
+      "mongoSumMs": 67656,
+      "warnings": 0
+    }
+  ]
+}
