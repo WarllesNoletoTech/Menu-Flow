@@ -12,6 +12,7 @@ import { Model, Types } from 'mongoose';
 import { Order, Restaurant } from '../common/schemas';
 import { OrdersGateway } from '../orders/orders.gateway';
 import { rappidexDue, rappidexRetryDelayMs } from './rappidex-retry';
+import { automaticRouting,localOrderReceipt } from './rappidex-binding';
 import { RappidexArrivalNoticeService } from './rappidex-arrival-notice.service';
 
 type RappidexCreateResponse = {
@@ -20,6 +21,7 @@ type RappidexCreateResponse = {
   reason?: string;
   message?: string;
   delivery?: { id?: string; status?: string };
+  localOwner?:boolean; restaurantId?:string; orderId?:string;
 };
 
 type RappidexReleaseResponse = {
@@ -473,6 +475,8 @@ export class RappidexIntegrationService implements OnModuleInit, OnModuleDestroy
 
       if (response?.accepted === false) {
         const reason = String(response.reason || 'REFUSED').trim() || 'REFUSED';
+        const local=localOrderReceipt(response,String(order.restaurantId),String(order._id));
+        if(automaticRouting()&&!local)throw new Error('Sem recibo definitivo de responsabilidade logística Rappidex.');
         await this.orders.updateOne(
           { _id: order._id, rappidexSyncStatus: { $ne: 'CANCELLED' }, rappidexCancelRequested: { $ne: true }, rappidexDeliveryId: { $in: [null, ''] } },
           {
@@ -480,13 +484,15 @@ export class RappidexIntegrationService implements OnModuleInit, OnModuleDestroy
               rappidexSyncRequested: false,
               rappidexReleaseRequested: false,
               rappidexCancelRequested: false,
-              rappidexSyncStatus: ['OWN','MANUAL','DETACHED','WAITING_ACCEPTANCE','PENDING'].includes(reason)?'REFUSED':reason,
+              rappidexSyncStatus: local?'OWN_PENDING':['OWN','MANUAL','DETACHED','WAITING_ACCEPTANCE','PENDING'].includes(reason)?'REFUSED':reason,
               courierDue:new Date(),
               rappidexSyncError: response.message || '',
               rappidexLastUpdateAt: new Date(),
             },
           },
         );
+        const fresh=await this.orders.findById(order._id).lean();
+        if(fresh)this.gateway.publishOrderUpdated(String(fresh.restaurantId),fresh.customerId?.toString(),fresh);
         this.logger.log(
           `Menu Flow -> Rappidex ignorado order=${order.orderNumber || order._id} reason=${reason}`,
         );
