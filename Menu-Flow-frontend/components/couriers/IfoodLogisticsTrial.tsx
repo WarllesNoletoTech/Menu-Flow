@@ -33,7 +33,6 @@ function TrialCard({order,request,driver,load}:{order:Order;request:Request;driv
     finally{setBusy(false);}
   };
   const next=order.next;
-  const allowed=next&&(driver||next==='assignDriver');
   return <article className="mf-card min-w-0 space-y-3 break-words p-4 text-sm">
     <strong>Pedido de teste {details?.displayId?'#'+details.displayId:order.id}</strong>
     <p>{labels[order.step]||'Estado desconhecido'}{order.terminal?' · '+order.terminal:''}</p>
@@ -50,7 +49,7 @@ function TrialCard({order,request,driver,load}:{order:Order;request:Request;driv
       <p>Pagamento antecipado: {details.payments.prepaid??'—'} · Pendente: {details.payments.pending??'—'}</p>
       {details.payments.methods.map((m,n)=><p key={n}>{m.method} · {m.value} · {m.prepaid?'Pago':'A cobrar'}</p>)}
     </div>}
-    {allowed&&<form className="space-y-2" onSubmit={e=>{e.preventDefault();void run();}}>
+    {next&&(driver||next==='assignDriver')&&<form className="space-y-2" onSubmit={e=>{e.preventDefault();void run();}}>
       {next==='verifyDeliveryCode'&&<label>Código informado pelo cliente<input className="field" required
         inputMode="numeric" pattern="[0-9]{1,10}" maxLength={10} autoComplete="off" value={code} onChange={e=>setCode(e.target.value)}/></label>}
       <button className="mf-button mf-button--primary w-full" disabled={busy||!!order.pending||

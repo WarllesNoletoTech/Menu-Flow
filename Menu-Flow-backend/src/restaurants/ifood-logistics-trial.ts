@@ -22,6 +22,7 @@ export class IfoodLogisticsTrial implements OnModuleInit {
     @InjectModel(User.name) private users:Model<User>,private api:IfoodLogisticsClient){}
   private get trials(){return this.db.db!.collection<Trial>('ifood_logistics_trials');}
   async onModuleInit(){
+    if(!trialScope())return;
     await this.trials.createIndex({merchantId:1,orderId:1},{unique:true});
     await this.trials.createIndex({restaurantId:1,since:1});
     await this.trials.createIndex({expiresAt:1},{expireAfterSeconds:0});
