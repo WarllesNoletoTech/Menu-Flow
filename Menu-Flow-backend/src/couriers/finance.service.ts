@@ -142,6 +142,23 @@ export class CourierFinanceService implements OnModuleInit{
     this.gateway.courierChanged(String(restaurantId),[String(driver)]);
     return receipt;
   }
+  async report(actor:Actor,q:Period){
+    const result=await this.db.transaction(async session=>{
+      const {restaurantId,shop,period,driver}=await this.scope(actor,q,session);
+      const base={restaurantId,...(driver&&{driver})};
+      const range={$gte:period.start,$lte:period.end};
+      const entries=await this.entries.find({...base,at:range},{session}).sort({at:1,_id:1}).limit(5001).toArray();
+      if(entries.length>5000)throw new BadRequestException('Reduza o período para até 5.000 lançamentos no PDF.');
+      const stats=await this.jobs.aggregate<{_id:Id;name:string;completed:number;fees:number}>([
+        {$match:{...base,stage:'DONE',closed:range,test:{$ne:true},...(driver?{}:{driver:{$type:'objectId'}})}},
+        {$sort:{closed:1,_id:1}},{$group:{_id:'$driver',name:{$last:'$driverName'},completed:{$sum:1},fees:{$sum:'$fee'}}},
+      ],{session}).toArray();
+      return {shop,period,entries,stats:stats.map(({_id,...s})=>({...s,driver:String(_id)}))};
+    });
+    const {shop,period,entries,stats}=result;
+    return renderCourierPdf(shop.tradeName||shop.name,shop.timezone,period.start,period.end,entries,
+      stats.reduce((n,s)=>n+s.fees,0),undefined,stats);
+  }
   async receipt(actor:Actor,key:string){
     if(actor.role!==Role.RESTAURANT_ADMIN)throw new ForbiddenException();
     const restaurantId=objectId(actor.restaurantId);

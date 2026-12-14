@@ -38,6 +38,11 @@ export class CourierFinanceController{
   preview(@Req() req:{user:Actor},@Query() q:DriverPeriodDto){return this.finance.preview(req.user,q);}
   @Post('settle')
   settle(@Req() req:{user:Actor},@Body() q:SettlementDto){return this.finance.settle(req.user,q);}
+  @Get('report') @Header('Cache-Control','private, no-store')
+  async report(@Req() req:{user:Actor},@Query() q:PeriodDto){
+    return new StreamableFile(await this.finance.report(req.user,q),{
+      type:'application/pdf',disposition:'attachment; filename="repasses.pdf"'});
+  }
   @Get('batches/:id/report') @Header('Cache-Control','private, no-store')
   async receipt(@Req() req:{user:Actor},@Param('id') id:string){
     return new StreamableFile(await this.finance.receipt(req.user,id),{
