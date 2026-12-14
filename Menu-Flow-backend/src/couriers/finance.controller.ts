@@ -18,6 +18,7 @@ class DriverPeriodDto {
 }
 class DetailDto extends DriverPeriodDto {
   @IsOptional() @Type(()=>Number) @IsInt() @Min(1) @Max(100000) page?:number;
+  @IsOptional() @Type(()=>Number) @IsInt() @Min(1) @Max(100000) batchPage?:number;
   @IsOptional() @IsIn(['ALL','PAID','PENDING']) status?:'ALL'|'PAID'|'PENDING';
 }
 class SettlementDto extends DriverPeriodDto {

@@ -16,9 +16,9 @@ type Summary=Period&{groups:Group[];totals:Totals};
 type Batch=Period&{id:string;driver:string;name:string;amount:number;count:number;paidAt:string};
 type Preview=Period&{driver:string;name:string;amount:number;count:number;fingerprint:string};
 type Entry={id:string;number:string;type:string;amount:number;at:string;paidAt?:string;batchId?:string};
-type Detail={entries:Entry[];hasMore:boolean;batches:Batch[]};
+type Detail={entries:Entry[];hasMore:boolean;batches:Batch[];hasMoreBatches:boolean};
 const base='/couriers/finance';
-const query=(period:Period,driver?:string)=>new URLSearchParams({...period,...(driver?{driver}:{})}).toString();
+const query=(period:Period,driver?:string)=>{const q=new URLSearchParams({start:period.start,end:period.end});if(driver)q.set('driver',driver);return q.toString();};
 const shortDate=(v:string)=>v.split('-').reverse().join('/');
 const periodLabel=(p:Period)=>shortDate(p.start)+' a '+shortDate(p.end);
 async function downloadPdf(path:string,filename:string){
@@ -163,9 +163,9 @@ export function FinancePanel({initial,reportOnly=false}:{initial:Period;reportOn
 }
 function DetailDialog({group,period,close,download,busy}:{group:Group;period:Period;close:()=>void;download:(b:Batch)=>void;busy:boolean}){
   const {request}=useDashboard();
-  const [page,go]=useState(1),[status,filter]=useState<'ALL'|'PAID'|'PENDING'>('ALL');
+  const [page,go]=useState(1),[batchPage,goBatch]=useState(1),[status,filter]=useState<'ALL'|'PAID'|'PENDING'>('ALL');
   const [data,setData]=useState<Detail>(),[error,fail]=useState(''),[revision,refresh]=useState(0);
-  const q=query(period,group.driver)+'&page='+page+'&status='+status;
+  const q=query(period,group.driver)+'&page='+page+'&status='+status+'&batchPage='+batchPage;
   useEffect(()=>{
     const ctrl=new AbortController();setData(undefined);fail('');
     request<Detail>(base+'/detail?'+q,{signal:ctrl.signal,cache:'no-store'}).then(d=>{if(!ctrl.signal.aborted)setData(d);})
@@ -188,13 +188,14 @@ function DetailDialog({group,period,close,download,busy}:{group:Group;period:Per
         </div>)}</div>
         {!data.entries.length&&<EmptyState title="Sem lançamentos para este filtro"/>}
         {(page>1||data.hasMore)&&<div className="flex items-center gap-2 justify-end"><button className="mf-button" disabled={page===1} onClick={()=>go(page-1)}>Anterior</button> Pág. {page}<button className="mf-button" disabled={!data.hasMore} onClick={()=>go(page+1)}>Próxima</button></div>}
-        <h3 className="font-extrabold border-t border-border pt-4">Últimos pagamentos em lote</h3>
-        <p className="text-xs text-text-secondary">Até 20 registros recentes, independentemente do período acima.</p>
+        <h3 className="font-extrabold border-t border-border pt-4">Histórico de pagamentos em lote</h3>
+        <p className="text-xs text-text-secondary">Pagamentos registrados, independentemente do período acima.</p>
         {!data.batches.length&&<p className="text-text-secondary">Nenhum pagamento em lote registrado.</p>}
         <div className="divide-y divide-border">{data.batches.map(b=><div className="flex flex-wrap justify-between items-center gap-2 py-3" key={b.id}>
           <div><strong>{money(b.amount)} · {b.count} lançamentos</strong><p>{periodLabel(b)} · {when(b.paidAt)}</p><small>ID final {b.id.slice(-8)}</small></div>
           <button type="button" className="mf-button" disabled={busy} onClick={()=>download(b)}><Download size={15}/> PDF do repasse</button>
         </div>)}</div>
+        {(batchPage>1||data.hasMoreBatches)&&<div className="flex flex-wrap items-center gap-2 justify-end"><button className="mf-button" disabled={batchPage===1} onClick={()=>goBatch(batchPage-1)}>Anterior</button> Pág. {batchPage}<button className="mf-button" disabled={!data.hasMoreBatches} onClick={()=>goBatch(batchPage+1)}>Próxima</button></div>}
       </>}
     </div>
   </Dialog>;

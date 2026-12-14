@@ -87,18 +87,18 @@ export class CourierFinanceService implements OnModuleInit{
       {amount:0,paid:0,pending:0,count:0,pendingCount:0,completed:0,dailyCount:0,rideCount:0,fees:0});
     return {start:q.start,end:q.end,groups:rows,totals};
   }
-  async detail(actor:Actor,q:Period&{driver:string;page?:number;status?:'ALL'|'PAID'|'PENDING'}){
+  async detail(actor:Actor,q:Period&{driver:string;page?:number;batchPage?:number;status?:'ALL'|'PAID'|'PENDING'}){
     const {restaurantId,period,driver}=await this.scope(actor,q);
-    const page=q.page??1;
+    const page=q.page??1,batchPage=q.batchPage??1;
     const filter={restaurantId,driver,at:{$gte:period.start,$lte:period.end},
       ...(q.status==='PENDING'?{paidAt:null}:q.status==='PAID'?{paidAt:{$type:'date' as const}}:{})};
     const [entries,batches]=await Promise.all([
       this.entries.find(filter).sort({at:-1,_id:-1}).skip((page-1)*50).limit(51).toArray(),
-      this.batches.find({restaurantId,driver}).sort({paidAt:-1,_id:-1}).limit(20).toArray(),
+      this.batches.find({restaurantId,driver}).sort({paidAt:-1,_id:-1}).skip((batchPage-1)*20).limit(21).toArray(),
     ]);
     return {entries:entries.slice(0,50).map(e=>({id:String(e._id),number:e.number,type:e.type,amount:e.amount,at:e.at,
       paidAt:e.paidAt,batchId:e.paymentBatchId?String(e.paymentBatchId):undefined})),
-      hasMore:entries.length>50,batches:batches.map(publicBatch)};
+      hasMore:entries.length>50,batches:batches.slice(0,20).map(publicBatch),hasMoreBatches:batches.length>20};
   }
   private async pending(actor:Actor,q:Period&{driver:string},session?:ClientSession){
     const {restaurantId,period,driver}=await this.scope(actor,q,session);
