@@ -45,8 +45,10 @@ jobs:
           done
           exit 1
       - run: npm run typecheck
+      - run: npm run lint
       - run: npm run test --workspace @menu-flow/frontend
       - run: npm run test --workspace @menu-flow/backend
+      - run: node --test Menu-Flow-backend/test/*.offline.cjs scripts/ia360/harness.test.cjs
       - name: Build frontend and backend even if a test fails
         if: ${{ !cancelled() }}
         run: npm run build
