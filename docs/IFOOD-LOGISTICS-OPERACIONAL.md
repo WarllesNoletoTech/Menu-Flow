@@ -1,22 +1,21 @@
-# iFood Logistics no fluxo normal do Menu Flow
+# iFood Logistics no Menu Flow
 
-## Configuração
-- As credenciais permanecem independentes: IFOOD_PDV_ENABLED, IFOOD_CLIENT_ID/SECRET, IFOOD_EVENT_MODE existentes; IFOOD_LOGISTICS_ENABLED=true, IFOOD_LOGISTICS_CLIENT_ID/SECRET do aplicativo de teste. Sem novas variáveis.
-- Admin > Integrações contém abas iFood PDV, iFood Logistics e Widget iFood. O Merchant ID é um vínculo comum; PDV e Widget podem ser habilitados separadamente.
-- Habilite PDV para o merchant exclusivo de teste. Na aba iFood Logistics, selecione a loja e salve Aplicativo de teste. A configuração é permanente; não há sessão, data manual ou seleção prévia de motoboy.
-- O PDV continua recebendo e preparando pedidos. Autorize o mesmo merchant de teste nos aplicativos apropriados. Webhook Logistics: https://menuflow-4b754a422fe3.herokuapp.com/integrations/ifood/logistics/webhook (Client Secret Logistics). Não alterar webhook PDV. Diagnóstico Logistics usa OAuth e detalhes Logistics, não Merchant.
-- Geração de pedidos novos após ativação evita apropriação de pedidos antigos. Somente test/isTest oficial e recibo positivo de isolamento Rappidex permitem o fluxo de teste. Habilite entregadores próprios e disponibilidade do motoboy conforme operação normal.
-- Após homologação e troca coordenada de credenciais, o superadmin pode selecionar produção mediante confirmação e autorização de gestão da loja real. Não ativar produção com credenciais de teste.
+Consulte o [relatório de validação e implantação](pdv-logistics-360/README.md) antes de ativar o ambiente real. A autorização oficial das operações precisa ser confirmada para o aplicativo e o estabelecimento.
 
-## Operação
-- Aceitar, preparar e marcar pronto no PDV. A fila Entregadores normal disponibiliza a corrida local se for a responsabilidade confirmada; a Rappidex continua responsável por pedidos realmente vinculados, o iFood por deliveredBy=IFOOD, e retirada não gera corrida.
-- O lojista libera/atribui ou o motoboy aceita. A atribuição envia assignDriver. Botões do motoboy enviam goingToOrigin, arrivedAtOrigin, dispatch, arrivedAtDestination, verifyDeliveryCode. Não se repete atribuição oficial; etapa avança somente por evento verificado. HTTP 202 é recebido, não concluído. O código é fornecido pelo cliente, nunca gravado em banco.
-- O financeiro, relatórios de ganhos e notificações reais ignoram jobs de teste. Jobs reais exigem validação oficial e conclusão antes de lançar repasse. Pedido concluído fora da operação sem motoboy sai da fila sem repasse. Pedidos atribuídos com evidência insuficiente permanecem para conferência.
-- Comandos sem envio após interrupção podem ser recuperados pelo worker. Após reserva de envio, resposta ambígua permanece bloqueada até evidência oficial; não há replay cego. Erros 429 respeitam Retry-After.
-- O antigo fluxo só fica visível se houver sessão anterior ativa, para encerramento seguro. Iniciar novas sessões antigas é proibido. Não transferir pedidos antigos em andamento nem desabilitar o vínculo antes de concluir a operação.
+## Ativação da loja
 
-## Limitações
-- As APIs reais precisam confirmar nomes dos eventos, payloads de detalhes e resposta positiva de código. Sem fallback polling Logistics nesta mudança: configure o webhook. PDV continua sua modalidade existente.
-- Não modificar o Merchant nem forçar status de entrega. Se a API Logistics não receber eventos, a operação ficará aguardando confirmação. O diagnóstico registra o último evento e autorização de detalhes; não substitui homologação oficial.
-- A integração real entre PDV e aplicativo Logistics de teste depende das permissões dos aplicativos para o mesmo merchant. Ainda não foi testada em produção.
-- Validar builds de backend/frontend e testes integrados com MongoDB e API iFood antes do merge/deploy. O acesso direto a GitHub está indisponível por DNS neste ambiente.
+1. Em **Administração → Integrações → iFood Logistics**, escolha o estabelecimento e confira o Merchant ID. Reutilize o cadastro se já existir. Uma mudança de merchant exige conciliar e encerrar as operações anteriores.
+2. Confira o aplicativo correto e a assinatura do [webhook Logistics](https://menuflow-4b754a422fe3.herokuapp.com/integrations/ifood/logistics/webhook). Use o ambiente isolado somente com pedidos oficialmente identificados para teste. A escolha de produção requer aprovação e autorização da loja no iFood. A confirmação no formulário não concede escopos.
+3. Selecione a modalidade e configure a liberação da frota própria. Operação independente de iFood com frota própria exige [prova de exclusividade](pdv-logistics-360/README.md#exclusividade-independente) ou reserva válida por pedido. O vínculo com Rappidex é conferido por loja. Credenciais globais não escolhem a modalidade.
+4. Ative o PDV e a gestão comercial somente quando autorizados. O [webhook PDV](https://menuflow-4b754a422fe3.herokuapp.com/integrations/ifood/webhook) e o Widget têm configurações próprias. Não é necessário abrir uma sessão técnica para receber pedidos.
+5. Confira a origem do evento, a autorização de detalhes e a data de ativação com um novo pedido elegível. Um token válido, sozinho, não comprova a permissão para consultar o pedido.
+
+## Operação pelo PDV
+
+O lojista acompanha os pedidos elegíveis em **Pedidos**. Na ausência de gestão comercial, use o Gestor iFood para aceitar e preparar. A confirmação oficial atualiza o painel. O entregador só pode assumir depois de pronto e com responsabilidade comprovada. A liberação manual da frota própria também está no cartão do pedido.
+
+A entrega atribuída segue a sequência exibida no painel do entregador. Em caso de timeout após envio, aguarde a evidência oficial e confira a conciliação antes de qualquer nova tentativa. O código do cliente é informado no momento da validação. O sistema não registra esse código em banco.
+
+## Diagnóstico
+
+Na aba de Integrações, compare a última entrada, a última importação, as pendências e o vínculo de cada aplicativo. Quando a fila recebe eventos e o painel permanece vazio, confira a consulta de detalhes, ambiente, data de ativação, merchant e status. Se o cartão indicar responsabilidade pendente, confirme a exclusividade ou a entrega remota antes de liberar. Não tente resolver uma pendência trocando a modalidade de uma corrida em andamento.
