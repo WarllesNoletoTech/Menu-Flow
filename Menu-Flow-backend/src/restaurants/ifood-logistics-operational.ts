@@ -200,6 +200,11 @@ export class IfoodLogisticsOperational implements OnModuleInit,OnModuleDestroy{
           const store=await this.stores.findOne({_id:claimed.restaurantId,blocked:false,ifoodWidgetMerchantId:claimed.merchantId,
             ifoodLogisticsMerchantId:claimed.merchantId,ifoodLogisticsMode:{$in:['TEST','LIVE']},ifoodLogisticsSince:{$lte:claimed.at}})
             .select('+ifoodLogisticsMode +ifoodLogisticsSince').lean();
+          if(sharedIfoodApplication()&&store?.ifoodLogisticsMode==='LIVE'){
+            // Do not discard an old production event when switching credentials.
+            await this.journal.updateOne(match,{$set:{intakeDue:new Date(Date.now()+300000),intakeError:'Aguardando credenciais de produção independentes.'}});
+            return;
+          }
           if(store?.ifoodLogisticsSince&&(store.ifoodLogisticsMode==='TEST'||store.ifoodLogisticsMode==='LIVE')){
             const details=await this.client.details(claimed.orderId);
             if(details?.id?.toLowerCase()!==claimed.orderId||details?.merchant?.id?.toLowerCase()!==claimed.merchantId)

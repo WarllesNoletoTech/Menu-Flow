@@ -174,7 +174,7 @@ function destination(order:Details,allowTest=false):Destination|undefined {
   };
 }
 export function canManage(order: { test?: boolean }, store: Pick<Restaurant, 'ifoodWidgetMerchantId' | 'ifoodManagedMerchantId'>) {
-  return order.test === true || (!!store.ifoodWidgetMerchantId && store.ifoodManagedMerchantId === store.ifoodWidgetMerchantId);
+  return order.test === true || (!sharedIfoodApplication() && !!store.ifoodWidgetMerchantId && store.ifoodManagedMerchantId === store.ifoodWidgetMerchantId);
 }
 
 type Store = { _id: Types.ObjectId; ifoodWidgetMerchantId: string; ifoodPdvSince: Date };

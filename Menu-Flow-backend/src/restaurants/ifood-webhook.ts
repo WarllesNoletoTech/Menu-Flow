@@ -228,8 +228,8 @@ export class IfoodWebhookController {
   @Post('webhook')
   @HttpCode(202)
   @SkipThrottle()
-  async receive(@Req() req: { rawBody?: Buffer; body: unknown }, @Headers('x-ifood-signature') signature?: string,
-    @Res({passthrough:true}) response?:{status:(code:number)=>unknown}) {
+  async receive(@Req() req: { rawBody?: Buffer; body: unknown }, @Headers('x-ifood-signature') signature: string|undefined,
+    @Res() response:{status:(code:number)=>{end:()=>unknown;json:(value:unknown)=>unknown}}) {
     if (!pdvConfigured() || eventMode() !== 'webhook') throw new ServiceUnavailableException();
     if (!req.rawBody || !signature || !/^[a-f0-9]{64}$/i.test(signature)) throw new UnauthorizedException();
     // If a dedicated signing key is set, never also accept the OAuth secret.
@@ -237,13 +237,12 @@ export class IfoodWebhookController {
     const mac = createHmac('sha256', signingKey).update(req.rawBody).digest();
     if (!timingSafeEqual(mac, Buffer.from(signature, 'hex'))) throw new UnauthorizedException();
     try {
-      if(sharedIfoodApplication()){
-        // Logistics homologation expects 200; keep the existing standalone
-        // PDV response contract when applications are separated.
-        response?.status(200);
-        return await consumeEnvelope(req.body,event=>this.webhook.acceptShared(event));
-      }
-      return await consumeEnvelope(req.body,event=>this.webhook.accept(event));
+      const shared=sharedIfoodApplication();
+      const result=await consumeEnvelope(req.body,event=>shared?this.webhook.acceptShared(event):this.webhook.accept(event));
+      // Set the actual transport status after durable writes. Standalone
+      // PDV retains its established 202 contract; shared Logistics uses 200.
+      const reply=response.status(shared?200:202);
+      return result===undefined?reply.end():reply.json(result);
     } catch (error) {
       if (error instanceof BadRequestException) throw error;
       throw new ServiceUnavailableException();
