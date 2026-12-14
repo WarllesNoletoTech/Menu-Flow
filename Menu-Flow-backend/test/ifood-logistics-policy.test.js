@@ -20,7 +20,7 @@ test('pending logistics and tests require a positive isolation receipt when tran
   assert.deepEqual(allowedActions({...ready,test:true}),['requestCancellation']);
   assert.deepEqual(allowedActions({...ready,test:true,rappidexStatus:'DESVINCULADO'}),['dispatch','requestCancellation']);
   assert.deepEqual(allowedActions(ready),['dispatch','requestCancellation']);
-  const merchantId='aa5ee6d5-a254-40dc-8aba-e02ec87d1ae1';
+  const merchantId='bb38eb6e-0a63-4b44-98b5-5ae5c92eece7';
   process.env.IFOOD_HOMOLOGATION_MERCHANT_IDS=merchantId;
   assert.equal(isHomologationOrder({merchantId,test:false}),true);
   assert.deepEqual(allowedActions({...ready,merchantId}),['requestCancellation']);

@@ -73,6 +73,7 @@ export class IfoodRappidexSync implements OnModuleInit, OnModuleDestroy {
       const due = await this.orders.find({ ...ownDelivery, $or: [
         {rappidexSyncAfter: { $lte: new Date() }},
         {rappidexSyncAfter:null,rappidexStatus:{$in:[...deliveryStages].filter(s=>!finished(s))}},
+        {rappidexSyncAfter:null,rappidexStatus:null,rappidexDeliveryId:{$type:'string'}},
         {rappidexSyncAfter:null,rappidexStatus:null,
           status:{$in:[statuses.CONFIRMED,statuses.PREPARATION_STARTED,statuses.READY_TO_PICKUP,statuses.DISPATCHED]},
           $or:[{test:true},{merchantId:{$in:homologationMerchants()}}]},
@@ -100,8 +101,16 @@ export class IfoodRappidexSync implements OnModuleInit, OnModuleDestroy {
     const store = await this.store(restaurantId, merchantId);
     const test = isHomologationOrder(order);
     const knownDelivery = !!deliveryId || !!order.rappidexStatus;
-    if ((expired && !knownDelivery && !test) || finished(order.rappidexStatus) || !store?.ifoodPdvSince || order.placedAt < store.ifoodPdvSince) {
+    if ((expired && !knownDelivery && !test) || finished(order.rappidexStatus)) {
       await this.orders.updateOne(key, { $unset: { rappidexSyncAfter: 1 } }, { timestamps: false });
+      return;
+    }
+    if (!store?.ifoodPdvSince || order.placedAt < store.ifoodPdvSince) {
+      // Park an inaccessible historical link instead of selecting it again
+      // every three seconds and starving currently active stores.
+      await this.orders.updateOne(key, knownDelivery || test
+        ? { $set: { rappidexSyncAfter: new Date(Date.now()+60*60_000) } }
+        : { $unset: { rappidexSyncAfter:1 } }, { timestamps:false });
       return;
     }
     const ready = !test && order.acceptedInMenuFlow && order.readyInMenuFlow && canManage(order, store) &&
