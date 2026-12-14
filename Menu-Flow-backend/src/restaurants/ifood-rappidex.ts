@@ -131,7 +131,7 @@ export class IfoodRappidexSync implements OnModuleInit, OnModuleDestroy {
       if (result?.found === false) {
         // Only a positive receipt for the exact test order may authorize
         // direct dispatch when no Logistics record has ever been observed.
-        if (test && !knownDelivery && result.isolated === true &&
+        if (test && !knownDelivery && result.isolated === true && result.linked===false &&
             result.orderId === orderId && result.merchantId === merchantId) {
           const saved = await this.orders.updateOne(key, {
             $set: {rappidexStatus:DETACHED,rappidexTestIsolated:true,courierDue:new Date()}, $unset:{rappidexSyncAfter:1},

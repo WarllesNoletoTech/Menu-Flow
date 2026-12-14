@@ -551,6 +551,20 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
           !ext.readyInMenuFlow)
       )
         return;
+      if(ext?.logisticsChannel&&!job){
+        const events=await this.logistics.events(ext,session);
+        const terminal=officialTerminal(events);
+        if(terminal==='CONFLICT'||events.some(e=>Object.values(confirmations).includes(e.code))){
+          await this.external.updateOne(filter,{$set:{logisticsError:'Pedido com movimentação externa. Confira o iFood antes de atribuir.'}},options);
+          return;
+        }
+        if(terminal){
+          const event=events.find(e=>e.code===terminal);
+          await this.external.updateOne(filter,{$set:{status:statuses[terminal],
+            ...(event&&event.at>=ext.eventAt&&{eventAt:event.at,eventId:event.id})}},options);
+          return;
+        }
+      }
       if(ext?.logisticsChannel&&!this.operationalBinding(ext,shop)){
         await this.external.updateOne(filter,{$set:{logisticsError:'Logistics indisponível para o vínculo deste pedido'}},options);
         return;
@@ -844,7 +858,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
     }
     let changed=false;
     if(!state.codeRequested&&events.some(e=>e.code==='DELIVERY_DROP_CODE_REQUESTED')){state.codeRequested=true;changed=true;}
-    const receipt=confirmed(state.pending,events);
+    const receipt=state.pending?.sentAt?confirmed(state.pending,events):undefined;
     if(receipt){
       state.step++;delete state.pending;delete state.retryAt;delete job.error;
       job.stage=stageAfter(state.step);changed=true;
@@ -856,7 +870,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
       await this.external.updateOne(filter,{$set:{status:statuses.DISPATCHED,courierStage:job.stage}},{session});
     if(sourceTerminal==='CONCLUDED'){
       const concluded=events.find(e=>e.code==='CONCLUDED');
-      await this.external.updateOne(filter,{$set:{status:statuses.CONCLUDED,...(concluded&&{eventAt:concluded.at,eventId:concluded.id})}},{session});
+      await this.external.updateOne(filter,{$set:{status:statuses.CONCLUDED,...(concluded&&concluded.at>=ext.eventAt&&{eventAt:concluded.at,eventId:concluded.id})}},{session});
       if(canFinishOfficially(state,!!ext.destination?.requiresExternalCode)&&job.driver){
         await this.finish(job,await this.shop(job.restaurantId,session),'ifood',session);return;
       }
@@ -887,6 +901,8 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
       if(!current||!this.validExternal(current,store)||!this.operationalBinding(current,store)||
         current.logisticsChannel!==job.logistics.mode||[statuses.CANCELLED,statuses.CONCLUDED].includes(current.status))
         throw new ConflictException('Vínculo ou pedido alterado.');
+      const evidence=await this.logistics.events(current);
+      if(officialTerminal(evidence)||evidence.some(e=>e.code===confirmations[action]))throw new ConflictException('O iFood já registrou movimentação ou encerramento. Confira os eventos.');
       const details=await this.logisticsApi.details(current.orderId);
       if(!exactDetails(details,{...current,mode:job.logistics.mode}))throw new ConflictException('Detalhes oficiais incompatíveis com este pedido.');
       if(action==='dispatch'&&details.orderTiming==='SCHEDULED'){
@@ -998,6 +1014,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
       for (const { _id } of rows) {
         try {
           await this.reconcile(_id, external);
+          if(external){const row=await this.external.findById(_id).select('restaurantId logisticsChannel').lean();if(row?.logisticsChannel)this.gateway.notifyIfoodChange(String(row.restaurantId));}
         } catch {
           this.log.warn('Reconciliação adiada para ' + _id);
           const delay = { $set: { courierDue: new Date(Date.now() + 30000) } };

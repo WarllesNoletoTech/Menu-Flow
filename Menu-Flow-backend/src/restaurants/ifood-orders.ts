@@ -480,7 +480,7 @@ export class IfoodOrders implements OnModuleInit, OnModuleDestroy {
     const binding=current?null:await this.stores.findOne({...store,blocked:false})
       .select('+ifoodWidgetMerchantId +ifoodLogisticsMode +ifoodLogisticsMerchantId +ifoodLogisticsSince').lean();
     const officialTest=order.test===true||order.isTest===true;
-    const logisticsChannel=current?.logisticsChannel??(binding?channelFor(binding,{...key,test:officialTest,orderType:order.orderType,deliveredBy:order.delivery?.deliveredBy,placedAt},isHomologationOrder({test:officialTest,merchantId:key.merchantId})):undefined);
+    const logisticsChannel=current?.logisticsChannel??(binding&&['PLACED','CONFIRMED','PREPARATION_STARTED','READY_TO_PICKUP'].includes(event.fullCode)?channelFor(binding,{...key,test:officialTest,orderType:order.orderType,deliveredBy:order.delivery?.deliveredBy,placedAt},isHomologationOrder({test:officialTest,merchantId:key.merchantId})):undefined);
     const values = {
       ...(logisticsChannel&&{logisticsChannel}),
       ownIntake,eventId: event.id, eventAt, status: statuses[event.fullCode], placedAt, test: order.test === true||order.isTest===true,

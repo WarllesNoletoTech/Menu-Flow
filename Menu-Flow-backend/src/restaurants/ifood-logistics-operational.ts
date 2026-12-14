@@ -102,7 +102,7 @@ export class IfoodLogisticsOperational implements OnModuleInit{
         {$set:{courierDue:new Date()}},{session,timestamps:false});
     });
   }
-  async events(order:Pick<IfoodOrder,'restaurantId'|'merchantId'|'orderId'|'placedAt'>,session:ClientSession){
+  async events(order:Pick<IfoodOrder,'restaurantId'|'merchantId'|'orderId'|'placedAt'>,session?:ClientSession){
     return this.journal.find({restaurantId:order.restaurantId,merchantId:order.merchantId,orderId:order.orderId,at:{$gte:order.placedAt}},
       {session}).sort({at:1}).limit(200).toArray();
   }
