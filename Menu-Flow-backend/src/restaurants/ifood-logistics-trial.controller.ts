@@ -38,7 +38,9 @@ export class IfoodLogisticsWebhookController {
 @CourierAccess()
 @Roles(Role.RESTAURANT_ADMIN,Role.EMPLOYEE)
 export class IfoodLogisticsTrialController {
-  constructor(private trial:IfoodLogisticsTrial){}
+  constructor(private trial:IfoodLogisticsTrial,private operational:IfoodLogisticsOperational){}
+  @Get('operational') @Roles(Role.RESTAURANT_ADMIN) @Header('Cache-Control','private, no-store')
+  operationalStatus(@Req() r:{user:Actor}){return this.operational.storeStatus(r.user.restaurantId);}
   @Get() @Header('Cache-Control','private, no-store')
   list(@Req() r:{user:Actor}){return this.trial.list(r.user);}
   @Get('diagnostic') @Roles(Role.RESTAURANT_ADMIN) @Header('Cache-Control','private, no-store')

@@ -23,7 +23,7 @@ import { IfoodOrder, IfoodOrders, canManage, pdvConfigured } from '../restaurant
 import { statuses } from '../restaurants/ifood-actions';
 import { IfoodLogisticsOperational } from '../restaurants/ifood-logistics-operational';
 import { IfoodLogisticsClient,LogisticsHttpError } from '../restaurants/ifood-logistics-client';
-import { confirmed,confirmations,logisticsConfigured,verifiedCode,LogisticsAction } from '../restaurants/ifood-logistics-trial-policy';
+import { confirmed,confirmations,logisticsConfigured,verifiedCode } from '../restaurants/ifood-logistics-trial-policy';
 import { channelFor,nextOperation,stageAfter,canFinishOfficially,exactDetails,officialTerminal } from '../restaurants/ifood-logistics-operational-policy';
 import { DETACHED, hasRappidexTransport, isHomologationOrder } from '../restaurants/ifood-logistics-policy';
 import { NotificationsService } from '../notifications/notifications.service';
@@ -84,6 +84,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
       this.jobs.createIndex({ restaurantId: 1, stage: 1, closed: -1 }),
       this.jobs.createIndex({ restaurantId: 1, driver: 1, stage: 1 }),
       this.jobs.createIndex({ delayAt: 1 }, { sparse: true }),
+      this.jobs.createIndex({'logistics.pending.at':1},{sparse:true}),
       this.entries.createIndex({ key: 1 }, { unique: true }),
       this.entries.createIndex({ restaurantId: 1, at: -1 }),
       this.entries.createIndex({ restaurantId: 1, driver: 1, at: -1 }),
@@ -392,7 +393,9 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
       if (job && ['DONE', 'CANCELLED'].includes(job.stage)) return;
       if(ext&&job?.logistics){
         await this.reconcileLogistics(job,ext,session);
-        return;
+        // Waiting jobs still follow normal release preferences. A terminal or
+        // assigned job is exclusively owned by the Logistics state machine.
+        if(!['WAITING','FREE'].includes(job.stage)||ext.status!==statuses.READY_TO_PICKUP)return;
       }
       if (local?.fulfillment && local.fulfillment !== 'DELIVERY') return;
       if (
@@ -576,7 +579,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
         source: local ? (local.checkoutSource ?? 'POS') : 'IFOOD',
         neighborhood: local?.address?.neighborhood || ext?.destination?.neighborhood || '',
         fee: ext?.logisticsChannel==='TEST'?0:src.deliveryFeeCents ?? 0,
-        ...(ext?.logisticsChannel&&{logistics:{mode:ext.logisticsChannel,step:0},test:ext.logisticsChannel==='TEST'}),
+        ...(ext?.logisticsChannel&&{logistics:job?.logistics??{mode:ext.logisticsChannel,step:0},test:ext.logisticsChannel==='TEST'}),
         ready: local?.readyAt ?? ext?.eventAt ?? now,
         code: !!local && cfg.requireCode,
       };
@@ -876,6 +879,8 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
     if(!job?.logistics?.pending)return;
     const action=job.logistics.pending.action;
     let sent=false;
+    if(job.logistics.pending.sentAt)return;
+    const unsent={...filter,'logistics.pending.sentAt':{$exists:false}};
     try{
       const store=await this.shop(ext.restaurantId);
       const current=await this.external.findOne({_id:ext._id,restaurantId:ext.restaurantId}).select('+destination').lean();
@@ -899,7 +904,11 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
         if(vehicle&&!['moto','motocicleta','motorcycle','motorbike','motoboy'].includes(vehicle))throw new ConflictException('Configure o veículo do entregador como moto.');
         payload={workerName:driver.name,workerPhone:phone,workerVehicleType:'MOTORCYCLE'};
       }else if(action==='verifyDeliveryCode')payload={code};
-      if(!await this.jobs.findOne({...filter,closed:{$exists:false}}))return;
+      if(!await this.external.exists({_id:ext._id,restaurantId:ext.restaurantId,merchantId:ext.merchantId,
+        logisticsChannel:job.logistics.mode,status:{$nin:[statuses.CANCELLED,statuses.CONCLUDED]}}))throw new ConflictException('Pedido encerrado ou alterado.');
+      const claim=await this.jobs.updateOne({...unsent,closed:{$exists:false}},
+        {$set:{'logistics.pending.sentAt':new Date()},$inc:{version:1}});
+      if(!claim.modifiedCount)return;
       sent=true;
       const result=await this.logisticsApi.action(current.orderId,action,payload);
       // 202 is only acceptance, never evidence of completed movement.
@@ -915,7 +924,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
       const delay=status===429&&e instanceof LogisticsHttpError?e.retryMs:status===422?30000:5000;
       const msg=rejected?(status?'iFood Logistics recusou a operação (HTTP '+status+').':e instanceof ConflictException?e.message:'Não foi possível consultar os detalhes Logistics.'):
         'Operação sem confirmação oficial. Aguarde o evento; não reenvie.';
-      if(rejected)await this.jobs.updateOne(filter,{$set:{error:msg,'logistics.retryAt':new Date(Date.now()+delay)},
+      if(rejected)await this.jobs.updateOne(sent?filter:unsent,{$set:{error:msg,'logistics.retryAt':new Date(Date.now()+delay)},
         $unset:{'logistics.pending':1},$inc:{version:1}});
       else await this.jobs.updateOne(filter,{$set:{error:msg},$inc:{version:1}});
       throw new ConflictException(msg);
@@ -999,6 +1008,21 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
     };
     await Promise.all([batch(false), batch(true)]);
   }
+  private async drainLogisticsCommands(){
+    if(!logisticsConfigured())return;
+    const cutoff=new Date(Date.now()-30000);
+    // Never store the customer's code. A pre-send crash can be retried by
+    // entering it again, but a sent/ambiguous request remains reserved.
+    await this.jobs.updateMany({'logistics.pending.action':'verifyDeliveryCode','logistics.pending.sentAt':{$exists:false},
+      'logistics.pending.at':{$lte:cutoff},closed:{$exists:false}},
+      {$unset:{'logistics.pending':1},$set:{error:'Informe novamente o código do cliente.'},$inc:{version:1}});
+    const rows=await this.jobs.find({'logistics.pending.action':{$in:['assignDriver','goingToOrigin','arrivedAtOrigin','dispatch','arrivedAtDestination']},
+      'logistics.pending.sentAt':{$exists:false},'logistics.pending.at':{$lte:cutoff},closed:{$exists:false}}).limit(12).toArray();
+    for(let i=0;i<rows.length;i+=4)await Promise.all(rows.slice(i,i+4).map(async job=>{
+      const ext=await this.external.findOne({_id:job._id,restaurantId:job.restaurantId}).lean();
+      if(ext&&job.logistics?.pending)await this.sendLogistics(ext,job.logistics.pending.nonce).catch(()=>undefined);
+    }));
+  }
   async tick() {
     if (this.busy) return;
     this.busy = true;
@@ -1015,6 +1039,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
       for(const s of preferences)if(s.courierPreferencesDue)try{await this.rearmPreferences(s._id,s.courierPreferencesDue);}
         catch{this.log.warn('Reconciliação de preferências pendente.');}
       await this.drain();
+      await this.drainLogisticsCommands();
       const late = { delayAt: { $lte: new Date() } };
       for (const row of await this.jobs.find(late).limit(30).toArray()) {
         await this.db.transaction(async (session) => {

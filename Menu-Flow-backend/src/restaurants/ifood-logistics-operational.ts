@@ -55,6 +55,13 @@ export class IfoodLogisticsOperational implements OnModuleInit{
       return {ok:true};
     });
   }
+  async storeStatus(id:string){
+    const store=await this.stores.findOne({_id:id,blocked:false}).select('+ifoodWidgetMerchantId +ifoodLogisticsMerchantId +ifoodLogisticsMode').lean();
+    if(!store)throw new NotFoundException('Loja indisponível.');
+    const mode=store.ifoodLogisticsMerchantId===store.ifoodWidgetMerchantId?store.ifoodLogisticsMode??'OFF':'OFF';
+    const last=mode!=='OFF'?await this.journal.find({restaurantId:store._id,merchantId:store.ifoodWidgetMerchantId}).sort({at:-1}).limit(1).next():null;
+    return {configured:logisticsConfigured(),mode,lastEvent:last?.code,lastEventAt:last?.at};
+  }
   async diagnostic(id:string){
     const store=await this.stores.findOne({_id:id,blocked:false}).select('+ifoodWidgetMerchantId +ifoodLogisticsMerchantId +ifoodLogisticsMode').lean();
     if(!store||store.ifoodLogisticsMode==='OFF'||!store.ifoodLogisticsMode||store.ifoodLogisticsMerchantId!==store.ifoodWidgetMerchantId)
