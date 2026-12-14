@@ -1,0 +1,6 @@
+# Diagnóstico da seleção de motoboys e acesso por plano
+- A lista, abertura da sessão e execução Logistics passam a usar projeção inclusiva explícita de courier/courierJobs (campos select:false), active e telefone. A mesma regra valida cadastro, nome, telefone/WhatsApp, disponibilidade e status. Filtro por loja, função e não excluído permanece. Funcionários inelegíveis ficam visíveis e desabilitados, com motivo; erro de consulta não é lista vazia. Nenhuma senha, Pix ou telefone retorna no seletor.
+- O print de funcionário aparenta cumprir os requisitos. A causa exata da ausência no banco de produção não foi confirmada; a projeção e a filtragem silenciosa foram revisadas para eliminar esse ponto de falha e tornar diagnóstico verificável.
+- Planos são registros distintos; nome não é identificador. O painel destaca padrão, planos efetivamente usados, quantidade de lojas e sufixo do ID. Outros ativos sem uso ficam agrupados; nenhum plano, fatura, preço ou associação é excluído/alterado. Contagem usa a mesma seleção efetiva de plano da logística.
+- Não altera credenciais, Merchant, regras de integração ou permissões. Nenhuma variável nova.
+- Testes unitários do helper adicionados. Testes completos com MongoDB e build necessários antes de publicar. Ambiente local sem DNS para npm/GitHub.
