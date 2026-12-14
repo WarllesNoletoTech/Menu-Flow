@@ -29,9 +29,12 @@ export class IfoodLogisticsTrial implements OnModuleInit {
     await this.trials.createIndex({restaurantId:1,since:1});
     // Do not expire a pending/active trial while awaiting official confirmation.
     const indexes=await this.trials.indexes();
-    const ttl=indexes.find(i=>i.expireAfterSeconds!==undefined&&i.key?.expiresAt===1);
-    if(ttl?.name)await this.trials.dropIndex(ttl.name);
-    await this.trials.createIndex({expiresAt:1},{expireAfterSeconds:0,partialFilterExpression:{terminal:{$in:['CONCLUDED','CANCELLED']}}});
+    const ttl=indexes.find(i=>i.expireAfterSeconds!==undefined&&i.key?.expiresAt===1&&!i.partialFilterExpression);
+    if(ttl?.name){
+      try{await this.trials.dropIndex(ttl.name);}
+      catch(e){if((e as {code?:number}).code!==27)throw e;}
+    }
+    await this.trials.createIndex({expiresAt:1},{expireAfterSeconds:0,partialFilterExpression:{terminal:{$exists:true}}});
   }
   private async binding(scope:Scope,restaurantId?:string,session?:ClientSession){
     if(restaurantId&&restaurantId!==String(scope.restaurantId))return null;
@@ -158,6 +161,8 @@ export class IfoodLogisticsTrial implements OnModuleInit {
     if(input.action!=='assignDriver'&&(a.admin||t.driverId!==actor.sub))throw new ForbiddenException('Use o painel do motoboy de teste.');
     if(input.action==='verifyDeliveryCode'&&!/^\d{1,10}$/.test(input.code||''))throw new BadRequestException('Informe o código oficial recebido do cliente.');
     const o=await this.detailsChecked(a.scope,t.orderId);
+    if(t.step<4&&['DISPATCHED','DSP'].includes(String(o.orderStatus??o.status??'').toUpperCase()))
+      throw new ConflictException('Pedido já despachado. Confira a responsabilidade logística no iFood.');
     if(input.action==='dispatch'&&o.orderTiming==='SCHEDULED'){
       const start=new Date(o.schedule?.deliveryDateTimeStart);
       if(!Number.isFinite(start.getTime())||start>new Date())throw new ConflictException('Aguarde a janela agendada.');
@@ -168,9 +173,9 @@ export class IfoodLogisticsTrial implements OnModuleInit {
        _id:{$in:await this.db.db!.collection('ifoodorders').distinct('_id',{restaurantId:a.restaurantId,merchantId:t.merchantId,orderId:t.orderId})},
        stage:{$nin:['CANCELLED','TRANSFERRED','DONE']}}))throw new ConflictException('Entrega existente: confira a responsabilidade.');
     const driver=await this.users.findOne({_id:a.scope.driverId,restaurantId:a.restaurantId,role:Role.EMPLOYEE,
-      employeePosition:'COURIER',active:true,deletedAt:null}).select('name phone +courier').lean();
+      employeePosition:'COURIER',active:true,deletedAt:null}).select('name phone +courier +courierJobs').lean();
     const phone=String(driver?.courier?.whatsapp||driver?.phone||'').replace(/\D/g,'');
-    if(!driver||!driver.name?.trim()||!/^\d{10,13}$/.test(phone))throw new ConflictException('Cadastre nome e telefone válidos no motoboy de teste.');
+    if(!driver||driver.courierJobs?.length||!driver.name?.trim()||!/^\d{10,13}$/.test(phone))throw new ConflictException('Cadastre nome e telefone válidos no motoboy de teste.');
     if(!await this.binding(a.scope,actor.restaurantId))throw new ForbiddenException();
     const nonce=randomUUID(),pending={nonce,action:input.action,at:new Date()};
     const cas={...filter,revision:t.revision,step:t.step,pending:{$exists:false},terminal:{$exists:false}};

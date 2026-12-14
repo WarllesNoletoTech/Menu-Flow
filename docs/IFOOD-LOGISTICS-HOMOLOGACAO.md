@@ -2,15 +2,17 @@
 Base: 2ba75b53aa6b8ba085348d0d8cd0af524ef20c86. Não substitui o PDV homologado. Esta fase implementa um fluxo separado para pedidos oficiais de teste, NÃO habilita Logistics para corridas comerciais. Produção permanece no fluxo anterior até integração com courier_jobs, repasses, reserva bilateral e testes reais.
 
 ## Configuração (após revisão, builds e testes)
-- IFOOD_LOGISTICS_ENABLED=true, IFOOD_LOGISTICS_CLIENT_ID e IFOOD_LOGISTICS_CLIENT_SECRET: novo app Logistics.
-- IFOOD_LOGISTICS_TEST_MERCHANT_ID: merchant exclusivamente de teste; incluir em IFOOD_HOMOLOGATION_MERCHANT_IDS no Menu Flow e Rappidex.
-- IFOOD_LOGISTICS_TEST_DRIVER_ID: ObjectId de funcionário COURIER ativo da loja, nome e telefone válidos.
-- IFOOD_LOGISTICS_TEST_SINCE: timestamp ISO em UTC do início da sessão (não reutilizar pedidos antigos).
-- RAPPIDEX_API_URL e RAPPIDEX_INTEGRATION_SECRET existentes; isolamento depende de resposta positiva e exata da integração.
-- Loja de teste: vínculo PDV ativo anterior à sessão, modo OWN. Não cadastrar merchant real nessas variáveis.
-- URL do novo webhook: https://menuflow-4b754a422fe3.herokuapp.com/integrations/ifood/logistics/webhook (confirmar prefixo de API do ambiente). Assinatura HMAC SHA256 com Client Secret Logistics, HTTP 202 após persistência conforme documentação de eventos.
-- Não modificar IFOOD_CLIENT_ID/SECRET, webhook ou app PDV. O despacho PDV é bloqueado somente para merchant exclusivo de teste Logistics durante a sessão.
-- Não desligar a flag ou alterar a sessão enquanto houver pedidos Logistics ativos/ambíguos. Nenhum efeito em corrida real, repasse, WhatsApp ou OneSignal.
+- Somente três novas variáveis: IFOOD_LOGISTICS_ENABLED=true, IFOOD_LOGISTICS_CLIENT_ID e IFOOD_LOGISTICS_CLIENT_SECRET do aplicativo Logistics de teste.
+- RAPPIDEX_API_URL e RAPPIDEX_INTEGRATION_SECRET existentes continuam necessários para a integração; não são novas configurações.
+- Admin geral > Integrações > iFood > iFood Logistics · Configuração da homologação.
+- Selecione uma loja exclusivamente de teste, com merchant vinculado ao PDV e modalidade OWN, e um funcionário COURIER ativo da mesma loja, com perfil/telefone válidos e sem corrida em andamento.
+- Confirme o uso exclusivo para teste e inicie a sessão. O servidor registra a data UTC automaticamente. Uma única sessão fica ativa por aplicação; o estado é persistido no MongoDB e compartilhado por todos os dynos.
+- Não é preciso cadastrar IFOOD_LOGISTICS_TEST_MERCHANT_ID, IFOOD_LOGISTICS_TEST_DRIVER_ID ou IFOOD_LOGISTICS_TEST_SINCE. A seleção não cria allowlist global: a flag oficial test/isTest continua obrigatória e o Rappidex precisa retornar recibo positivo de isolamento. A allowlist existente dos testes PDV pode permanecer como antes.
+- URL do webhook: https://menuflow-4b754a422fe3.herokuapp.com/integrations/ifood/logistics/webhook. Assinatura HMAC SHA256 com Client Secret Logistics, HTTP 202 após persistência.
+- Não modificar IFOOD_CLIENT_ID/SECRET ou webhook do PDV. Pedidos próprios criados no merchant exclusivo durante a sessão têm despacho reservado ao Logistics, inclusive após encerramento, para impedir despacho duplo. Pedidos anteriores e outras lojas não entram nessa reserva.
+- Encerrar a sessão pelo mesmo painel. Sessões com operação iniciada ou pendente sem evento terminal não podem ser encerradas; não há finalização automática. Histórico de sessão persistido, sem TTL. Não desative o recurso nem troque credenciais com operações pendentes.
+- Migração: se o fluxo anterior por variáveis já tiver sido usado, conclua/cancele os pedidos e desative a sessão anterior antes de publicar esta versão. Não há migração automática de sessões antigas; a criação de nova sessão fica bloqueada enquanto houver operações antigas sem estado terminal. Depois remova as três antigas variáveis TEST_ se cadastradas.
+- Não há corridas reais, repasses ou notificações no workspace de homologação.
 
 ## Evidências
 1. Integrações > iFood Logistics: testar OAuth e acesso Merchant; autorização de cada operação é comprovada no teste real, não pelo token.
