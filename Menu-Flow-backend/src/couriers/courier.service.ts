@@ -254,7 +254,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
     const due=new Date();
     const preferences={
       autoRelease:data.autoRelease,requireCode:data.requireCode,delayMinutes:data.delayMinutes,
-      courierConfigUpdatedBy:actor.sub,courierConfigUpdatedAt:due,
+      courierConfigUpdatedBy:actor.sub,courierConfigUpdatedAt:due,courierConfigRevision:data.revision+1,
     };
     if(automaticRouting()){
       // Rappidex remains the sole authority for its binding. The platform
@@ -262,7 +262,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
       // switch that could silently take over a remotely reserved order.
       await this.shop(rid);
       const saved=await this.shops.updateOne(match,{$set:{...preferences,courierPreferencesDue:due},
-        $inc:{courierConfigRevision:1,logisticsRevision:1}},{runValidators:true});
+        $inc:{logisticsRevision:1}},{runValidators:true});
       if(!saved.matchedCount)throw new ConflictException('Configuração alterada. Atualize os dados antes de salvar.');
       try{await this.rearmPreferences(rid,due);}
       catch{this.log.warn('Preferências salvas; reconciliação da fila pendente.');}
@@ -277,10 +277,11 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
       if(data.mode==='RAPPIDEX'&&!hasRappidexTransport()&&cfg.mode!=='RAPPIDEX')
         throw new ConflictException('Configure a integração Rappidex antes de ativar.');
       const saved=await this.shops.updateOne(match,{$set:{...preferences,logisticsMode:data.mode,courierPreferencesDue:due},
-        $inc:{courierConfigRevision:1,logisticsRevision:1}},{session,runValidators:true});
+        $inc:{logisticsRevision:1}},{session,runValidators:true});
       if(!saved.matchedCount)throw new ConflictException('Configuração alterada. Atualize os dados antes de salvar.');
-      const existing=await this.settings.collection.findOne({restaurantId:{$in:[rid,String(rid)]}},
-        {session,projection:{_id:1}});
+      const opts={session,projection:{_id:1}};
+      const existing=await this.settings.collection.findOne({restaurantId:rid},opts) ??
+        await this.settings.collection.findOne({restaurantId:String(rid)},opts);
       // Existing legacy document can hold a string ID. Use the native
       // collection for that migration to avoid Mongoose casting filters.
       if(existing)await this.settings.collection.updateOne({_id:existing._id},

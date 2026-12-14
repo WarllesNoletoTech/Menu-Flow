@@ -114,7 +114,7 @@ export default function Page() {
                       {s.name} · {s.plan}
                     </strong>{' '}
                     <StatusBadge tone={s.enabled ? 'success' : 'neutral'}>
-                      {s.enabled ? 'Habilitado' : 'Desabilitado'}
+                      {s.enabled ? 'Motoboys próprios habilitados' : 'Motoboys próprios desabilitados'}
                     </StatusBadge>
                     <p>
                       {modes[effectiveMode(s)]} · {s.drivers} entregadores · {s.stats?.active || 0} em andamento ·{' '}

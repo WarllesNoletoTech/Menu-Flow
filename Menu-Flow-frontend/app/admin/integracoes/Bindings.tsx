@@ -78,7 +78,7 @@ export function Bindings({ stores, resource, rappidex, config }: {
         <tbody className="block divide-y divide-border xl:table-row-group">
           {rows.map(store => {
             const remote=logistics.get(store.restaurantId);
-            const local=remote?.ifoodMerchantId===store.merchantId?remote.ifoodRappidexState:undefined;
+            const local=remote&&remote.ifoodMerchantId===store.merchantId?remote.ifoodRappidexState:undefined;
             const linked = Boolean(store.merchantId);
             return <tr key={store.restaurantId} className="grid gap-3 py-4 sm:grid-cols-2 xl:table-row">
               <td className="xl:p-3">
