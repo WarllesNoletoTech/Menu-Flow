@@ -243,13 +243,12 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
       // Preferences do not modify the integration, its owner or legacy settings.
       // Keep this write independent of queue reconciliation; a failed external
       // sync must not turn a successful preferences update into HTTP 500.
-      await this.shops.updateOne({_id:rid,blocked:false},{$set:{autoRelease:data.autoRelease,
-        requireCode:data.requireCode,delayMinutes:data.delayMinutes}});
+      const due=new Date();
+      const saved=await this.shops.updateOne({_id:rid,blocked:false},{$set:{autoRelease:data.autoRelease,
+        requireCode:data.requireCode,delayMinutes:data.delayMinutes,courierPreferencesDue:due}});
+      if(!saved.matchedCount)throw new NotFoundException('Loja indisponível.');
       try {
-        await this.orders.updateMany({restaurantId:rid,fulfillment:'DELIVERY',status:{$in:['ACCEPTED','PREPARING','READY']}},
-          {$set:{courierDue:new Date()}},{timestamps:false});
-        await this.external.updateMany({restaurantId:rid,orderType:'DELIVERY',deliveredBy:'MERCHANT',status:statuses.READY_TO_PICKUP},
-          {$set:{courierDue:new Date()}},{timestamps:false});
+        await this.rearmPreferences(rid,due);
       }catch(e){this.log.warn('Preferências salvas; reconciliação da fila pendente.');}
       void this.drain(rid).catch(()=>this.log.warn('Reconciliação será retomada pelo worker.'));
       return {ok:true};
@@ -436,7 +435,11 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
         // resolve ownership through the authenticated Rappidex request.
         if(local.rappidexSyncStatus==='MANUAL')return;
       }
-      if(ext&&cfg.automatic&&ext.rappidexStatus!==DETACHED&&!ext.rappidexNoLink&&!ext.ownIntake)return;
+      if(ext&&cfg.automatic&&!job&&ext.rappidexStatus!==DETACHED&&!ext.rappidexLocalReserved&&!ext.ownIntake){
+        if(!ext.rappidexSyncAfter&&!ext.rappidexStatus&&!ext.rappidexDeliveryId)
+          await this.external.updateOne(filter,{$set:{rappidexSyncAfter:now,logisticsError:'Aguardando confirmação logística Rappidex'}},options);
+        return;
+      }
       if (local?.rappidexDetachedId && cfg.mode === 'RAPPIDEX') {
         // createDelivery is idempotent by original ID and would return the cancelled row.
         cfg.mode = 'MANUAL';
@@ -810,6 +813,13 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
     return { ok: true };
   }
 
+  private async rearmPreferences(restaurantId:Id,due:Date){
+    await this.orders.updateMany({restaurantId,fulfillment:'DELIVERY',status:{$in:['ACCEPTED','PREPARING','READY']}},
+      {$set:{courierDue:new Date()}},{timestamps:false});
+    await this.external.updateMany({restaurantId,orderType:'DELIVERY',deliveredBy:'MERCHANT',status:statuses.READY_TO_PICKUP},
+      {$set:{courierDue:new Date()}},{timestamps:false});
+    await this.shops.updateOne({_id:restaurantId,courierPreferencesDue:due},{$unset:{courierPreferencesDue:1}},{timestamps:false});
+  }
   async drain(restaurantId?: Id) {
     const due = { courierDue: { $lte: new Date() }, ...(restaurantId ? { restaurantId } : {}) };
     const batch = async (external: boolean) => {
@@ -843,6 +853,9 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
         .lean();
       for (let i = 0; i < detach.length; i += 4)
         await Promise.all(detach.slice(i, i + 4).map((o) => this.rappidex.detachUnassigned(o._id)));
+      const preferences=await this.shops.find({courierPreferencesDue:{$type:'date'}}).select('+courierPreferencesDue').limit(15).lean();
+      for(const s of preferences)if(s.courierPreferencesDue)try{await this.rearmPreferences(s._id,s.courierPreferencesDue);}
+        catch{this.log.warn('Reconciliação de preferências pendente.');}
       await this.drain();
       const late = { delayAt: { $lte: new Date() } };
       for (const row of await this.jobs.find(late).limit(30).toArray()) {

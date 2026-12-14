@@ -903,15 +903,16 @@ export class RappidexIntegrationService implements OnModuleInit, OnModuleDestroy
       // Repair legacy orders that were accepted just before a restart. NOT_LINKED and
       // other explicit remote refusals are not reset to PENDING.
       const recoverable = ['ACCEPTED', 'PREPARING', 'READY'];
+      const oldNoLink=automaticRouting()?['WAITING_ACCEPTANCE','NOT_LINKED','INTEGRATION_DISABLED']:['WAITING_ACCEPTANCE'];
       const unqueued = await this.orders.find({
         fulfillment: 'DELIVERY', status: { $in: recoverable },
         rappidexDeliveryId: { $in: [null, ''] }, rappidexSyncRequested: { $ne: true },
-        rappidexCancelRequested: { $ne: true }, rappidexSyncStatus: 'WAITING_ACCEPTANCE',
+        rappidexCancelRequested: { $ne: true }, courierStage:null, rappidexStatus:null, rappidexSyncStatus:{$in:oldNoLink},
       }).select('_id').sort({ createdAt: 1, _id: 1 }).limit(20).lean();
       if (unqueued.length) await this.orders.updateMany({
         _id: { $in: unqueued.map(order => order._id) }, fulfillment: 'DELIVERY', status: { $in: recoverable },
         rappidexDeliveryId: { $in: [null, ''] }, rappidexSyncRequested: { $ne: true },
-        rappidexCancelRequested: { $ne: true }, rappidexSyncStatus: 'WAITING_ACCEPTANCE',
+        rappidexCancelRequested: { $ne: true }, courierStage:null, rappidexStatus:null, rappidexSyncStatus:{$in:oldNoLink},
       }, { $set: { rappidexSyncRequested: true, rappidexSyncStatus: 'PENDING', rappidexSyncNextAttemptAt: readyAt }, $inc: { __v: 1 } });
 
       const [cancellations, releases, creations] = await Promise.all([

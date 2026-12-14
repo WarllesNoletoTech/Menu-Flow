@@ -144,7 +144,7 @@ export class IfoodRappidexSync implements OnModuleInit, OnModuleDestroy {
           rappidexSyncAfter: new Date(Date.now() + (age < 120_000 ? 5000 : 60_000)),
         } }, { timestamps: false });
         else {
-          const saved = await this.orders.updateOne(key, { $set:{courierDue:new Date(),rappidexNoLink:true}, $unset: { rappidexSyncAfter: 1, logisticsError:1 } }, { timestamps: false });
+          const saved = await this.orders.updateOne(key, { $set:{courierDue:new Date(),rappidexNoLink:true,rappidexLocalReserved:true}, $unset: { rappidexSyncAfter: 1, logisticsError:1 } }, { timestamps: false });
           if (saved.modifiedCount) this.gateway.notifyIfoodChange(restaurantId);
         }
         return;
@@ -153,7 +153,7 @@ export class IfoodRappidexSync implements OnModuleInit, OnModuleDestroy {
           typeof result.deliveryId !== 'string' || !IFOOD_UUID.test(result.deliveryId) || (deliveryId && result.deliveryId !== deliveryId) ||
           !deliveryStages.has(result.status)) throw new Error();
       const saved = await this.orders.updateOne(key, {
-        $set: { ...(result.status===DETACHED && {courierDue:new Date()}),rappidexNoLink:false,logisticsError:'',rappidexDeliveryId: result.deliveryId, rappidexStatus: result.status,
+        $set: { ...(result.status===DETACHED && {courierDue:new Date()}),rappidexNoLink:false,rappidexLocalReserved:false,logisticsError:'',rappidexDeliveryId: result.deliveryId, rappidexStatus: result.status,
           ...(!finished(result.status) && { rappidexSyncAfter: new Date(Date.now() + 10000) }) },
         ...(finished(result.status) && { $unset: { rappidexSyncAfter: 1 } }),
       }, { timestamps: false });

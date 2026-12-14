@@ -45,6 +45,7 @@ export class IfoodOrder {
   @Prop() courierStage?:string;
   @Prop() ownIntake?:boolean;
   @Prop() rappidexNoLink?:boolean;
+  @Prop() rappidexLocalReserved?:boolean;
   @Prop() courierDue?:Date;
   @Prop() logisticsError?:string;
   @Prop({type:Object,select:false}) destination?:Destination;
@@ -396,7 +397,7 @@ export class IfoodOrders implements OnModuleInit, OnModuleDestroy {
         _id: order._id, restaurantId: store._id, merchantId: order.merchantId, orderId: order.orderId,
       }, { $set: {
         ...(action === 'confirm' ? { acceptedInMenuFlow: true } : { readyInMenuFlow: true }),
-        ...(!order.ownIntake && !order.rappidexNoLink && {rappidexSyncAfter: new Date()}), courierDue:new Date(),
+        ...(!order.ownIntake && !order.rappidexLocalReserved && {rappidexSyncAfter: new Date()}), courierDue:new Date(),
       } });
     }
     return { submitted: true };
@@ -453,7 +454,7 @@ export class IfoodOrders implements OnModuleInit, OnModuleDestroy {
     const key = { restaurantId: store._id, merchantId: store.ifoodWidgetMerchantId, orderId: event.orderId.toLowerCase() };
     const eventAt = new Date(event.createdAt);
     if (eventAt < store.ifoodPdvSince) return false;
-    const current = await this.orders.findOne(key).select('eventId eventAt placedAt status ownIntake courierStage rappidexNoLink').lean();
+    const current = await this.orders.findOne(key).select('eventId eventAt placedAt status ownIntake courierStage rappidexNoLink rappidexLocalReserved').lean();
     if (current && current.placedAt < store.ifoodPdvSince) return false;
     if (current && (current.eventId === event.id || current.eventAt > eventAt)) return true;
     const allowed = predecessors(statuses[event.fullCode]);
@@ -479,7 +480,7 @@ export class IfoodOrders implements OnModuleInit, OnModuleDestroy {
       // Read-only tracking also covers orders accepted in Gestor. Only a
       // separate pair of PDV receipts authorizes a release.
       ...(order.orderType === 'DELIVERY' && order.delivery?.deliveredBy === 'MERCHANT' &&
-        !ownIntake && !current?.courierStage && !current?.rappidexNoLink && event.fullCode !== 'PLACED' && { rappidexSyncAfter: new Date() }),
+        !ownIntake && !current?.courierStage && !current?.rappidexLocalReserved && event.fullCode !== 'PLACED' && { rappidexSyncAfter: new Date() }),
       displayId: String(order.displayId || key.orderId), totalCents: amount,
       subtotalCents: cents(order.total.subTotal), deliveryFeeCents: cents(order.total.deliveryFee),
       benefitsCents: cents(order.total.benefits), items: order.items.map(projectItem),
