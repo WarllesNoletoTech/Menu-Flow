@@ -123,7 +123,8 @@ export class IfoodRappidexSync implements OnModuleInit, OnModuleDestroy {
       const response = await fetch(base + '/api/integrations/menuflow/ifood/sync', {
         method: 'POST', redirect: 'error', signal: AbortSignal.timeout(5000),
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + secret },
-        body: JSON.stringify({ restaurantId, merchantId, orderId, deliveryId, action: test ? 'ISOLATE_TEST' : ready ? 'READY' : 'STATUS' }),
+        body: JSON.stringify({ restaurantId, merchantId, orderId, deliveryId, action: test ? 'ISOLATE_TEST' : ready ? 'READY' : 'STATUS',
+          reserveLocal:!test&&!closed&&order.acceptedInMenuFlow===true&&canManage(order,store) }),
       });
       if (!response.ok) throw new Error();
       const result = await response.json();

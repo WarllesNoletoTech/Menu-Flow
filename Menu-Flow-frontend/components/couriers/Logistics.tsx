@@ -44,7 +44,8 @@ export function Logistics() {
       });
       remember(mode);
       ok(true);
-      set(await request<Config>('/couriers/config'));
+      try {set(await request<Config>('/couriers/config'));}
+      catch {fail('Preferências salvas. Atualize o vínculo para conferir o estado atual.');}
     } catch (e) {
       fail(errorText(e));
     } finally {
