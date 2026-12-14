@@ -479,8 +479,8 @@ export class IfoodOrders implements OnModuleInit, OnModuleDestroy {
       !!await this.stores.exists({ ...store, logisticsMode: 'OWN' });
     const binding=current?null:await this.stores.findOne({...store,blocked:false})
       .select('+ifoodWidgetMerchantId +ifoodLogisticsMode +ifoodLogisticsMerchantId +ifoodLogisticsSince').lean();
-    const test=order.test===true||order.isTest===true;
-    const logisticsChannel=current?.logisticsChannel??(binding?channelFor(binding,{...key,test,orderType:order.orderType,deliveredBy:order.delivery?.deliveredBy,placedAt},isHomologationOrder({test,merchantId:key.merchantId})):undefined);
+    const officialTest=order.test===true||order.isTest===true;
+    const logisticsChannel=current?.logisticsChannel??(binding?channelFor(binding,{...key,test:officialTest,orderType:order.orderType,deliveredBy:order.delivery?.deliveredBy,placedAt},isHomologationOrder({test:officialTest,merchantId:key.merchantId})):undefined);
     const values = {
       ...(logisticsChannel&&{logisticsChannel}),
       ownIntake,eventId: event.id, eventAt, status: statuses[event.fullCode], placedAt, test: order.test === true||order.isTest===true,
@@ -502,7 +502,8 @@ export class IfoodOrders implements OnModuleInit, OnModuleDestroy {
     }
     // Once the official API marked an order as test, a later response that
     // omits that flag cannot turn it into a real delivery.
-    const {test, ownIntake:_intake, ...eventValues} = values;
+    const {test, ownIntake:_intake, logisticsChannel:_channel, ...eventValues} = values;
+    // The channel is an immutable decision of the first successful insert.
 
     const advance = () => this.orders.updateOne({
       ...key, ...(eventValues.rappidexSyncAfter ? {courierStage:null}:{}), eventAt: { $lte: eventAt }, status: { $in: allowed },
