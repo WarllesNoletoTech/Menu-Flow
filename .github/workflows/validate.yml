@@ -17,6 +17,8 @@ jobs:
       MERCHANT_OPERATIONS_TEST_MONGODB_URI: mongodb://127.0.0.1:27017/menu_flow_ci?replicaSet=rs0
       ADMIN_ANALYTICS_TEST_MONGODB_URI: mongodb://127.0.0.1:27017/menu_flow_ci?replicaSet=rs0
       DEVELOPMENT_FEE_TEST_MONGODB_URI: mongodb://127.0.0.1:27017/menu_flow_ci?replicaSet=rs0
+      CUSTOMER_ADDRESSES_TEST_MONGODB_URI: mongodb://127.0.0.1:27017/menu_flow_ci?replicaSet=rs0
+      CUSTOMER_CHECKOUT_TEST_MONGODB_URI: mongodb://127.0.0.1:27017/menu_flow_ci?replicaSet=rs0
       CRM_TEST_MONGODB_URI: mongodb://127.0.0.1:27017/menu_flow_ci?replicaSet=rs0
       MERCHANT_OVERVIEW_TEST_MONGODB_URI: mongodb://127.0.0.1:27017/menu_flow_ci?replicaSet=rs0
       MERCHANT_TOOLS_TEST_MONGODB_URI: mongodb://127.0.0.1:27017/menu_flow_ci?replicaSet=rs0
@@ -52,3 +54,28 @@ jobs:
       - name: Build frontend and backend even if a test fails
         if: ${{ !cancelled() }}
         run: npm run build
+
+  standalone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [Menu-Flow-backend, Menu-Flow-frontend]
+    env:
+      NEXT_PUBLIC_API_URL: http://localhost:3001
+      PACKAGE: ${{ matrix.package }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ${{ matrix.package }}/package-lock.json
+      - name: Build the exact publication tree outside the workspace
+        run: |
+          target=$(mktemp -d)
+          git archive "HEAD:$PACKAGE" | tar -x -C "$target"
+          cd "$target"
+          npm ci
+          npm run build
