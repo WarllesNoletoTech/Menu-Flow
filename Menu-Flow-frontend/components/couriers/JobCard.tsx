@@ -189,7 +189,7 @@ export function JobCard({
                 onChange={(e) => enter(e.target.value)}
               />
               {wrongCode&&<span id={codeErrorId} role="alert" className="mt-2 block rounded-lg bg-danger/10 p-2 font-semibold text-danger">
-                <AlertTriangle className="mr-1 inline" size={16}/> Código incorreto. Confira o código com o cliente e tente novamente.
+                <AlertTriangle className="mr-1 inline" size={16}/> Código incorreto! Confira com o cliente e tente novamente.
               </span>}
             </label>
           )}
