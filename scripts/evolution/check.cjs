@@ -53,6 +53,18 @@ const pages = {
         );
         await page.screenshot({ path: dir + '/' + name + '.png' });
         assert.ok(size <= width);
+        if (name !== 'offline') {
+          assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--mf-motion-normal').trim()), '200ms');
+        }
+        if (name === 'SUPER_ADMIN') {
+          await page.emulateMedia({ reducedMotion: 'reduce' });
+          const safe = await page.evaluate(() => {
+            const card = document.querySelector('.mf-card, .mf-panel');
+            return !!card && getComputedStyle(card).transitionDuration.split(',').every(v => parseFloat(v) < .01);
+          });
+          assert.ok(safe, 'Reduced motion must disable animated transitions');
+          await page.emulateMedia({ reducedMotion: 'no-preference' });
+        }
       }
       try {
         // Exercise all standalone login entry points without increasing the
@@ -66,6 +78,19 @@ const pages = {
         await page.locator('button[type=submit]').first().click();
         await page.waitForURL(url + path, { timeout: 10000 });
         await snap(role);
+        // Optional extended visual sweep in the disposable seeded environment.
+        // Only navigate internal menu links; do not trigger operational actions.
+        if (process.env.MF_VISUAL_FULL_AUDIT === '1' && ['SUPER_ADMIN','RESTAURANT_ADMIN','MANAGER','CUSTOMER'].includes(role)) {
+          if (role === 'CUSTOMER') await page.goto(url + '/cliente');
+          await page.locator('#conteudo-painel').waitFor({state:'attached'});
+          const routes = await page.locator('#menu-painel nav a').evaluateAll(links => links.map(a=>a.getAttribute('href')).filter(Boolean));
+          const prefix = {SUPER_ADMIN:'/admin',RESTAURANT_ADMIN:'/empresa',MANAGER:'/funcionario',CUSTOMER:'/cliente'}[role];
+          for (const route of new Set(routes.filter(href=>href===prefix||href.startsWith(prefix+'/')))) {
+            await page.goto(url + route);
+            await page.locator('#conteudo-painel').waitFor({state:'attached'});
+            await snap(role + '-visual-' + route.replace(/[^a-zA-Z0-9-]/g,'_'));
+          }
+        }
         if (role === 'RESTAURANT_ADMIN') {
           await page.goto(url + '/empresa');
           await snap('company');
