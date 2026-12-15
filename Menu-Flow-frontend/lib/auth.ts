@@ -152,6 +152,8 @@ export function customerReturnTo(value: string | null) {
   const destination = safeReturnTo(value);
   try {
     const url = new URL(destination, 'https://menu-flow.invalid');
+    const rawPath = decodeURIComponent(destination.split(/[?#]/, 1)[0]);
+    if (rawPath.split('/').some(part => part === '.' || part === '..')) return CUSTOMER_STORE_HOME;
     const pathname = decodeURIComponent(url.pathname).replace(/\/+$/, '') || '/';
     if (pathname === '/' || pathname.includes('\\') || pathname.includes('%') ||
       /[\x00-\x1f\x7f]/.test(pathname) || pathname.includes('//') ||
