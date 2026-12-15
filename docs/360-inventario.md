@@ -1,0 +1,1047 @@
+# Inventário anterior à evolução
+
+Revisão `5046800`. Contagem estática com base nos arquivos rastreados e decoradores Nest. As rotas de método são relativas ao controller no arquivo indicado. Índices incluem declarações de schema e criações explícitas. O inventário não mede o uso em produção.
+
+## Páginas Next (62)
+
+- `app/(public)/cliente/login/page.tsx`
+- `app/[slug]/login/page.tsx`
+- `app/[slug]/mesa/[token]/page.tsx`
+- `app/[slug]/page.tsx`
+- `app/acompanhar/[orderNumber]/page.tsx`
+- `app/admin/banners/page.tsx`
+- `app/admin/cobrancas/mensalidades/page.tsx`
+- `app/admin/cobrancas/page.tsx`
+- `app/admin/cobrancas/planos/page.tsx`
+- `app/admin/conta/page.tsx`
+- `app/admin/entregadores/page.tsx`
+- `app/admin/integracoes/ifood/page.tsx`
+- `app/admin/integracoes/page.tsx`
+- `app/admin/notificacoes/page.tsx`
+- `app/admin/page.tsx`
+- `app/admin/pedidos/page.tsx`
+- `app/admin/restaurantes/[id]/page.tsx`
+- `app/admin/restaurantes/page.tsx`
+- `app/admin/suporte/page.tsx`
+- `app/admin/taxa-de-desenvolvimento/page.tsx`
+- `app/admin/tipos-estabelecimento/page.tsx`
+- `app/admin/usuarios/page.tsx`
+- `app/admin/whatsapp/page.tsx`
+- `app/cliente/conta/page.tsx`
+- `app/cliente/enderecos/page.tsx`
+- `app/cliente/page.tsx`
+- `app/cliente/pedidos/page.tsx`
+- `app/empresa/alertas/page.tsx`
+- `app/empresa/assinatura/page.tsx`
+- `app/empresa/cardapio/page.tsx`
+- `app/empresa/categorias/page.tsx`
+- `app/empresa/clientes/page.tsx`
+- `app/empresa/configuracoes/page.tsx`
+- `app/empresa/conta/page.tsx`
+- `app/empresa/dados/page.tsx`
+- `app/empresa/despesas/page.tsx`
+- `app/empresa/entregadores/page.tsx`
+- `app/empresa/estoque/page.tsx`
+- `app/empresa/faturamento/page.tsx`
+- `app/empresa/funcionarios/page.tsx`
+- `app/empresa/horarios/page.tsx`
+- `app/empresa/ifood/page.tsx`
+- `app/empresa/instalar-app/page.tsx`
+- `app/empresa/integracoes/page.tsx`
+- `app/empresa/marketing/page.tsx`
+- `app/empresa/mesas/page.tsx`
+- `app/empresa/notificacoes/page.tsx`
+- `app/empresa/page.tsx`
+- `app/empresa/pedidos/page.tsx`
+- `app/empresa/suporte/page.tsx`
+- `app/empresa/whatsapp/page.tsx`
+- `app/entregador/page.tsx`
+- `app/exclusao-de-dados/page.tsx`
+- `app/funcionario/conta/page.tsx`
+- `app/funcionario/instalar-app/page.tsx`
+- `app/funcionario/mesas/page.tsx`
+- `app/funcionario/page.tsx`
+- `app/funcionario/pedidos/page.tsx`
+- `app/login/page.tsx`
+- `app/page.tsx`
+- `app/politica-de-privacidade/page.tsx`
+- `app/termos-de-uso/page.tsx`
+
+## Componentes (63)
+
+- `components/AuthProvider.tsx`
+- `components/BrandLogo.tsx`
+- `components/DevelopmentFeeRow.tsx`
+- `components/WhatsAppIcon.tsx`
+- `components/admin/ImageUrlField.tsx`
+- `components/auth/AuthFrame.tsx`
+- `components/auth/CustomerAuthForm.tsx`
+- `components/auth/PasswordField.tsx`
+- `components/auth/UserMenu.tsx`
+- `components/couriers/FinancePanel.tsx`
+- `components/couriers/IfoodLogisticsTrial.tsx`
+- `components/couriers/JobCard.tsx`
+- `components/couriers/Logistics.tsx`
+- `components/couriers/Manual.tsx`
+- `components/couriers/ProfileFields.tsx`
+- `components/couriers/Progress.tsx`
+- `components/couriers/Workspace.tsx`
+- `components/dashboard/AccountPage.tsx`
+- `components/dashboard/DashboardContext.tsx`
+- `components/dashboard/DashboardShell.tsx`
+- `components/dashboard/IfoodOrders.tsx`
+- `components/dashboard/OrdersList.tsx`
+- `components/dashboard/PrivateDashboard.tsx`
+- `components/dashboard/RoleGuard.tsx`
+- `components/empresa/BusinessHoursEditor.tsx`
+- `components/empresa/CatalogManager.tsx`
+- `components/empresa/EmpresaContext.tsx`
+- `components/empresa/EmpresaShell.tsx`
+- `components/empresa/IfoodConnectivityPanel.tsx`
+- `components/empresa/IfoodLauncherMark.tsx`
+- `components/empresa/IfoodLogisticsStatus.tsx`
+- `components/empresa/IfoodWidgetOverlay.tsx`
+- `components/empresa/WhatsappAiCommercial.tsx`
+- `components/empresa/WhatsappAiLearning.tsx`
+- `components/empresa/WhatsappAiPreferences.tsx`
+- `components/empresa/WhatsappHandoffAlert.tsx`
+- `components/empresa/WhatsappSignup.tsx`
+- `components/finance/FinanceNavigation.tsx`
+- `components/finance/WeeklyDevelopmentFee.tsx`
+- `components/home/CitySelector.tsx`
+- `components/home/Discovery.tsx`
+- `components/home/Header.tsx`
+- `components/home/HomeBannerCarousel.tsx`
+- `components/home/PublicPricing.tsx`
+- `components/home/SearchBar.tsx`
+- `components/legal/LegalPage.tsx`
+- `components/locations/LocationSelects.tsx`
+- `components/menu.tsx`
+- `components/merchant-tools/MerchantLoyalty.tsx`
+- `components/merchant-tools/MerchantOperations.tsx`
+- `components/merchant-tools/MerchantTools.tsx`
+- `components/notifications/DashboardNotifications.tsx`
+- `components/notifications/NotificationSettings.tsx`
+- `components/pwa/PwaInstallContext.tsx`
+- `components/pwa/PwaInstallPrompt.tsx`
+- `components/pwa/PwaRegister.tsx`
+- `components/pwa/ViewportObserver.tsx`
+- `components/restaurants/RestaurantCard.tsx`
+- `components/restaurants/RestaurantGrid.tsx`
+- `components/support/SupportPanel.tsx`
+- `components/tables/TablesWorkspace.tsx`
+- `components/ui/charts.tsx`
+- `components/ui/dashboard.tsx`
+
+## Controllers e rotas (350)
+
+- `admin-analytics/admin-analytics.controller.ts · @Controller('admin/analytics')`
+- `admin-analytics/admin-analytics.controller.ts · @Get('rappidex')`
+- `admin-analytics/admin-analytics.controller.ts · @Get('whatsapp')`
+- `admin-analytics/admin-analytics.controller.ts · @Get()`
+- `auth/auth.controller.ts · @Controller('auth')`
+- `auth/auth.controller.ts · @Get('me')`
+- `auth/auth.controller.ts · @Patch('me')`
+- `auth/auth.controller.ts · @Post('bootstrap')`
+- `auth/auth.controller.ts · @Post('customer/register')`
+- `auth/auth.controller.ts · @Post('login')`
+- `billing/billing.controller.ts · @Controller("billing")`
+- `billing/billing.controller.ts · @Delete("invoices/:id")`
+- `billing/billing.controller.ts · @Delete("reports/:id")`
+- `billing/billing.controller.ts · @Get("dashboard")`
+- `billing/billing.controller.ts · @Get("invoices")`
+- `billing/billing.controller.ts · @Get("invoices/:id")`
+- `billing/billing.controller.ts · @Get("invoices/:id/pdf")`
+- `billing/billing.controller.ts · @Get("me")`
+- `billing/billing.controller.ts · @Get("me/dashboard")`
+- `billing/billing.controller.ts · @Get("me/invoices/:id/pdf")`
+- `billing/billing.controller.ts · @Get("me/reports")`
+- `billing/billing.controller.ts · @Get("me/reports/:id/pdf")`
+- `billing/billing.controller.ts · @Get("me/reports/unread-count")`
+- `billing/billing.controller.ts · @Get("me/sales-report")`
+- `billing/billing.controller.ts · @Get("me/sales-report/pdf")`
+- `billing/billing.controller.ts · @Get("plans")`
+- `billing/billing.controller.ts · @Get("reports")`
+- `billing/billing.controller.ts · @Get("reports/:id")`
+- `billing/billing.controller.ts · @Get("reports/:id/pdf")`
+- `billing/billing.controller.ts · @Get("reports/preview")`
+- `billing/billing.controller.ts · @Get("settings/payment")`
+- `billing/billing.controller.ts · @Patch("invoices/:id/status")`
+- `billing/billing.controller.ts · @Patch("me/reports/viewed")`
+- `billing/billing.controller.ts · @Patch("plans/:id")`
+- `billing/billing.controller.ts · @Patch("reports/:id/status")`
+- `billing/billing.controller.ts · @Patch("restaurants/:id")`
+- `billing/billing.controller.ts · @Post("invoices/generate")`
+- `billing/billing.controller.ts · @Post("plans")`
+- `billing/billing.controller.ts · @Post("reports")`
+- `billing/billing.controller.ts · @Put("settings/payment")`
+- `billing/public-billing.controller.ts · @Controller("public")`
+- `billing/public-billing.controller.ts · @Get("billing-plan")`
+- `cash-register/cash-register.controller.ts · @Controller('cash-register')`
+- `cash-register/cash-register.controller.ts · @Get('current')`
+- `cash-register/cash-register.controller.ts · @Post('close')`
+- `cash-register/cash-register.controller.ts · @Post('movements/:movementId/print')`
+- `cash-register/cash-register.controller.ts · @Post('open')`
+- `cash-register/cash-register.controller.ts · @Post('print')`
+- `cash-register/cash-register.controller.ts · @Post('supply')`
+- `cash-register/cash-register.controller.ts · @Post('withdrawal')`
+- `catalog/catalog.controller.ts · @Controller('restaurants/:restaurantId')`
+- `catalog/catalog.controller.ts · @Controller('restaurants/:restaurantId/manage-catalog')`
+- `catalog/catalog.controller.ts · @Controller('restaurants/me/catalog')`
+- `catalog/catalog.controller.ts · @Delete('products/:productId')`
+- `catalog/catalog.controller.ts · @Get('categories')`
+- `catalog/catalog.controller.ts · @Get('menu')`
+- `catalog/catalog.controller.ts · @Get('products')`
+- `catalog/catalog.controller.ts · @Patch('categories/:categoryId')`
+- `catalog/catalog.controller.ts · @Patch('categories/:categoryId/archive')`
+- `catalog/catalog.controller.ts · @Patch('categories/reorder')`
+- `catalog/catalog.controller.ts · @Patch('products/:productId')`
+- `catalog/catalog.controller.ts · @Patch('products/:productId/archive')`
+- `catalog/catalog.controller.ts · @Patch('products/reorder')`
+- `catalog/catalog.controller.ts · @Post('categories')`
+- `catalog/catalog.controller.ts · @Post('products')`
+- `common/health.controller.ts · @Controller('health')`
+- `common/health.controller.ts · @Get()`
+- `couriers/courier.controller.ts · @Controller('couriers')`
+- `couriers/courier.controller.ts · @Get('admin')`
+- `couriers/courier.controller.ts · @Get('admin/:id/config')`
+- `couriers/courier.controller.ts · @Get('config')`
+- `couriers/courier.controller.ts · @Get('jobs/:id/history')`
+- `couriers/courier.controller.ts · @Get('report')`
+- `couriers/courier.controller.ts · @Get()`
+- `couriers/courier.controller.ts · @Patch('admin/:id')`
+- `couriers/courier.controller.ts · @Patch('admin/:id/config')`
+- `couriers/courier.controller.ts · @Patch('admin/:id/mode')`
+- `couriers/courier.controller.ts · @Patch('availability')`
+- `couriers/courier.controller.ts · @Patch('config')`
+- `couriers/courier.controller.ts · @Post('jobs/:id')`
+- `couriers/courier.controller.ts · @Post('jobs/:id/dispatch')`
+- `couriers/courier.controller.ts · @Post('payments/:id')`
+- `couriers/finance.controller.ts · @Controller('couriers/finance')`
+- `couriers/finance.controller.ts · @Get('batches/:id/report')`
+- `couriers/finance.controller.ts · @Get('detail')`
+- `couriers/finance.controller.ts · @Get('preview')`
+- `couriers/finance.controller.ts · @Get('report')`
+- `couriers/finance.controller.ts · @Get('summary')`
+- `couriers/finance.controller.ts · @Post('settle')`
+- `customers/customers.controller.ts · @Controller('customer')`
+- `customers/customers.controller.ts · @Delete('addresses/:addressId')`
+- `customers/customers.controller.ts · @Get('me')`
+- `customers/customers.controller.ts · @Patch('addresses/:addressId')`
+- `customers/customers.controller.ts · @Patch('me')`
+- `customers/customers.controller.ts · @Post('addresses')`
+- `development-fee/development-fee.controller.ts · @Controller('billing/settings/development-fee')`
+- `development-fee/development-fee.controller.ts · @Get()`
+- `development-fee/development-fee.controller.ts · @Patch()`
+- `development-fee/weekly-fee.controller.ts · @Controller('billing/development-fee/weeks')`
+- `development-fee/weekly-fee.controller.ts · @Get(':id')`
+- `development-fee/weekly-fee.controller.ts · @Get(':id/pdf')`
+- `development-fee/weekly-fee.controller.ts · @Get()`
+- `development-fee/weekly-fee.controller.ts · @Patch(':id/settle')`
+- `development-fee/weekly-fee.controller.ts · @Patch('orders/:id/receipt')`
+- `development-fee/weekly-fee.controller.ts · @Patch('orders/:id/refund')`
+- `development-fee/weekly-fee.controller.ts · @Post('close')`
+- `establishment-types/establishment-types.controller.ts · @Controller('establishment-types')`
+- `establishment-types/establishment-types.controller.ts · @Controller('public/establishment-types')`
+- `establishment-types/establishment-types.controller.ts · @Delete(':id')`
+- `establishment-types/establishment-types.controller.ts · @Get()`
+- `establishment-types/establishment-types.controller.ts · @Patch(':id')`
+- `establishment-types/establishment-types.controller.ts · @Post()`
+- `home-banners/home-banners.controller.ts · @Controller('admin/home-banners')`
+- `home-banners/home-banners.controller.ts · @Controller('public/home-banners')`
+- `home-banners/home-banners.controller.ts · @Delete(':id')`
+- `home-banners/home-banners.controller.ts · @Get(':id/image/:kind')`
+- `home-banners/home-banners.controller.ts · @Get()`
+- `home-banners/home-banners.controller.ts · @Patch(':id')`
+- `home-banners/home-banners.controller.ts · @Patch(':id/upload')`
+- `home-banners/home-banners.controller.ts · @Post('upload')`
+- `home-banners/home-banners.controller.ts · @Post()`
+- `integrations/rappidex.controller.ts · @Controller('integrations/rappidex')`
+- `integrations/rappidex.controller.ts · @Post('status')`
+- `locations/locations.controller.ts · @Controller('locations')`
+- `locations/locations.controller.ts · @Get('states')`
+- `locations/locations.controller.ts · @Get('states/:uf/cities')`
+- `merchant-tools/merchant-loyalty.controller.ts · @Controller('merchant/loyalty')`
+- `merchant-tools/merchant-loyalty.controller.ts · @Get('customers/:id')`
+- `merchant-tools/merchant-loyalty.controller.ts · @Get()`
+- `merchant-tools/merchant-loyalty.controller.ts · @Patch('program/stop')`
+- `merchant-tools/merchant-loyalty.controller.ts · @Post('customers/:id/redeem')`
+- `merchant-tools/merchant-loyalty.controller.ts · @Post('program')`
+- `merchant-tools/merchant-operations.controller.ts · @Controller('merchant/operations')`
+- `merchant-tools/merchant-operations.controller.ts · @Get()`
+- `merchant-tools/merchant-operations.controller.ts · @Patch('settings')`
+- `merchant-tools/merchant-operations.controller.ts · @Post('financial')`
+- `merchant-tools/merchant-operations.controller.ts · @Post('purchase/:id')`
+- `merchant-tools/merchant-operations.controller.ts · @Post('run')`
+- `merchant-tools/merchant-tools.controller.ts · @Controller('merchant/tools')`
+- `merchant-tools/merchant-tools.controller.ts · @Get('alerts')`
+- `merchant-tools/merchant-tools.controller.ts · @Get('expenses')`
+- `merchant-tools/merchant-tools.controller.ts · @Get('ingredients/:id/movements')`
+- `merchant-tools/merchant-tools.controller.ts · @Get('inventory')`
+- `merchant-tools/merchant-tools.controller.ts · @Get('marketing')`
+- `merchant-tools/merchant-tools.controller.ts · @Patch('campaigns/:id/archive')`
+- `merchant-tools/merchant-tools.controller.ts · @Patch('coupons/:id')`
+- `merchant-tools/merchant-tools.controller.ts · @Patch('expenses/:id/category')`
+- `merchant-tools/merchant-tools.controller.ts · @Patch('expenses/:id/pay')`
+- `merchant-tools/merchant-tools.controller.ts · @Patch('ingredients/:id/cost')`
+- `merchant-tools/merchant-tools.controller.ts · @Post('campaigns')`
+- `merchant-tools/merchant-tools.controller.ts · @Post('coupons')`
+- `merchant-tools/merchant-tools.controller.ts · @Post('expenses')`
+- `merchant-tools/merchant-tools.controller.ts · @Post('ingredients')`
+- `merchant-tools/merchant-tools.controller.ts · @Post('ingredients/:id/movements')`
+- `merchant-tools/merchant-tools.controller.ts · @Post('profitability')`
+- `merchant-tools/merchant-tools.controller.ts · @Post('recipes')`
+- `notifications/notifications-push.controller.ts · @Controller('notifications/push')`
+- `notifications/notifications-push.controller.ts · @Post('messages/pull')`
+- `notifications/notifications-push.controller.ts · @Post('subscriptions/renew')`
+- `notifications/notifications.controller.ts · @Controller('notifications')`
+- `notifications/notifications.controller.ts · @Delete('onesignal/subscriptions')`
+- `notifications/notifications.controller.ts · @Delete('subscriptions')`
+- `notifications/notifications.controller.ts · @Get('preferences')`
+- `notifications/notifications.controller.ts · @Patch('preferences')`
+- `notifications/notifications.controller.ts · @Post('onesignal/subscriptions')`
+- `notifications/notifications.controller.ts · @Post('subscriptions')`
+- `notifications/notifications.controller.ts · @Post('test')`
+- `orders/merchant-crm.controller.ts · @Controller('merchant/crm')`
+- `orders/merchant-crm.controller.ts · @Post('detail')`
+- `orders/merchant-crm.controller.ts · @Post('list')`
+- `orders/orders.controller.ts · @Controller('admin/orders')`
+- `orders/orders.controller.ts · @Controller('customer/orders')`
+- `orders/orders.controller.ts · @Controller('employee/orders')`
+- `orders/orders.controller.ts · @Controller('restaurants/:restaurantId/orders')`
+- `orders/orders.controller.ts · @Controller('track/orders')`
+- `orders/orders.controller.ts · @Get(':orderNumber/:token')`
+- `orders/orders.controller.ts · @Get()`
+- `orders/orders.controller.ts · @Patch(':orderId/cancel')`
+- `orders/orders.controller.ts · @Patch(':orderId/status')`
+- `orders/orders.controller.ts · @Post('manual')`
+- `orders/orders.controller.ts · @Post('quote')`
+- `orders/orders.controller.ts · @Post()`
+- `printer/printer.controller.ts · @Controller('printer')`
+- `printer/printer.controller.ts · @Controller('printer/agent')`
+- `printer/printer.controller.ts · @Get('jobs/recent')`
+- `printer/printer.controller.ts · @Get('settings')`
+- `printer/printer.controller.ts · @Patch('jobs/:jobId')`
+- `printer/printer.controller.ts · @Patch('settings')`
+- `printer/printer.controller.ts · @Post('claim')`
+- `printer/printer.controller.ts · @Post('jobs/:jobId/reprint')`
+- `printer/printer.controller.ts · @Post('jobs/:jobId/start')`
+- `printer/printer.controller.ts · @Post('jobs/bill/:sessionId')`
+- `printer/printer.controller.ts · @Post('jobs/order/:orderId')`
+- `printer/printer.controller.ts · @Post('jobs/order/:orderId/:sector')`
+- `printer/printer.controller.ts · @Post('jobs/receipt/:orderId')`
+- `printer/printer.controller.ts · @Post('token')`
+- `restaurants/ifood-logistics-trial.controller.ts · @Controller('admin/ifood-logistics')`
+- `restaurants/ifood-logistics-trial.controller.ts · @Controller('couriers/ifood-logistics')`
+- `restaurants/ifood-logistics-trial.controller.ts · @Controller('integrations/ifood/logistics')`
+- `restaurants/ifood-logistics-trial.controller.ts · @Get('diagnostic')`
+- `restaurants/ifood-logistics-trial.controller.ts · @Get('drivers/:restaurantId')`
+- `restaurants/ifood-logistics-trial.controller.ts · @Get('operational')`
+- `restaurants/ifood-logistics-trial.controller.ts · @Get('operational/:id/diagnostic')`
+- `restaurants/ifood-logistics-trial.controller.ts · @Get('orders/:id')`
+- `restaurants/ifood-logistics-trial.controller.ts · @Get('webhook')`
+- `restaurants/ifood-logistics-trial.controller.ts · @Get()`
+- `restaurants/ifood-logistics-trial.controller.ts · @Patch('operational/:id')`
+- `restaurants/ifood-logistics-trial.controller.ts · @Post('orders/:id')`
+- `restaurants/ifood-logistics-trial.controller.ts · @Post('session')`
+- `restaurants/ifood-logistics-trial.controller.ts · @Post('session/:id/end')`
+- `restaurants/ifood-logistics-trial.controller.ts · @Post('webhook')`
+- `restaurants/ifood-rappidex.ts · @Controller('integrations/rappidex/ifood')`
+- `restaurants/ifood-rappidex.ts · @Post('origin')`
+- `restaurants/ifood-webhook.ts · @Controller('integrations/ifood')`
+- `restaurants/ifood-webhook.ts · @Get('webhook')`
+- `restaurants/ifood-webhook.ts · @Post('webhook')`
+- `restaurants/merchant-overview.ts · @Controller('restaurants/me/overview')`
+- `restaurants/merchant-overview.ts · @Get('live')`
+- `restaurants/merchant-overview.ts · @Get()`
+- `restaurants/public-restaurants.controller.ts · @Controller('public')`
+- `restaurants/public-restaurants.controller.ts · @Get('cities')`
+- `restaurants/public-restaurants.controller.ts · @Get('establishments')`
+- `restaurants/public-restaurants.controller.ts · @Get('restaurants')`
+- `restaurants/restaurants.controller.ts · @Controller('restaurants')`
+- `restaurants/restaurants.controller.ts · @Delete(':restaurantId/employees/:userId')`
+- `restaurants/restaurants.controller.ts · @Delete('me/users/:userId')`
+- `restaurants/restaurants.controller.ts · @Get(':restaurantId/admin-detail')`
+- `restaurants/restaurants.controller.ts · @Get(':restaurantId/business-hours')`
+- `restaurants/restaurants.controller.ts · @Get(':restaurantId/integrations/ifood-connectivity')`
+- `restaurants/restaurants.controller.ts · @Get(':restaurantId/users')`
+- `restaurants/restaurants.controller.ts · @Get(':slug')`
+- `restaurants/restaurants.controller.ts · @Get('integrations/ifood-orders')`
+- `restaurants/restaurants.controller.ts · @Get('integrations/ifood-widget')`
+- `restaurants/restaurants.controller.ts · @Get('integrations/ifood-widget/config')`
+- `restaurants/restaurants.controller.ts · @Get('integrations/rappidex')`
+- `restaurants/restaurants.controller.ts · @Get('me')`
+- `restaurants/restaurants.controller.ts · @Get('me/business-hours')`
+- `restaurants/restaurants.controller.ts · @Get('me/ifood-connectivity')`
+- `restaurants/restaurants.controller.ts · @Get('me/ifood-orders')`
+- `restaurants/restaurants.controller.ts · @Get('me/ifood-orders/:orderId/cancellation-reasons')`
+- `restaurants/restaurants.controller.ts · @Get('me/ifood-widget')`
+- `restaurants/restaurants.controller.ts · @Get('me/operations')`
+- `restaurants/restaurants.controller.ts · @Get('me/users')`
+- `restaurants/restaurants.controller.ts · @Get('my-context')`
+- `restaurants/restaurants.controller.ts · @Get('owner-integrity/diagnostic')`
+- `restaurants/restaurants.controller.ts · @Get()`
+- `restaurants/restaurants.controller.ts · @Patch(':restaurantId')`
+- `restaurants/restaurants.controller.ts · @Patch(':restaurantId/business-hours')`
+- `restaurants/restaurants.controller.ts · @Patch(':restaurantId/development-settings')`
+- `restaurants/restaurants.controller.ts · @Patch(':restaurantId/integrations/ifood-widget')`
+- `restaurants/restaurants.controller.ts · @Patch(':restaurantId/integrations/rappidex')`
+- `restaurants/restaurants.controller.ts · @Patch(':restaurantId/payment-methods')`
+- `restaurants/restaurants.controller.ts · @Patch(':restaurantId/settings')`
+- `restaurants/restaurants.controller.ts · @Patch(':restaurantId/users/:userId')`
+- `restaurants/restaurants.controller.ts · @Patch(':restaurantId/with-owner')`
+- `restaurants/restaurants.controller.ts · @Patch('integrations/ifood-widget/config')`
+- `restaurants/restaurants.controller.ts · @Patch('me')`
+- `restaurants/restaurants.controller.ts · @Patch('me/business-hours')`
+- `restaurants/restaurants.controller.ts · @Patch('me/payment-methods')`
+- `restaurants/restaurants.controller.ts · @Patch('me/settings')`
+- `restaurants/restaurants.controller.ts · @Patch('me/users/:userId')`
+- `restaurants/restaurants.controller.ts · @Post(':restaurantId/delivery-zones')`
+- `restaurants/restaurants.controller.ts · @Post(':restaurantId/employees')`
+- `restaurants/restaurants.controller.ts · @Post(':restaurantId/owners')`
+- `restaurants/restaurants.controller.ts · @Post('me/delivery-zones')`
+- `restaurants/restaurants.controller.ts · @Post('me/ifood-orders/:orderId/actions')`
+- `restaurants/restaurants.controller.ts · @Post('me/users')`
+- `restaurants/restaurants.controller.ts · @Post('with-admin')`
+- `restaurants/restaurants.controller.ts · @Post()`
+- `support/support.module.ts · @Controller('support/tickets')`
+- `support/support.module.ts · @Get(':id')`
+- `support/support.module.ts · @Get()`
+- `support/support.module.ts · @Patch(':id/status')`
+- `support/support.module.ts · @Post(':id/replies')`
+- `support/support.module.ts · @Post()`
+- `tables/tables.controller.ts · @Controller('restaurants/:restaurantId/table-qr/:token')`
+- `tables/tables.controller.ts · @Controller('table-service')`
+- `tables/tables.controller.ts · @Get('context')`
+- `tables/tables.controller.ts · @Get('sessions/:sessionId')`
+- `tables/tables.controller.ts · @Get('sessions/:sessionId/events')`
+- `tables/tables.controller.ts · @Get('waiters')`
+- `tables/tables.controller.ts · @Get()`
+- `tables/tables.controller.ts · @Patch('sessions/:sessionId/close')`
+- `tables/tables.controller.ts · @Patch('sessions/:sessionId/discount')`
+- `tables/tables.controller.ts · @Patch('sessions/:sessionId/orders/:orderId/approve-qr')`
+- `tables/tables.controller.ts · @Patch('sessions/:sessionId/orders/:orderId/cancel')`
+- `tables/tables.controller.ts · @Patch('sessions/:sessionId/orders/:orderId/delivered')`
+- `tables/tables.controller.ts · @Patch('sessions/:sessionId/orders/:orderId/ready')`
+- `tables/tables.controller.ts · @Patch('sessions/:sessionId/request-bill')`
+- `tables/tables.controller.ts · @Patch('sessions/:sessionId/service-fee')`
+- `tables/tables.controller.ts · @Patch('sessions/:sessionId/waiter')`
+- `tables/tables.controller.ts · @Patch('tables/:tableId')`
+- `tables/tables.controller.ts · @Post('orders')`
+- `tables/tables.controller.ts · @Post('sessions/:sessionId/merge')`
+- `tables/tables.controller.ts · @Post('sessions/:sessionId/orders')`
+- `tables/tables.controller.ts · @Post('sessions/:sessionId/payments')`
+- `tables/tables.controller.ts · @Post('sessions/:sessionId/settle')`
+- `tables/tables.controller.ts · @Post('sessions/:sessionId/transfer')`
+- `tables/tables.controller.ts · @Post('tables/:tableId/open')`
+- `tables/tables.controller.ts · @Post('tables/bulk')`
+- `users/users.controller.ts · @Controller('employees')`
+- `users/users.controller.ts · @Controller('users')`
+- `users/users.controller.ts · @Get(':userId')`
+- `users/users.controller.ts · @Get('dashboard')`
+- `users/users.controller.ts · @Get()`
+- `users/users.controller.ts · @Patch(':userId')`
+- `users/users.controller.ts · @Patch(':userId/delete')`
+- `users/users.controller.ts · @Patch(':userId/password')`
+- `users/users.controller.ts · @Patch(':userId/restore')`
+- `users/users.controller.ts · @Patch(':userId/status')`
+- `users/users.controller.ts · @Post()`
+- `whatsapp/whatsapp-diagnostics.ts · @Controller('whatsapp/admin/ai-operations')`
+- `whatsapp/whatsapp-diagnostics.ts · @Get()`
+- `whatsapp/whatsapp-learning.controller.ts · @Controller('whatsapp/admin/stores/:storeId/ai-learning')`
+- `whatsapp/whatsapp-learning.controller.ts · @Controller('whatsapp/ai-learning')`
+- `whatsapp/whatsapp-learning.controller.ts · @Get()`
+- `whatsapp/whatsapp-learning.controller.ts · @Patch('candidates/:id')`
+- `whatsapp/whatsapp-learning.controller.ts · @Post('analyze')`
+- `whatsapp/whatsapp-learning.controller.ts · @Post('preview')`
+- `whatsapp/whatsapp.controller.ts · @Controller('whatsapp')`
+- `whatsapp/whatsapp.controller.ts · @Controller('whatsapp/webhook')`
+- `whatsapp/whatsapp.controller.ts · @Delete('admin/stores/:id/connection')`
+- `whatsapp/whatsapp.controller.ts · @Delete('greeting-menu/files/:fileId')`
+- `whatsapp/whatsapp.controller.ts · @Get('admin/ai-usage')`
+- `whatsapp/whatsapp.controller.ts · @Get('admin/stores')`
+- `whatsapp/whatsapp.controller.ts · @Get('admin/stores/:id/ai-budget')`
+- `whatsapp/whatsapp.controller.ts · @Get('admin/stores/:id/ai-features')`
+- `whatsapp/whatsapp.controller.ts · @Get('admin/stores/:id/ai-sales-stats')`
+- `whatsapp/whatsapp.controller.ts · @Get('ai-preferences')`
+- `whatsapp/whatsapp.controller.ts · @Get('ai-products')`
+- `whatsapp/whatsapp.controller.ts · @Get('ai-recovery')`
+- `whatsapp/whatsapp.controller.ts · @Get('ai-sales-stats')`
+- `whatsapp/whatsapp.controller.ts · @Get('conversations')`
+- `whatsapp/whatsapp.controller.ts · @Get('conversations/:id')`
+- `whatsapp/whatsapp.controller.ts · @Get('handoffs/pending')`
+- `whatsapp/whatsapp.controller.ts · @Get('settings')`
+- `whatsapp/whatsapp.controller.ts · @Get()`
+- `whatsapp/whatsapp.controller.ts · @Patch('admin/stores/:id/ai-budget')`
+- `whatsapp/whatsapp.controller.ts · @Patch('admin/stores/:id/ai-features')`
+- `whatsapp/whatsapp.controller.ts · @Patch('admin/stores/:id/greeting-menu-limit')`
+- `whatsapp/whatsapp.controller.ts · @Patch('ai-preferences')`
+- `whatsapp/whatsapp.controller.ts · @Patch('conversations/:id')`
+- `whatsapp/whatsapp.controller.ts · @Patch('settings')`
+- `whatsapp/whatsapp.controller.ts · @Post('admin/ai-audio-diagnose')`
+- `whatsapp/whatsapp.controller.ts · @Post('admin/ai-diagnose')`
+- `whatsapp/whatsapp.controller.ts · @Post('admin/stores/:id/connection')`
+- `whatsapp/whatsapp.controller.ts · @Post('ai-preview')`
+- `whatsapp/whatsapp.controller.ts · @Post('conversations/:id/messages')`
+- `whatsapp/whatsapp.controller.ts · @Post('greeting-menu/files')`
+- `whatsapp/whatsapp.controller.ts · @Post()`
+
+## Modelos (51)
+
+- `common/schemas.ts · SchemaFactory.createForClass(Addon)`
+- `common/schemas.ts · SchemaFactory.createForClass(AddonGroup)`
+- `common/schemas.ts · SchemaFactory.createForClass(AuditLog)`
+- `common/schemas.ts · SchemaFactory.createForClass(BillingCounter)`
+- `common/schemas.ts · SchemaFactory.createForClass(BillingInvoice)`
+- `common/schemas.ts · SchemaFactory.createForClass(BillingPlan)`
+- `common/schemas.ts · SchemaFactory.createForClass(BillingReport)`
+- `common/schemas.ts · SchemaFactory.createForClass(BusinessDay)`
+- `common/schemas.ts · SchemaFactory.createForClass(BusinessHourPeriod)`
+- `common/schemas.ts · SchemaFactory.createForClass(CashMovement)`
+- `common/schemas.ts · SchemaFactory.createForClass(CashRegisterShift)`
+- `common/schemas.ts · SchemaFactory.createForClass(Category)`
+- `common/schemas.ts · SchemaFactory.createForClass(Coupon)`
+- `common/schemas.ts · SchemaFactory.createForClass(Customer)`
+- `common/schemas.ts · SchemaFactory.createForClass(CustomerAddress)`
+- `common/schemas.ts · SchemaFactory.createForClass(DeliveryZone)`
+- `common/schemas.ts · SchemaFactory.createForClass(EstablishmentTypeDefinition)`
+- `common/schemas.ts · SchemaFactory.createForClass(HomeBanner)`
+- `common/schemas.ts · SchemaFactory.createForClass(IfoodWidgetConfig)`
+- `common/schemas.ts · SchemaFactory.createForClass(NotificationPreference)`
+- `common/schemas.ts · SchemaFactory.createForClass(OneSignalSubscriptionRecord)`
+- `common/schemas.ts · SchemaFactory.createForClass(Order)`
+- `common/schemas.ts · SchemaFactory.createForClass(OrderProductionState)`
+- `common/schemas.ts · SchemaFactory.createForClass(Payment)`
+- `common/schemas.ts · SchemaFactory.createForClass(PrintJob)`
+- `common/schemas.ts · SchemaFactory.createForClass(Product)`
+- `common/schemas.ts · SchemaFactory.createForClass(PushSubscriptionRecord)`
+- `common/schemas.ts · SchemaFactory.createForClass(PushVapidConfig)`
+- `common/schemas.ts · SchemaFactory.createForClass(Restaurant)`
+- `common/schemas.ts · SchemaFactory.createForClass(RestaurantSettings)`
+- `common/schemas.ts · SchemaFactory.createForClass(RestaurantTable)`
+- `common/schemas.ts · SchemaFactory.createForClass(ServiceReportItem)`
+- `common/schemas.ts · SchemaFactory.createForClass(TableEvent)`
+- `common/schemas.ts · SchemaFactory.createForClass(TableSession)`
+- `common/schemas.ts · SchemaFactory.createForClass(User)`
+- `development-fee/development-fee.schema.ts · SchemaFactory.createForClass(DevelopmentFeeRevision)`
+- `development-fee/weekly-fee.schema.ts · SchemaFactory.createForClass(WeeklyFee)`
+- `development-fee/weekly-fee.schema.ts · SchemaFactory.createForClass(WeeklyFeeEntry)`
+- `restaurants/ifood-orders.ts · SchemaFactory.createForClass(IfoodOrder)`
+- `restaurants/ifood-webhook.ts · SchemaFactory.createForClass(IfoodWebhookEvent)`
+- `restaurants/restaurant-development-settings.schema.ts · SchemaFactory.createForClass(RestaurantDevelopmentSettings)`
+- `support/support.module.ts · SchemaFactory.createForClass(Ticket)`
+- `support/support.module.ts · SchemaFactory.createForClass(TicketReply)`
+- `whatsapp/whatsapp-ai.schema.ts · SchemaFactory.createForClass(WhatsappAiUsage)`
+- `whatsapp/whatsapp-ai.schema.ts · SchemaFactory.createForClass(WhatsappProviderPause)`
+- `whatsapp/whatsapp-learning.schema.ts · SchemaFactory.createForClass(WhatsappLearningCandidate)`
+- `whatsapp/whatsapp-learning.schema.ts · SchemaFactory.createForClass(WhatsappLearningEvent)`
+- `whatsapp/whatsapp-learning.schema.ts · SchemaFactory.createForClass(WhatsappLearningState)`
+- `whatsapp/whatsapp.schemas.ts · SchemaFactory.createForClass(WhatsappConnection)`
+- `whatsapp/whatsapp.schemas.ts · SchemaFactory.createForClass(WhatsappConversation)`
+- `whatsapp/whatsapp.schemas.ts · SchemaFactory.createForClass(WhatsappMessage)`
+
+## Índices (135)
+
+- `common/schemas.ts · AuditLogSchema.index({ targetType: 1, targetId: 1, createdAt: -1 })`
+- `common/schemas.ts · BillingInvoiceSchema.index({ restaurantId: 1, period: 1 }, { unique: true })`
+- `common/schemas.ts · BillingInvoiceSchema.index({ status: 1, dueDate: 1 })`
+- `common/schemas.ts · BillingReportSchema.index({ restaurantId: 1, periodStart: -1 })`
+- `common/schemas.ts · BillingReportSchema.index({ restaurantId: 1, status: 1, merchantViewedAt: 1 })`
+- `common/schemas.ts · CashMovementSchema.index({ restaurantId: 1, recordedAt: -1 })`
+- `common/schemas.ts · CashMovementSchema.index({ shiftId: 1, recordedAt: -1 })`
+- `common/schemas.ts · CashMovementSchema.index({ sourceKey: 1 }, { unique: true, sparse: true })`
+- `common/schemas.ts · CashRegisterShiftSchema.index( { restaurantId: 1, status: 1 }, { unique: true, partialFilterExpression: { status: "OPEN" } }, )`
+- `common/schemas.ts · CashRegisterShiftSchema.index({ restaurantId: 1, openedAt: -1 })`
+- `common/schemas.ts · CategorySchema.index({ restaurantId: 1, order: 1 })`
+- `common/schemas.ts · CouponSchema.index({ restaurantId: 1, code: 1 }, { unique: true })`
+- `common/schemas.ts · CustomerSchema.index({ restaurantId: 1, phone: 1 }, { unique: true })`
+- `common/schemas.ts · DeliveryZoneSchema.index({ restaurantId: 1, active: 1 })`
+- `common/schemas.ts · DeliveryZoneSchema.index({ restaurantId: 1, coverageType: 1, active: 1 })`
+- `common/schemas.ts · DeliveryZoneSchema.index({ restaurantId: 1, name: 1 }, { unique: true })`
+- `common/schemas.ts · EstablishmentTypeDefinitionSchema.index({ sortOrder: 1, name: 1 })`
+- `common/schemas.ts · HomeBannerSchema.index({ active: 1, sortOrder: 1, createdAt: 1 })`
+- `common/schemas.ts · OneSignalSubscriptionRecordSchema.index( { userId: 1, deviceId: 1 }, { unique: true, partialFilterExpression: { deviceId: { $type: "string" } } }, )`
+- `common/schemas.ts · OneSignalSubscriptionRecordSchema.index({ userId: 1, active: 1, updatedAt: -1 })`
+- `common/schemas.ts · OrderSchema.index({ checkoutNoticeNextAttemptAt: 1, createdAt: 1 }, { partialFilterExpression: { checkoutNoticePending: true } })`
+- `common/schemas.ts · OrderSchema.index({ courierDue: 1 }, {sparse:true})`
+- `common/schemas.ts · OrderSchema.index({ customerId: 1, createdAt: -1 })`
+- `common/schemas.ts · OrderSchema.index({ fulfillment: 1, rappidexSyncStatus: 1, status: 1, createdAt: 1 })`
+- `common/schemas.ts · OrderSchema.index({ rappidexCancelRequested: 1, rappidexCancelNextAttemptAt: 1, createdAt: 1 })`
+- `common/schemas.ts · OrderSchema.index({ rappidexReleaseNextAttemptAt: 1, createdAt: 1 }, { partialFilterExpression: { rappidexReleaseRequested: true } })`
+- `common/schemas.ts · OrderSchema.index({ rappidexReleaseRequested: 1, createdAt: 1 })`
+- `common/schemas.ts · OrderSchema.index({ rappidexSyncNextAttemptAt: 1, createdAt: 1 }, { partialFilterExpression: { rappidexSyncRequested: true } })`
+- `common/schemas.ts · OrderSchema.index({ rappidexSyncRequested: 1, rappidexSyncStatus: 1, createdAt: 1 })`
+- `common/schemas.ts · OrderSchema.index({ restaurantId: 1, createdAt: -1 })`
+- `common/schemas.ts · OrderSchema.index({ restaurantId: 1, printerAutoRetryAt: 1, createdAt: 1 }, { partialFilterExpression: { printerAutoPending: true } })`
+- `common/schemas.ts · OrderSchema.index({ restaurantId: 1, status: 1, cancelledAt: 1 })`
+- `common/schemas.ts · OrderSchema.index({ restaurantId: 1, status: 1, completedAt: 1 })`
+- `common/schemas.ts · OrderSchema.index({ restaurantId: 1, status: 1, createdAt: -1 })`
+- `common/schemas.ts · OrderSchema.index({ restaurantId: 1, status: 1, rejectedAt: 1 })`
+- `common/schemas.ts · OrderSchema.index({ restaurantId: 1, tableSessionId: 1, createdAt: 1 })`
+- `common/schemas.ts · OrderSchema.index({rappidexDetachAfter:1},{sparse:true})`
+- `common/schemas.ts · PaymentSchema.index({ restaurantId: 1, method: 1 }, { unique: true })`
+- `common/schemas.ts · PrintJobSchema.index({ createdAt: 1 }, { expireAfterSeconds: 60 * 60 * 24 * 30 })`
+- `common/schemas.ts · PrintJobSchema.index({ restaurantId: 1, status: 1, printerRole: 1, createdAt: 1 })`
+- `common/schemas.ts · PrintJobSchema.index({ sourceKey: 1 }, { unique: true, sparse: true })`
+- `common/schemas.ts · ProductSchema.index({ restaurantId: 1, categoryId: 1, order: 1 })`
+- `common/schemas.ts · PushSubscriptionRecordSchema.index( { deliveryToken: 1 }, { unique: true, partialFilterExpression: { deliveryToken: { $type: "string" } } }, )`
+- `common/schemas.ts · PushSubscriptionRecordSchema.index( { userId: 1, deviceId: 1 }, { unique: true, partialFilterExpression: { deviceId: { $type: "string" } } }, )`
+- `common/schemas.ts · PushSubscriptionRecordSchema.index({ userId: 1, updatedAt: -1 })`
+- `common/schemas.ts · RestaurantSchema.index( { ifoodWidgetMerchantId: 1 }, { unique: true, partialFilterExpression: { ifoodWidgetMerchantId: { $type: 'string' } } }, )`
+- `common/schemas.ts · RestaurantSchema.index({ blocked: 1, city: 1, state: 1, establishmentType: 1, open: 1, })`
+- `common/schemas.ts · RestaurantSchema.index({ ifoodPollAfter: 1 }, { partialFilterExpression: { ifoodPdvSince: { $type: 'date' } } })`
+- `common/schemas.ts · RestaurantTableSchema.index({ restaurantId: 1, number: 1 }, { unique: true })`
+- `common/schemas.ts · RestaurantTableSchema.index({ restaurantId: 1, sortOrder: 1, number: 1 })`
+- `common/schemas.ts · ServiceReportItemSchema.index( { orderId: 1 }, { unique: true, partialFilterExpression: { active: true } }, )`
+- `common/schemas.ts · TableEventSchema.index({ tableSessionId: 1, createdAt: -1 })`
+- `common/schemas.ts · TableSessionSchema.index( { restaurantId: 1, tableIds: 1 }, { unique: true, partialFilterExpression: { active: true } }, )`
+- `common/schemas.ts · TableSessionSchema.index({ restaurantId: 1, status: 1, openedAt: -1 })`
+- `common/schemas.ts · TableSessionSchema.index({ restaurantId: 1, tableIds: 1, status: 1 })`
+- `couriers/courier.service.ts · createIndex({ delayAt: 1 }, { sparse: true })`
+- `couriers/courier.service.ts · createIndex({ due: 1 }, { sparse: true })`
+- `couriers/courier.service.ts · createIndex({ key: 1 }, { unique: true })`
+- `couriers/courier.service.ts · createIndex({ restaurantId: 1, at: -1 })`
+- `couriers/courier.service.ts · createIndex({ restaurantId: 1, driver: 1, at: -1 })`
+- `couriers/courier.service.ts · createIndex({ restaurantId: 1, driver: 1, stage: 1 })`
+- `couriers/courier.service.ts · createIndex({ restaurantId: 1, stage: 1, closed: -1 })`
+- `couriers/courier.service.ts · createIndex({ restaurantId: 1, target: 1, at: -1 })`
+- `couriers/courier.service.ts · createIndex({ restaurantId: 1, users: 1, at: -1 })`
+- `couriers/courier.service.ts · createIndex({'logistics.pending.at':1},{sparse:true})`
+- `couriers/finance.service.ts · createIndex({restaurantId:1,driver:1,paidAt:-1})`
+- `couriers/finance.service.ts · createIndex({restaurantId:1,driver:1,paidAt:1,at:1})`
+- `couriers/finance.service.ts · createIndex({restaurantId:1,fingerprint:1},{unique:true})`
+- `couriers/finance.service.ts · createIndex({restaurantId:1,paymentBatchId:1},{sparse:true})`
+- `development-fee/weekly-fee.schema.ts · WeeklyFeeSchema.index({ restaurantId: 1, week: 1 }, { unique: true })`
+- `merchant-tools/merchant-loyalty.schemas.ts · LoyaltyAccountSchema.index({restaurantId:1,customerId:1},{unique:true})`
+- `merchant-tools/merchant-loyalty.schemas.ts · LoyaltyProgramSchema.index({restaurantId:1},{unique:true})`
+- `merchant-tools/merchant-operations.schemas.ts · OperationsSettingsSchema.index({restaurantId:1},{unique:true})`
+- `merchant-tools/merchant-operations.schemas.ts · StockJournalSchema.index({orderId:1})`
+- `merchant-tools/merchant-operations.schemas.ts · StockJournalSchema.index({restaurantId:1,orderId:1},{unique:true})`
+- `merchant-tools/merchant-operations.schemas.ts · StockJournalSchema.index({restaurantId:1,state:1,completedAt:1})`
+- `merchant-tools/merchant-tools.schemas.ts · CampaignSchema.index({restaurantId:1,archived:1,createdAt:-1})`
+- `merchant-tools/merchant-tools.schemas.ts · ExpenseSchema.index({restaurantId:1,dueDay:1})`
+- `merchant-tools/merchant-tools.schemas.ts · ExpenseSchema.index({restaurantId:1,paidDay:1})`
+- `merchant-tools/merchant-tools.schemas.ts · IngredientSchema.index({restaurantId:1,name:1},{unique:true})`
+- `merchant-tools/merchant-tools.schemas.ts · RecipeSchema.index({restaurantId:1,productId:1},{unique:true})`
+- `merchant-tools/merchant-tools.schemas.ts · StockMovementRecordSchema.index({restaurantId:1,ingredientId:1,at:-1,_id:-1})`
+- `merchant-tools/merchant-tools.schemas.ts · StockMovementRecordSchema.index({restaurantId:1,ingredientId:1,operationId:1},{unique:true})`
+- `restaurants/ifood-logistics-operational.ts · createIndex({intakeDue:1},{sparse:true})`
+- `restaurants/ifood-logistics-operational.ts · createIndex({merchantId:1,id:1},{unique:true})`
+- `restaurants/ifood-logistics-operational.ts · createIndex({restaurantId:1,merchantId:1,orderId:1,at:1})`
+- `restaurants/ifood-logistics-sessions.ts · createIndex({active:1},{unique:true,partialFilterExpression:{active:true}})`
+- `restaurants/ifood-logistics-sessions.ts · createIndex({restaurantId:1,merchantId:1,since:1})`
+- `restaurants/ifood-logistics-trial.ts · createIndex({expiresAt:1},{expireAfterSeconds:0,partialFilterExpression:{terminal:{$exists:true}}})`
+- `restaurants/ifood-logistics-trial.ts · createIndex({merchantId:1,orderId:1},{unique:true})`
+- `restaurants/ifood-logistics-trial.ts · createIndex({restaurantId:1,since:1})`
+- `restaurants/ifood-orders.ts · IfoodOrderSchema.index({ courierDue: 1 }, { sparse:true })`
+- `restaurants/ifood-orders.ts · IfoodOrderSchema.index({ merchantId: 1, orderId: 1 }, { unique: true })`
+- `restaurants/ifood-orders.ts · IfoodOrderSchema.index({ rappidexSyncAfter: 1 }, { sparse: true })`
+- `restaurants/ifood-orders.ts · IfoodOrderSchema.index({ restaurantId: 1, merchantId: 1, placedAt: -1 })`
+- `restaurants/ifood-orders.ts · IfoodOrderSchema.index({ restaurantId: 1, merchantId: 1, status: 1, eventAt: -1 })`
+- `restaurants/ifood-webhook.ts · IfoodWebhookEventSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 })`
+- `restaurants/ifood-webhook.ts · IfoodWebhookEventSchema.index({ merchantId: 1, eventId: 1 }, { unique: true })`
+- `restaurants/ifood-webhook.ts · IfoodWebhookEventSchema.index({ nextAttemptAt: 1 }, { sparse: true })`
+- `scripts/migrate-business-hours.ts · createIndex({ restaurantId: 1 }, { unique: true, name: 'restaurantId_1' })`
+- `scripts/migrate-couriers.ts · createIndex({ courierDue: 1 }, { sparse: true })`
+- `scripts/migrate-couriers.ts · createIndex({ key: 1 }, { unique: true })`
+- `scripts/migrate-couriers.ts · createIndex({ rappidexDetachAfter: 1 }, { sparse: true })`
+- `scripts/migrate-establishment-types.ts · createIndex({ normalizedName: 1 }, { unique: true })`
+- `scripts/migrate-establishment-types.ts · createIndex({ slug: 1 }, { unique: true })`
+- `scripts/migrate-whatsapp-retention.ts · createIndex({retentionExpiresAt:1},{name:'whatsapp_completed_retention',expireAfterSeconds:0})`
+- `support/support.module.ts · TicketSchema.index({restaurantId:1,updatedAt:-1})`
+- `support/support.module.ts · TicketSchema.index({status:1,updatedAt:-1})`
+- `whatsapp/whatsapp-ai.schema.ts · WhatsappAiUsageSchema.index({restaurantId:1,conversationId:1,createdAt:1})`
+- `whatsapp/whatsapp-ai.schema.ts · WhatsappAiUsageSchema.index({restaurantId:1,conversationId:1,day:1})`
+- `whatsapp/whatsapp-ai.schema.ts · WhatsappAiUsageSchema.index({restaurantId:1,day:1})`
+- `whatsapp/whatsapp-ai.schema.ts · WhatsappAiUsageSchema.index({restaurantId:1,month:1})`
+- `whatsapp/whatsapp-ai.schema.ts · WhatsappProviderPauseSchema.index({until:1},{expireAfterSeconds:0})`
+- `whatsapp/whatsapp-learning.schema.ts · WhatsappLearningCandidateSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 })`
+- `whatsapp/whatsapp-learning.schema.ts · WhatsappLearningCandidateSchema.index({ restaurantId: 1, fingerprint: 1 }, { unique: true })`
+- `whatsapp/whatsapp-learning.schema.ts · WhatsappLearningCandidateSchema.index({ restaurantId: 1, status: 1, lastSeenAt: -1 })`
+- `whatsapp/whatsapp-learning.schema.ts · WhatsappLearningEventSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 })`
+- `whatsapp/whatsapp-learning.schema.ts · WhatsappLearningEventSchema.index({ restaurantId: 1, candidateId: 1, expiresAt: 1 })`
+- `whatsapp/whatsapp-learning.schema.ts · WhatsappLearningEventSchema.index({ restaurantId: 1, conversationId: 1, sourceAt: 1 })`
+- `whatsapp/whatsapp-learning.schema.ts · WhatsappLearningEventSchema.index({ restaurantId: 1, messageId: 1 }, { unique: true })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappConversationSchema.index({ restaurantId: 1, human: 1, optedOut: 1, handoffRequestedAt: -1 })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappConversationSchema.index({ restaurantId: 1, phoneNumberId: 1, customerPhone: 1 }, { unique: true })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappConversationSchema.index({ restaurantId: 1, updatedAt: -1 })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappConversationSchema.index({ sessionClosedAt: 1, sessionCheckedAt: 1, restaurantId: 1 })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappMessageSchema.index({ conversationId: 1, createdAt: -1 })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappMessageSchema.index({ restaurantId: 1, conversationId: 1, status: 1, createdAt: 1, _id: 1 })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappMessageSchema.index({ restaurantId: 1, conversationId: 1, updatedAt: -1, _id: -1 })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappMessageSchema.index({ restaurantId: 1, metaId: 1 })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappMessageSchema.index({ restaurantId: 1, status: 1, createdAt: 1 })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappMessageSchema.index({ restaurantId:1, acceptedTextParts:1 }, { partialFilterExpression:{ acceptedTextParts:{$exists:true} } })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappMessageSchema.index({ restaurantId:1, aiSessionStartedAt:1, conversationId:1 })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappMessageSchema.index({ restaurantId:1, updatedAt:1, _id:1 })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappMessageSchema.index({ retentionExpiresAt:1 }, { name:'whatsapp_completed_retention', expireAfterSeconds:0 })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappMessageSchema.index({ status:1, restaurantId:1, createdAt:1 })`
+- `whatsapp/whatsapp.schemas.ts · WhatsappMessageSchema.index({restaurantId:1,createdAt:-1,aiQualityEvents:1})`
+
+## Serviços e guards (33)
+
+- `admin-analytics/admin-analytics.service.ts · class AdminAnalyticsService`
+- `auth/auth.service.ts · class AuthService`
+- `auth/jwt.guard.ts · class JwtGuard`
+- `auth/optional-jwt.guard.ts · class OptionalJwtGuard`
+- `billing/billing.service.ts · class BillingService`
+- `cash-register/cash-register.service.ts · class CashRegisterService`
+- `catalog/catalog.service.ts · class CatalogService`
+- `common/roles.guard.ts · class RolesGuard`
+- `common/tenant.guard.ts · class TenantGuard`
+- `couriers/courier.service.ts · class CourierService`
+- `couriers/finance.service.ts · class CourierFinanceService`
+- `customers/customers.service.ts · class CustomersService`
+- `development-fee/development-fee.service.ts · class DevelopmentFeeService`
+- `development-fee/weekly-fee.service.ts · class WeeklyFeeService`
+- `establishment-types/establishment-types.service.ts · class EstablishmentTypesService`
+- `home-banners/home-banners.service.ts · class HomeBannersService`
+- `integrations/rappidex-arrival-notice.service.ts · class RappidexArrivalNoticeService`
+- `integrations/rappidex.guard.ts · class RappidexIntegrationGuard`
+- `integrations/rappidex.service.ts · class RappidexIntegrationService`
+- `locations/locations.service.ts · class LocationsService`
+- `merchant-tools/merchant-operations.service.ts · class MerchantOperationsService`
+- `notifications/notifications.service.ts · class NotificationsService`
+- `orders/order-metrics.service.ts · class OrderMetricsService`
+- `orders/orders.gateway.ts · class OrdersGateway`
+- `orders/orders.service.ts · class OrdersService`
+- `printer/printer.service.ts · class PrinterService`
+- `restaurants/merchant-overview.ts · class MerchantOverviewService`
+- `restaurants/restaurants.service.ts · class RestaurantsService`
+- `tables/tables.service.ts · class TablesService`
+- `whatsapp/whatsapp-ai.service.ts · class WhatsappAiService`
+- `whatsapp/whatsapp-diagnostics.ts · class WhatsappDiagnosticsService`
+- `whatsapp/whatsapp-learning.service.ts · class WhatsappLearningService`
+- `whatsapp/whatsapp.service.ts · class WhatsappService`
+
+## Timers e consumidores (16)
+
+- `billing/billing.service.ts · setInterval(() => {`
+- `couriers/courier.service.ts · setInterval(`
+- `couriers/courier.service.ts · setInterval(() => void this.recoverLogistics(), 15000);`
+- `development-fee/weekly-fee.service.ts · setInterval(run, 5 * 60 * 1000);`
+- `integrations/rappidex.service.ts · setInterval(() => void this.retryPending(), 60_000);`
+- `merchant-tools/merchant-operations.service.ts · setInterval(()=>void this.tick(),60000);this.timer.unref();}`
+- `orders/orders.service.ts · setInterval(() => {`
+- `restaurants/ifood-logistics-operational.ts · setInterval(()=>void this.drainIntake().catch(()=>this.log.warn('Entrada Logistics adiada.')),2000);`
+- `restaurants/ifood-logistics-operational.ts · setInterval(()=>void this.poll().catch(()=>this.log.warn('Polling Logistics adiado.')),300000);`
+- `restaurants/ifood-orders.ts · setInterval(tick, 30000);`
+- `restaurants/ifood-rappidex.ts · setInterval(() => void this.tick().catch(() => this.log.warn('Falha ao consultar a fila iFood da Rappidex.')), 3000);`
+- `restaurants/ifood-webhook.ts · setInterval(()=>void this.pollShared().catch(()=>this.log.warn('Polling iFood compartilhado adiado.')),30000);`
+- `restaurants/ifood-webhook.ts · setInterval(tick, eventMode() === 'webhook'||sharedIfoodApplication() ? 2000 : 60000);`
+- `whatsapp/whatsapp-learning.service.ts · setInterval(() => { if (!this.running && !this.stopping && learningCollectionEnabled()) {`
+- `whatsapp/whatsapp.service.ts · setInterval(() => { void this.tick(false).catch(() => this.logger.error('Falha no processamento WhatsApp; consulte o`
+- `whatsapp/whatsapp.service.ts · setInterval(()=>{`
+
+## Configuração externa (82)
+
+- `common/cors.ts · process.env.FRONTEND_URL`
+- `common/cors.ts · process.env.NODE_ENV`
+- `development-fee/weekly-fee.service.ts · process.env.BILLING_AUTOMATION_ENABLED`
+- `integrations/rappidex-binding.ts · process.env.RAPPIDEX_API_URL`
+- `integrations/rappidex-binding.ts · process.env.RAPPIDEX_INTEGRATION_SECRET`
+- `main.ts · process.env.PORT`
+- `merchant-tools/merchant-operations.service.ts · process.env.MERCHANT_OPERATIONS_AUTOMATION_ENABLED`
+- `restaurants/ifood-application-mode.ts · process.env.IFOOD_CLIENT_ID`
+- `restaurants/ifood-application-mode.ts · process.env.IFOOD_CLIENT_SECRET`
+- `restaurants/ifood-application-mode.ts · process.env.IFOOD_LOGISTICS_CLIENT_ID`
+- `restaurants/ifood-application-mode.ts · process.env.IFOOD_LOGISTICS_CLIENT_SECRET`
+- `restaurants/ifood-application-mode.ts · process.env.IFOOD_LOGISTICS_ENABLED`
+- `restaurants/ifood-application-mode.ts · process.env.IFOOD_PDV_ENABLED`
+- `restaurants/ifood-application-mode.ts · process.env.IFOOD_WEBHOOK_SECRET`
+- `restaurants/ifood-logistics-client.ts · process.env.IFOOD_LOGISTICS_CLIENT_ID`
+- `restaurants/ifood-logistics-client.ts · process.env.IFOOD_LOGISTICS_CLIENT_SECRET`
+- `restaurants/ifood-logistics-operational.ts · process.env.IFOOD_LOGISTICS_POLLING_ENABLED`
+- `restaurants/ifood-logistics-policy.ts · process.env.IFOOD_EXCLUSIVITY_GRANTS`
+- `restaurants/ifood-logistics-policy.ts · process.env.IFOOD_EXCLUSIVITY_PUBLIC_KEY`
+- `restaurants/ifood-logistics-policy.ts · process.env.IFOOD_HOMOLOGATION_MERCHANT_IDS`
+- `restaurants/ifood-logistics-policy.ts · process.env.IFOOD_STANDALONE_MERCHANT_IDS`
+- `restaurants/ifood-logistics-policy.ts · process.env.RAPPIDEX_API_URL`
+- `restaurants/ifood-logistics-policy.ts · process.env.RAPPIDEX_INTEGRATION_SECRET`
+- `restaurants/ifood-logistics-trial-policy.ts · process.env.IFOOD_LOGISTICS_CLIENT_ID`
+- `restaurants/ifood-logistics-trial-policy.ts · process.env.IFOOD_LOGISTICS_CLIENT_SECRET`
+- `restaurants/ifood-logistics-trial-policy.ts · process.env.IFOOD_LOGISTICS_ENABLED`
+- `restaurants/ifood-logistics-trial-policy.ts · process.env.IFOOD_PDV_ENABLED`
+- `restaurants/ifood-logistics-trial.ts · process.env.RAPPIDEX_API_URL`
+- `restaurants/ifood-logistics-trial.ts · process.env.RAPPIDEX_INTEGRATION_SECRET`
+- `restaurants/ifood-orders.ts · process.env.IFOOD_CLIENT_ID`
+- `restaurants/ifood-orders.ts · process.env.IFOOD_CLIENT_SECRET`
+- `restaurants/ifood-orders.ts · process.env.IFOOD_EVENT_MODE`
+- `restaurants/ifood-orders.ts · process.env.IFOOD_PDV_ENABLED`
+- `restaurants/ifood-rappidex.ts · process.env.RAPPIDEX_API_URL`
+- `restaurants/ifood-rappidex.ts · process.env.RAPPIDEX_INTEGRATION_SECRET`
+- `scripts/legacy-restaurant-links.ts · process.env.MONGODB_URI`
+- `scripts/migrate-business-hours.ts · process.env.MONGODB_URI`
+- `scripts/migrate-couriers.ts · process.env.MONGODB_URI`
+- `scripts/migrate-delivery-coverage.ts · process.env.MONGODB_URI`
+- `scripts/migrate-establishment-types.ts · process.env.MONGODB_URI`
+- `scripts/migrate-integration-contracts.ts · process.env.MONGODB_URI`
+- `scripts/migrate-order-links.ts · process.env.MONGODB_URI`
+- `scripts/migrate-order-whatsapp.ts · process.env.MONGODB_URI`
+- `scripts/migrate-whatsapp-retention.ts · process.env.MONGODB_URI`
+- `whatsapp/whatsapp-adaptive.ts · process.env.WHATSAPP_AI_ADAPTIVE`
+- `whatsapp/whatsapp-agent.ts · process.env.WHATSAPP_AI_AGENT_MAX_STEPS`
+- `whatsapp/whatsapp-agent.ts · process.env.WHATSAPP_AI_AGENT_OUTPUT_TOKENS`
+- `whatsapp/whatsapp-agent.ts · process.env.WHATSAPP_AI_AGENT_TIMEOUT_MS`
+- `whatsapp/whatsapp-agent.ts · process.env.WHATSAPP_AI_OPERATIONAL_AGENT`
+- `whatsapp/whatsapp-ai.service.ts · process.env.OPENAI_API_KEY`
+- `whatsapp/whatsapp-ai.service.ts · process.env.WHATSAPP_AI_AGENT_ENABLED`
+- `whatsapp/whatsapp-ai.service.ts · process.env.WHATSAPP_AI_CONTEXTUAL_CHECKOUT`
+- `whatsapp/whatsapp-ai.service.ts · process.env.WHATSAPP_AI_FIRST`
+- `whatsapp/whatsapp-ai.service.ts · process.env.WHATSAPP_AI_MODEL`
+- `whatsapp/whatsapp-ai.service.ts · process.env.WHATSAPP_AI_ORDER_PILOT`
+- `whatsapp/whatsapp-checkout-context.ts · process.env.WHATSAPP_AI_CONTEXTUAL_TURNS`
+- `whatsapp/whatsapp-commercial.ts · process.env.WHATSAPP_AI_COMMERCIAL_V2`
+- `whatsapp/whatsapp-dialogue-context.ts · process.env.WHATSAPP_AI_DIALOGUE_CONTEXT`
+- `whatsapp/whatsapp-learning.ts · process.env.WHATSAPP_AI_LEARNING_ENABLED`
+- `whatsapp/whatsapp-operational-checkout.ts · process.env.WHATSAPP_AI_FULL_AGENT`
+- `whatsapp/whatsapp-operational-state.ts · process.env.WHATSAPP_AI_OPERATIONAL_CORE`
+- `whatsapp/whatsapp-orchestrator.ts · process.env.WHATSAPP_AI_UNIFIED`
+- `whatsapp/whatsapp-provider-control.ts · process.env.WHATSAPP_AI_PROVIDER_CONCURRENCY`
+- `whatsapp/whatsapp-provider-control.ts · process.env.WHATSAPP_AI_PROVIDER_MAX_PENDING`
+- `whatsapp/whatsapp-provider-control.ts · process.env.WHATSAPP_AI_PROVIDER_PER_TENANT`
+- `whatsapp/whatsapp-queue.ts · process.env.WHATSAPP_AI_QUEUE_V2`
+- `whatsapp/whatsapp-turn-context.ts · process.env.WHATSAPP_AI_COMMERCIAL_V2`
+- `whatsapp/whatsapp.controller.ts · process.env.WHATSAPP_APP_SECRET`
+- `whatsapp/whatsapp.controller.ts · process.env.WHATSAPP_VERIFY_TOKEN`
+- `whatsapp/whatsapp.logic.ts · process.env.NODE_ENV`
+- `whatsapp/whatsapp.logic.ts · process.env.WHATSAPP_PUBLIC_MENU_URL`
+- `whatsapp/whatsapp.service.ts · process.env.NODE_ENV`
+- `whatsapp/whatsapp.service.ts · process.env.WHATSAPP_AI_BURST_MS`
+- `whatsapp/whatsapp.service.ts · process.env.WHATSAPP_AI_FIRST`
+- `whatsapp/whatsapp.service.ts · process.env.WHATSAPP_AI_MODEL`
+- `whatsapp/whatsapp.service.ts · process.env.WHATSAPP_ENCRYPTION_KEY`
+- `whatsapp/whatsapp.service.ts · process.env.WHATSAPP_GRAPH_VERSION`
+- `whatsapp/whatsapp.service.ts · process.env.WHATSAPP_PUBLIC_MENU_URL`
+- `whatsapp/whatsapp.service.ts · process.env.WHATSAPP_QUEUE_CONVERSATIONS`
+- `whatsapp/whatsapp.service.ts · process.env.WHATSAPP_QUEUE_TENANTS`
+- `whatsapp/whatsapp.service.ts · process.env.WHATSAPP_TEST_BR_RECIPIENTS`
+- `whatsapp/whatsapp.service.ts · process.env.WHATSAPP_TEST_PHONE_NUMBER_IDS`
+
+## PWA (10)
+
+- `components/pwa/PwaInstallContext.tsx`
+- `components/pwa/PwaInstallPrompt.tsx`
+- `components/pwa/PwaRegister.tsx`
+- `components/pwa/ViewportObserver.tsx`
+- `public/manifest-entregador.webmanifest`
+- `public/manifest-garcom.webmanifest`
+- `public/manifest-lojista.webmanifest`
+- `public/manifest.webmanifest`
+- `public/push/onesignal/OneSignalSDKWorker.js`
+- `public/sw.js`
+
+## Testes (166)
+
+- `Menu-Flow-backend/test/addon-pricing.test.js`
+- `Menu-Flow-backend/test/admin-analytics.test.js`
+- `Menu-Flow-backend/test/audit-ai-commercial-state.integration.test.js`
+- `Menu-Flow-backend/test/audit-guards.test.js`
+- `Menu-Flow-backend/test/audit-ia-manual-replay.integration.test.js`
+- `Menu-Flow-backend/test/audit-ia-worker-controls.integration.test.js`
+- `Menu-Flow-backend/test/billing-estimate.test.js`
+- `Menu-Flow-backend/test/billing-plan-selection.test.js`
+- `Menu-Flow-backend/test/billing-reports.test.js`
+- `Menu-Flow-backend/test/billing-rules.test.js`
+- `Menu-Flow-backend/test/business-hours-persistence.test.js`
+- `Menu-Flow-backend/test/business-hours.test.js`
+- `Menu-Flow-backend/test/cash-change.test.js`
+- `Menu-Flow-backend/test/checkout-cash-consistency.integration.test.js`
+- `Menu-Flow-backend/test/checkout-development-fee.test.js`
+- `Menu-Flow-backend/test/courier-finance-policy.test.js`
+- `Menu-Flow-backend/test/couriers.test.js`
+- `Menu-Flow-backend/test/customer-addresses.integration.test.js`
+- `Menu-Flow-backend/test/customer-checkout.integration.test.js`
+- `Menu-Flow-backend/test/delivery-address.test.js`
+- `Menu-Flow-backend/test/delivery-contract.test.js`
+- `Menu-Flow-backend/test/development-fee-financial-reports.test.js`
+- `Menu-Flow-backend/test/development-fee.integration.test.js`
+- `Menu-Flow-backend/test/development-fee.test.js`
+- `Menu-Flow-backend/test/digital-order-receipt.test.js`
+- `Menu-Flow-backend/test/establishment-types.test.js`
+- `Menu-Flow-backend/test/high-priority-regression.offline.cjs`
+- `Menu-Flow-backend/test/home-banner-image.test.js`
+- `Menu-Flow-backend/test/home-banners.test.js`
+- `Menu-Flow-backend/test/ifood-application-mode.test.js`
+- `Menu-Flow-backend/test/ifood-logistics-client.test.js`
+- `Menu-Flow-backend/test/ifood-logistics-driver.test.js`
+- `Menu-Flow-backend/test/ifood-logistics-intake.integration.test.js`
+- `Menu-Flow-backend/test/ifood-logistics-operational.test.js`
+- `Menu-Flow-backend/test/ifood-logistics-policy.test.js`
+- `Menu-Flow-backend/test/ifood-logistics-trial.test.js`
+- `Menu-Flow-backend/test/ifood-merchant-status.test.js`
+- `Menu-Flow-backend/test/ifood-shared-app.integration.test.js`
+- `Menu-Flow-backend/test/ifood-widget-binding.test.js`
+- `Menu-Flow-backend/test/ifood-widget.integration.test.js`
+- `Menu-Flow-backend/test/keyed-serial.test.js`
+- `Menu-Flow-backend/test/latency-address-null.integration.test.js`
+- `Menu-Flow-backend/test/latency-settings-reservation.test.js`
+- `Menu-Flow-backend/test/location-restaurant-edit.test.js`
+- `Menu-Flow-backend/test/locations.test.js`
+- `Menu-Flow-backend/test/merchant-crm-query.test.js`
+- `Menu-Flow-backend/test/merchant-crm.integration.test.js`
+- `Menu-Flow-backend/test/merchant-operations-logic.test.js`
+- `Menu-Flow-backend/test/merchant-operations.integration.test.js`
+- `Menu-Flow-backend/test/merchant-overview.test.js`
+- `Menu-Flow-backend/test/merchant-tools-logic.test.js`
+- `Menu-Flow-backend/test/merchant-tools.integration.test.js`
+- `Menu-Flow-backend/test/onesignal-registration.test.js`
+- `Menu-Flow-backend/test/operational-reconciliation.test.js`
+- `Menu-Flow-backend/test/optional-index-readiness.test.js`
+- `Menu-Flow-backend/test/order-groups.test.js`
+- `Menu-Flow-backend/test/order-identity.test.js`
+- `Menu-Flow-backend/test/order-number.test.js`
+- `Menu-Flow-backend/test/order-status-update.test.js`
+- `Menu-Flow-backend/test/order-transitions.test.js`
+- `Menu-Flow-backend/test/order-whatsapp.test.js`
+- `Menu-Flow-backend/test/orders-gateway-security.test.js`
+- `Menu-Flow-backend/test/payment-contract.test.js`
+- `Menu-Flow-backend/test/phase1-bootstrap.integration.test.js`
+- `Menu-Flow-backend/test/phase1-checkout-fingerprint.test.js`
+- `Menu-Flow-backend/test/phase1-config.offline.cjs`
+- `Menu-Flow-backend/test/phase1-critical-mongo.integration.test.js`
+- `Menu-Flow-backend/test/phase1-rappidex-races.offline.cjs`
+- `Menu-Flow-backend/test/phase1-rappidex.integration.test.js`
+- `Menu-Flow-backend/test/phase1-whatsapp-address.test.js`
+- `Menu-Flow-backend/test/phase1-whatsapp-recovery.integration.test.js`
+- `Menu-Flow-backend/test/printer-v2.offline.cjs`
+- `Menu-Flow-backend/test/public-billing-plan.test.js`
+- `Menu-Flow-backend/test/public-opening-status.test.js`
+- `Menu-Flow-backend/test/rappidex-arrival-notice.offline.cjs`
+- `Menu-Flow-backend/test/rappidex-binding.test.js`
+- `Menu-Flow-backend/test/rappidex-status-sync.offline.cjs`
+- `Menu-Flow-backend/test/rc4-integrations.test.js`
+- `Menu-Flow-backend/test/report-whatsapp.test.js`
+- `Menu-Flow-backend/test/restaurant-development-settings.test.js`
+- `Menu-Flow-backend/test/service-fee-rule.test.js`
+- `Menu-Flow-backend/test/socket-session.test.js`
+- `Menu-Flow-backend/test/support.integration.test.js`
+- `Menu-Flow-backend/test/web-push-native.test.js`
+- `Menu-Flow-backend/test/weekly-fee-logic.test.js`
+- `Menu-Flow-backend/test/weekly-fee-snapshot.test.js`
+- `Menu-Flow-backend/test/whatsapp-address.test.js`
+- `Menu-Flow-backend/test/whatsapp-ai-audit-360.test.js`
+- `Menu-Flow-backend/test/whatsapp-ai-checkout.test.js`
+- `Menu-Flow-backend/test/whatsapp-ai-first-worker.test.js`
+- `Menu-Flow-backend/test/whatsapp-ai-logic.test.js`
+- `Menu-Flow-backend/test/whatsapp-ai-provider.test.js`
+- `Menu-Flow-backend/test/whatsapp-ai-routing.test.js`
+- `Menu-Flow-backend/test/whatsapp-ai-service.test.js`
+- `Menu-Flow-backend/test/whatsapp-attendance.integration.test.js`
+- `Menu-Flow-backend/test/whatsapp-attendance.test.js`
+- `Menu-Flow-backend/test/whatsapp-audio-session.test.js`
+- `Menu-Flow-backend/test/whatsapp-audit-catalog.test.js`
+- `Menu-Flow-backend/test/whatsapp-audit-language.test.js`
+- `Menu-Flow-backend/test/whatsapp-audit-mongo.integration.test.js`
+- `Menu-Flow-backend/test/whatsapp-catalog-grounding.test.js`
+- `Menu-Flow-backend/test/whatsapp-diagnostics.test.js`
+- `Menu-Flow-backend/test/whatsapp-greeting-menu.test.js`
+- `Menu-Flow-backend/test/whatsapp-greeting-upload.test.js`
+- `Menu-Flow-backend/test/whatsapp-history-sync.test.js`
+- `Menu-Flow-backend/test/whatsapp-human.test.js`
+- `Menu-Flow-backend/test/whatsapp-intelligence.test.js`
+- `Menu-Flow-backend/test/whatsapp-interpretation-mongo.integration.test.js`
+- `Menu-Flow-backend/test/whatsapp-interpretation-safety.test.js`
+- `Menu-Flow-backend/test/whatsapp-language.test.js`
+- `Menu-Flow-backend/test/whatsapp-learning.integration.test.js`
+- `Menu-Flow-backend/test/whatsapp-learning.test.js`
+- `Menu-Flow-backend/test/whatsapp-location-recovery.test.js`
+- `Menu-Flow-backend/test/whatsapp-personalization.test.js`
+- `Menu-Flow-backend/test/whatsapp-phase8.test.js`
+- `Menu-Flow-backend/test/whatsapp-phase9-budget.test.js`
+- `Menu-Flow-backend/test/whatsapp-phase9-service.test.js`
+- `Menu-Flow-backend/test/whatsapp-privacy-audit.test.js`
+- `Menu-Flow-backend/test/whatsapp-provider-control-review.test.js`
+- `Menu-Flow-backend/test/whatsapp-provider-control.test.js`
+- `Menu-Flow-backend/test/whatsapp-provider-fairness.test.js`
+- `Menu-Flow-backend/test/whatsapp-provider-http-errors.test.js`
+- `Menu-Flow-backend/test/whatsapp-queue-audit.test.js`
+- `Menu-Flow-backend/test/whatsapp-queue-latency.test.js`
+- `Menu-Flow-backend/test/whatsapp-rc101-queue.test.js`
+- `Menu-Flow-backend/test/whatsapp-rc4-hotfix.test.js`
+- `Menu-Flow-backend/test/whatsapp-rc410-context.test.js`
+- `Menu-Flow-backend/test/whatsapp-rc411-quality.test.js`
+- `Menu-Flow-backend/test/whatsapp-rc46-greeting.test.js`
+- `Menu-Flow-backend/test/whatsapp-rc47-conversation.test.js`
+- `Menu-Flow-backend/test/whatsapp-rc49-agent.test.js`
+- `Menu-Flow-backend/test/whatsapp-resilience.test.js`
+- `Menu-Flow-backend/test/whatsapp-voice.integration.test.js`
+- `Menu-Flow-backend/test/whatsapp-workers.integration.test.js`
+- `Menu-Flow-backend/test/whatsapp.integration.test.js`
+- `Menu-Flow-backend/test/whatsapp.manual-only.test.js`
+- `Menu-Flow-backend/test/whatsapp.recipient.test.js`
+- `Menu-Flow-backend/test/whatsapp.signup.test.js`
+- `Menu-Flow-backend/test/whatsapp.test.js`
+- `Menu-Flow-frontend/test/auth-session-separation.test.js`
+- `Menu-Flow-frontend/test/authenticated-request.test.js`
+- `Menu-Flow-frontend/test/background-refresh.test.js`
+- `Menu-Flow-frontend/test/billing-plan-form.test.js`
+- `Menu-Flow-frontend/test/chat-scroll.test.js`
+- `Menu-Flow-frontend/test/checkout-pricing.test.js`
+- `Menu-Flow-frontend/test/customer-auth.test.js`
+- `Menu-Flow-frontend/test/development-fee.test.js`
+- `Menu-Flow-frontend/test/financial-operation.test.js`
+- `Menu-Flow-frontend/test/fulfillment.test.js`
+- `Menu-Flow-frontend/test/ifood-widget.test.js`
+- `Menu-Flow-frontend/test/location-options.test.js`
+- `Menu-Flow-frontend/test/logistics-routing.test.js`
+- `Menu-Flow-frontend/test/menu-checkout-retry.test.js`
+- `Menu-Flow-frontend/test/merchant-insights.test.js`
+- `Menu-Flow-frontend/test/modal-lifecycle.test.js`
+- `Menu-Flow-frontend/test/onesignal-initialization.test.js`
+- `Menu-Flow-frontend/test/order-channels.test.js`
+- `Menu-Flow-frontend/test/payment-methods.test.js`
+- `Menu-Flow-frontend/test/request-deadline.test.js`
+- `Menu-Flow-frontend/test/request-sequencer.test.js`
+- `Menu-Flow-frontend/test/viewport-layout.test.js`
+- `Menu-Flow-frontend/test/whatsapp-history.test.js`
+- `Menu-Flow-frontend/test/whatsapp-learning.test.js`
+- `Menu-Flow-frontend/test/whatsapp-signup.test.js`
+- `Menu-Flow-frontend/test/whatsapp.test.js`
+- `scripts/ia360/harness.test.cjs`
+
+## Dependências backend (25)
+
+- `@nestjs/cli ^11.0.0`
+- `@nestjs/common ^11.0.1`
+- `@nestjs/config ^4.0.2`
+- `@nestjs/core ^11.0.1`
+- `@nestjs/jwt ^11.0.0`
+- `@nestjs/mongoose ^11.0.3`
+- `@nestjs/platform-express ^11.2.12`
+- `@nestjs/platform-socket.io ^11.0.1`
+- `@nestjs/schematics ^11.0.0`
+- `@nestjs/swagger ^11.4.8`
+- `@nestjs/testing ^11.0.1`
+- `@nestjs/throttler ^6.4.0`
+- `@nestjs/websockets ^11.0.1`
+- `@types/bcrypt ^5.0.2`
+- `@types/node ^22.10.1`
+- `bcrypt ^6.0.0`
+- `class-transformer ^0.5.1`
+- `class-validator ^0.14.1`
+- `eslint ^9.16.0`
+- `eslint-config-prettier ^9.1.0`
+- `mongoose ^8.24.13`
+- `reflect-metadata ^0.2.2`
+- `rxjs ^7.8.1`
+- `socket.io ^4.8.1`
+- `typescript ^5.7.2`
+
+## Dependências frontend (15)
+
+- `@fontsource-variable/inter ^5.3.1`
+- `@fontsource-variable/montserrat ^5.3.1`
+- `@types/node ^22.10.1`
+- `@types/qrcode ^1.5.6`
+- `@types/react ^19.0.1`
+- `@types/react-dom ^19.0.1`
+- `autoprefixer ^10.4.20`
+- `lucide-react ^1.88.0`
+- `next ^15.5.29`
+- `postcss ^8.4.49`
+- `qrcode ^1.5.4`
+- `react ^19.0.0`
+- `react-dom ^19.0.0`
+- `tailwindcss ^3.4.17`
+- `typescript ^5.7.2`

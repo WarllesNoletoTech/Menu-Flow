@@ -1,0 +1,774 @@
+{
+  "descricao": "Dados sintéticos de execução local. IA, armazenamento do simulador e transporte Meta em memória.",
+  "carga": [
+    {
+      "name": "one-tenant-5-clients",
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 5,
+        "distinctConversations": 5,
+        "uniqueIncoming": 5,
+        "webhookAttempts": 5,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 5
+        },
+        "outgoingStatuses": {
+          "sent": 5
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "one-tenant-10-clients",
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 10,
+        "distinctConversations": 10,
+        "uniqueIncoming": 10,
+        "webhookAttempts": 10,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 10
+        },
+        "outgoingStatuses": {
+          "sent": 10
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "one-tenant-25-clients",
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 25,
+        "distinctConversations": 25,
+        "uniqueIncoming": 25,
+        "webhookAttempts": 25,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 25
+        },
+        "outgoingStatuses": {
+          "sent": 25
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "one-tenant-50-clients",
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 50,
+        "distinctConversations": 50,
+        "uniqueIncoming": 50,
+        "webhookAttempts": 50,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 50
+        },
+        "outgoingStatuses": {
+          "sent": 50
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "one-tenant-100-clients",
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 100,
+        "distinctConversations": 100,
+        "uniqueIncoming": 100,
+        "webhookAttempts": 100,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 100
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "one-tenant-200-clients",
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 200,
+        "distinctConversations": 200,
+        "uniqueIncoming": 200,
+        "webhookAttempts": 200,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 200
+        },
+        "outgoingStatuses": {
+          "sent": 200
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "multi-10-tenants-2-clients",
+      "dimensions": {
+        "registeredTenants": 10,
+        "activeTenants": 10,
+        "activeCustomers": 20,
+        "distinctConversations": 20,
+        "uniqueIncoming": 20,
+        "webhookAttempts": 20,
+        "peakAiConversations": 6,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 2,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 20
+        },
+        "outgoingStatuses": {
+          "sent": 20
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "multi-25-tenants-2-clients",
+      "dimensions": {
+        "registeredTenants": 25,
+        "activeTenants": 25,
+        "activeCustomers": 50,
+        "distinctConversations": 50,
+        "uniqueIncoming": 50,
+        "webhookAttempts": 50,
+        "peakAiConversations": 6,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 2,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 50
+        },
+        "outgoingStatuses": {
+          "sent": 50
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "multi-50-tenants-2-clients",
+      "dimensions": {
+        "registeredTenants": 50,
+        "activeTenants": 50,
+        "activeCustomers": 100,
+        "distinctConversations": 100,
+        "uniqueIncoming": 100,
+        "webhookAttempts": 100,
+        "peakAiConversations": 6,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 2,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 100
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "multi-100-tenants-2-clients",
+      "dimensions": {
+        "registeredTenants": 100,
+        "activeTenants": 100,
+        "activeCustomers": 200,
+        "distinctConversations": 200,
+        "uniqueIncoming": 200,
+        "webhookAttempts": 200,
+        "peakAiConversations": 6,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 2,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 200
+        },
+        "outgoingStatuses": {
+          "sent": 200
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "multi-250-tenants-2-clients",
+      "dimensions": {
+        "registeredTenants": 250,
+        "activeTenants": 250,
+        "activeCustomers": 500,
+        "distinctConversations": 500,
+        "uniqueIncoming": 500,
+        "webhookAttempts": 500,
+        "peakAiConversations": 6,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 2,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 500
+        },
+        "outgoingStatuses": {
+          "sent": 500
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "multi-500-tenants-2-clients",
+      "dimensions": {
+        "registeredTenants": 500,
+        "activeTenants": 500,
+        "activeCustomers": 1000,
+        "distinctConversations": 1000,
+        "uniqueIncoming": 1000,
+        "webhookAttempts": 1000,
+        "peakAiConversations": 6,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 2,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 1000
+        },
+        "outgoingStatuses": {
+          "sent": 1000
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "multi-1000-tenants-2-clients",
+      "dimensions": {
+        "registeredTenants": 1000,
+        "activeTenants": 1000,
+        "activeCustomers": 2000,
+        "distinctConversations": 2000,
+        "uniqueIncoming": 2000,
+        "webhookAttempts": 2000,
+        "peakAiConversations": 6,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 2,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 2000
+        },
+        "outgoingStatuses": {
+          "sent": 2000
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "noisy-neighbor",
+      "dimensions": {
+        "registeredTenants": 21,
+        "activeTenants": 21,
+        "activeCustomers": 240,
+        "distinctConversations": 240,
+        "uniqueIncoming": 240,
+        "webhookAttempts": 240,
+        "peakAiConversations": 8,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 240
+        },
+        "outgoingStatuses": {
+          "sent": 240
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "slow-conversation",
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 25,
+        "distinctConversations": 25,
+        "uniqueIncoming": 25,
+        "webhookAttempts": 25,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 25
+        },
+        "outgoingStatuses": {
+          "sent": 25
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "two-workers-duplicates",
+      "dimensions": {
+        "registeredTenants": 25,
+        "activeTenants": 25,
+        "activeCustomers": 100,
+        "distinctConversations": 100,
+        "uniqueIncoming": 100,
+        "webhookAttempts": 150,
+        "peakAiConversations": 15,
+        "peakScheduledTenants": 6,
+        "peakAiPerTenant": 4,
+        "workers": 2
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 100
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "fragment-bursts",
+      "dimensions": {
+        "registeredTenants": 5,
+        "activeTenants": 5,
+        "activeCustomers": 25,
+        "distinctConversations": 25,
+        "uniqueIncoming": 100,
+        "webhookAttempts": 25,
+        "peakAiConversations": 12,
+        "peakScheduledTenants": 3,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 100
+        },
+        "outgoingStatuses": {
+          "sent": 25
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "production-poll-cadence",
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 10,
+        "distinctConversations": 10,
+        "uniqueIncoming": 10,
+        "webhookAttempts": 10,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 10
+        },
+        "outgoingStatuses": {
+          "sent": 10
+        },
+        "failureReasons": []
+      }
+    },
+    {
+      "name": "native-scheduler",
+      "dimensions": {
+        "registeredTenants": 1,
+        "activeTenants": 1,
+        "activeCustomers": 10,
+        "distinctConversations": 10,
+        "uniqueIncoming": 10,
+        "webhookAttempts": 10,
+        "peakAiConversations": 4,
+        "peakScheduledTenants": 1,
+        "peakAiPerTenant": 4,
+        "workers": 1
+      },
+      "integrity": {
+        "missingPersistedInputs": 0,
+        "unprocessedInputs": 0,
+        "pendingMessages": 0,
+        "duplicateExecution": 0,
+        "crossTenantMismatch": 0,
+        "failedOrUnknownMessages": 0,
+        "errorRate": 0,
+        "timeoutRate": 0,
+        "timedOut": false,
+        "incomingStatuses": {
+          "received": 10
+        },
+        "outgoingStatuses": {
+          "sent": 10
+        },
+        "failureReasons": []
+      }
+    }
+  ],
+  "stress": {
+    "durationMs": 30779.435755000002,
+    "total": {
+      "admittedIncoming": 6167,
+      "persistedIncoming": 6167,
+      "receivedIncoming": 6167,
+      "replies": 6167,
+      "modelCalls": 6167,
+      "missingIncoming": 0,
+      "duplicateExecution": 0,
+      "crossTenantMismatch": 0,
+      "failedOrUnknown": 0,
+      "pending": 0,
+      "latencyMs": {
+        "count": 6167,
+        "mean": 573.798,
+        "median": 203.135,
+        "p95": 2244.369,
+        "p99": 3564.643,
+        "max": 4618.428
+      }
+    },
+    "limitations": [
+      "AI, Meta and database are in-memory simulations; no production capacity claim.",
+      "The scheduler uses accelerated manual polling; default deployment latency is measured separately.",
+      "Short soak only: not a multi-hour leak/reliability certification.",
+      "The test database retains every message, so retained document growth contributes to heap growth.",
+      "Queue latency per phase describes responses completed in that phase; backlog from earlier phases may contribute.",
+      "Offered rate and admitted rate are separate; event-loop saturation can limit the generator itself.",
+      "No actual MongoDB crash, replica failover or provider account quota is exercised."
+    ]
+  },
+  "navegador": [
+    "SUPER_ADMIN 1265 /manifest-admin.webmanifest",
+    "RESTAURANT_ADMIN 375 /manifest-lojista.webmanifest",
+    "STOCK 375 /manifest-garcom.webmanifest",
+    "CUSTOMER 375 /manifest.webmanifest",
+    "failures 0",
+    "burst 1 initial 1",
+    "pending 1 disabled buttons 1",
+    "KITCHEN 1265 /manifest-garcom.webmanifest",
+    "D00 375 /manifest-entregador.webmanifest",
+    "BAR 375 /manifest-garcom.webmanifest",
+    "CASHIER 375 /manifest-garcom.webmanifest",
+    "ATTENDANT 345 /manifest-garcom.webmanifest",
+    "WAITER 375 /manifest-garcom.webmanifest",
+    "MANAGER 375 /manifest-garcom.webmanifest",
+    "failures 0"
+  ],
+  "http": {
+    "metodo": "6 entregadores em 3 lojas, 36 leituras por variante após aquecimento, em cada execução. P50 e P95 em ms. Tamanho médio em bytes do JSON sem compressão.",
+    "execucoes": [
+      [
+        {
+          "modo": "combined",
+          "n": 36,
+          "p50": 54.64,
+          "p95": 95.2,
+          "bytes": 18339
+        },
+        {
+          "modo": "active",
+          "n": 36,
+          "p50": 39.3,
+          "p95": 60.51,
+          "bytes": 284
+        }
+      ],
+      [
+        {
+          "modo": "combined",
+          "n": 36,
+          "p50": 39.72,
+          "p95": 60.69,
+          "bytes": 18339
+        },
+        {
+          "modo": "active",
+          "n": 36,
+          "p50": 34.79,
+          "p95": 49.45,
+          "bytes": 284
+        }
+      ],
+      [
+        {
+          "modo": "combined",
+          "n": 36,
+          "p50": 34.08,
+          "p95": 55.17,
+          "bytes": 18339
+        },
+        {
+          "modo": "active",
+          "n": 36,
+          "p50": 32.78,
+          "p95": 38.84,
+          "bytes": 284
+        }
+      ]
+    ]
+  },
+  "versoes": {
+    "node": "v22.24.0",
+    "mongodb": "7.0.24",
+    "playwright": "1.66.0",
+    "next": "15.5.29"
+  },
+  "auditoria": {
+    ".": {
+      "info": 0,
+      "low": 0,
+      "moderate": 3,
+      "high": 0,
+      "critical": 2,
+      "total": 5
+    },
+    "Menu-Flow-backend": {
+      "info": 0,
+      "low": 0,
+      "moderate": 3,
+      "high": 0,
+      "critical": 2,
+      "total": 5
+    },
+    "Menu-Flow-frontend": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "evolution": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  }
+}
