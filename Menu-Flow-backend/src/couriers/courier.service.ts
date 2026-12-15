@@ -49,7 +49,7 @@ const active = (j: Job) => running.some((s) => s === j.stage);
 const courier = { role: Role.EMPLOYEE, employeePosition: 'COURIER', deletedAt: null };
 const conflict = () => new ConflictException('Entrega atualizada ou indisponível. Atualize a lista.');
 const shopFields =
-  'name tradeName address city state timezone logisticsMode ownAllowed autoRelease requireCode delayMinutes billingPlanMode billingPlanId +ifoodPdvSince +ifoodWidgetMerchantId +ifoodManagedMerchantId +courierConfigRevision +ifoodLogisticsMode +ifoodLogisticsMerchantId +ifoodLogisticsSince';
+  'name tradeName phone address city state timezone logisticsMode ownAllowed autoRelease requireCode delayMinutes billingPlanMode billingPlanId +ifoodPdvSince +ifoodWidgetMerchantId +ifoodManagedMerchantId +courierConfigRevision +ifoodLogisticsMode +ifoodLogisticsMerchantId +ifoodLogisticsSince';
 const runningStages = [...running];
 
 @Injectable()
@@ -1224,7 +1224,10 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
     const available = !!me?.courierAvailable && (me.courierJobs?.length ?? 0) < (me?.courier?.limit ?? 0);
     const offset = ((q.page ?? 1) - 1) * 50;
     const date = (key: string) => zonedDateRange(key, today, store.timezone).start;
+    // Preserve the combined response for older clients. Only load the requested driver tab.
+    const tab=self?q.view:undefined;
     const [open, closed, entries, alerts, stats, gains, daily] = await Promise.all([
+      tab && tab!=='active'?[]:
       this.jobs
         .find({
           restaurantId,
@@ -1239,19 +1242,19 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
         })
         .sort({ ready: 1 })
         .toArray(),
-      this.jobs
+      tab && tab!=='history'?[]:this.jobs
         .find({ ...filter, stage: q.stage ?? { $in: ['DONE', 'CANCELLED'] }, closed: range })
         .sort({ closed: -1 })
         .skip(offset)
         .limit(51)
         .toArray(),
-      this.entries
+      tab && tab!=='earnings'?[]:this.entries
         .find({ ...filter, at: range })
         .sort({ at: -1 })
         .skip(offset)
         .limit(51)
         .toArray(),
-      this.events
+      tab && tab!=='alerts'?[]:this.events
         .find(
           { restaurantId, ...(self ? { users: actor.sub } : { merchant: true }) },
           { projection: { text: 1, at: 1 } },
@@ -1259,7 +1262,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
         .sort({ at: -1 })
         .limit(25)
         .toArray(),
-      this.jobs
+      self?null:this.jobs
         .aggregate([
           { $match: { ...filter, test:{$ne:true},stage: 'DONE', closed: range } },
           {
@@ -1272,7 +1275,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
           },
         ])
         .next(),
-      this.entries
+      tab && !['earnings','active'].includes(tab)?null:this.entries
         .aggregate([
           { $match: { ...filter, $or: [{ at: range }, { at: { $gte: date(week < first ? week : first) } }] } },
           {
@@ -1310,7 +1313,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
           },
         ])
         .next(),
-      this.jobs.countDocuments({ ...filter, test:{$ne:true},stage: 'DONE', closed: { $gte: date(today) } }),
+      tab && tab!=='active'?0:this.jobs.countDocuments({ ...filter, test:{$ne:true},stage: 'DONE', closed: { $gte: date(today) } }),
     ]);
     const visible = open.filter(
       (j) =>
@@ -1320,7 +1323,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
     );
     const mine = visible.filter((j) => active(j) && (!self || String(j.driver) === actor.sub));
     const [local, ext] = await Promise.all([
-      this.orders
+      !mine.some(j=>j.source!=='IFOOD')?[]:this.orders
         .find({
           restaurantId,
           _id: { $in: mine.filter((j) => j.source !== 'IFOOD').map((j) => j._id) },
@@ -1329,7 +1332,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
         })
         .select('phone address paymentMethod expectedChangeCents changeForCents totalCents needsChange')
         .lean(),
-      this.external
+      !mine.some(j=>j.source==='IFOOD')?[]:this.external
         .find({
           restaurantId,
           _id: { $in: mine.filter((j) => j.source === 'IFOOD').map((j) => j._id) },
@@ -1375,6 +1378,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
     }));
     return {
       store: store.tradeName || store.name,
+      ...(self && {storePhone:store.phone?.replace(/\D/g,'')}),
       pickup: [store.address, store.city, store.state].filter(Boolean).join(', '),
       ...(!self ? { config: cfg, stats } : { available: me?.courierAvailable }),
       gains,
@@ -1393,7 +1397,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
         amount: e.amount,
         paidAt: e.paidAt,
       })),
-      people: people.map((u) => ({
+      people: tab && tab!=='profile'?[]:people.map((u) => ({
         id: u._id,
         name: u.name,
         phone: u.phone,

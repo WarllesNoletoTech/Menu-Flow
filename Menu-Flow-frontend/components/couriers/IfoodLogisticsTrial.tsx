@@ -68,12 +68,16 @@ export function IfoodLogisticsTrial({request,driver=false}:{request:Request;driv
   const [diagnostic,setDiagnostic]=useState<{oauth:boolean;merchantAccess:boolean;httpStatus?:number;permissions:string}>();
   const load=useCallback(async()=>{try{setData(await request<Result>(path));setError('');}
     catch(e){setError(e instanceof Error?e.message:'Não foi possível consultar Logistics.');}},[request]);
-  useEffect(()=>{void load();const timer=setInterval(()=>{if(!document.hidden)void load();},10000);return()=>clearInterval(timer);},[load]);
+  useEffect(()=>{void load()},[load]);
+  useEffect(()=>{
+    const timer=setInterval(()=>{if(!document.hidden&&navigator.onLine)void load()},data?.enabled?10000:120000);
+    return()=>clearInterval(timer);
+  },[load,data?.enabled]);
   if(!data?.enabled)return null; // legacy sessions only; normal orders use JobCard
   return <Panel title="iFood Logistics · Homologação">
     {!data?.enabled?<p className="text-sm">{error||'Nenhuma sessão ativa para esta loja. Solicite ao administrador geral a ativação em Integrações → iFood Logistics.'}</p>:<>
       <p className="text-sm">Ambiente exclusivo de homologação. Não faça entregas físicas. Não há repasses ou notificações reais.</p>
-      <p className="break-all text-xs">Merchant ID: {data.merchantId} · Webhook independente</p>
+      {!driver&&<p className="break-all text-xs">Merchant ID: {data.merchantId} · Webhook independente</p>}
       <div className="flex flex-wrap gap-2">
         <button className="mf-button" type="button" onClick={()=>void load()}>Atualizar eventos</button>
         {!driver&&<button className="mf-button" type="button" disabled={busy} onClick={async()=>{
