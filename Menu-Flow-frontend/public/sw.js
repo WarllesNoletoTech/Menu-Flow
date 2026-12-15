@@ -130,7 +130,7 @@ self.addEventListener('fetch', (event) => {
     }
     return (await cache.match(request)) || fetch(request);
   })());
-}
+});
 
 async function pullPendingPushMessages() {
   const config = await readPushConfig().catch(() => null);
