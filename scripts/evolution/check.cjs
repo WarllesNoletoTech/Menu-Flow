@@ -9,7 +9,7 @@ const pages = {
   SUPER_ADMIN: '/admin',
   RESTAURANT_ADMIN: '/empresa/pedidos',
   STOCK: '/funcionario/estoque',
-  CUSTOMER: '/cliente',
+  CUSTOMER: '/#explorar',
   KITCHEN: '/funcionario/mesas',
   D00: '/entregador',
   BAR: '/funcionario/mesas',
@@ -55,10 +55,14 @@ const pages = {
         assert.ok(size <= width);
       }
       try {
-        await page.goto(url + '/login');
+        // Exercise all standalone login entry points without increasing the
+        // real HTTP login rate. No page can choose the user's role.
+        const entry = ['SUPER_ADMIN','CUSTOMER','D00','WAITER'].includes(role)
+          ? '/cliente/login' : role === 'RESTAURANT_ADMIN' ? '/cantina-login-check/login' : '/login';
+        await page.goto(url + entry);
         await page.waitForTimeout(300);
-        await page.fill('#email', users[role].email);
-        await page.fill('#password', users[role].password);
+        await page.locator('input[type=email]').fill(users[role].email);
+        await page.locator('input[type=password]').fill(users[role].password);
         await page.locator('button[type=submit]').first().click();
         await page.waitForURL(url + path, { timeout: 10000 });
         await snap(role);
