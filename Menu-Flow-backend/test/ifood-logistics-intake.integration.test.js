@@ -412,4 +412,43 @@ describe('Logistics independent of PDV · real HTTP and MongoDB, simulated provi
     assert.equal((await jobs.findOne({_id:row._id})).stage,'FREE');
   });
 
+  test('recovers an already concluded iFood order with pending verifyDeliveryCode without another POST or payout',async t=>{
+    const orders=db.model('IfoodOrder'),jobs=db.collection('courier_jobs');
+    const binding=await db.model('Restaurant').findById(store.id).select('+ifoodLogisticsSince').lean();
+    const at=new Date(Math.max(Date.now(),+binding.ifoodLogisticsSince)),id=randomUUID();
+    const row=await orders.create({restaurantId:store._id,merchantId,orderId:id,eventId:randomUUID(),eventAt:at,placedAt:at,
+      displayId:'1367-recovery',status:statuses.DISPATCHED,orderType:'DELIVERY',deliveredBy:'MERCHANT',
+      items:[],owner:'OWN',requestedMode:'OWN',test:true,logisticsChannel:'TEST',courierStage:'ARRIVED',
+      rappidexStatus:'DESVINCULADO',rappidexTestIsolated:true,destination:{requiresExternalCode:true}});
+    const sentAt=new Date(),pending={nonce:randomUUID(),action:'verifyDeliveryCode',at:sentAt,sentAt,http:200};
+    await jobs.insertOne({_id:row._id,restaurantId:store._id,number:'1367-recovery',source:'IFOOD',stage:'ARRIVED',
+      version:1,neighborhood:'TESTE',fee:500,price:0,test:true,ready:at,assigned:at,picked:at,
+      driver:new (require('mongoose').Types.ObjectId)(courier.id),
+      logistics:{mode:'TEST',step:5,codeRequested:true,pending},
+      error:'Conclusão externa sem comprovação das etapas. Confira o iFood.'});
+    await db.model('User').updateOne({_id:courier.id},{$addToSet:{courierJobs:row._id}});
+    const action=t.mock.method(client,'action',async()=>{throw Error('must not resend verification');});
+    const final=event('CONCLUDED',id);
+    await send(final);
+    // Reproduce the old code's state: the terminal event is durable, but the
+    // due marker has been consumed while the job remains at destination.
+    await orders.updateOne({_id:row._id},{$set:{status:statuses.CONCLUDED,eventAt:new Date(final.createdAt),eventId:final.id},
+      $unset:{courierDue:1}});
+    await worker.recoverFinalVerifications();
+    await worker.tick();
+    const finished=await jobs.findOne({_id:row._id});
+    assert.equal(finished.stage,'DONE');assert.ok(finished.closed);
+    assert.equal(finished.logistics.pending,undefined);
+    assert.equal(finished.logistics.completionEvidence,'OFFICIAL_CONCLUSION');
+    assert.notEqual(finished.logistics.verified,true,'do not invent a verified code receipt');
+    assert.equal(finished.error,undefined);
+    assert.equal((await orders.findById(row._id)).courierStage,'DONE');
+    const user=await db.model('User').findById(courier.id).select('+courierJobs').lean();
+    assert.ok(!(user.courierJobs??[]).some(j=>String(j)===String(row._id)));
+    await send(final);await worker.recoverFinalVerifications();await worker.tick();
+    assert.equal((await jobs.findOne({_id:row._id})).version,finished.version);
+    assert.equal(await db.collection('courier_earnings').countDocuments({job:row._id}),0);
+    assert.equal(action.mock.callCount(),0);
+  });
+
 });

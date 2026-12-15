@@ -24,8 +24,8 @@ import { IfoodOrder, IfoodOrders, canManage, pdvConfigured } from '../restaurant
 import { statuses } from '../restaurants/ifood-actions';
 import { IfoodLogisticsOperational } from '../restaurants/ifood-logistics-operational';
 import { IfoodLogisticsClient,LogisticsHttpError } from '../restaurants/ifood-logistics-client';
-import { confirmed,confirmations,logisticsConfigured,verifiedCode } from '../restaurants/ifood-logistics-trial-policy';
-import { channelFor,nextOperation,stageAfter,canFinishOfficially,exactDetails,officialTerminal } from '../restaurants/ifood-logistics-operational-policy';
+import { confirmed,confirmations,logisticsConfigured,verificationRejected,verifiedCode } from '../restaurants/ifood-logistics-trial-policy';
+import { channelFor,nextOperation,stageAfter,canFinishOfficially,canReconcileFinalVerification,exactDetails,officialTerminal } from '../restaurants/ifood-logistics-operational-policy';
 import { DETACHED, exclusiveWindow, hasRappidexTransport, isHomologationOrder, unclaimedIfoodRoute } from '../restaurants/ifood-logistics-policy';
 import { NotificationsService } from '../notifications/notifications.service';
 import { RappidexIntegrationService } from '../integrations/rappidex.service';
@@ -123,6 +123,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
       this.logisticsIndex.start();
       if(!this.logisticsIndex.ready||!this.logistics.readyForRecovery())return;
       await this.drainLogisticsCommands();
+      await this.recoverFinalVerifications();
     }catch{
       this.log.warn('Recuperação Logistics adiada; fila normal preservada.');
     }finally{
@@ -877,7 +878,13 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
     if(sourceTerminal==='CONCLUDED'){
       const concluded=events.find(e=>e.code==='CONCLUDED');
       await this.external.updateOne(filter,{$set:{status:statuses.CONCLUDED,...(concluded&&concluded.at>=ext.eventAt&&{eventAt:concluded.at,eventId:concluded.id})}},{session});
-      if(canFinishOfficially(state,!!ext.destination?.requiresExternalCode)&&job.driver){
+      const concludedAt=concluded?.at??(ext.status===statuses.CONCLUDED?ext.eventAt:undefined);
+      const sameScope=job.source==='IFOOD'&&ext.owner==='OWN'&&ext.logisticsChannel===state.mode&&
+        (state.mode==='TEST'?job.test===true&&ext.test===true:!job.test&&!isHomologationOrder(ext));
+      const recovered=!!concludedAt&&sameScope&&canReconcileFinalVerification(state,concludedAt,job.test===true);
+      if(job.driver&&(canFinishOfficially(state,!!ext.destination?.requiresExternalCode)||recovered)){
+        state.completionEvidence=recovered?'OFFICIAL_CONCLUSION':state.verified?'CODE_VERIFIED':'OFFICIAL_CONCLUSION';
+        delete state.pending;delete state.retryAt;delete state.reconcileAfter;delete job.error;
         await this.finish(job,await this.shop(job.restaurantId,session),'ifood',session);return;
       }
       if(!job.driver){
@@ -935,6 +942,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
       sent=true;
       const result=await this.logisticsApi.action(current.orderId,action,payload);
       // 202 is only acceptance, never evidence of completed movement.
+      if(action==='verifyDeliveryCode'&&verificationRejected(result.body))throw new LogisticsHttpError(422);
       if(action==='verifyDeliveryCode'&&result.status===200&&verifiedCode(result.body,current.orderId)){
         await this.jobs.updateOne(filter,{$set:{'logistics.step':6,'logistics.verified':true,stage:'VERIFYING'},
           $unset:{'logistics.pending':1,'logistics.retryAt':1,error:1},$inc:{version:1}});
@@ -1044,6 +1052,26 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
       }
     };
     await Promise.all([batch(false), batch(true)]);
+  }
+  // Re-arm terminal reconciliation for already-stuck deliveries and for
+  // terminal-before-response races. Read the existing official projection /
+  // event journal; never resend the customer's code or synthesize CONCLUDED.
+  private async recoverFinalVerifications(){
+    const now=new Date();
+    const due={$or:[{'logistics.reconcileAfter':{$exists:false}},{'logistics.reconcileAfter':{$lte:now}}]};
+    const filter={source:'IFOOD',stage:'ARRIVED',closed:{$exists:false},
+      'logistics.pending.action':'verifyDeliveryCode','logistics.pending.sentAt':{$exists:true},...due};
+    const rows=await this.jobs.find(filter).sort({'logistics.pending.at':1}).limit(20).toArray();
+    for(const job of rows){
+      const nonce=job.logistics?.pending?.nonce;
+      if(!nonce)continue;
+      const claim=await this.jobs.updateOne({_id:job._id,restaurantId:job.restaurantId,...filter,'logistics.pending.nonce':nonce},
+        {$set:{'logistics.reconcileAfter':new Date(+now+60000)}});
+      if(!claim.modifiedCount)continue;
+      await this.external.updateOne({_id:job._id,restaurantId:job.restaurantId,owner:'OWN',
+        logisticsChannel:job.logistics!.mode,courierDue:{$exists:false}},
+        {$set:{courierDue:now}},{timestamps:false});
+    }
   }
   private async drainLogisticsCommands(){
     if(!logisticsConfigured())return;

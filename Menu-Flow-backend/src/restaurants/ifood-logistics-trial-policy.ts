@@ -52,8 +52,19 @@ export function nextTrialAction(step:number,events:TrialEvent[],pending?:Pending
   if(action==='verifyDeliveryCode'&&!events.some(e=>e.code==='DELIVERY_DROP_CODE_REQUESTED'))return;
   return action;
 }
+// The successful response belongs to the exact POST URL. Some provider
+// responses use a boolean rather than a VERIFIED status; a supplied identity
+// must always match, and an explicit rejection takes precedence.
+export function verificationRejected(body:any){
+  const status=typeof body?.status==='string'?body.status.trim().toUpperCase():'';
+  return body?.success===false||body?.accepted===false||body?.valid===false||body?.verified===false||
+    ['INVALID','REJECTED','INCORRECT','FAILED'].includes(status);
+}
 export function verifiedCode(body:any,id:string) {
-  return body?.orderId===id && body?.status==='VERIFIED';
+  if(!body||typeof body!=='object'||verificationRejected(body))return false;
+  if(body.orderId!=null&&body.orderId!==id)return false;
+  const status=typeof body.status==='string'?body.status.trim().toUpperCase():'';
+  return (!status||status==='VERIFIED')&&(status==='VERIFIED'||body.valid===true||body.verified===true);
 }
 export function signatureOk(raw:Buffer|undefined,signature:string|undefined,secret:string,
     mac:(secret:string,raw:Buffer)=>Buffer,compare:(a:Buffer,b:Buffer)=>boolean){
