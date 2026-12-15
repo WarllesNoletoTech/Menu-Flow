@@ -1138,6 +1138,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     if (order.fulfillment === "TABLE" && status === "READY" && order.waiterId) {
       const tableName = order.customerName || "Mesa";
       void this.notifications.notifyTableOrderReady({
+        restaurantId:order.restaurantId.toString(),
         waiterId: order.waiterId.toString(),
         tableName,
         orderNumber: order.orderNumber,
