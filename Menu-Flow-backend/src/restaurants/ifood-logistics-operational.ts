@@ -12,7 +12,7 @@ import {IfoodLogisticsSessions} from './ifood-logistics-sessions';
 import {LogisticsMode,OperationalMode} from './ifood-logistics-operational-policy';
 import {exclusiveWindow,hasRappidexTransport,homologationMerchants} from './ifood-logistics-policy';
 
-type Evidence=TrialEvent&{receivedAt?:Date;source?:'WEBHOOK'|'POLLING';restaurantId:Types.ObjectId;merchantId:string;orderId:string;intakeDue?:Date;attempts?:number;intakeDoneAt?:Date;intakeError?:string};
+type Evidence=TrialEvent&{receivedAt?:Date;source?:'WEBHOOK'|'POLLING'|'PDV_REPLAY';restaurantId:Types.ObjectId;merchantId:string;orderId:string;intakeDue?:Date;attempts?:number;intakeDoneAt?:Date;intakeError?:string};
 @Injectable()
 export class IfoodLogisticsOperational implements OnModuleInit,OnModuleDestroy{
   constructor(@InjectConnection() private db:Connection,
@@ -154,7 +154,7 @@ export class IfoodLogisticsOperational implements OnModuleInit,OnModuleDestroy{
     return {oauth,details,httpStatus:status,lastEvent:last?.code,lastEventAt:last?.at,mode:store.ifoodLogisticsMode,
       pendingIntake,lastIntakeAt:lastIntake?.intakeDoneAt,lastIntakeError:lastIntake?.intakeError};
   }
-  async accept(body:unknown,source:'WEBHOOK'|'POLLING'='WEBHOOK'){
+  async accept(body:unknown,source:'WEBHOOK'|'POLLING'|'PDV_REPLAY'='WEBHOOK'){
     if(!body||typeof body!=='object'||Array.isArray(body))throw new BadRequestException();
     const b=body as Record<string,any>;
     // Logistics receives events but does not manage store presence.
@@ -188,7 +188,7 @@ export class IfoodLogisticsOperational implements OnModuleInit,OnModuleDestroy{
     const code=Object.keys(statuses).find(key=>statuses[key]===order.status);
     if(!code||!['CONFIRMED','PREPARATION_STARTED','READY_TO_PICKUP'].includes(code))return;
     const result=await this.accept({id:order.eventId,orderId:order.orderId,merchantId:order.merchantId,
-      fullCode:code,createdAt:order.eventAt.toISOString()});
+      fullCode:code,createdAt:order.eventAt.toISOString()},'PDV_REPLAY');
     if(result&&'persisted' in result&&result.persisted)
       await this.journal.updateOne({restaurantId:order.restaurantId,merchantId:order.merchantId,orderId:order.orderId,
         id:order.eventId,intakeDue:null},{$set:{intakeDue:new Date()},$unset:{intakeDoneAt:1,intakeError:1}});

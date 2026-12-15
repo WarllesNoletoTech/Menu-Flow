@@ -302,7 +302,8 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
     // Apply to future orders and still-unclaimed orders only. Existing
     // responsibility, remote reservations and courier assignments are immutable.
     await this.db.transaction(async session=>{
-      const cfg=await this.config(await this.shop(rid,session),session);
+      const store=await this.shop(rid,session);
+      const cfg=await this.config(store,session);
       if(data.mode==='OWN'&&!cfg.enabled)throw new ForbiddenException('Habilite entregadores próprios para esta loja antes de selecionar a modalidade.');
       if(data.mode==='RAPPIDEX'&&!hasRappidexTransport()&&cfg.mode!=='RAPPIDEX')
         throw new ConflictException('Configure a integração Rappidex antes de ativar.');
@@ -319,12 +320,19 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
       else await this.settings.updateOne({restaurantId:rid},
         {$set:{rappidexEnabled:data.mode==='RAPPIDEX'},$setOnInsert:{restaurantId:rid}},
         {upsert:true,session,setDefaultsOnInsert:true});
-      await this.external.updateMany({restaurantId:rid,...unclaimedIfoodRoute,
-        orderType:'DELIVERY',deliveredBy:'MERCHANT',status:{$in:[statuses.PLACED,statuses.CONFIRMED,statuses.PREPARATION_STARTED,statuses.READY_TO_PICKUP]}},
-        {$set:{requestedMode:data.mode}},{session,timestamps:false});
-      await this.external.updateMany({restaurantId:rid,...unclaimedIfoodRoute,
-        orderType:'DELIVERY',deliveredBy:'MERCHANT',status:{$in:[statuses.CONFIRMED,statuses.PREPARATION_STARTED,statuses.READY_TO_PICKUP]}},
-        {$set:{rappidexSyncAfter:due,courierDue:due,logisticsError:'Verificando modalidade de entrega'}},{session,timestamps:false});
+      const scopes=[
+        ...(store.ifoodPdvSince?[{placedAt:{$gte:store.ifoodPdvSince}}]:[]),
+        ...(store.ifoodLogisticsSince&&store.ifoodLogisticsMode!=='OFF'&&store.ifoodLogisticsMerchantId===store.ifoodWidgetMerchantId?
+          [{placedAt:{$gte:store.ifoodLogisticsSince}}]:[]),
+      ];
+      if(store.ifoodWidgetMerchantId&&scopes.length){
+        const pending={restaurantId:rid,merchantId:store.ifoodWidgetMerchantId,...unclaimedIfoodRoute,
+          orderType:'DELIVERY',deliveredBy:'MERCHANT',$or:scopes};
+        await this.external.updateMany({...pending,status:statuses.PLACED},
+          {$set:{requestedMode:data.mode}},{session,timestamps:false});
+        await this.external.updateMany({...pending,status:{$in:[statuses.CONFIRMED,statuses.PREPARATION_STARTED,statuses.READY_TO_PICKUP]}},
+          {$set:{requestedMode:data.mode,rappidexSyncAfter:due,courierDue:due,logisticsError:'Verificando modalidade de entrega'}},{session,timestamps:false});
+      }
       await this.audit(rid,rid,actor.sub,'MODE',cfg.mode,data.mode,session);
     });
     // The committed preference marker guarantees retry if the worker or

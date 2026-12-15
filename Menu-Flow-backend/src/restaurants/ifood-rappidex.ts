@@ -7,6 +7,7 @@ import { RappidexIntegrationGuard } from '../integrations/rappidex.guard';
 import { OrdersGateway } from '../orders/orders.gateway';
 import { statuses } from './ifood-actions';
 import { logisticsConfigured } from './ifood-logistics-trial-policy';
+import { channelFor } from './ifood-logistics-operational-policy';
 import { canManage, IfoodOrder, pdvConfigured } from './ifood-orders';
 import { DETACHED, homologationMerchants, isHomologationOrder } from './ifood-logistics-policy';
 import { localIfoodReceipt } from '../integrations/rappidex-binding';
@@ -133,6 +134,15 @@ export class IfoodRappidexSync implements OnModuleInit, OnModuleDestroy {
       actionUntil: order.actionUntil ?? null })) return;
     const mode=order.requestedMode??store.logisticsMode;
     const localOwner=mode==='OWN'?'OWN':mode==='MANUAL'?'MANUAL':'UNRESOLVED';
+    if(mode==='OWN'&&!order.logisticsChannel&&!knownDelivery&&!closed&&logisticsConfigured()&&
+      channelFor(store,order,test)){
+      // An older PDV-only projection must receive its official Logistics
+      // details before claiming the local fleet. Reconciliation attaches
+      // the channel; do not accidentally resolve it to manual in the meantime.
+      await this.orders.updateOne(key,{$set:{rappidexSyncAfter:new Date(Date.now()+15000),
+        logisticsError:'Aguardando importação dos dados de entrega do iFood'}},{timestamps:false});
+      return;
+    }
     const confirmedTestLocal=order.test===true&&order.logisticsChannel==='TEST'&&operational&&!knownDelivery&&!closed&&
       (mode==='OWN'||mode==='MANUAL');
     let remoteHttp:number|undefined;
@@ -148,6 +158,7 @@ export class IfoodRappidexSync implements OnModuleInit, OnModuleDestroy {
         return await response.json();
       };
       let result:any;
+      let attemptedReservation=false;
       try{
         result=await request(test?'ISOLATE_TEST':ready?'READY':'STATUS',
           order.requestedMode!=='RAPPIDEX'&&!test&&!closed&&(operational&&[statuses.CONFIRMED,statuses.PREPARATION_STARTED,statuses.READY_TO_PICKUP].includes(order.status)||
@@ -157,9 +168,10 @@ export class IfoodRappidexSync implements OnModuleInit, OnModuleDestroy {
         // The existing durable reservation endpoint is a safe alternative,
         // not a bypass: it only succeeds if no remote link can compete.
         if(!confirmedTestLocal||![400,403,404,409,422,500,502,503,504].includes(remoteHttp??0))throw error;
+        attemptedReservation=true;
         result=await request('STATUS',true);
       }
-      if(confirmedTestLocal&&result?.found===false&&result.linked===false&&result.isolated!==true&&
+      if(!attemptedReservation&&confirmedTestLocal&&result?.found===false&&result.linked===false&&result.isolated!==true&&
         !localIfoodReceipt(result,restaurantId,merchantId,orderId))
         result=await request('STATUS',true);
       const checked={rappidexCheckedAt:new Date()};
@@ -171,9 +183,10 @@ export class IfoodRappidexSync implements OnModuleInit, OnModuleDestroy {
           const owner=mode==='RAPPIDEX'?'UNRESOLVED':mode==='MANUAL'?'MANUAL':
             order.logisticsChannel?'OWN':'MANUAL';
           const saved = await this.orders.updateOne(key, {
-            $set: {...checked,owner,...(owner==='UNRESOLVED'?{logisticsError:'Selecione a modalidade de entrega no ambiente isolado.'}:
+            $set: {...checked,owner,...(owner==='UNRESOLVED'?{logisticsError:'Selecione o app Menu Flow ou entrega manual para esta operação isolada.',
+              rappidexSyncAfter:new Date(Date.now()+300000)}:
               {rappidexStatus:DETACHED,rappidexTestIsolated:true,courierDue:new Date()})},
-            $unset:{rappidexSyncAfter:1,...(owner!=='UNRESOLVED'&&{logisticsError:1})},
+            ...(owner!=='UNRESOLVED'&&{$unset:{rappidexSyncAfter:1,logisticsError:1}}),
           }, {timestamps:false});
           if (saved.modifiedCount) this.gateway.notifyIfoodChange(restaurantId);
           return;
