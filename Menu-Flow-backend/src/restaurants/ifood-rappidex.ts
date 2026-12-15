@@ -97,7 +97,7 @@ export class IfoodRappidexSync implements OnModuleInit, OnModuleDestroy {
       _id: candidate._id, eventId: candidate.eventId, rappidexSyncAfter: candidate.rappidexSyncAfter ?? null, ...ownDelivery,...remoteCandidate,
     }, { $set: { rappidexSyncAfter: lease } }, { new: true, timestamps: false }).lean();
     if (!order) return;
-    const key = { _id: order._id, eventId: order.eventId, rappidexSyncAfter: lease,...remoteCandidate };
+    const key = { _id: order._id, eventId: order.eventId, rappidexSyncAfter: lease,requestedMode:order.requestedMode??null,...remoteCandidate };
     const age = Date.now() - order.eventAt.getTime();
     const closed = [statuses.CONCLUDED, statuses.CANCELLED].includes(order.status);
     const expired = age > (closed ? 30 * 60_000 : 24 * 60 * 60_000);
@@ -131,28 +131,58 @@ export class IfoodRappidexSync implements OnModuleInit, OnModuleDestroy {
       (!order.rappidexStatus || order.rappidexStatus === 'AGUARDANDO_LIBERACAO');
     if (ready && !await this.orders.exists({ ...key, status: statuses.READY_TO_PICKUP,
       actionUntil: order.actionUntil ?? null })) return;
+    const mode=order.requestedMode??store.logisticsMode;
+    const localOwner=mode==='OWN'?'OWN':mode==='MANUAL'?'MANUAL':'UNRESOLVED';
+    const confirmedTestLocal=order.test===true&&order.logisticsChannel==='TEST'&&operational&&!knownDelivery&&!closed&&
+      (mode==='OWN'||mode==='MANUAL');
+    let remoteHttp:number|undefined;
     try {
-      const response = await fetch(base + '/api/integrations/menuflow/ifood/sync', {
-        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(5000),
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + secret },
-        body: JSON.stringify({ restaurantId, merchantId, orderId, deliveryId, action: test ? 'ISOLATE_TEST' : ready ? 'READY' : 'STATUS',
-          reserveLocal:order.requestedMode!=='RAPPIDEX'&&!test&&!closed&&(operational&&[statuses.CONFIRMED,statuses.PREPARATION_STARTED,statuses.READY_TO_PICKUP].includes(order.status)||
-            order.acceptedInMenuFlow===true&&canManage(order,store)) }),
-      });
-      if (!response.ok||response.status===202) throw new Error();
-      const result = await response.json();
-      const mode=order.requestedMode??store.logisticsMode;
-      const localOwner=mode==='OWN'?'OWN':mode==='MANUAL'?'MANUAL':'UNRESOLVED';
+      const request=async(action:'ISOLATE_TEST'|'STATUS'|'READY',reserveLocal:boolean)=>{
+        const response=await fetch(base+'/api/integrations/menuflow/ifood/sync',{
+          method:'POST',redirect:'error',signal:AbortSignal.timeout(5000),
+          headers:{'Content-Type':'application/json',Authorization:'Bearer '+secret},
+          body:JSON.stringify({restaurantId,merchantId,orderId,deliveryId,action,reserveLocal}),
+        });
+        remoteHttp=response.status;
+        if(!response.ok||response.status===202)throw new Error('remote request not confirmed');
+        return await response.json();
+      };
+      let result:any;
+      try{
+        result=await request(test?'ISOLATE_TEST':ready?'READY':'STATUS',
+          order.requestedMode!=='RAPPIDEX'&&!test&&!closed&&(operational&&[statuses.CONFIRMED,statuses.PREPARATION_STARTED,statuses.READY_TO_PICKUP].includes(order.status)||
+            order.acceptedInMenuFlow===true&&canManage(order,store)));
+      }catch(error){
+        // Separate apps can deny the remote provider lookup of a test order.
+        // The existing durable reservation endpoint is a safe alternative,
+        // not a bypass: it only succeeds if no remote link can compete.
+        if(!confirmedTestLocal||![400,403,404,409,422,500,502,503,504].includes(remoteHttp??0))throw error;
+        result=await request('STATUS',true);
+      }
+      if(confirmedTestLocal&&result?.found===false&&result.linked===false&&result.isolated!==true&&
+        !localIfoodReceipt(result,restaurantId,merchantId,orderId))
+        result=await request('STATUS',true);
       const checked={rappidexCheckedAt:new Date()};
       if (result?.found === false) {
         // Only a positive receipt for the exact test order may authorize
         // direct dispatch when no Logistics record has ever been observed.
         if (test && !knownDelivery && result.isolated === true && result.linked===false &&
             result.orderId === orderId && result.merchantId === merchantId) {
+          const owner=mode==='RAPPIDEX'?'UNRESOLVED':mode==='MANUAL'?'MANUAL':
+            order.logisticsChannel?'OWN':'MANUAL';
           const saved = await this.orders.updateOne(key, {
-            $set: {...checked,owner:order.logisticsChannel?'OWN':'MANUAL',rappidexStatus:DETACHED,rappidexTestIsolated:true,courierDue:new Date()}, $unset:{rappidexSyncAfter:1},
+            $set: {...checked,owner,...(owner==='UNRESOLVED'?{logisticsError:'Selecione a modalidade de entrega no ambiente isolado.'}:
+              {rappidexStatus:DETACHED,rappidexTestIsolated:true,courierDue:new Date()})},
+            $unset:{rappidexSyncAfter:1,...(owner!=='UNRESOLVED'&&{logisticsError:1})},
           }, {timestamps:false});
           if (saved.modifiedCount) this.gateway.notifyIfoodChange(restaurantId);
+          return;
+        }
+        if(confirmedTestLocal&&localIfoodReceipt(result,restaurantId,merchantId,orderId)){
+          const saved=await this.orders.updateOne(key,{$set:{...checked,owner:localOwner,courierDue:new Date(),
+            rappidexNoLink:true,rappidexLocalReserved:true,rappidexTestIsolated:true},
+            $unset:{rappidexSyncAfter:1,logisticsError:1}},{timestamps:false});
+          if(saved.modifiedCount)this.gateway.notifyIfoodChange(restaurantId);
           return;
         }
         // A generic no-link response cannot clear an existing delivery.
@@ -179,7 +209,12 @@ export class IfoodRappidexSync implements OnModuleInit, OnModuleDestroy {
       }, { timestamps: false });
       if (saved.modifiedCount && order.rappidexStatus !== result.status) this.gateway.notifyIfoodChange(restaurantId);
     } catch {
-      await this.orders.updateOne(key,{$set:{logisticsError:'Sem confirmação da Rappidex'}},{timestamps:false});
+      const message=remoteHttp===401?'Autenticação do Rappidex não confirmada (HTTP 401)':
+        remoteHttp===403?'Acesso negado pelo Rappidex (HTTP 403)':
+        remoteHttp===404?'Rota de integração do Rappidex não encontrada (HTTP 404)':
+        remoteHttp&&remoteHttp>=400?'Sem confirmação do Rappidex (HTTP '+remoteHttp+')':
+        'Sem confirmação do Rappidex';
+      await this.orders.updateOne(key,{$set:{logisticsError:message}},{timestamps:false});
       this.log.warn('Falha na sincronização de entrega iFood. Nova tentativa após a reserva expirar.');
     }
   }

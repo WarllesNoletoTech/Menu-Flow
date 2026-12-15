@@ -5,6 +5,7 @@ import {ClientSession,Connection,Model,Types} from 'mongoose';
 import {OptionalIndexReadiness} from '../common/optional-index-readiness';
 import {IFOOD_UUID,Restaurant} from '../common/schemas';
 import {IfoodOrder,IfoodOrders,eventMode,pdvConfigured,supportedOrderCode} from './ifood-orders';
+import {statuses} from './ifood-actions';
 import {IfoodLogisticsClient,LogisticsHttpError} from './ifood-logistics-client';
 import {acceptedEvents,logisticsConfigured,TrialEvent} from './ifood-logistics-trial-policy';
 import {IfoodLogisticsSessions} from './ifood-logistics-sessions';
@@ -181,6 +182,16 @@ export class IfoodLogisticsOperational implements OnModuleInit,OnModuleDestroy{
         {$set:{courierDue:new Date()}},{session,timestamps:false});
       return {persisted:true as const};
     });
+  }
+  async requeuePdv(order:IfoodOrder){
+    if(!logisticsConfigured())return;
+    const code=Object.keys(statuses).find(key=>statuses[key]===order.status);
+    if(!code||!['CONFIRMED','PREPARATION_STARTED','READY_TO_PICKUP'].includes(code))return;
+    const result=await this.accept({id:order.eventId,orderId:order.orderId,merchantId:order.merchantId,
+      fullCode:code,createdAt:order.eventAt.toISOString()});
+    if(result&&'persisted' in result&&result.persisted)
+      await this.journal.updateOne({restaurantId:order.restaurantId,merchantId:order.merchantId,orderId:order.orderId,
+        id:order.eventId,intakeDue:null},{$set:{intakeDue:new Date()},$unset:{intakeDoneAt:1,intakeError:1}});
   }
   /** Import independently of PDV using durable event claims and the Logistics token.
    * Network work never happens in the webhook or MongoDB transaction. */
