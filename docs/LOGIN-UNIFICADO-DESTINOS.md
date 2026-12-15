@@ -1,0 +1,7 @@
+# Login unificado em todas as telas
+
+O backend já autentica os quatro perfis em POST /auth/login. O frontend passa a interpretar a identidade autenticada com a mesma política na tela geral, tela /cliente/login, links de login das lojas e autenticação dentro do carrinho. Não há escolha de cargo pelo usuário nem novas credenciais. Administrador, lojista e funcionário seguem para o painel e cargo já autorizados. Entregador segue para /entregador. O cliente segue por padrão para a listagem de estabelecimentos (/#explorar). Retorno explícito a cardápio, QR de mesa, acompanhamento ou conta do cliente é preservado quando válido. Um link de login não pode abrir o painel de outro perfil nem retornar a outra tela de login.
+
+A compra continua exclusiva de clientes. Se um colaborador entrar pelo carrinho, ele abre sua área operacional e não confirma pedido; a sessão do cliente e a confirmação pendente não são alteradas. Uma confirmação pendente só pode ser retomada pelo mesmo cliente. Cadastro permanece exclusivo de cliente. O armazenamento de sessões e as proteções de API do servidor são preservados.
+
+Testes unitários para a decisão de destino e validação de identidade, teste de navegação em três entradas de login e ajuste do roteiro de checkout. Sem alteração do backend, banco, iFood ou Rappidex. Validar CI e sincronizar a subpasta frontend com o repositório de publicação após aprovação.

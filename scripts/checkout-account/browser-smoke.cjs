@@ -297,9 +297,10 @@ async function main() {
 
   await scenario('staff-account-cannot-authorize-customer-order', {}, async page => {
     await addAndCheckout(page); await login(page, false, 'lojista@example.test');
-    await page.getByRole('alert').filter({ hasText: /cliente/ }).waitFor();
+    await page.waitForURL('**/empresa/pedidos');
     assert.equal(orderRequests().length, 0);
     assert.equal(await page.evaluate(key => localStorage.getItem(key), authStorage), null);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('menu-flow.auth-session.staff.v1')).user.role), 'RESTAURANT_ADMIN');
   });
 
   await scenario('legacy-guest-attempt-never-replayed', { seed: { storage: {
