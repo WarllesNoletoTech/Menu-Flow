@@ -1059,7 +1059,7 @@ export class CourierService implements OnModuleInit, OnModuleDestroy {
   private async recoverFinalVerifications(){
     const now=new Date();
     const due={$or:[{'logistics.reconcileAfter':{$exists:false}},{'logistics.reconcileAfter':{$lte:now}}]};
-    const filter={source:'IFOOD',stage:'ARRIVED',closed:{$exists:false},
+    const filter={source:'IFOOD',stage:'ARRIVED' as const,closed:{$exists:false},
       'logistics.pending.action':'verifyDeliveryCode','logistics.pending.sentAt':{$exists:true},...due};
     const rows=await this.jobs.find(filter).sort({'logistics.pending.at':1}).limit(20).toArray();
     for(const job of rows){
