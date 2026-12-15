@@ -1,0 +1,7 @@
+{
+  "name": "menu-flow-browser-checks",
+  "private": true,
+  "dependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

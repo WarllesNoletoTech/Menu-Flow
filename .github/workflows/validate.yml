@@ -55,6 +55,12 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm run build
 
+      - name: Exercise local staff, customer and courier journeys in Chrome
+        timeout-minutes: 6
+        run: |
+          npm ci --prefix scripts/evolution --ignore-scripts
+          bash scripts/evolution/verify.sh
+
   standalone:
     runs-on: ubuntu-latest
     timeout-minutes: 20
