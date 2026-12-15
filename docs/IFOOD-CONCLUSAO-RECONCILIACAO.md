@@ -1,0 +1,10 @@
+# Reconciliação da conclusão iFood
+
+Uma entrega pode ficar em ARRIVED com verifyDeliveryCode pendente quando o iFood já concluiu o pedido, mas a resposta não contém o formato VERIFIED esperado. O Menu Flow agora reconhece uma resposta HTTP 200 com confirmação explícita (VERIFIED, valid ou verified), rejeita indicadores explícitos de falha e verifica qualquer orderId informado. HTTP 202 não encerra por si só.
+
+O evento oficial CONCLUDED pode reconciliar uma tentativa de verificação já enviada quando a corrida própria tem cinco movimentações confirmadas, código solicitado, identidade e modalidade corretas, e conclusão temporalmente relacionada (até cinco minutos). LIVE exige recibo HTTP 200/202/204 da tentativa; TEST oficialmente isolado também admite resposta perdida após 30 segundos. A conclusão reconciliada não inventa a confirmação VERIFIED: registra completionEvidence=OFFICIAL_CONCLUSION. Conclusões externas sem tentativa enviada, antigas, canceladas ou conflitantes continuam bloqueadas.
+
+O worker recupera pendências antigas em lotes limitados, usando reservas de 60 segundos, sem reenviar códigos nem fazer novos comandos ao iFood. A transação existente fecha a corrida, libera a capacidade e registra repasse uma única vez, sem gerar valores para TEST. O PDV e app recebem a atualização normal. Sem novas variáveis de ambiente, alterações do Rappidex ou migração destrutiva. Testes com MongoDB descartável e provedor simulado; confirmar recebimento real no ambiente autorizado após CI e deploy.
+
+## Código incorreto
+As respostas 400/409/422 são classificadas pelo conteúdo, pois nem todo 422 significa código incorreto. Rejeição explícita mantém a etapa de chegada ao destino, remove somente a tentativa rejeitada, informa o erro no campo do app e permite corrigir após o intervalo de segurança. Código já validado permanece em conciliação; erros genéricos não são apresentados como código incorreto. O app exibe contagem regressiva de nova tentativa e não revela nomes internos de endpoints. Nenhum código ou conteúdo bruto de erro do provedor é armazenado.
