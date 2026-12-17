@@ -23,7 +23,7 @@ Selecione o aplicativo antes de listar as lojas. Confira cada resultado no Porta
 | Vídeo | Ações |
 | --- | --- |
 | M1 • Informações | Clique em **Listar lojas**, escolha a loja, abra **Detalhes da loja** e mostre os dados completos. Clique em **Consultar disponibilidade** e mostre as operações e os canais retornados. |
-| M2 • Pausa | Informe motivo, início e fim. **Preencher 30 minutos** sugere o próximo minuto no fuso do computador. Clique em **Cadastrar pausa** e confirme. Confira a pausa no portal. Aguarde o início, clique em **Listar pausas** e confira o estado ativo nos dois sistemas. Clique em **Remover pausa**, confirme e mostre a nova consulta e o portal. |
+| M2 • Pausa | Informe motivo, início e fim. **Preencher 30 minutos** sugere o próximo minuto no horário de Brasília. Confira se a loja de teste usa esse fuso no iFood. Clique em **Cadastrar pausa** e confirme. Confira a pausa no portal. Aguarde o início, clique em **Listar pausas** e confira o estado ativo nos dois sistemas. Clique em **Remover pausa**, confirme e mostre a nova consulta e o portal. |
 | M3 • Horários | Clique em **Consultar horários**. Anote a agenda original. Edite ou exclua apenas os turnos do fim de semana e use **Adicionar turno**. Confira a tabela abaixo, inclusive os intervalos. Revise a semana toda, clique em **Salvar horários no iFood**, confirme e consulte novamente. Mostre os mesmos horários no portal. |
 
 | Dia | Abertura | Fechamento |
