@@ -103,7 +103,19 @@ const pages = {
             .first()
             .click();
           await page.locator('form select').first().selectOption('STOCK');
-          await page.getByRole('searchbox', { name: /Pesquisar permiss/ }).fill('Estoque');
+          const form = page.locator('form').filter({ hasText: 'Revisar e ajustar acessos' });
+          await form.locator('summary').filter({ hasText: 'Revisar e ajustar acessos' }).click();
+          const pause = form.getByRole('checkbox', { name: /Pausar e reativar a loja/ });
+          const orders = form.getByRole('checkbox', { name: 'Consultar pedidos' });
+          assert.equal(await pause.isChecked(), false);
+          assert.equal(await orders.isChecked(), false);
+          await pause.check();
+          assert.equal(await orders.isChecked(), true);
+          await orders.uncheck();
+          assert.equal(await pause.isChecked(), false);
+          await form.getByRole('searchbox', { name: /Pesquisar permiss/ }).fill('Estoque');
+          assert.ok(await form.getByRole('checkbox', { name: 'Consultar saldo e mínimo' }).isChecked());
+          assert.equal(await pause.count(), 0);
           await snap('team');
         }
         if (role === 'SUPER_ADMIN') {
