@@ -71,12 +71,48 @@ const pages = {
         // real HTTP login rate. No page can choose the user's role.
         const entry = ['SUPER_ADMIN','CUSTOMER','D00','WAITER'].includes(role)
           ? '/cliente/login' : role === 'RESTAURANT_ADMIN' ? '/cantina-login-check/login' : '/login';
+        // Keep the disposable database empty of real charges. Exercise the
+        // authenticated API, then simulate two overdue entries until settlement.
+        let settled = false;
+        if (role === 'RESTAURANT_ADMIN') {
+          await page.route('**/billing/me/overdue', async route => {
+            if (route.request().method() !== 'GET' || settled) return route.continue();
+            const response = await route.fetch();
+            const summary = await response.json();
+            assert.equal(response.status(),200);
+            assert.deepEqual(summary.charges,[]);
+            assert.equal(summary.payment,null);
+            await route.fulfill({response,json:{...summary,
+              payment:{pixReceiverName:'Loja Teste',pixKey:'pix@example.test'},
+              charges:[
+                {id:'a'.repeat(24),kind:'monthly',period:'2025-01',amountCents:5000,due:'2025-02-06T02:59:59Z'},
+                {id:'b'.repeat(24),kind:'weekly',period:'2025-02-04',amountCents:1234,due:'2025-02-12T02:59:59Z'},
+              ],
+            }});
+          });
+        }
         await page.goto(url + entry);
         await page.waitForTimeout(300);
         await page.locator('input[type=email]').fill(users[role].email);
         await page.locator('input[type=password]').fill(users[role].password);
         await page.locator('button[type=submit]').first().click();
         await page.waitForURL(url + path, { timeout: 10000 });
+        if (role === 'RESTAURANT_ADMIN') {
+          const dialog = page.getByRole('dialog',{name:'2 cobranças vencidas'});
+          await dialog.getByRole('img',{name:/QR Code Pix de .*50,00/}).waitFor();
+          await snap('overdue-monthly');
+          await dialog.getByRole('button',{name:/Taxa de desenvolvimento/}).click();
+          await dialog.getByRole('img',{name:/QR Code Pix de .*12,34/}).waitFor();
+          assert.ok(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth));
+          await dialog.getByRole('button',{name:'Continuar no painel'}).click();
+          const banner=page.getByRole('button',{name:/2 cobranças vencidas.*Ver Pix/});
+          await banner.click();
+          await dialog.getByRole('img',{name:/QR Code Pix de .*12,34/}).waitFor();
+          settled=true;
+          await dialog.getByRole('button',{name:'Atualizar situação'}).click();
+          await dialog.waitFor({state:'detached'});
+          await banner.waitFor({state:'detached'});
+        }
         await snap(role);
         // Optional extended visual sweep in the disposable seeded environment.
         // Only navigate internal menu links; do not trigger operational actions.
