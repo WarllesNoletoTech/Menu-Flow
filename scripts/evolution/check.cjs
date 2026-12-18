@@ -202,7 +202,7 @@ const pages = {
           const monthly = page.locator('section.mf-panel').filter({has:page.getByRole('heading',{name:'Histórico de mensalidades'})});
           await page.getByText('Cantina 1',{exact:true}).first().waitFor();
           assert.equal(await page.getByText('Cantina 1',{exact:true}).count(),2);
-          await monthly.getByText('Vencida',{exact:true}).waitFor();
+          await monthly.locator('article').getByText('Vencida',{exact:true}).waitFor();
           await snap('admin-billing-history');
           await page.goto(url+'/admin/restaurantes');
           await page.getByRole('link',{name:/1 mensalidade\(s\) vencida/}).waitFor();
