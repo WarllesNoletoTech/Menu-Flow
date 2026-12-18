@@ -73,7 +73,7 @@ const pages = {
           ? '/cliente/login' : role === 'RESTAURANT_ADMIN' ? '/cantina-login-check/login' : '/login';
         // Keep the disposable database empty of real charges. Exercise the
         // authenticated API, then simulate two overdue entries until settlement.
-        let settled = false;
+        let settled = false, weeklySettled = false;
         if (role === 'RESTAURANT_ADMIN') {
           await page.route('**/billing/me/overdue', async route => {
             if (route.request().method() !== 'GET' || settled) return route.continue();
@@ -86,7 +86,7 @@ const pages = {
               payment:{pixReceiverName:'Loja Teste',pixKey:'pix@example.test'},
               charges:[
                 {id:'a'.repeat(24),kind:'monthly',period:'2025-01',amountCents:5000,due:'2025-02-06T02:59:59Z'},
-                {id:'b'.repeat(24),kind:'weekly',period:'2025-02-04',amountCents:1234,due:'2025-02-12T02:59:59Z'},
+                ...(weeklySettled ? [] : [{id:'b'.repeat(24),kind:'weekly',period:'2025-02-04',amountCents:1234,due:'2025-02-12T02:59:59Z'}]),
               ],
             }});
           });
@@ -108,12 +108,50 @@ const pages = {
           const banner=page.getByRole('button',{name:/2 cobranças vencidas.*Ver Pix/});
           await banner.click();
           await dialog.getByRole('img',{name:/QR Code Pix de .*12,34/}).waitFor();
-          settled=true;
+          weeklySettled=true;
           await dialog.getByRole('button',{name:'Atualizar situação'}).click();
+          await page.getByRole('dialog',{name:'1 cobrança vencida'}).getByRole('img',{name:/QR Code Pix de .*50,00/}).waitFor();
+          settled=true;
+          await page.getByRole('dialog',{name:'1 cobrança vencida'}).getByRole('button',{name:'Atualizar situação'}).click();
           await dialog.waitFor({state:'detached'});
           await banner.waitFor({state:'detached'});
+          await page.getByRole('button',{name:/1 cobrança vencida.*Ver Pix/}).waitFor({state:'detached'});
         }
         await snap(role);
+        if (role === 'SUPER_ADMIN' || role === 'RESTAURANT_ADMIN' || role === 'STOCK') {
+          const search = page.getByRole('button', { name: 'Buscar funcionalidades' });
+          await search.click();
+          const modal = page.getByRole('dialog', { name: 'Buscar funcionalidades' });
+          const input = modal.getByRole('searchbox');
+          await input.fill(role === 'STOCK' ? 'pedidos' : role === 'SUPER_ADMIN' ? 'integrações' : 'pausar loja');
+          if (role === 'STOCK') await modal.getByText('Nenhuma funcionalidade encontrada').waitFor();
+          else await modal.getByRole('link', { name: role === 'SUPER_ADMIN' ? /Integrações/ : /Pedidos/ }).first().waitFor();
+          await page.keyboard.press('Escape');
+          await modal.waitFor({state:'detached'});
+          if (role === 'RESTAURANT_ADMIN') {
+            await page.getByRole('button',{name:'Abrir menu'}).click();
+            const drawer=page.locator('#menu-painel');
+            const catalog=drawer.getByRole('button',{name:'Cardápios',exact:true});
+            if (await catalog.getAttribute('aria-expanded') !== 'true') await catalog.click();
+            await drawer.getByRole('link',{name:'iFood',exact:true}).click();
+            await page.waitForURL('**/empresa/cardapio?tab=ifood');
+            await page.getByRole('navigation',{name:'Canal do cardápio'}).waitFor();
+            await page.goto(url+path);
+            await page.getByRole('button',{name:'Buscar funcionalidades'}).waitFor();
+            // Browser event simulation, not a deployment or real device install.
+            await page.evaluate(()=> {
+              const event=new Event('beforeinstallprompt',{cancelable:true});
+              Object.assign(event,{prompt:async()=>{},userChoice:Promise.resolve({outcome:'accepted'})});
+              window.dispatchEvent(event);
+            });
+            const install=page.getByRole('region',{name:'Instalar Menu Flow Lojista'});
+            await install.waitFor();
+            await snap('install-notice');
+            await install.getByRole('button',{name:'Instalar',exact:true}).click();
+            await install.waitFor({state:'detached'});
+          }
+        }
+
         // Optional extended visual sweep in the disposable seeded environment.
         // Only navigate internal menu links; do not trigger operational actions.
         if (process.env.MF_VISUAL_FULL_AUDIT === '1' && ['SUPER_ADMIN','RESTAURANT_ADMIN','MANAGER','CUSTOMER'].includes(role)) {
@@ -126,6 +164,7 @@ const pages = {
             await page.locator('#conteudo-painel').waitFor({state:'attached'});
             await snap(role + '-visual-' + route.replace(/[^a-zA-Z0-9-]/g,'_'));
           }
+          await page.goto(url + path);
         }
         if (role === 'RESTAURANT_ADMIN') {
           await page.goto(url + '/empresa');
@@ -157,6 +196,20 @@ const pages = {
         if (role === 'SUPER_ADMIN') {
           await page.getByText('Verificar serviço').click();
           await page.getByText('API e banco respondendo').waitFor();
+          await page.goto(url+'/admin/cobrancas/mensalidades');
+          await page.getByRole('button',{name:'Todas as competências'}).waitFor();
+          assert.equal(await page.getByRole('button',{name:'Todas as competências'}).getAttribute('aria-pressed'),'true');
+          const monthly = page.locator('section.mf-panel').filter({has:page.getByRole('heading',{name:'Histórico de mensalidades'})});
+          await page.getByText('Cantina 1',{exact:true}).first().waitFor();
+          assert.equal(await page.getByText('Cantina 1',{exact:true}).count(),2);
+          await monthly.getByText('Vencida',{exact:true}).waitFor();
+          await snap('admin-billing-history');
+          await page.goto(url+'/admin/restaurantes');
+          await page.getByRole('link',{name:/1 mensalidade\(s\) vencida/}).waitFor();
+          await page.getByRole('link',{name:/1 mensalidade\(s\) vencida/}).click();
+          await page.waitForURL('**/admin/cobrancas/mensalidades?restaurantId=*');
+          await page.getByRole('link',{name:'Ver todas as lojas'}).waitFor();
+
         }
         if (role === 'MANAGER') {
           await page.route('**/auth/me', (r) =>
