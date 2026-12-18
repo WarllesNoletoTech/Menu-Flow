@@ -63,6 +63,17 @@ const { presets } = lib('./Menu-Flow-backend/dist/auth/employee-access');
           logisticsMode: 'OWN',
         });
       const restaurantId = shop._id;
+      // Test-only historical debt: a later payment must never conceal an earlier invoice.
+      if (n === 1) {
+        const invoice = db.model('BillingInvoice', s.BillingInvoiceSchema);
+        const month = new Date();
+        const previous = offset => new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() - offset, 1)).toISOString().slice(0,7);
+        const dueDate = new Date(Date.now() - 86400000);
+        await invoice.collection.insertMany([
+          {restaurantId, period:previous(2), amountCents:4990, status:'OPEN', dueDate, completedOrderCount:0},
+          {restaurantId, period:previous(1), amountCents:4990, status:'PAID', dueDate, paidAt:new Date(), completedOrderCount:0},
+        ]);
+      }
       await db
         .model('RestaurantSettings')
         .create({

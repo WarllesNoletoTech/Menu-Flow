@@ -34,3 +34,4 @@ node scripts/evolution/driver.cjs after
 # Six load-test logins plus four browser logins exhaust the 10/minute budget.
 sleep 61
 node scripts/evolution/check.cjs 3202 KITCHEN,D00,BAR,CASHIER,ATTENDANT,WAITER,MANAGER
+node scripts/evolution/redesign.cjs
