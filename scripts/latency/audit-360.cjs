@@ -16,21 +16,18 @@ async function scenario(name, sizes, kind = 'normal') {
   const f = await fixture();
   const { Restaurant, RestaurantSettings, WhatsappConnection, WhatsappMessage, WhatsappConversation, Order } = f.models;
   const { service, state } = f;
-  const stores = [];
-  const cpu = process.cpuUsage();
   let maxRss = process.memoryUsage().rss;
-  const sample = setInterval(() => { maxRss = Math.max(maxRss, process.memoryUsage().rss); }, 50);
+  let sample;
   try {
     const first = await WhatsappConnection.findOne({restaurantId:f.store._id}).select('+encryptedToken').lean();
-    for (const [i, size] of sizes.entries()) {
-      const phone = String(BigInt(first.phoneNumberId) + BigInt(i));
-      const store = i === 0 ? f.store : await Restaurant.create({name:'Synthetic',slug:randomUUID(),open:true});
-      if (i) {
-        await RestaurantSettings.create({restaurantId:store._id,deliveryEnabled:true,pickupEnabled:true});
-        await WhatsappConnection.create({restaurantId:store._id,phoneNumberId:phone,enabled:true,verifiedAt:new Date(),encryptedToken:first.encryptedToken});
-      }
-      stores.push({rid:String(store._id),phone,size});
-    }
+    const extra = await Restaurant.insertMany(sizes.slice(1).map(() => ({name:'Synthetic',slug:randomUUID(),open:true})));
+    const stores = [f.store, ...extra].map((store, i) => ({
+      rid: String(store._id), phone: String(BigInt(first.phoneNumberId) + BigInt(i)), size: sizes[i],
+    }));
+    await RestaurantSettings.insertMany(stores.slice(1).map(({ rid }) => ({ restaurantId: rid, deliveryEnabled:true,pickupEnabled:true })));
+    await WhatsappConnection.insertMany(stores.slice(1).map(({ rid, phone }) => ({
+      restaurantId: rid, phoneNumberId: phone, enabled: true, verifiedAt: new Date(), encryptedToken: first.encryptedToken,
+    })));
     const packets = stores.flatMap(({rid,phone,size},i) => Array.from({length:size},(_,j) => {
       const type = kind==='mixed' && j<2 ? 'audio' : 'text';
       const from = f.phone(kind==='normal' ? j : 0);
@@ -41,6 +38,11 @@ async function scenario(name, sizes, kind = 'normal') {
       return {rid,phone,from,marker,id,body:{object:'whatsapp_business_account',entry:[{changes:[
         {field:'messages',value:{metadata:{phone_number_id:phone},messages:[msg]}}]}]}};
     }));
+    state.commands = {};
+    state.commandMs = 0;
+    const cpu = process.cpuUsage();
+    maxRss = process.memoryUsage().rss;
+    sample = setInterval(() => { maxRss = Math.max(maxRss, process.memoryUsage().rss); }, 50);
     await f.start();
     const start = performance.now();
     const requests = await Promise.allSettled(packets.map(async p => {
@@ -50,8 +52,15 @@ async function scenario(name, sizes, kind = 'normal') {
     }));
     const errors = requests.filter(r => r.status==='rejected').length;
     assert.equal(errors,0);
-    const drainTimeout = Math.max(120_000, stores.length * 2_000);
-    await waitFor(async()=> !await WhatsappMessage.exists({status:{$in:['pending','sending']}}),'drain',drainTimeout);
+    const drainTimeout = Math.max(120_000, stores.length * 1_200);
+    let timedOut = false;
+    try {
+      await waitFor(async()=> !await WhatsappMessage.exists({status:{$in:['pending','sending']}}),'drain',drainTimeout);
+    } catch (error) {
+      if (error.message !== 'Timed out: drain') throw error;
+      timedOut = true;
+      await service.onModuleDestroy();
+    }
     const elapsed = performance.now()-start;
     const rows = await WhatsappMessage.find({}).select('key status direction conversationId restaurantId transcriptionStatus').lean();
     const chats = await WhatsappConversation.find({}).lean();
@@ -80,18 +89,20 @@ async function scenario(name, sizes, kind = 'normal') {
       queue.push(call.start-p.started);
     }
     if (kind==='normal') {
-      assert.equal(new Set(state.sends.map(s=>s.sender+':'+s.phone)).size,packets.length);
-      assert.equal(state.sends.length,packets.length);
+      assert.equal(new Set(state.sends.map(s=>s.sender+':'+s.phone)).size,state.sends.length);
+      if (!timedOut) assert.equal(state.sends.length,packets.length);
     }
     if (kind==='mixed') assert.equal(inRows.filter(row=>row.transcriptionStatus==='UNAVAILABLE').length,2);
     const usage=process.cpuUsage(cpu);
-    return {name,tenants:stores.length,sizes,events:packets.length,errors,failedOrUnknown:rows.filter(r=>['failed','unknown'].includes(r.status)).length,
+    return {name,tenants:stores.length,sizes,events:packets.length,errors,timedOut,
+      pending:rows.filter(r=>['pending','sending'].includes(r.status)).length,
+      failedOrUnknown:rows.filter(r=>['failed','unknown'].includes(r.status)).length,
       stored:inRows.length,chats:chats.length,responses:sent.length,simulatedAiCalls:queue.length,
-      elapsedMs:round(elapsed),eventsPerSecond:round(packets.length*1000/elapsed),peakRssMiB:round(maxRss/1048576),
+      elapsedMs:round(elapsed),eventsPerSecond:round(packets.length*1000/elapsed),repliesPerSecond:round(sent.length*1000/elapsed),peakRssMiB:round(maxRss/1048576),
       nodeCpuMs:round((usage.user+usage.system)/1000), ackMs:percentiles(packets.map(p=>p.ack-p.started)),
       queueToAiMs:percentiles(queue),firstInputToSendMs:percentiles(sent),
       byStoreLastSendMs:stores.map(s=>round(Math.max(0,...state.sends.filter(m=>m.sender===s.phone).map(m=>m.at-start)))),
-      commands:state.commands,mongoSumMs:state.commandMs,warnings:state.warnings.length,
+      commands:{...state.commands},mongoSumMs:state.commandMs,warnings:state.warnings.length,
       externalUsage: { calls: 0, billedTokens: 0, cost: 0 }};
   } finally {clearInterval(sample);await f.close();}
 }
@@ -104,7 +115,8 @@ async function scenario(name, sizes, kind = 'normal') {
   for (const args of scenarios) {
     const result = await scenario(...args);
     report.results.push(result);
-    console.log(result.name,result.stored,result.responses,result.elapsedMs,result.failedOrUnknown);
+    console.log(result.name,result.stored,result.responses,result.elapsedMs,result.failedOrUnknown,result.pending);
     if (process.env.AUDIT_OUT) writeFileSync(process.env.AUDIT_OUT,JSON.stringify(report,null,2)+'\n');
+    if (result.timedOut || result.failedOrUnknown) process.exitCode = 1;
   }
 })().catch(e=>{console.error(e);process.exitCode=1;});

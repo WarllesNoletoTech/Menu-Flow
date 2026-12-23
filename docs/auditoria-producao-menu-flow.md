@@ -24,14 +24,77 @@ Base `86bd27e` da branch `main` e revisão do contrato do Rappidex Express em `8
 | P2 | Um recibo de entrega ou leitura podia atualizar uma saída incerta do WhatsApp, deixando visível o erro antigo. | `whatsapp/whatsapp.service.ts` restringe recibos a saídas da loja vinculada. Quando o provedor confirma o envio, entrega ou leitura, limpa o erro anterior e preserva a progressão do status. |
 | P2 | O cardápio podia continuar consultando após desmontagem e iniciar consultas de horário simultâneas sob rede lenta. | `components/menu.tsx` cancela as leituras na saída, compartilha consultas em andamento e aplica a atualização à loja esperada. |
 | P2 | A CLI do Nest instalada trazia versões vulneráveis de `glob` e `minimatch`. | Os lockfiles do monorepo e do backend resolvem versões corrigidas com a mesma versão da CLI. |
-| P0, dependência | O `npm audit` sinaliza o driver `mongodb` 6.x e o Mongoose que o carrega. O backend exige URI `mongodb://` com hosts explícitos e recusa `MONGODB-OIDC`. | Mongoose atualizado dentro da série 8. A migração experimental para Mongoose 9 e driver 7.9.1 zerou o alerta, mas não compilou com os filtros tipados da aplicação. A migração continua pendente para revisão dedicada. [SRV](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c) · [OIDC](https://github.com/advisories/GHSA-c5cf-gf4q-92vj) |
+| P1, escalabilidade | Na revisão, o lote de 500 lojas drenou 999 entradas com P95 de resposta de 227,54 s. A espera ocorreu principalmente na fila. | Acompanhar atraso e vazão por loja. A ampliação do piloto depende de medições sustentadas com várias instâncias do backend e latência real dos provedores. |
+| P0, dependência | O `npm audit` sinaliza o driver `mongodb` 6.x e o Mongoose que o carrega. O backend exige URI `mongodb://` com hosts explícitos e recusa `MONGODB-OIDC`. | Mongoose atualizado dentro da série 8. O ensaio com Mongoose 9 e driver 7.9.1 zerou o alerta e revelou incompatibilidades de compilação nos filtros tipados da aplicação. A migração continua pendente para revisão dedicada. [SRV](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c) · [OIDC](https://github.com/advisories/GHSA-c5cf-gf4q-92vj) |
 
 ## Integrações e validação externa
 
 - **Meta e OpenAI.** O replay e a concorrência usam a fila da aplicação e dados sintéticos. O teste de checkout conversacional verifica duas lojas, o mesmo número de cliente, nomes de produtos iguais, complementos distintos e valores de R$ 85,00 e R$ 30,00 para pizzaria e açaiteria. Antes de abrir a operação, validar o onboarding de números autorizados, permissões do aplicativo, renovação conforme o tipo de token, janela de 24 horas, templates, áudio com consentimento e contabilização de chamadas e transcrições. Uma avaliação de qualidade linguística com o modelo escolhido e o catálogo real é necessária para cada nicho do piloto.
 - **iFood.** A consulta aos guias oficiais de Events, Logistics, Merchant e Catalog retornou HTTP 403 no ambiente de revisão. O código e os contratos registrados no repositório orientaram a análise. Conferir as permissões do Developer Portal e homologar com merchants de teste. Testar aceite, preparo, pronto, cancelamento, avanço fora de ordem, conciliação de pedidos, código de entrega, troca de entregador, pausas, horários no fuso da loja e edição de catálogo pelo Portal do Parceiro. [Guias iFood](https://developer.ifood.com.br/pt-BR/docs/food/guides/modules/merchant/introduction)
 - **Rappidex Express.** No repositório complementar, conferi criação idempotente por pedido e loja, reserva de roteamento, conciliação de corrida iFood existente, liberação, cancelamento e callback de status. O provedor precisa ser homologado com as três combinações de entrega, incluindo a proteção contra segunda corrida, confirmação de código e repasse. [Revisão do contrato Rappidex](https://github.com/WarllesNoletoTech/rappidex-express-main/tree/8bdaac1/rappidexexpress-back/src/menuflow-integration)
-- **Financeiro.** A pesquisa do código do monorepo não encontrou integração ativa com API ou webhook do Mercado Pago. O checkout oferece os meios cadastrados pelo estabelecimento e o faturamento tem baixa administrativa. A conciliação bancária automática, a entrega do OneSignal e a confirmação da impressora física exigem validação independente com as integrações e dispositivos configurados.
+- **Financeiro.** O checkout oferece os meios cadastrados pelo estabelecimento e o faturamento tem baixa administrativa. A busca por integração ativa do Mercado Pago no monorepo não encontrou implementação. A reconciliação automática ainda pode recriar uma competência elegível após exclusão física. Para manter a decisão de dispensar o valor, o fluxo administrativo oferece cancelamento e isenção com histórico. A liquidação em banco, OneSignal e a confirmação da impressora física exigem validação com as integrações e dispositivos configurados.
+
+| Configuração de entrega | Roteamento esperado na homologação |
+| --- | --- |
+| Entrega sob responsabilidade do iFood | O iFood controla a entrega. Rappidex e frota do Menu Flow ficam sem corrida. |
+| Entrega do estabelecimento com vínculo Rappidex habilitado | Rappidex controla a corrida. Para pedidos importados pelo iFood, o Menu Flow reconcilia o vínculo existente. |
+| Entrega do estabelecimento com Rappidex desabilitado ou vínculo ausente segundo o parceiro | O Menu Flow segue a configuração da loja após confirmar a elegibilidade local. Em caso de consulta inconclusiva, o sistema conserva a pendência para reconciliação. |
+
+## Validação automatizada
+
+| Verificação | Resultado |
+| --- | --- |
+| TypeScript e lint | Aprovados nos dois workspaces pelo GitHub Actions. |
+| Backend com MongoDB 7 em replica set | 2.422 aprovados, incluindo casos de integração, concorrência, isolamento e transações. |
+| Frontend | 161 aprovados. |
+| Regressões offline e simulador IA360 | 90 aprovadas. |
+| Builds | API e frontend aprovados juntos e em árvores isoladas, com os respectivos lockfiles. |
+| Chrome em CI | Fluxos de administração, lojista, estoque, atendimento, cozinha, bar, caixa, garçom, gerente, cliente e entregador aprovados. Navegação revisada em 360, 768 e 1.440 px. |
+| Revisão local focada | 45 casos aprovados com MongoDB 7.0.50, incluindo falhas simuladas de iFood, recibos de entrega, auditoria financeira e pedidos simultâneos entre lojas. |
+| `npm audit` | A referência tinha cinco ocorrências, três moderadas e duas críticas. A revisão ficou com duas críticas, registradas pelo `mongodb` e propagadas para o `mongoose`. O ensaio com `--omit=dev` retorna as mesmas duas ocorrências. |
+
+A referência `86bd27e` e a revisão `cdbb0b3` passaram no GitHub Actions. As execuções de CI não registraram testes pulados na revisão. Na referência, nove fluxos de checkout em Chromium local com API simulada também passaram, incluindo reenvio de compra, revisão de cotação, QR e troca de sessão. [CI da referência](https://github.com/WarllesNoletoTech/Menu-Flow/actions/runs/50232843063) · [CI da revisão](https://github.com/WarllesNoletoTech/Menu-Flow/actions/runs/51393304565)
+
+## Carga concorrente por estabelecimento
+
+O ensaio submete uma a três mensagens simultâneas por loja em lotes de 10, 50, 100 e 500 lojas distintas. Números de clientes se repetem entre lojas. Uma instância da aplicação usa a fila real, o agendador padrão e o MongoDB 7.0.50 local. O transporte da Meta e a decisão da IA são simulados com esperas de 10 e 25 ms. A checagem cruza cada mensagem com a conversa, a loja e o destinatário. O ensaio de fila não cria pedidos. Os testes de checkout cobrem essa persistência separadamente.
+
+Use um replica set descartável em loopback. Compile a versão desejada e execute o mesmo roteiro em cada revisão.
+
+```sh
+npm ci
+npm run build --workspace @menu-flow/backend
+MONGOD_BINARY=/caminho/para/mongod AUDIT_OUT=./resultado-carga.json \
+  node scripts/phase1/with-local-mongo.cjs node scripts/latency/audit-360.cjs --tenant-scale
+```
+
+O atraso de fila vai da submissão da entrada ao início do tratamento pela IA simulada. A latência de resposta vai da submissão à aceitação pelo transporte simulado. O relógio começa após a criação das lojas e exclui a limpeza. A taxa de resposta divide as respostas aceitas pelo tempo da janela. O RSS e a CPU medem o processo Node, incluindo as verificações de integridade. Um prazo esgotado registra a fila remanescente e os percentis das respostas já observadas. O custo externo observado foi R$ 0,00. A projeção comercial ainda exige volume de tokens de entrada e saída, minutos de áudio e as tarifas aplicáveis ao modelo e à conta Meta.
+
+### Resultados
+
+| Versão | Lojas | Entradas salvas | Respostas | Pendentes | Erros e falhas | Respostas/s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Referência | 10 | 19 | 19 | 0 | 0 | 0,72 |
+| Referência | 50 | 99 | 99 | 0 | 0 | 0,88 |
+| Referência | 100 | 199 | 199 | 0 | 0 | 2,13 |
+| Referência | 500 | 999 | 999 | 0 | 0 | 4,11 |
+| PR | 10 | 19 | 19 | 0 | 0 | 0,72 |
+| PR | 50 | 99 | 99 | 0 | 0 | 1,26 |
+| PR | 100 | 199 | 199 | 0 | 0 | 4,23 |
+| PR | 500 | 999 | 999 | 0 | 0 | 4,27 |
+
+| Versão | Lojas | Fila P95 (s) | Resposta P50 / P95 / P99 (s) | RSS máximo (MiB) | CPU Node (s) | Duração (s) |
+| --- | ---: | ---: | --- | ---: | ---: | ---: |
+| Referência | 10 | 24,39 | 17,59 / 26,31 / 26,31 | 126,9 | 7,81 | 26,38 |
+| Referência | 50 | 107,03 | 48,01 / 108,83 / 112,31 | 161,25 | 30,56 | 113,08 |
+| Referência | 100 | 91,53 | 68,17 / 91,85 / 93,44 | 174,39 | 38,69 | 93,57 |
+| Referência | 500 | 232,33 | 130,15 / 232,88 / 240,71 | 311,52 | 180,98 | 242,79 |
+| PR | 10 | 24,83 | 17,74 / 26,25 / 26,25 | 132,27 | 10,23 | 26,29 |
+| PR | 50 | 77,19 | 62,84 / 78,32 / 78,76 | 148,1 | 31,89 | 78,84 |
+| PR | 100 | 44,84 | 25,83 / 45,35 / 46,98 | 176,48 | 35,72 | 47,03 |
+| PR | 500 | 227,12 | 133,33 / 227,54 / 232,79 | 296,19 | 180,35 | 233,86 |
+
+Os ensaios passaram pelas checagens de loja, conversa e ausência de respostas duplicadas. As execuções compartilharam a máquina com outros processos de validação. As medidas descrevem lotes curtos em uma instância. Atribuir as diferenças às correções exige um ensaio isolado e repetido. Estimar a capacidade comercial exige medir a fila em várias instâncias com tráfego sustentado e latência real dos provedores.
 
 ## Checklist para piloto
 
