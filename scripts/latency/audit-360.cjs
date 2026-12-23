@@ -107,9 +107,14 @@ async function scenario(name, sizes, kind = 'normal') {
   } finally {clearInterval(sample);await f.close();}
 }
 (async()=>{
-  const scale = process.argv.includes('--tenant-scale');
+  const scaleFlag = process.argv.find(arg => arg === '--tenant-scale' || arg.startsWith('--tenant-scale='));
+  const counts = [10, 50, 100, 500];
+  const requestedCount = scaleFlag?.split('=')[1];
+  if (requestedCount !== undefined) assert.ok(counts.includes(Number(requestedCount)), 'Choose 10, 50, 100 or 500 tenants.');
+  const selectedCounts = requestedCount === undefined ? counts : [Number(requestedCount)];
+  const scale = !!scaleFlag;
   const scenarios = scale
-    ? [10, 50, 100, 500].map(tenants => [`tenants-${tenants}`, Array.from({ length: tenants }, (_, i) => 1 + i % 3)])
+    ? selectedCounts.map(tenants => [`tenants-${tenants}`, Array.from({ length: tenants }, (_, i) => 1 + i % 3)])
     : [['burst',[10],'burst'],['mixed',[5],'mixed'],['single',[50]],['multi',[25,25,25,25]],['hot',[400,25,25,25,25]]];
   const report = {node:process.version,scenario:scale?'tenant-scale':'traffic-patterns',results:[]};
   for (const args of scenarios) {
