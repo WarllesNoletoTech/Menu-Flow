@@ -50,7 +50,8 @@ async function scenario(name, sizes, kind = 'normal') {
     }));
     const errors = requests.filter(r => r.status==='rejected').length;
     assert.equal(errors,0);
-    await waitFor(async()=> !await WhatsappMessage.exists({status:{$in:['pending','sending']}}),'drain',120000);
+    const drainTimeout = Math.max(120_000, stores.length * 2_000);
+    await waitFor(async()=> !await WhatsappMessage.exists({status:{$in:['pending','sending']}}),'drain',drainTimeout);
     const elapsed = performance.now()-start;
     const rows = await WhatsappMessage.find({}).select('key status direction conversationId restaurantId transcriptionStatus').lean();
     const chats = await WhatsappConversation.find({}).lean();
@@ -84,18 +85,23 @@ async function scenario(name, sizes, kind = 'normal') {
     }
     if (kind==='mixed') assert.equal(inRows.filter(row=>row.transcriptionStatus==='UNAVAILABLE').length,2);
     const usage=process.cpuUsage(cpu);
-    return {name,sizes,events:packets.length,errors,failedOrUnknown:rows.filter(r=>['failed','unknown'].includes(r.status)).length,
+    return {name,tenants:stores.length,sizes,events:packets.length,errors,failedOrUnknown:rows.filter(r=>['failed','unknown'].includes(r.status)).length,
       stored:inRows.length,chats:chats.length,responses:sent.length,simulatedAiCalls:queue.length,
       elapsedMs:round(elapsed),eventsPerSecond:round(packets.length*1000/elapsed),peakRssMiB:round(maxRss/1048576),
       nodeCpuMs:round((usage.user+usage.system)/1000), ackMs:percentiles(packets.map(p=>p.ack-p.started)),
       queueToAiMs:percentiles(queue),firstInputToSendMs:percentiles(sent),
       byStoreLastSendMs:stores.map(s=>round(Math.max(0,...state.sends.filter(m=>m.sender===s.phone).map(m=>m.at-start)))),
-      commands:state.commands,mongoSumMs:state.commandMs,warnings:state.warnings.length};
+      commands:state.commands,mongoSumMs:state.commandMs,warnings:state.warnings.length,
+      externalUsage: { calls: 0, billedTokens: 0, cost: 0 }};
   } finally {clearInterval(sample);await f.close();}
 }
 (async()=>{
-  const report = {node:process.version,results:[]};
-  for (const args of [['burst',[10],'burst'],['mixed',[5],'mixed'],['single',[50]],['multi',[25,25,25,25]],['hot',[400,25,25,25,25]]]) {
+  const scale = process.argv.includes('--tenant-scale');
+  const scenarios = scale
+    ? [10, 50, 100, 500].map(tenants => [`tenants-${tenants}`, Array.from({ length: tenants }, (_, i) => 1 + i % 3)])
+    : [['burst',[10],'burst'],['mixed',[5],'mixed'],['single',[50]],['multi',[25,25,25,25]],['hot',[400,25,25,25,25]]];
+  const report = {node:process.version,scenario:scale?'tenant-scale':'traffic-patterns',results:[]};
+  for (const args of scenarios) {
     const result = await scenario(...args);
     report.results.push(result);
     console.log(result.name,result.stored,result.responses,result.elapsedMs,result.failedOrUnknown);
