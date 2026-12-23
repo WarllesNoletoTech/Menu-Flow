@@ -1,7 +1,7 @@
 'use strict';
 // Only use the fixture's disposable loopback replica set, synthetic tokens
 // and blocked HTTP transport. Nothing here targets a deployed service.
-const { fixture, waitFor } = require('./queue-mongo.cjs');
+const { fixture, waitFor, tenantSlots } = require('./queue-mongo.cjs');
 const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
 const { performance } = require('node:perf_hooks');
@@ -17,6 +17,7 @@ async function scenario(name, sizes, kind = 'normal') {
   const { Restaurant, RestaurantSettings, WhatsappConnection, WhatsappMessage, WhatsappConversation, Order } = f.models;
   const { service, state } = f;
   let maxRss = process.memoryUsage().rss;
+  let peakActiveTenants = 0;
   let sample;
   try {
     const first = await WhatsappConnection.findOne({restaurantId:f.store._id}).select('+encryptedToken').lean();
@@ -42,7 +43,10 @@ async function scenario(name, sizes, kind = 'normal') {
     state.commandMs = 0;
     const cpu = process.cpuUsage();
     maxRss = process.memoryUsage().rss;
-    sample = setInterval(() => { maxRss = Math.max(maxRss, process.memoryUsage().rss); }, 50);
+    sample = setInterval(() => {
+      maxRss = Math.max(maxRss, process.memoryUsage().rss);
+      peakActiveTenants = Math.max(peakActiveTenants, service.activeTenants.size);
+    }, 50);
     await f.start();
     const start = performance.now();
     const requests = await Promise.allSettled(packets.map(async p => {
@@ -94,7 +98,7 @@ async function scenario(name, sizes, kind = 'normal') {
     }
     if (kind==='mixed') assert.equal(inRows.filter(row=>row.transcriptionStatus==='UNAVAILABLE').length,2);
     const usage=process.cpuUsage(cpu);
-    return {name,tenants:stores.length,sizes,events:packets.length,errors,timedOut,
+    return {name,tenants:stores.length,tenantSlots,peakActiveTenants,sizes,events:packets.length,errors,timedOut,
       pending:rows.filter(r=>['pending','sending'].includes(r.status)).length,
       failedOrUnknown:rows.filter(r=>['failed','unknown'].includes(r.status)).length,
       stored:inRows.length,chats:chats.length,responses:sent.length,simulatedAiCalls:queue.length,
