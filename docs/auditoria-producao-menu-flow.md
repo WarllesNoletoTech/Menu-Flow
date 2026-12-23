@@ -117,7 +117,7 @@ A PR #114 parte de `cf6bd74`, que incorpora a PR #113. O backend agora usa Mongo
 
 A fila passa a consultar, em uma única leitura por conversa, a primeira mensagem e as candidatas de cada prioridade. O MongoDB usa o filtro por estabelecimento, conversa e estado pendente. A ordem de atendimento mantém os controles urgentes, as respostas manuais e a recuperação do turno interrompido. As reservas de processamento e os limites de concorrência continuam aplicados.
 
-O novo ensaio usa Node.js 22.24.0, MongoDB 7.0.50 com replica set local descartável, três lojas em processamento por instância e quatro conversas simultâneas por loja. O roteiro envia 999 mensagens para 500 lojas e valida a correspondência entre mensagens, conversas e destinatários. A IA e a Meta usam os mesmos simuladores da primeira auditoria.
+O novo ensaio compara `cf6bd74` e a PR #114 em sequência, no mesmo computador. Usa Node.js 22.24.0, MongoDB 7.0.50 com replica set local descartável, três lojas em processamento por instância e quatro conversas simultâneas por loja. O roteiro envia 999 mensagens para 500 lojas e valida a correspondência entre mensagens, conversas e destinatários. A IA e a Meta usam os mesmos simuladores da primeira auditoria.
 
 ```sh
 npm ci
@@ -128,9 +128,9 @@ MONGOD_BINARY=/caminho/para/mongod AUDIT_OUT=./resultado-500-lojas.json \
 
 | Lote de 500 lojas | Entradas | Respostas | Pendentes | P95 da fila | P95 da resposta | Duração | Comandos `find` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| PR #113, medição original | 999 | 999 | 0 | 227,12 s | 227,54 s | 233,86 s | 33.146 |
+| `main` em `cf6bd74`, nova medição | 999 | 999 | 0 | 116,62 s | 116,82 s | 121,90 s | 31.551 |
 | PR #114, versão revisada | 999 | 999 | 0 | 96,38 s | 96,66 s | 103,09 s | 20.538 |
 
-O novo ensaio passou nas verificações de isolamento e duplicidade e encerrou com zero erros, falhas ou envios incertos. O total de comandos MongoDB passou de 53.997 para 43.918. As execuções ocorreram em momentos e condições de carga diferentes. Os tempos descrevem um lote sintético e a latência ainda precisa ser validada com carga sustentada e provedores reais.
+A revisão reduziu o P95 de resposta em 17,3% e o número de comandos `find` em 34,9% em relação à nova medição de referência. O total de comandos MongoDB passou de 52.118 para 43.918 e a vazão subiu de 8,20 para 9,69 respostas por segundo. Ambos os lotes passaram nas verificações de isolamento e duplicidade e encerraram com zero erros, falhas ou envios incertos. O P95 de 227,54 s da auditoria original fica registrado acima como histórico de um ensaio em condições diferentes. A latência comercial ainda precisa ser medida com carga sustentada e provedores reais.
 
 O painel sincronizado no frontend cancela consultas antigas ao trocar de conversa ou sair da tela. As cópias de publicação estão nas PRs do [backend](https://github.com/WarllesNoletoTech/Menu-Flow-backend/pull/9) e do [frontend](https://github.com/WarllesNoletoTech/Menu-Flow-frontend/pull/5).
