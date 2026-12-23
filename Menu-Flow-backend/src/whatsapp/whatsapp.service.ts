@@ -711,7 +711,7 @@ export class WhatsappService implements OnModuleInit, OnModuleDestroy {
   }
   // The journal is written before materializing the outbound row. It is not a transaction with
   // aiDraft: the earlier crash window is deliberately quarantined instead of replayed.
-  private async queueTurnReply(message:any,payload:Record<string,unknown>){
+  private async queueTurnReply(message:any,payload:Record<string,unknown> & Pick<WhatsappMessage, 'key' | 'restaurantId' | 'conversationId'>){
     if(message.sourceAutomationRevision!==undefined)payload={...payload,sourceAutomationRevision:message.sourceAutomationRevision};
     if(message.createdAt)payload={...payload,sourceReceivedAt:new Date(message.createdAt)};
     if(message.turnStartedAt){

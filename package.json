@@ -34,9 +34,6 @@
     "corpus:ia360": "node scripts/ia360/conversation-cases.cjs docs/auditoria-ia360/conversational-cases.jsonl --template docs/auditoria-ia360/real-results-BLANK.jsonl"
   },
   "overrides": {
-    "mongoose": {
-      "mongodb": "^6.22.0"
-    },
     "next": {
       "postcss": "^8.5.28"
     },
