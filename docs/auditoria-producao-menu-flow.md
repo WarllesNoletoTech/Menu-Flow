@@ -2,6 +2,8 @@
 
 Base `86bd27e` da branch `main` e revisão do contrato do Rappidex Express em `8bdaac1`. A revisão usa a auditoria 360° anterior para distinguir correções já entregues dos problemas ainda presentes. A validação desta revisão usa dados sintéticos, um replica set local e transportes de teste. [Auditoria anterior](auditoria-menu-flow-360/README.md)
 
+A seção [Acompanhamento da fila e do MongoDB](#acompanhamento-da-fila-e-do-mongodb) registra a migração concluída e repete a medição depois da PR #113.
+
 ## Fluxos e controles inspecionados
 
 | Fluxo | Caminho no monorepo | Controle verificado no código |
@@ -108,3 +110,27 @@ Os ensaios passaram pelas checagens de loja, conversa e ausência de respostas d
 ## Parecer
 
 A expansão comercial geral permanece pendente da homologação externa, da migração do driver e de medições prolongadas em várias instâncias. O piloto controlado deve usar lojas de teste até comprovar a confirmação de pedidos, corrida única, códigos obrigatórios e conciliação de ponta a ponta.
+
+## Acompanhamento da fila e do MongoDB
+
+A PR #114 parte de `cf6bd74`, que incorpora a PR #113. O backend agora usa Mongoose 9.13.6 e MongoDB Node.js Driver 7.9.1. A atualização adapta os filtros ao `QueryFilter`, mantém a leitura de registros legados e habilita explicitamente o update por pipeline usado nas configurações de estoque. Os contratos de conexão existentes, com hosts explícitos e autenticação sem OIDC, continuam válidos. A atualização do código roda sem conversão de documentos ou execução de backfills. O `npm audit` do monorepo, do backend isolado e das dependências de produção retornou zero ocorrências. [Guia da migração do Mongoose](https://mongoosejs.com/docs/migrating_to_9.html)
+
+A fila passa a consultar, em uma única leitura por conversa, a primeira mensagem e as candidatas de cada prioridade. O MongoDB usa o filtro por estabelecimento, conversa e estado pendente. A ordem de atendimento mantém os controles urgentes, as respostas manuais e a recuperação do turno interrompido. As reservas de processamento e os limites de concorrência continuam aplicados.
+
+O novo ensaio usa Node.js 22.24.0, MongoDB 7.0.50 com replica set local descartável, três lojas em processamento por instância e quatro conversas simultâneas por loja. O roteiro envia 999 mensagens para 500 lojas e valida a correspondência entre mensagens, conversas e destinatários. A IA e a Meta usam os mesmos simuladores da primeira auditoria.
+
+```sh
+npm ci
+npm run build --workspace @menu-flow/backend
+MONGOD_BINARY=/caminho/para/mongod AUDIT_OUT=./resultado-500-lojas.json \
+  node scripts/phase1/with-local-mongo.cjs node scripts/latency/audit-360.cjs --tenant-scale=500
+```
+
+| Lote de 500 lojas | Entradas | Respostas | Pendentes | P95 da fila | P95 da resposta | Duração | Comandos `find` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| PR #113, medição original | 999 | 999 | 0 | 227,12 s | 227,54 s | 233,86 s | 33.146 |
+| PR #114, versão revisada | 999 | 999 | 0 | 96,38 s | 96,66 s | 103,09 s | 20.538 |
+
+O novo ensaio passou nas verificações de isolamento e duplicidade e encerrou com zero erros, falhas ou envios incertos. O total de comandos MongoDB passou de 53.997 para 43.918. As execuções ocorreram em momentos e condições de carga diferentes. Os tempos descrevem um lote sintético e a latência ainda precisa ser validada com carga sustentada e provedores reais.
+
+O painel sincronizado no frontend cancela consultas antigas ao trocar de conversa ou sair da tela. As cópias de publicação estão nas PRs do [backend](https://github.com/WarllesNoletoTech/Menu-Flow-backend/pull/9) e do [frontend](https://github.com/WarllesNoletoTech/Menu-Flow-frontend/pull/5).
