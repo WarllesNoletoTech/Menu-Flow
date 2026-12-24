@@ -134,3 +134,23 @@ MONGOD_BINARY=/caminho/para/mongod AUDIT_OUT=./resultado-500-lojas.json \
 A revisão reduziu o P95 de resposta em 17,3% e o número de comandos `find` em 34,9% em relação à nova medição de referência. O total de comandos MongoDB passou de 52.118 para 43.918 e a vazão subiu de 8,20 para 9,69 respostas por segundo. Ambos os lotes passaram nas verificações de isolamento e duplicidade e encerraram com zero erros, falhas ou envios incertos. O P95 de 227,54 s da auditoria original fica registrado acima como histórico de um ensaio em condições diferentes. A latência comercial ainda precisa ser medida com carga sustentada e provedores reais.
 
 O painel sincronizado no frontend cancela consultas antigas ao trocar de conversa ou sair da tela. As cópias de publicação estão nas PRs do [backend](https://github.com/WarllesNoletoTech/Menu-Flow-backend/pull/9) e do [frontend](https://github.com/WarllesNoletoTech/Menu-Flow-frontend/pull/5).
+
+## Redução adicional da espera na fila
+
+O agendador passa a processar até 12 lojas por instância por padrão. Configurações explícitas de `WHATSAPP_QUEUE_TENANTS`, como `3`, continuam válidas. A mudança evita reconsultar conversas adiadas quando outra loja libera uma vaga e reduz leituras e escritas repetidas no MongoDB. As verificações de reserva, cancelamento e atendimento humano antes do envio continuam em vigor. O limite padrão de quatro conversas por loja e os limites da Meta permanecem os mesmos.
+
+O novo ensaio repetiu o lote de 999 mensagens simultâneas para 500 lojas na mesma máquina com Node.js 22.24.0, MongoDB 7.0.50 descartável e os mesmos simuladores de IA e Meta. A referência comparável é `e3b9938`, que incorpora a PR #114. A medição de 96,66 s acima pertence à rodada anterior, sob outra carga na máquina.
+
+| Versão | Lojas simultâneas | P95 da fila | P95 da resposta | P99 da resposta | Duração | Respostas/s | Comandos MongoDB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `e3b9938` | 3 | 31,38 s | 31,54 s | 32,69 s | 32,99 s | 30,28 | 41.842 |
+| Revisão, novo padrão | 12 | 24,84 s | 25,06 s | 25,86 s | 25,93 s | 38,53 | 35.245 |
+| Revisão, configuração explícita | 3 | 32,79 s | 32,87 s | 34,17 s | 34,58 s | 28,89 | 36.751 |
+
+Com o novo padrão, o P95 de resposta caiu 20,6% e o total de comandos MongoDB caiu 15,8% frente à referência da rodada. Com três vagas, houve menos comandos ao banco, mas o P95 subiu neste ensaio. Cada execução confirmou as 999 respostas, sem pendências, erros, falhas, envios incertos, duplicatas ou cruzamento entre lojas. Os dados medem um lote em uma instância com provedores simulados.
+
+```sh
+npm run build --workspace @menu-flow/backend
+MONGOD_BINARY=/caminho/para/mongod AUDIT_OUT=./resultado-500-lojas.json \
+  node scripts/phase1/with-local-mongo.cjs node scripts/latency/audit-360.cjs --tenant-scale=500 --tenant-slots 12
+```

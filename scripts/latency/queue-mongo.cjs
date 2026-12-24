@@ -14,6 +14,8 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, arg, index,
   return pairs;
 }, []));
 const dist = path.resolve(args.dist || 'Menu-Flow-backend/dist');
+const tenantSlots = Number(args['tenant-slots'] ?? 3);
+assert.ok(Number.isInteger(tenantSlots) && tenantSlots >= 1 && tenantSlots <= 12, 'Choose 1 to 12 tenant slots.');
 const common = require(path.join(dist, 'common/schemas'));
 const schemas = require(path.join(dist, 'whatsapp/whatsapp.schemas'));
 const { WhatsappService } = require(path.join(dist, 'whatsapp/whatsapp.service'));
@@ -32,7 +34,7 @@ Object.assign(process.env, {
   WHATSAPP_APP_SECRET: 'isolated-benchmark', WHATSAPP_VERIFY_TOKEN: 'isolated-benchmark',
   WHATSAPP_ENCRYPTION_KEY: 'ab'.repeat(32), WHATSAPP_GRAPH_VERSION: 'v25.0',
   WHATSAPP_PUBLIC_MENU_URL: 'https://example.test', WHATSAPP_AI_QUEUE_V2: 'true',
-  WHATSAPP_QUEUE_TENANTS: '3', WHATSAPP_QUEUE_CONVERSATIONS: '4',
+  WHATSAPP_QUEUE_TENANTS: String(tenantSlots), WHATSAPP_QUEUE_CONVERSATIONS: '4',
   WHATSAPP_AI_BURST_MS: '1800', WHATSAPP_AI_FIRST: 'true',
 });
 global.fetch = async () => { throw Error('External HTTP is disabled in this benchmark.'); };
@@ -140,7 +142,7 @@ async function run(name, body) {
 async function main() {
   const report = { label: args.label || 'current', node: process.version, generatedAt: new Date().toISOString(),
     serviceSha256: createHash('sha256').update(fs.readFileSync(path.join(dist, 'whatsapp/whatsapp.service.js'))).digest('hex'),
-    configuration: { tenants: 3, conversationsPerTenant: 4, burstMs: 1800, slowAiMs: 5000, fastAiMs: 25, metaMs: 10, scheduler: 'native wake + 2000ms interval' },
+    configuration: { tenants: tenantSlots, conversationsPerTenant: 4, burstMs: 1800, slowAiMs: 5000, fastAiMs: 25, metaMs: 10, scheduler: 'native wake + 2000ms interval' },
     limitations: [
       'MongoDB is real and local, in a disposable replica set; remote network and production load are not measured.',
       'AI respond and Meta transport are injected doubles; no real model calls or WhatsApp sends occur.',
@@ -204,5 +206,5 @@ async function main() {
     }));
   }
 }
-module.exports = { fixture, waitFor };
+module.exports = { fixture, waitFor, tenantSlots };
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
